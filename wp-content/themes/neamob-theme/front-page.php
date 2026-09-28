@@ -598,10 +598,10 @@ $has_partners = !empty($partner_cards);
 </section>
 
 <!-- Video Overlay -->
-<div class="video-overlay" id="video-overlay">
-    <div class="video-overlay__backdrop"></div>
-    <div class="video-overlay__container">
-        <button type="button" class="video-overlay__close" aria-label="Close">&times;</button>
+<div class="video-overlay" id="video-overlay" hidden>
+    <div class="video-overlay__backdrop" data-close-video-overlay></div>
+    <div class="video-overlay__container" role="dialog" aria-modal="true" aria-label="Video">
+        <button type="button" class="video-overlay__close" data-close-video-overlay aria-label="Close video">&times;</button>
         <video class="video-overlay__player" playsinline preload="metadata">
             <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/snappper.webm" type="video/webm">
         </video>

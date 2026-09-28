@@ -850,7 +850,8 @@ function neamob_register_acf_fields() {
                 'choices' => [
                     'purple' => 'Purple (Creative & Design)',
                     'green' => 'Green (Campaign Management)',
-                    'blue' => 'Blue (Analytics & Reporting)',
+                    'blue' => 'Blue (Analytics / BI)',
+                    'orange' => 'Orange (Strategy)',
                     'grey' => 'Grey (Default)',
                 ],
                 'default_value' => 'green',
@@ -897,7 +898,8 @@ function neamob_register_acf_fields() {
                 'choices' => [
                     'purple' => 'Purple (Creative & Design)',
                     'green' => 'Green (Campaign Management)',
-                    'blue' => 'Blue (Analytics & Reporting)',
+                    'blue' => 'Blue (Analytics / BI)',
+                    'orange' => 'Orange (Strategy)',
                     'grey' => 'Grey (Default)',
                 ],
                 'default_value' => 'blue',
@@ -1952,9 +1954,19 @@ function neamob_get_category_color($category) {
         return $color;
     }
     $slug = $category->slug ?? '';
-    if (strpos($slug, 'analytics') !== false) return 'blue';
-    if (strpos($slug, 'creative') !== false) return 'purple';
-    if (strpos($slug, 'campaign') !== false) return 'green';
+    // Design-purple; BI-blue; CM-green; strategy-orange
+    if (strpos($slug, 'analytics') !== false || strpos($slug, 'data') !== false || strpos($slug, 'bi') !== false) {
+        return 'blue';
+    }
+    if (strpos($slug, 'creative') !== false || strpos($slug, 'design') !== false) {
+        return 'purple';
+    }
+    if (strpos($slug, 'campaign') !== false || strpos($slug, 'cm') !== false) {
+        return 'green';
+    }
+    if (strpos($slug, 'strateg') !== false || strpos($slug, 'growth') !== false) {
+        return 'orange';
+    }
     return 'grey';
 }
 

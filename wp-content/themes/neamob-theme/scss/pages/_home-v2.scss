@@ -475,9 +475,10 @@
             .nav-mega__title {
                 font-family: $v2-font-heading;
                 font-size: 16px;
-                font-weight: 600;
+                font-weight: 400;
                 line-height: 26px;
                 color: #fff;
+                white-space: nowrap;
             }
 
             .services-mega__text,
@@ -848,7 +849,7 @@
                     gap: 8px;
                     min-height: 44px;
                     padding: 10px 20px;
-                    border-radius: 999px;
+                    border-radius: 0;
                     background: $primary-color;
                     color: #fff;
                     font-family: $v2-font;
@@ -1215,6 +1216,7 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: center;
+            // Figma: ~10 logos / row; frame tops y=-33/31/95 → row-gap 20 (not 40)
             gap: 20px;
             width: 1300px;
             max-width: 100%;
@@ -1237,10 +1239,10 @@
 
             img {
                 display: block;
-                max-height: 44px;
-                max-width: 194px;
+                // Match Figma frame height; width follows asset aspect (no 120px crush)
+                height: 44px;
                 width: auto;
-                height: auto;
+                max-width: none;
                 object-fit: contain;
             }
         }
@@ -1248,8 +1250,12 @@
         @media (max-width: 900px) {
             padding: 56px 0;
 
+            &__item {
+                height: 36px;
+            }
+
             &__item img {
-                max-height: 36px;
+                height: 36px;
             }
         }
 
@@ -1727,9 +1733,9 @@
             height: 100%;
 
             img {
-                width: 100%;
+                width: auto;
+                height: auto;
                 max-width: none;
-                height: 100%;
                 object-fit: contain;
                 object-position: right center;
             }
@@ -2045,9 +2051,10 @@
                 .home-v2-carousel__slide,
                 .home-v2-carousel__slide.swiper-slide {
                     display: block !important;
-                    // Let Swiper set width (spaceBetween); don't force 100%
+                    width: 100% !important;
                     max-width: 100% !important;
                     min-width: 0 !important;
+                    margin: 0 !important;
                     flex: 0 0 auto !important;
                     box-sizing: border-box !important;
                     height: auto !important;
@@ -2094,6 +2101,7 @@
         }
 
         &__body {
+            position: relative;
             padding: 20px 22px 24px;
             display: flex;
             flex-direction: column;
@@ -2144,12 +2152,12 @@
         }
 
         &__badge {
-            padding: 5px 12px;
+            padding: 1px 7px;
             border-radius: 999px;
             background: #dcfce7;
-            color: #00a859;
+            color: #00C853;
             font-family: $v2-font;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
@@ -2162,7 +2170,7 @@
             font-size: 14px;
             line-height: 1.55;
             color: #475368;
-            margin: 0 0 18px;
+            margin: 0;
             flex: 1;
             display: -webkit-box;
             -webkit-line-clamp: 5;
@@ -2175,12 +2183,15 @@
             align-items: center;
             gap: 8px;
             font-family: $v2-font;
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 600;
             line-height: 1.2;
-            color: $primary-color;
+            color: #061526;
             text-decoration: none;
-            margin-top: auto;
+            position: absolute;
+            bottom: 24px;
+            left: 23px;
+            margin-top: 0;
 
             &:hover {
                 color: #0078cc;
@@ -2224,25 +2235,38 @@
             height: auto;
             max-width: none;
 
-            &__media img {
+            &__media {
                 border-radius: 8px;
+                overflow: hidden;
+
+                img {
+                    border-radius: 8px;
+                }
             }
 
             &__body {
-                padding: 0 0 13px;
+                position: static;
+                padding: 0 0 16px;
             }
 
             &__header {
-                padding-top: 12px;
+                padding: 12px 10px 0;
                 margin-bottom: 10px;
             }
 
             &__text {
                 padding: 0 10px;
+                margin-bottom: 60px;
             }
 
             &__link {
+                position: static;
+                bottom: auto;
+                left: auto;
                 padding-left: 14px;
+                font-size: 16px;
+                font-weight: 400;
+                color: #061526;
             }
         }
     }
@@ -2496,28 +2520,54 @@
             }
 
             &.is-mobile-swiper {
+                // Padding on the Swiper el itself lets neighbors peek in the pad zone.
+                // Move horizontal padding onto each slide instead.
                 .testimonials-v2__content.swiper {
-                    overflow: hidden;
+                    overflow: hidden !important;
                     width: 100%;
+                    max-width: 100%;
                     height: auto;
-                    padding-bottom: 8px;
+                    padding: 46px 0 8px;
                     margin-bottom: 40px;
+                    box-sizing: border-box;
+                }
+
+                .swiper-wrapper {
+                    align-items: stretch;
+                }
+
+                .home-v2-carousel__slide.swiper-slide {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    margin: 0 !important;
+                    box-sizing: border-box;
+                    height: auto;
+                    overflow: hidden;
+                    // Only active slide paints at rest (kills any residual peek)
+                    visibility: hidden;
+                }
+
+                .home-v2-carousel__slide.swiper-slide-active {
+                    visibility: visible;
+                }
+
+                // During drag Swiper adds -next/-prev — show them only while moving
+                .testimonials-v2__content.swiper.swiper-moving {
+                    .home-v2-carousel__slide.swiper-slide-next,
+                    .home-v2-carousel__slide.swiper-slide-prev {
+                        visibility: visible;
+                    }
                 }
 
                 .testimonials-v2__slide {
                     display: flex !important;
                     flex-direction: column;
-                    height: auto !important;
+                    height: 100% !important;
                     width: 100%;
                     max-width: 100%;
                     box-sizing: border-box;
                     white-space: normal;
-                }
-
-                .home-v2-carousel__slide.swiper-slide {
-                    max-width: 100%;
-                    height: auto;
-                    box-sizing: border-box;
+                    padding: 0 30px;
                 }
 
                 .testimonials-v2__quote {
@@ -2839,6 +2889,7 @@
 
     .blog-card--v2 {
         width: auto;
+        min-height: 100%;
         display: flex;
         flex-direction: column;
         background: #fff;
@@ -2907,17 +2958,22 @@
             }
 
             &--green {
-                background: rgba(0, 200, 83, 0.14);
-                color: #00a843;
+                background: rgba(0, 200, 83, 0.12);
+                color: #00c853;
             }
 
             &--purple {
-                background: rgba(138, 106, 255, 0.14);
-                color: #6b4de8;
+                background: rgba(138, 106, 255, 0.12);
+                color: #8a6aff;
+            }
+
+            &--orange {
+                background: rgba(255, 122, 0, 0.12);
+                color: #ff7a00;
             }
 
             &--grey {
-                background: rgba(107, 125, 148, 0.14);
+                background: rgba(107, 125, 148, 0.12);
                 color: #6b7d94;
             }
         }
@@ -3341,7 +3397,7 @@
         .faq-item__question {
             font-family: $v2-font-heading;
             font-size: 20px;
-            font-weight: 600;
+            font-weight: 500;
             color: $text-dark;
             margin: 0;
             flex: 1;
@@ -3448,7 +3504,7 @@
             img {
                 position: absolute;
                 top: -135px;
-                left: -167px;
+                left: calc((100vw - 1200px) / -2);
                 width: 480px;
                 max-width: none;
                 height: auto;
@@ -4111,5 +4167,16 @@
     .testimonials-v2.is-mobile-swiper .testimonials-v2__pagination.home-v2-pagination {
         display: flex;
         margin: 0 auto 28px;
+    }
+
+    // Google reCAPTCHA badge — override inline styles
+    .grecaptcha-badge {
+        z-index: 9 !important;
+    }
+
+    @media (max-width: 640px) {
+        .grecaptcha-badge {
+            bottom: 54px !important;
+        }
     }
 }

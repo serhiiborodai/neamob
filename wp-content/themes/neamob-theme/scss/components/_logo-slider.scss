@@ -102,7 +102,11 @@
   }
 
   img {
+    display: block;
     width: auto;
+    height: auto;
+    max-height: 100%;
+    max-width: 160px;
     object-fit: contain;
 
     @include max-md {

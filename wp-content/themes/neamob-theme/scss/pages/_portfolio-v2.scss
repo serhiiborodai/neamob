@@ -88,13 +88,34 @@
         width: 100%;
         margin: 0 0 33px;
         overflow: hidden;
-        mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+        // Edge fades via overlays (mask-image + CSS animation flickers/vanishes on mobile WebKit)
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 48px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        &::before {
+            left: 0;
+            background: linear-gradient(90deg, #061526 0%, rgba(6, 21, 38, 0) 100%);
+        }
+
+        &::after {
+            right: 0;
+            background: linear-gradient(270deg, #061526 0%, rgba(6, 21, 38, 0) 100%);
+        }
 
         &__track {
             display: flex;
             width: max-content;
             align-items: center;
+            will-change: transform;
+            backface-visibility: hidden;
             animation: portfolio-logos-scroll 40s linear infinite;
 
             &:hover {
@@ -116,10 +137,12 @@
             justify-content: center;
             flex-shrink: 0;
             height: 44px;
+            min-width: 88px;
             padding: 8px 16px;
             background: #fff;
             border-radius: 8px;
             box-shadow: 0 4px 16px rgba(0, 10, 24, 0.12);
+            box-sizing: border-box;
 
             a {
                 display: flex;
@@ -141,10 +164,10 @@
 
     @keyframes portfolio-logos-scroll {
         0% {
-            transform: translateX(0);
+            transform: translate3d(0, 0, 0);
         }
         100% {
-            transform: translateX(-50%);
+            transform: translate3d(-50%, 0, 0);
         }
     }
 
@@ -214,7 +237,50 @@
                 border-radius: 0;
                 user-select: none;
                 -webkit-user-drag: none;
+                pointer-events: none;
             }
+
+            &--video {
+                cursor: pointer;
+                position: relative;
+                -webkit-tap-highlight-color: transparent;
+
+                &:focus-visible {
+                    outline: 2px solid #0094ff;
+                    outline-offset: -2px;
+                }
+            }
+        }
+
+        .portfolio-gallery__play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 56px;
+            height: 56px;
+            margin: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: rgba(6, 21, 38, 0.55);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+            transition: transform 0.15s ease, background 0.15s ease;
+
+            &::after {
+                content: '';
+                position: absolute;
+                left: 53%;
+                top: 50%;
+                transform: translate(-40%, -50%);
+                border-style: solid;
+                border-width: 9px 0 9px 15px;
+                border-color: transparent transparent transparent #fff;
+            }
+        }
+
+        .portfolio-gallery__media--video:hover .portfolio-gallery__play {
+            background: rgba(6, 21, 38, 0.7);
+            transform: translate(-50%, -50%) scale(1.05);
         }
 
         .portfolio-gallery__body {
@@ -412,7 +478,7 @@
         }
 
         &__text {
-            font-size: 16px;
+            font-size: 14px;
             line-height: 1.6;
             margin-bottom: 21px;
         }
@@ -441,12 +507,18 @@
         }
 
         .portfolio-logos {
+            &::before,
+            &::after {
+                width: 28px;
+            }
+
             &__track {
                 animation-duration: 28s;
             }
 
             &__item {
                 height: 48px;
+                min-width: 80px;
                 padding: 8px 14px;
 
                 img {
@@ -472,6 +544,15 @@
             .portfolio-gallery.is-mobile-swiper .portfolio-gallery__media {
                 aspect-ratio: 1 / 1;
                 height: auto;
+            }
+
+            .portfolio-gallery__play {
+                width: 48px;
+                height: 48px;
+
+                &::after {
+                    border-width: 8px 0 8px 13px;
+                }
             }
 
             .portfolio-gallery.is-mobile-swiper .portfolio-gallery__body {

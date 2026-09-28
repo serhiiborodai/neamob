@@ -1,6 +1,9 @@
 <?php
 /**
- * Client Logo Wall — separate from Partner Logos (slider uses white versions).
+ * Client Logo Wall — managed in WP Admin (Client Logos).
+ *
+ * Non-technical editors: set Featured Image + Order + optional URL.
+ * Theme assets under assets/logos/client-wall/ are only a seed/sync source.
  *
  * @package Neamob_Theme
  */
@@ -10,21 +13,26 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Register Client Logo CPT (homepage logo wall, redesign).
+ * Register Client Logo CPT (homepage logo wall + portfolio marquee).
  */
 function neamob_register_client_logo_cpt(): void
 {
     register_post_type('client_logo', [
         'labels' => [
-            'name'          => 'Client Logos (Wall)',
-            'singular_name' => 'Client Logo',
-            'add_new'       => 'Add Client Logo',
-            'add_new_item'  => 'Add Client Logo',
-            'edit_item'     => 'Edit Client Logo',
-            'all_items'     => 'Client Logos (Wall)',
-            'search_items'  => 'Search Client Logos',
-            'not_found'     => 'No client logos found',
+            'name'               => 'Client Logos',
+            'singular_name'      => 'Client Logo',
+            'add_new'            => 'Add Logo',
+            'add_new_item'       => 'Add Client Logo',
+            'edit_item'          => 'Edit Client Logo',
+            'new_item'           => 'New Client Logo',
+            'view_item'          => 'View Client Logo',
+            'all_items'          => 'All Logos',
+            'search_items'       => 'Search Logos',
+            'not_found'          => 'No logos found — click “Add Logo”',
+            'not_found_in_trash' => 'No logos in Trash',
+            'menu_name'          => 'Client Logos',
         ],
+        'description'         => 'Homepage logo wall + portfolio strip. Change Order number to reorder (0 = first).',
         'public'              => false,
         'publicly_queryable'  => false,
         'show_ui'             => true,
@@ -33,6 +41,9 @@ function neamob_register_client_logo_cpt(): void
         'menu_icon'           => 'dashicons-images-alt2',
         'supports'            => ['title', 'thumbnail', 'page-attributes'],
         'show_in_rest'        => true,
+        // Editors/managers can fully manage logos without developer access.
+        'capability_type'     => 'post',
+        'map_meta_cap'        => true,
     ]);
 }
 add_action('init', 'neamob_register_client_logo_cpt');
@@ -52,10 +63,10 @@ function neamob_register_client_logo_fields(): void
         'fields' => [
             [
                 'key' => 'field_client_logo_url',
-                'label' => 'Website URL',
+                'label' => 'Website URL (optional)',
                 'name' => 'client_logo_url',
                 'type' => 'url',
-                'instructions' => 'Optional link when clicking the logo on the homepage wall.',
+                'instructions' => 'If set, the logo becomes a clickable link on the site.',
             ],
         ],
         'location' => [
@@ -72,7 +83,150 @@ function neamob_register_client_logo_fields(): void
 add_action('acf/init', 'neamob_register_client_logo_fields');
 
 /**
- * Client logos for the redesign homepage wall.
+ * Admin list: show logo preview + Order for managers.
+ */
+function neamob_client_logo_admin_columns(array $columns): array
+{
+    $new = [];
+    $new['cb'] = $columns['cb'] ?? '';
+    $new['neamob_logo'] = 'Logo';
+    $new['title'] = 'Company name';
+    $new['neamob_order'] = 'Order';
+    $new['date'] = $columns['date'] ?? 'Date';
+    return $new;
+}
+add_filter('manage_client_logo_posts_columns', 'neamob_client_logo_admin_columns');
+
+function neamob_client_logo_admin_column_content(string $column, int $post_id): void
+{
+    if ($column === 'neamob_logo') {
+        $thumb = get_the_post_thumbnail($post_id, [80, 40], [
+            'style' => 'max-height:40px;width:auto;background:#f0f0f1;padding:4px;border-radius:4px;',
+        ]);
+        echo $thumb ?: '<span style="color:#999">No image — set Featured Image</span>';
+        return;
+    }
+    if ($column === 'neamob_order') {
+        $post = get_post($post_id);
+        echo esc_html((string) ($post->menu_order ?? 0));
+    }
+}
+add_action('manage_client_logo_posts_custom_column', 'neamob_client_logo_admin_column_content', 10, 2);
+
+function neamob_client_logo_sortable_columns(array $columns): array
+{
+    $columns['neamob_order'] = 'menu_order';
+    return $columns;
+}
+add_filter('manage_edit-client_logo_sortable_columns', 'neamob_client_logo_sortable_columns');
+
+/**
+ * Default admin list sort by Order ascending.
+ */
+function neamob_client_logo_admin_order(WP_Query $query): void
+{
+    if (!is_admin() || !$query->is_main_query()) {
+        return;
+    }
+    if ($query->get('post_type') !== 'client_logo') {
+        return;
+    }
+    if (!$query->get('orderby')) {
+        $query->set('orderby', 'menu_order');
+        $query->set('order', 'ASC');
+    }
+}
+add_action('pre_get_posts', 'neamob_client_logo_admin_order');
+
+/**
+ * Help text on the list / edit screens.
+ */
+function neamob_client_logo_admin_help(): void
+{
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    if (!$screen || $screen->post_type !== 'client_logo') {
+        return;
+    }
+    echo '<div class="notice notice-info" style="padding:12px 16px;margin:12px 0;">'
+        . '<strong>Client Logos — manage without a developer</strong>'
+        . '<ol style="margin:8px 0 0 18px;">'
+        . '<li><strong>Add Logo</strong> → company name in the Title field (what visitors see as alt text).</li>'
+        . '<li>Upload the logo as <strong>Featured Image</strong> (PNG with transparent background works best).</li>'
+        . '<li>Set <strong>Order</strong> in the “Page Attributes” / Order box: <code>0</code> = first on the site, then 1, 2, 3…</li>'
+        . '<li>Optional: Website URL — makes the logo clickable.</li>'
+        . '<li><strong>Publish</strong> to show it. Move to Trash to remove it from the homepage &amp; portfolio.</li>'
+        . '</ol>'
+        . '<p style="margin:8px 0 0;">File names in Media Library do not matter — only the Featured Image art and the Order number do.</p>'
+        . '</div>';
+}
+add_action('admin_notices', 'neamob_client_logo_admin_help');
+
+/**
+ * Require Featured Image for clarity.
+ */
+function neamob_client_logo_require_thumbnail(): void
+{
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    if (!$screen || $screen->post_type !== 'client_logo') {
+        return;
+    }
+    ?>
+    <script>
+    jQuery(function ($) {
+        $('#post').on('submit', function (e) {
+            if ($('#set-post-thumbnail img').length === 0 && $('#remove-post-thumbnail').length === 0) {
+                // WP shows "Set featured image" link when empty
+                if ($('#postimagediv img').length === 0) {
+                    alert('Please set a Featured Image (the logo) before publishing.');
+                    e.preventDefault();
+                    $('#postimagediv').css('outline', '2px solid #d63638');
+                }
+            }
+        });
+    });
+    </script>
+    <?php
+}
+add_action('admin_footer-post.php', 'neamob_client_logo_require_thumbnail');
+add_action('admin_footer-post-new.php', 'neamob_client_logo_require_thumbnail');
+
+/**
+ * Relabel Page Attributes → Display Order for managers.
+ */
+function neamob_client_logo_attributes_metabox(): void
+{
+    remove_meta_box('pageparentdiv', 'client_logo', 'side');
+    add_meta_box(
+        'neamob_client_logo_order',
+        'Display Order',
+        static function ($post): void {
+            echo '<p style="margin:0 0 8px;">Lower number = earlier on the logo wall.<br><strong>0</strong> is first.</p>';
+            echo '<label for="menu_order"><strong>Order</strong></label> ';
+            echo '<input type="number" name="menu_order" id="menu_order" value="'
+                . esc_attr((string) $post->menu_order)
+                . '" style="width:100%;max-width:120px;">';
+        },
+        'client_logo',
+        'side',
+        'high'
+    );
+}
+add_action('add_meta_boxes', 'neamob_client_logo_attributes_metabox');
+
+/**
+ * Featured Image helper text for managers.
+ */
+function neamob_client_logo_thumbnail_html(string $content, int $post_id): string
+{
+    if (get_post_type($post_id) !== 'client_logo') {
+        return $content;
+    }
+    return '<p style="margin-top:0"><strong>This image is what appears on the site.</strong></p>' . $content;
+}
+add_filter('admin_post_thumbnail_html', 'neamob_client_logo_thumbnail_html', 10, 2);
+
+/**
+ * Client logos for redesign homepage wall / portfolio.
  */
 function neamob_get_client_logos(): array
 {
@@ -86,72 +240,230 @@ function neamob_get_client_logos(): array
 }
 
 /**
- * Import bundled PNG logos into Client Logos CPT (one-time seed).
+ * Human title from numbered asset filename: "03-ilouz" → "Ilouz".
  */
-function neamob_seed_client_logos_from_assets(): void
+function neamob_client_logo_title_from_basename(string $basename): string
 {
-    if (get_posts(['post_type' => 'client_logo', 'posts_per_page' => 1, 'post_status' => 'any'])) {
-        return;
+    $name = preg_replace('/^\d+-/', '', $basename);
+    $map = [
+        'force'         => 'Force of Nature',
+        'ilouz'         => 'Ilouz Group',
+        'myq'           => 'myQ',
+        'mm'            => 'MM',
+        'ccfa'          => 'CCFA',
+        'resim'         => 'ReSIM',
+        're_sim'        => 'ReSIM',
+        'taliasari'     => 'Talia Sari',
+        'rentbase'      => 'RentBase',
+        'bringiton'     => 'Bring It On',
+        'junkineering'  => 'Junkineering',
+        'playbox'       => 'PlayBox',
+        'newdawn'       => 'New Dawn',
+        'storquest'     => 'StorQuest',
+        'tevaplanter'   => 'Tevaplanter',
+        'nutrire'       => 'Nutrire',
+        'taboola'       => 'Taboola',
+        'accolade'      => 'Accolade',
+        'weber'         => 'Weber',
+    ];
+    $key = strtolower($name);
+    if (isset($map[$key])) {
+        return $map[$key];
     }
+    return ucwords(str_replace(['_', '-'], ' ', $name));
+}
 
-    $dir = get_template_directory() . '/assets/logos/client-wall';
-    if (!is_dir($dir)) {
-        return;
+/**
+ * Attach (or replace) featured image from a local file path.
+ */
+function neamob_client_logo_set_thumbnail_from_file(int $post_id, string $file_path, string $title): bool
+{
+    if (!file_exists($file_path)) {
+        return false;
     }
 
     require_once ABSPATH . 'wp-admin/includes/file.php';
     require_once ABSPATH . 'wp-admin/includes/media.php';
     require_once ABSPATH . 'wp-admin/includes/image.php';
 
-    $files = glob($dir . '/*.png') ?: [];
-    sort($files, SORT_NATURAL | SORT_FLAG_CASE);
-
-    $order = 0;
-    foreach ($files as $file_path) {
-        $basename = pathinfo($file_path, PATHINFO_FILENAME);
-        $title = ucwords(str_replace(['_', '-'], ' ', $basename));
-
-        $post_id = wp_insert_post([
-            'post_title'  => $title,
-            'post_type'   => 'client_logo',
-            'post_status' => 'publish',
-            'menu_order'  => $order,
-        ], true);
-
-        if (is_wp_error($post_id)) {
-            continue;
-        }
-
-        $upload_dir = wp_upload_dir();
-        if (!empty($upload_dir['error'])) {
-            continue;
-        }
-
-        $filename = sanitize_file_name(basename($file_path));
-        $dest = trailingslashit($upload_dir['path']) . $filename;
-        if (!copy($file_path, $dest)) {
-            continue;
-        }
-
-        $filetype = wp_check_filetype($filename);
-        $attachment_id = wp_insert_attachment([
-            'post_mime_type' => $filetype['type'] ?: 'image/png',
-            'post_title'     => $title,
-            'post_content'   => '',
-            'post_status'    => 'inherit',
-        ], $dest, $post_id);
-
-        if (is_wp_error($attachment_id)) {
-            continue;
-        }
-
-        $attach_data = wp_generate_attachment_metadata($attachment_id, $dest);
-        wp_update_attachment_metadata($attachment_id, $attach_data);
-        set_post_thumbnail($post_id, $attachment_id);
-        $order++;
+    $upload_dir = wp_upload_dir();
+    if (!empty($upload_dir['error'])) {
+        return false;
     }
+
+    $filename = sanitize_file_name(basename($file_path));
+    $dest = trailingslashit($upload_dir['path']) . wp_unique_filename($upload_dir['path'], $filename);
+    if (!copy($file_path, $dest)) {
+        return false;
+    }
+
+    $filetype = wp_check_filetype($filename);
+    $attachment_id = wp_insert_attachment([
+        'post_mime_type' => $filetype['type'] ?: 'image/png',
+        'post_title'     => $title,
+        'post_content'   => '',
+        'post_status'    => 'inherit',
+    ], $dest, $post_id);
+
+    if (is_wp_error($attachment_id)) {
+        return false;
+    }
+
+    $attach_data = wp_generate_attachment_metadata($attachment_id, $dest);
+    wp_update_attachment_metadata($attachment_id, $attach_data);
+
+    $old = get_post_thumbnail_id($post_id);
+    set_post_thumbnail($post_id, $attachment_id);
+    if ($old && (int) $old !== (int) $attachment_id) {
+        // Keep old file in media library (managers may reuse); do not force-delete.
+    }
+
+    return true;
+}
+
+/**
+ * Sync CPT from numbered PNGs in assets/logos/client-wall/
+ * Order = filename number (00, 01, …). Title = readable name (filename ≠ artwork).
+ *
+ * @return array{created:int,updated:int,trashed:int,files:int}
+ */
+function neamob_sync_client_logos_from_assets(bool $trash_missing = true): array
+{
+    $dir = get_template_directory() . '/assets/logos/client-wall';
+    $result = ['created' => 0, 'updated' => 0, 'trashed' => 0, 'files' => 0];
+    if (!is_dir($dir)) {
+        return $result;
+    }
+
+    $files = glob($dir . '/*.png') ?: [];
+    // Prefer numbered files; natural sort → display order
+    $files = array_values(array_filter($files, static function ($path) {
+        return (bool) preg_match('/\/\d+-/', $path);
+    }));
+    sort($files, SORT_NATURAL | SORT_FLAG_CASE);
+    $result['files'] = count($files);
+
+    $keep_ids = [];
+
+    foreach ($files as $order => $file_path) {
+        $basename = pathinfo($file_path, PATHINFO_FILENAME);
+        $title = neamob_client_logo_title_from_basename($basename);
+        $slug_key = sanitize_title($title);
+
+        $existing = get_posts([
+            'post_type'      => 'client_logo',
+            'title'          => $title,
+            'posts_per_page' => 1,
+            'post_status'    => ['publish', 'draft', 'pending', 'private'],
+        ]);
+
+        if (!$existing) {
+            // Fallback: match by slug-like title
+            $existing = get_posts([
+                'post_type'      => 'client_logo',
+                'name'           => $slug_key,
+                'posts_per_page' => 1,
+                'post_status'    => ['publish', 'draft', 'pending', 'private'],
+            ]);
+        }
+
+        if ($existing) {
+            $post_id = (int) $existing[0]->ID;
+            wp_update_post([
+                'ID'          => $post_id,
+                'post_title'  => $title,
+                'post_status' => 'publish',
+                'menu_order'  => $order,
+            ]);
+            $result['updated']++;
+        } else {
+            $post_id = wp_insert_post([
+                'post_title'  => $title,
+                'post_type'   => 'client_logo',
+                'post_status' => 'publish',
+                'menu_order'  => $order,
+            ], true);
+            if (is_wp_error($post_id)) {
+                continue;
+            }
+            $result['created']++;
+        }
+
+        neamob_client_logo_set_thumbnail_from_file((int) $post_id, $file_path, $title);
+        $keep_ids[] = (int) $post_id;
+    }
+
+    if ($trash_missing && $keep_ids) {
+        $all = get_posts([
+            'post_type'      => 'client_logo',
+            'posts_per_page' => -1,
+            'post_status'    => ['publish', 'draft'],
+            'fields'         => 'ids',
+        ]);
+        foreach ($all as $id) {
+            if (!in_array((int) $id, $keep_ids, true)) {
+                wp_trash_post((int) $id);
+                $result['trashed']++;
+            }
+        }
+    }
+
+    return $result;
+}
+
+/**
+ * One-time / empty-db seed: only if no logos exist yet.
+ */
+function neamob_seed_client_logos_from_assets(): void
+{
+    if (get_posts(['post_type' => 'client_logo', 'posts_per_page' => 1, 'post_status' => 'any'])) {
+        return;
+    }
+    neamob_sync_client_logos_from_assets(false);
 }
 add_action('after_setup_theme', 'neamob_seed_client_logos_from_assets', 25);
+
+/**
+ * Tools → Sync Client Logos (for admins after replacing asset files).
+ */
+function neamob_register_client_logo_sync_tool(): void
+{
+    add_management_page(
+        'Sync Client Logos',
+        'Sync Client Logos',
+        'manage_options',
+        'neamob-sync-client-logos',
+        'neamob_render_client_logo_sync_tool'
+    );
+}
+add_action('admin_menu', 'neamob_register_client_logo_sync_tool');
+
+function neamob_render_client_logo_sync_tool(): void
+{
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+
+    $done = null;
+    if (isset($_POST['neamob_sync_logos']) && check_admin_referer('neamob_sync_client_logos')) {
+        $done = neamob_sync_client_logos_from_assets(true);
+    }
+
+    echo '<div class="wrap"><h1>Sync Client Logos</h1>';
+    echo '<p>Rebuilds logos from theme files <code>assets/logos/client-wall/NN-name.png</code> '
+        . '(number = order on the site). Managers should normally edit logos under '
+        . '<strong>Client Logos</strong> without using this tool.</p>';
+    if ($done) {
+        echo '<div class="notice notice-success"><p>Synced. Files: '
+            . (int) $done['files'] . ', created: ' . (int) $done['created']
+            . ', updated: ' . (int) $done['updated']
+            . ', trashed extras: ' . (int) $done['trashed'] . '.</p></div>';
+    }
+    echo '<form method="post">';
+    wp_nonce_field('neamob_sync_client_logos');
+    echo '<p><button type="submit" name="neamob_sync_logos" class="button button-primary">Sync from theme assets now</button></p>';
+    echo '</form></div>';
+}
 
 /**
  * Service card icon config for homepage redesign.
@@ -257,8 +569,6 @@ function neamob_ensure_home_cta_short_form(): void
 CF7;
 
     if (!empty($existing)) {
-        // Keep markup in sync with redesign (label→field gap / Select label).
-        // Always keep [recaptcha] — required for production.
         update_post_meta($existing[0]->ID, '_form', $form_markup);
         return;
     }
@@ -288,9 +598,9 @@ CF7;
     update_post_meta($form_id, '_mail', $mail);
     update_post_meta($form_id, '_mail_2', ['active' => false]);
     update_post_meta($form_id, '_messages', [
-        'mail_sent_ok'    => 'Thank you! Our team will get back to you within 48 hours.',
-        'mail_sent_ng'    => 'There was an error. Please try again.',
-        'validation_error'=> 'Please check the highlighted fields.',
+        'mail_sent_ok'     => 'Thank you! Our team will get back to you within 48 hours.',
+        'mail_sent_ng'     => 'There was an error. Please try again.',
+        'validation_error' => 'Please check the highlighted fields.',
     ]);
 }
 add_action('init', 'neamob_ensure_home_cta_short_form', 20);

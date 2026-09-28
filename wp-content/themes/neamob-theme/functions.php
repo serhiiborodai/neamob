@@ -1048,7 +1048,9 @@ add_action('wp_head', function () {
 
 
 /**
- * Insert mid-content CTA banner before the last H2 — redesign blog preview only.
+ * Mid-post CTAs for redesign blog preview only:
+ * 1) Case-study card after the 4th paragraph
+ * 2) Let's chat banner before the last H2
  */
 function neamob_insert_single_post_mid_cta(string $content): string
 {
@@ -1060,46 +1062,71 @@ function neamob_insert_single_post_mid_cta(string $content): string
         return $content;
     }
 
-    if ($content === '' || str_contains($content, 'single-post__cta')) {
+    if ($content === '') {
         return $content;
     }
 
-    $photo_url = '';
-    $photo_id = (int) get_option('neamob_mid_cta_photo_id');
-    if ($photo_id) {
-        $photo_url = wp_get_attachment_image_url($photo_id, 'large') ?: '';
-    }
-    if ($photo_url === '') {
-        $theme_photo = get_template_directory() . '/assets/images/photo-container.png';
-        if (file_exists($theme_photo)) {
-            $photo_url = get_template_directory_uri() . '/assets/images/photo-container.png';
+    // 1) Case-study CTA — after 4th paragraph
+    if (!str_contains($content, 'single-post__case-cta')) {
+        $photo_url = '';
+        $photo_id = (int) get_option('neamob_mid_cta_photo_id');
+        if ($photo_id) {
+            $photo_url = wp_get_attachment_image_url($photo_id, 'large') ?: '';
+        }
+        if ($photo_url === '') {
+            $theme_photo = get_template_directory() . '/assets/images/photo-container.png';
+            if (file_exists($theme_photo)) {
+                $photo_url = get_template_directory_uri() . '/assets/images/photo-container.png';
+            }
+        }
+
+        $case_url = get_post_type_archive_link('case_study') ?: home_url('/case-studies/');
+
+        $case_cta = '<aside class="single-post__case-cta">'
+            . '<div class="single-post__case-cta-content">'
+            . '<h3 class="single-post__case-cta-title">What this looks like in practice</h3>'
+            . '<p class="single-post__case-cta-text">One client, 12 months, full transparency: the strategy, the channels, and the results — including the numbers.</p>'
+            . '<a href="' . esc_url($case_url) . '" class="single-post__case-cta-link">Get the case study</a>'
+            . '</div>';
+
+        if ($photo_url !== '') {
+            $case_cta .= '<div class="single-post__case-cta-media">'
+                . '<img src="' . esc_url($photo_url) . '" alt="" loading="lazy" width="580" height="504">'
+                . '</div>';
+        }
+
+        $case_cta .= '</aside>';
+
+        if (preg_match_all('/<\/p>/i', $content, $p_matches, PREG_OFFSET_CAPTURE)
+            && count($p_matches[0]) >= 4
+        ) {
+            $end = $p_matches[0][3];
+            $pos = (int) $end[1] + strlen($end[0]);
+            $content = substr($content, 0, $pos) . $case_cta . substr($content, $pos);
+        } else {
+            $content .= $case_cta;
         }
     }
 
-    $case_url = get_post_type_archive_link('case_study') ?: home_url('/case-studies/');
-
-    $cta = '<aside class="single-post__cta">'
-        . '<div class="single-post__cta-content">'
-        . '<h3 class="single-post__cta-title">What this looks like in practice</h3>'
-        . '<p class="single-post__cta-text">One client, 12 months, full transparency: the strategy, the channels, and the results — including the numbers.</p>'
-        . '<a href="' . esc_url($case_url) . '" class="single-post__cta-link">Get the case study</a>'
-        . '</div>';
-
-    if ($photo_url !== '') {
-        $cta .= '<div class="single-post__cta-media">'
-            . '<img src="' . esc_url($photo_url) . '" alt="" loading="lazy" width="580" height="504">'
+    // 2) Let's chat banner — before last H2
+    if (!str_contains($content, 'class="single-post__cta"')) {
+        $chat_cta = '<div class="single-post__cta">'
+            . '<p class="single-post__cta-text">Ready to take your marketing to the next level?</p>'
+            . '<a href="#contact-form" class="single-post__cta-btn">'
+            . '<span class="single-post__cta-dot" aria-hidden="true"></span>'
+            . 'Let\'s chat'
+            . '</a>'
             . '</div>';
+
+        if (preg_match_all('/<h2\b[^>]*>/i', $content, $h_matches, PREG_OFFSET_CAPTURE)) {
+            $last = end($h_matches[0]);
+            $pos = (int) $last[1];
+            $content = substr($content, 0, $pos) . $chat_cta . substr($content, $pos);
+        } else {
+            $content .= $chat_cta;
+        }
     }
 
-    $cta .= '</aside>';
-
-    if (!preg_match_all('/<h2\b[^>]*>/i', $content, $matches, PREG_OFFSET_CAPTURE)) {
-        return $content . $cta;
-    }
-
-    $last = end($matches[0]);
-    $pos = (int) $last[1];
-
-    return substr($content, 0, $pos) . $cta . substr($content, $pos);
+    return $content;
 }
 add_filter('the_content', 'neamob_insert_single_post_mid_cta', 12);

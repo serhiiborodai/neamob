@@ -69,6 +69,9 @@
     &--purple {
       background: #8a6aff;
     }
+    &--orange {
+      background: #ff7a00;
+    }
     &--grey {
       background: #9e9e9e;
     }
@@ -215,6 +218,9 @@
       }
       &--purple {
         background: #8a6aff;
+      }
+      &--orange {
+        background: #ff7a00;
       }
       &--grey {
         background: #9e9e9e;
@@ -370,6 +376,9 @@
     &--purple {
       background: #8a6aff;
     }
+    &--orange {
+      background: #ff7a00;
+    }
     &--grey {
       background: #9e9e9e;
     }
@@ -410,6 +419,10 @@
       margin-bottom: 14px;
       font-weight: 500;
       color: #272838;
+
+      strong {
+        font-weight: 500;
+      }
     }
   }
 
@@ -505,6 +518,7 @@
 
   .toc-title {
     font-size: 12px;
+    font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
     margin-bottom: 17px;
@@ -512,7 +526,7 @@
 
   .toc-link {
     padding: 9px 0 8px 20px;
-    font-size: 15px;
+    font-size: 14px;
   }
 
   &__meta {
@@ -520,7 +534,8 @@
   }
 
   &__category {
-    background: #ebf5ff !important;
+    // Soft accent labels: solid @ 12% bg + solid text (Accent/* tokens)
+    background: rgba(0, 148, 255, 0.12) !important;
     color: #0094ff !important;
     font-size: 11px;
     padding: 3px 7px 0;
@@ -528,8 +543,28 @@
     height: 19px;
 
     &--blue {
-      background: #ebf5ff !important;
+      background: rgba(0, 148, 255, 0.12) !important;
       color: #0094ff !important;
+    }
+
+    &--green {
+      background: rgba(0, 200, 83, 0.12) !important;
+      color: #00c853 !important;
+    }
+
+    &--purple {
+      background: rgba(138, 106, 255, 0.12) !important;
+      color: #8a6aff !important;
+    }
+
+    &--orange {
+      background: rgba(255, 122, 0, 0.12) !important;
+      color: #ff7a00 !important;
+    }
+
+    &--grey {
+      background: rgba(107, 125, 148, 0.12) !important;
+      color: #6b7d94 !important;
     }
   }
 
@@ -545,12 +580,12 @@
   }
 
   &__body {
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.66;
   }
 
-  // Mid-content CTA — "What this looks like in practice"
-  &__cta {
+  // Case-study CTA — after 4th paragraph
+  &__case-cta {
     display: flex;
     align-items: stretch;
     justify-content: space-between;
@@ -564,7 +599,7 @@
     min-height: 0;
   }
 
-  &__cta-content {
+  &__case-cta-content {
     flex: 1 1 52%;
     display: flex;
     flex-direction: column;
@@ -574,7 +609,7 @@
     box-sizing: border-box;
   }
 
-  &__cta-title {
+  &__case-cta-title {
     margin: 0 0 13px;
     font-family: 'Poppins', 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 22px;
@@ -583,7 +618,7 @@
     color: #fff;
   }
 
-  &__cta-text {
+  &__case-cta-text {
     margin: 0 0 20px;
     width: 220px;
     max-width: 100%;
@@ -594,7 +629,7 @@
     color: rgba(255, 255, 255, 0.88);
   }
 
-  &__cta-link {
+  &__case-cta-link {
     display: inline-block;
     align-self: flex-start;
     margin-top: 0;
@@ -613,7 +648,7 @@
     }
   }
 
-  &__cta-media {
+  &__case-cta-media {
     flex: 0 0 50%;
     max-width: none;
     position: relative;
@@ -629,10 +664,154 @@
     }
   }
 
-  // legacy hooks no longer used
-  &__cta-btn,
+  // Let's chat banner — before last H2
+  &__cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 40px 0;
+    padding: 20px 35px;
+    border-radius: 16px;
+    background: #061526;
+    box-sizing: border-box;
+  }
+
+  &__cta-text {
+    margin: 0;
+    max-width: none;
+    font-family: 'Poppins', 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #fff;
+  }
+
+  &__cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 4px;
+    height: 44px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: #0094ff;
+    color: #fff;
+    font-family: 'Poppins', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    box-sizing: border-box;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: #0078cc;
+      color: #fff;
+    }
+  }
+
   &__cta-dot {
-    display: none;
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    flex-shrink: 0;
+    margin: 0 4px 0 0;
+  }
+}
+
+// FAQ on redesign blog post (section sits outside .single-post)
+.redesign-preview #page .faq-section:not(.faq-section--v2) {
+  .faq-section__sidebar {
+    width: 390px;
+  }
+
+  .faq-section__title {
+    font-weight: 500;
+    font-size: 40px;
+    color: #061526;
+  }
+
+  .faq-section__text {
+    padding-top: 4px;
+    margin-bottom: 33px;
+    font-weight: 400;
+    color: #47536a;
+  }
+
+  .faq-section__cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #0094ff;
+    color: #fff;
+    border: 0;
+    padding: 10px 9px 8px 44px;
+    width: 209px;
+    border-radius: 10px;
+    font-weight: 500;
+    box-sizing: border-box;
+
+    &:hover {
+      background: #0078cc;
+      color: #fff;
+      border-color: transparent;
+    }
+
+    &::before {
+      content: '';
+      display: block;
+      position: absolute;
+      background: #fff;
+      left: 28px;
+      width: 8px;
+      height: 8px;
+      top: 18px;
+      border-radius: 50%;
+    }
+  }
+
+  .faq-list {
+    width: 760px;
+    padding: 7px 0 0;
+  }
+
+  .faq-item {
+    padding: 19px 19px 18px;
+    border-radius: 10px;
+  }
+
+  .faq-item__question {
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .faq-item__icon {
+    border-radius: 6px;
+    height: 34px;
+    width: 34px;
+    right: 20px;
+    top: 19px;
+  }
+
+  .faq-item__body {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .faq-item.is-active {
+    .faq-item__header {
+      margin-bottom: 14px;
+    }
+
+    .faq-item__icon svg {
+      transform: rotate(90deg);
+    }
   }
 }
 
@@ -798,7 +977,7 @@
       display: none;
     }
 
-    &__cta {
+    &__case-cta {
       flex-direction: column;
       align-items: stretch;
       gap: 0;
@@ -808,23 +987,23 @@
       border-radius: 20px;
     }
 
-    &__cta-content {
+    &__case-cta-content {
       padding: 28px 24px 24px;
       gap: 12px;
     }
 
-    &__cta-title {
+    &__case-cta-title {
       font-size: 22px;
     }
 
-    &__cta-text {
+    &__case-cta-text {
       font-size: 15px;
       width: auto;
       max-width: none;
       margin-bottom: 16px;
     }
 
-    &__cta-media {
+    &__case-cta-media {
       flex: none;
       max-width: none;
       width: 100%;
@@ -835,9 +1014,30 @@
         height: 100%;
       }
     }
+
+    &__cta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 24px 20px;
+      margin: 32px 0;
+    }
+
+    &__cta-text {
+      font-size: 20px;
+      max-width: none;
+    }
   }
 
-  .single-post .faq-section {
+  .redesign-preview #page .faq-section:not(.faq-section--v2) {
+    .faq-section__sidebar {
+      width: auto;
+    }
+
+    .faq-list {
+      width: auto;
+    }
+
     .faq-item {
       padding: 20px 19px 17px;
     }

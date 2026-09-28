@@ -60,18 +60,19 @@ $logo_items_html = '';
 if (!empty($client_logos)) {
     ob_start();
     foreach ($client_logos as $logo_post) {
-        $logo_url = get_the_post_thumbnail_url($logo_post->ID, 'medium');
+        $logo_url = get_the_post_thumbnail_url($logo_post->ID, 'full');
         if (!$logo_url) {
             continue;
         }
         $link = get_field('client_logo_url', $logo_post->ID);
+        // eager: lazy + off-screen duplicate group breaks translateX(-50%) loop as widths change
         echo '<div class="portfolio-logos__item">';
         if ($link) {
             echo '<a href="' . esc_url($link) . '" target="_blank" rel="noopener noreferrer">';
-            echo '<img src="' . esc_url(add_query_arg('v', '2', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="lazy">';
+            echo '<img src="' . esc_url(add_query_arg('v', '10', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
             echo '</a>';
         } else {
-            echo '<img src="' . esc_url(add_query_arg('v', '2', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="lazy">';
+            echo '<img src="' . esc_url(add_query_arg('v', '10', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
         }
         echo '</div>';
     }
@@ -146,13 +147,22 @@ if (!empty($client_logos)) {
                 <div class="portfolio-gallery__track">
                     <?php foreach ($portfolio_items as $item): ?>
                     <div class="portfolio-gallery__item<?php echo $item['is_video'] ? ' portfolio-gallery__item--video' : ''; ?>" data-category="<?php echo esc_attr($item['category']); ?>">
-                        <div class="portfolio-gallery__media">
-                            <?php if ($item['is_video']): ?>
-                                <video src="<?php echo esc_url($item['url']); ?>" muted loop playsinline preload="metadata"></video>
-                            <?php else: ?>
-                                <img src="<?php echo esc_url($item['url']); ?>" alt="<?php echo esc_attr($item['client'] ?: 'Portfolio'); ?>" loading="lazy">
-                            <?php endif; ?>
+                        <?php if ($item['is_video']): ?>
+                        <div
+                            class="portfolio-gallery__media portfolio-gallery__media--video"
+                            data-portfolio-video-src="<?php echo esc_url($item['url']); ?>"
+                            role="button"
+                            tabindex="0"
+                            aria-label="<?php echo esc_attr(sprintf(__('Play video%s', 'neamob'), $item['client'] ? ': ' . $item['client'] : '')); ?>"
+                        >
+                            <video src="<?php echo esc_url($item['url']); ?>" muted loop playsinline preload="metadata"></video>
+                            <span class="portfolio-gallery__play" aria-hidden="true"></span>
                         </div>
+                        <?php else: ?>
+                        <div class="portfolio-gallery__media">
+                            <img src="<?php echo esc_url($item['url']); ?>" alt="<?php echo esc_attr($item['client'] ?: 'Portfolio'); ?>" loading="lazy">
+                        </div>
+                        <?php endif; ?>
                         <div class="portfolio-gallery__body">
                             <?php if ($item['client']): ?>
                                 <p class="portfolio-gallery__client"><?php echo esc_html($item['client']); ?></p>
@@ -282,13 +292,18 @@ document.addEventListener('DOMContentLoaded', function() {
     function buildCardHTML(item, autoplayVideo) {
         var cls = 'portfolio-gallery__item' + (item.is_video ? ' portfolio-gallery__item--video' : '');
         var html = '<div class="' + cls + '" data-category="' + esc(item.category) + '">';
-        html += '<div class="portfolio-gallery__media">';
         if (item.is_video) {
+            var label = 'Play video' + (item.client ? ': ' + item.client : '');
+            html += '<div class="portfolio-gallery__media portfolio-gallery__media--video" data-portfolio-video-src="' + esc(item.url) + '" role="button" tabindex="0" aria-label="' + esc(label) + '">';
             html += '<video src="' + esc(item.url) + '"' + (autoplayVideo ? ' autoplay' : '') + ' muted loop playsinline preload="metadata"></video>';
+            html += '<span class="portfolio-gallery__play" aria-hidden="true"></span>';
+            html += '</div>';
         } else {
+            html += '<div class="portfolio-gallery__media">';
             html += '<img src="' + esc(item.url) + '" alt="' + esc(item.client || 'Portfolio') + '" loading="lazy">';
+            html += '</div>';
         }
-        html += '</div><div class="portfolio-gallery__body">';
+        html += '<div class="portfolio-gallery__body">';
         if (item.client) html += '<p class="portfolio-gallery__client">' + esc(item.client) + '</p>';
         if (item.title) html += '<p class="portfolio-gallery__text">' + esc(item.title) + '</p>';
         if (item.industry) html += '<span class="portfolio-gallery__tag">' + esc(item.industry) + '</span>';
@@ -547,6 +562,14 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+
+<div class="video-overlay video-overlay--soft" id="video-overlay" hidden>
+    <div class="video-overlay__backdrop" data-close-video-overlay></div>
+    <div class="video-overlay__container" role="dialog" aria-modal="true" aria-label="Video">
+        <button type="button" class="video-overlay__close" data-close-video-overlay aria-label="Close video">&times;</button>
+        <video class="video-overlay__player" controls playsinline preload="metadata"></video>
+    </div>
+</div>
 
 <?php
 get_template_part('template-parts/contact-form');

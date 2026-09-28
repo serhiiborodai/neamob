@@ -33,11 +33,11 @@ $hero_button_url = $hero_button_link ? $hero_button_link['url'] : '#contact-form
 $hero_bg_image = get_field('hero_bg_image');
 $hero_stats = get_field('hero_stats');
 if (empty($hero_stats) || !is_array($hero_stats)) {
-    // Defaults match Figma hp update → first-screen stats (node 6601:31395)
+    // Defaults match Figma featured results (first screen)
     $hero_stats = [
-        ['stat_value' => '+210%', 'stat_label' => 'Monthly revenue growth', 'stat_source' => 'Sensibo · 6 months'],
-        ['stat_value' => '+468%', 'stat_label' => 'Monthly qualified leads', 'stat_source' => 'CCFA · Q1–Q2 2025'],
-        ['stat_value' => '4.2x', 'stat_label' => 'ROAS on paid social', 'stat_source' => 'Weber · Meta Ads'],
+        ['stat_value' => '3.4x', 'stat_label' => 'Profit in the first year', 'stat_source' => 'Sensibo · 1st year'],
+        ['stat_value' => '+468%', 'stat_label' => 'Monthly qualified leads', 'stat_source' => 'CCFA · Q1–Q2'],
+        ['stat_value' => '+181%', 'stat_label' => 'Peak-season ROAS YoY', 'stat_source' => 'Weber · Mar–May'],
         ['stat_value' => '+194%', 'stat_label' => 'Monthly installs', 'stat_source' => 'RecApp · iOS launch'],
     ];
 }
@@ -131,7 +131,7 @@ if (!empty($client_logos)):
         <p class="logo-wall__title"><?php echo esc_html($logo_wall_title); ?></p>
         <div class="logo-wall__grid">
             <?php foreach ($client_logos as $logo_post):
-                $logo_url = get_the_post_thumbnail_url($logo_post->ID, 'medium');
+                $logo_url = get_the_post_thumbnail_url($logo_post->ID, 'full');
                 if (!$logo_url) {
                     continue;
                 }
@@ -140,10 +140,10 @@ if (!empty($client_logos)):
             <div class="logo-wall__item">
                 <?php if ($link): ?>
                     <a href="<?php echo esc_url($link); ?>" target="_blank" rel="noopener noreferrer">
-                        <img src="<?php echo esc_url(add_query_arg('v', '2', $logo_url)); ?>" alt="<?php echo esc_attr($logo_post->post_title); ?>" loading="lazy">
+                        <img src="<?php echo esc_url(add_query_arg('v', '10', $logo_url)); ?>" alt="<?php echo esc_attr($logo_post->post_title); ?>" loading="lazy">
                     </a>
                 <?php else: ?>
-                    <img src="<?php echo esc_url(add_query_arg('v', '2', $logo_url)); ?>" alt="<?php echo esc_attr($logo_post->post_title); ?>" loading="lazy">
+                    <img src="<?php echo esc_url(add_query_arg('v', '10', $logo_url)); ?>" alt="<?php echo esc_attr($logo_post->post_title); ?>" loading="lazy">
                 <?php endif; ?>
             </div>
             <?php endforeach; ?>
@@ -197,10 +197,10 @@ if (!empty($service_pages)):
 
 <?php get_template_part('template-parts/home-v2/sections'); ?>
 
-<div class="video-overlay" id="video-overlay">
-    <div class="video-overlay__backdrop"></div>
-    <div class="video-overlay__container">
-        <button type="button" class="video-overlay__close" aria-label="Close">&times;</button>
+<div class="video-overlay" id="video-overlay" hidden>
+    <div class="video-overlay__backdrop" data-close-video-overlay></div>
+    <div class="video-overlay__container" role="dialog" aria-modal="true" aria-label="Video">
+        <button type="button" class="video-overlay__close" data-close-video-overlay aria-label="Close video">&times;</button>
         <video class="video-overlay__player" playsinline preload="metadata">
             <source src="<?php echo esc_url(get_template_directory_uri() . '/assets/videos/snappper.webm'); ?>" type="video/webm">
         </video>
