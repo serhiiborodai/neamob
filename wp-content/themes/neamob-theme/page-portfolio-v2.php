@@ -69,10 +69,10 @@ if (!empty($client_logos)) {
         echo '<div class="portfolio-logos__item">';
         if ($link) {
             echo '<a href="' . esc_url($link) . '" target="_blank" rel="noopener noreferrer">';
-            echo '<img src="' . esc_url(add_query_arg('v', '10', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
+            echo '<img src="' . esc_url(add_query_arg('v', '11', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
             echo '</a>';
         } else {
-            echo '<img src="' . esc_url(add_query_arg('v', '10', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
+            echo '<img src="' . esc_url(add_query_arg('v', '11', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
         }
         echo '</div>';
     }
