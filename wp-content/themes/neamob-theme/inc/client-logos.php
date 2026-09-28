@@ -274,6 +274,78 @@ function neamob_client_logo_title_from_basename(string $basename): string
 }
 
 /**
+ * Website URLs for logo wall / portfolio marquee — mirrored from homepage partner slider.
+ * Empty string = intentionally no link (same as old homepage).
+ *
+ * @return array<string, string> title => url
+ */
+function neamob_client_logo_known_urls(): array
+{
+    return [
+        'Weber'            => 'https://www.weber.com/',
+        'Accolade'         => 'https://www.accoladerecovery.com/',
+        'Force of Nature'  => 'https://forceofnature.com/',
+        'Ilouz Group'      => 'https://ilouzgroup.co.il/',
+        'myQ'              => 'https://www.myq.com/',
+        'Nutrire'          => 'https://nutrire.com/',
+        'Taboola'          => 'https://www.taboola.com/',
+        'Athletico'        => 'https://www.athletico.com/',
+        'StorQuest'        => 'https://www.storquest.com/',
+        'Sandstone'        => 'https://www.sandstonecare.com/',
+        'CCFA'             => 'https://canadiancentreforaddictions.org/',
+        'Sensibo'          => 'https://sensibo.com/',
+        'New Dawn'         => 'https://newdawnconstruction.org/',
+        'ReSIM'            => 'https://esimplans.com/',
+        'Tevaplanter'      => 'https://tevaplanter.com/',
+        'Blyp'             => '',
+        'Talia Sari'       => 'https://taliasari.com/',
+        'RentBase'         => '',
+        'Rupert'           => '',
+        'MM'               => 'https://matthew-mercury.com/',
+        'Upright'          => 'https://www.uprightpose.com/',
+        'Buff'             => 'https://www.buff.game/',
+        'Crowded'          => '',
+        'Feelbe'           => 'https://feelbe.com/',
+        'Murka'            => 'https://murka.com/',
+        'Bring It On'      => 'https://www.bringiton.games/',
+        'Mayu'             => '',
+        'Junkineering'     => 'https://www.junkineering.io/',
+        'Funzy'            => 'https://www.funzy.games/',
+        'PlayBox'          => '',
+    ];
+}
+
+/**
+ * Fill client_logo_url from known homepage map.
+ * $force=true overwrites; false only fills empty fields.
+ *
+ * @return array{set:int,skipped:int,unknown:int}
+ */
+function neamob_client_logo_apply_known_urls(bool $force = false): array
+{
+    $stats = ['set' => 0, 'skipped' => 0, 'unknown' => 0];
+    $map = neamob_client_logo_known_urls();
+    $logos = neamob_get_client_logos();
+    foreach ($logos as $post) {
+        $title = $post->post_title;
+        if (!array_key_exists($title, $map)) {
+            $stats['unknown']++;
+            continue;
+        }
+        $current = (string) (get_field('client_logo_url', $post->ID) ?: get_post_meta($post->ID, 'client_logo_url', true) ?: '');
+        $next = $map[$title];
+        if (!$force && $current !== '') {
+            $stats['skipped']++;
+            continue;
+        }
+        update_field('client_logo_url', $next, $post->ID);
+        update_post_meta($post->ID, 'client_logo_url', $next);
+        $stats['set']++;
+    }
+    return $stats;
+}
+
+/**
  * Attach (or replace) featured image from a local file path.
  */
 function neamob_client_logo_set_thumbnail_from_file(int $post_id, string $file_path, string $title): bool
@@ -407,6 +479,9 @@ function neamob_sync_client_logos_from_assets(bool $trash_missing = true): array
             }
         }
     }
+
+    // Restore / fill website links from homepage partner map (does not wipe existing).
+    neamob_client_logo_apply_known_urls(false);
 
     return $result;
 }
