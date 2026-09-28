@@ -1112,7 +1112,7 @@ function neamob_insert_single_post_mid_cta(string $content): string
     if (!str_contains($content, 'class="single-post__cta"')) {
         $chat_cta = '<div class="single-post__cta">'
             . '<p class="single-post__cta-text">Ready to take your marketing to the next level?</p>'
-            . '<a href="#contact-form" class="single-post__cta-btn">'
+            . '<a href="#audit-form" class="single-post__cta-btn" data-open-audit-form>'
             . '<span class="single-post__cta-dot" aria-hidden="true"></span>'
             . 'Let\'s chat'
             . '</a>'

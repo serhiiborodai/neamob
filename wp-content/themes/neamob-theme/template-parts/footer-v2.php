@@ -60,7 +60,7 @@ $social_li = neamob_get_theme_option('footer_social_linkedin', 'https://linkedin
                 <div class="footer-column">
                     <h4 class="footer-column__title">Connect</h4>
                     <ul class="footer-column__links">
-                        <li><a href="<?php echo esc_url(home_url('/contact/')); ?>">Let's Chat</a></li>
+                        <li><a href="#audit-form" data-open-audit-form>Let's Chat</a></li>
                         <?php if ($footer_email): ?>
                             <li><a href="mailto:<?php echo esc_attr($footer_email); ?>"><?php echo esc_html($footer_email); ?></a></li>
                         <?php endif; ?>

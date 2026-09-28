@@ -344,11 +344,23 @@
     }
 
     /**
-     * Scroll to contact form: Let's Chat / Book Free Audit buttons
+     * Scroll to contact form — legacy pages only.
+     * On redesign (audit popup present), Book a Free Audit / Let's chat open the popup instead.
      */
     function initScrollToForm() {
         var formSection = document.getElementById('contact-form');
         var homeUrl = (typeof neamobData !== 'undefined' && neamobData.siteUrl) ? neamobData.siteUrl : '/';
+
+        function isAuditPopupCta(el) {
+            if (!el || !document.getElementById('audit-form-overlay')) return false;
+            if (el.hasAttribute('data-open-audit-form')) return true;
+            var href = (el.getAttribute('href') || '');
+            if (href === '#audit-form' || /#audit-form$/i.test(href)) return true;
+            var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+            if (/^let['’]s chat$/i.test(text)) return true;
+            if (/^book\s+(a\s+)?free\s+audit$/i.test(text)) return true;
+            return false;
+        }
 
         function scrollToForm(e) {
             var formEl = document.getElementById('contact-form');
@@ -366,16 +378,18 @@
         document.addEventListener('click', function(e) {
             var t = e.target.closest('a, button');
             if (!t) return;
-            var text = (t.textContent || '').trim();
+            if (isAuditPopupCta(t)) return;
+
+            var text = (t.textContent || '').replace(/\s+/g, ' ').trim();
             var href = (t.getAttribute('href') || '');
             var isChat = /^let['’]s chat$/i.test(text);
             var isFormHash = href === '#contact-form' || /#contact-form$/.test(href);
-            if (text === 'Book Free Audit' || isChat || isFormHash) {
+            if (text === 'Book Free Audit' || /^book\s+(a\s+)?free\s+audit$/i.test(text) || isChat || isFormHash) {
                 scrollToForm(e);
             }
         });
 
-        if (window.location.hash === '#contact-form' && formSection) {
+        if (window.location.hash === '#contact-form' && formSection && !document.getElementById('audit-form-overlay')) {
             setTimeout(function() {
                 var headerH = document.querySelector('.site-header') ? document.querySelector('.site-header').offsetHeight : 0;
                 var top = formSection.getBoundingClientRect().top + window.pageYOffset - headerH;
@@ -1303,15 +1317,33 @@
         });
     }
 
+    /**
+     * Redesign contact popup (#audit-form-overlay).
+     * Opens for Book a Free Audit / Let's chat / data-open-audit-form / #audit-form.
+     */
     function initAuditForm() {
         var overlay = document.getElementById('audit-form-overlay');
         if (!overlay) return;
+
+        function isAuditCta(el) {
+            if (!el) return false;
+            if (el.hasAttribute('data-open-audit-form')) return true;
+            var href = (el.getAttribute('href') || '');
+            if (href === '#audit-form' || /#audit-form$/i.test(href)) return true;
+            var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+            if (/^let['’]s chat$/i.test(text)) return true;
+            if (/^book\s+(a\s+)?free\s+audit$/i.test(text)) return true;
+            return false;
+        }
 
         function openForm(e) {
             if (e) e.preventDefault();
             overlay.hidden = false;
             overlay.classList.add('is-active');
             document.body.style.overflow = 'hidden';
+            if (window.neamobLenis && typeof window.neamobLenis.stop === 'function') {
+                window.neamobLenis.stop();
+            }
             var first = overlay.querySelector('input, select, textarea');
             if (first) {
                 setTimeout(function () { first.focus(); }, 50);
@@ -1322,11 +1354,21 @@
             overlay.classList.remove('is-active');
             overlay.hidden = true;
             document.body.style.overflow = '';
+            if (window.neamobLenis && typeof window.neamobLenis.start === 'function') {
+                window.neamobLenis.start();
+            }
         }
 
-        document.querySelectorAll('[data-open-audit-form]').forEach(function (btn) {
-            btn.addEventListener('click', openForm);
-        });
+        window.neamobOpenAuditForm = openForm;
+
+        // Capture so we win over scroll-to-form / other handlers
+        document.addEventListener('click', function (e) {
+            var t = e.target.closest('a, button');
+            if (!t || !isAuditCta(t)) return;
+            e.preventDefault();
+            e.stopPropagation();
+            openForm(e);
+        }, true);
 
         overlay.querySelectorAll('[data-close-audit-form]').forEach(function (el) {
             el.addEventListener('click', closeForm);
@@ -1338,7 +1380,7 @@
             }
         });
 
-        if (window.location.hash === '#audit-form') {
+        if (window.location.hash === '#audit-form' || window.location.hash === '#contact-form') {
             openForm();
         }
 

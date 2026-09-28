@@ -29,7 +29,7 @@ if (is_string($hero_title) && strpos($hero_title, '<br') === false && preg_match
 $hero_text = get_field('hero_text') ?: 'Data-driven strategy, measured in outcomes: revenue, qualified leads, cost per lead. Not reports — results.';
 $hero_button_text = get_field('hero_button_text') ?: 'Book a Free Audit';
 $hero_button_link = get_field('hero_button_link');
-$hero_button_url = $hero_button_link ? $hero_button_link['url'] : '#contact-form';
+$hero_button_url = $hero_button_link ? $hero_button_link['url'] : '#audit-form';
 $hero_bg_image = get_field('hero_bg_image');
 $hero_stats = get_field('hero_stats');
 if (empty($hero_stats) || !is_array($hero_stats)) {
@@ -47,7 +47,7 @@ $cta_short_title = get_field('cta_short_title') ?: 'Ready to see your numbers gr
 $cta_short_text = get_field('cta_short_text') ?: 'Fill out the form and our team will get back to you within 48 hours.';
 $faq_cta_text = get_field('faq_cta_text') ?: 'Book a Free Audit';
 $faq_cta_link = get_field('faq_cta_link');
-$faq_cta_url = ($faq_cta_link && !empty($faq_cta_link['url'])) ? $faq_cta_link['url'] : '#contact-form';
+$faq_cta_url = ($faq_cta_link && !empty($faq_cta_link['url'])) ? $faq_cta_link['url'] : '#audit-form';
 $value_report_groups = get_field('value_report_groups');
 if (empty($value_report_groups) || !is_array($value_report_groups)) {
     $value_report_groups = [
@@ -88,7 +88,7 @@ $value_tags = get_field('value_tags');
             <div class="hero-section__content">
                 <h1 class="hero-section__title"><?php echo wp_kses($hero_title, ['em' => [], 'br' => [], 'span' => ['class' => true]]); ?></h1>
                 <p class="hero-section__text"><?php echo esc_html($hero_text); ?></p>
-                <a href="<?php echo esc_url($hero_button_url); ?>" class="btn btn--hero btn--hero-v2">
+                <a href="<?php echo esc_url($hero_button_url); ?>" class="btn btn--hero btn--hero-v2" data-open-audit-form>
                     <span class="btn__dot"></span>
                     <span><?php echo esc_html($hero_button_text); ?></span>
                 </a>

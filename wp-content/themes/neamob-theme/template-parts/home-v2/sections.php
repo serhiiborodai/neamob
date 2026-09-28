@@ -13,7 +13,7 @@ $value_title = get_field('value_title') ?: 'We focus on what brings value & the 
 $value_text = get_field('value_text') ?: 'We transform raw data into insights with analytics, visualization, and infrastructure to drive smarter decisions and better performance.';
 $value_button_text = get_field('value_button_text') ?: 'Book a Free Audit';
 $value_button_link = get_field('value_button_link');
-$value_button_url = ($value_button_link && !empty($value_button_link['url'])) ? $value_button_link['url'] : '#contact-form';
+$value_button_url = ($value_button_link && !empty($value_button_link['url'])) ? $value_button_link['url'] : '#audit-form';
 $value_stats_text = get_field('value_stats_text') ?: 'Built a targeting framework and ran keyword analysis for audience insights that resulted in';
 $value_stats_number = get_field('value_stats_number') ?: '+358%';
 $value_stats_label = get_field('value_stats_label') ?: 'Qualified Leads YoY';
@@ -30,7 +30,7 @@ if (empty($value_report_groups) || !is_array($value_report_groups)) {
 $comparison_title = get_field('comparison_title') ?: 'Why choose NeaMob Tech?';
 $faq_cta_text = get_field('faq_cta_text') ?: 'Book a Free Audit';
 $faq_cta_link = get_field('faq_cta_link');
-$faq_cta_url = ($faq_cta_link && !empty($faq_cta_link['url'])) ? $faq_cta_link['url'] : '#contact-form';
+$faq_cta_url = ($faq_cta_link && !empty($faq_cta_link['url'])) ? $faq_cta_link['url'] : '#audit-form';
 
 // BI visuals: laptop + stats card (from Downloads 000 1.png / Frame 2100226115.png)
 // ?v= busts stale WebP Express 404 caches; .dontreplace siblings skip <picture> rewrite.
@@ -45,7 +45,7 @@ $stats_card_url = add_query_arg('v', '2', get_template_directory_uri() . '/asset
             <div class="value-section__content">
                 <h2 class="value-section__title"><?php echo esc_html($value_title); ?></h2>
                 <p class="value-section__text"><?php echo esc_html($value_text); ?></p>
-                <a href="<?php echo esc_url($value_button_url); ?>" class="btn btn--hero btn--hero-v2">
+                <a href="<?php echo esc_url($value_button_url); ?>" class="btn btn--hero btn--hero-v2" data-open-audit-form>
                     <span class="btn__dot"></span>
                     <span><?php echo esc_html($value_button_text); ?></span>
                 </a>
@@ -514,7 +514,7 @@ if ($faqs->have_posts()):
             <div class="faq-section__sidebar">
                 <h2 class="faq-section__title">FAQs</h2>
                 <p class="faq-section__text">Got more questions? Reach out to us. We're always here to help!</p>
-                <a href="<?php echo esc_url($faq_cta_url); ?>" class="faq-section__cta faq-section__cta--v2">
+                <a href="<?php echo esc_url($faq_cta_url); ?>" class="faq-section__cta faq-section__cta--v2" data-open-audit-form>
                     <span class="btn__dot"></span>
                     <?php echo esc_html($faq_cta_text); ?>
                 </a>
