@@ -3134,7 +3134,12 @@ body.page-simple .site-main .page-content ul li:before {
     font-size: 32px;
   }
 }
+html:has(body.redesign-preview) {
+  background-color: #050b15;
+}
+
 .redesign-preview {
+  background-color: #050b15;
   font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 .redesign-preview h1,

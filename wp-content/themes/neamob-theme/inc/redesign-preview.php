@@ -162,6 +162,20 @@ function neamob_redesign_preview_body_class(array $classes): array
 add_filter('body_class', 'neamob_redesign_preview_body_class');
 
 /**
+ * Safari iOS bottom chrome / overscroll samples html|body canvas + theme-color.
+ * Match dark footer so the translucent address bar does not flash a white halo.
+ */
+function neamob_redesign_preview_theme_color(): void
+{
+    if (!neamob_is_redesign_preview()) {
+        return;
+    }
+    echo '<meta name="theme-color" content="#050b15">' . "\n";
+    echo '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">' . "\n";
+}
+add_action('wp_head', 'neamob_redesign_preview_theme_color', 1);
+
+/**
  * Hide WP admin bar on redesign previews so layout matches mockups 1:1.
  */
 function neamob_redesign_preview_hide_admin_bar(): void

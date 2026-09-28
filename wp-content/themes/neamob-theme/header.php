@@ -10,7 +10,7 @@
     <head>
         <meta charset="<?php bloginfo('charset'); ?>">
         <meta
-        name="viewport" content="width=device-width, initial-scale=1.0">
+        name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
         <!-- Google Tag Manager -->
         <script>
             (function (w, d, s, l, i) {
