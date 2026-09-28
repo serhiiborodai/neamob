@@ -3,8 +3,14 @@
 // ==========================================================================
 
 // Safari iOS paints overscroll / translucent bottom chrome from html|body canvas.
-// Light #f9fafb under a dark footer → white halo above the address bar. Match footer.
-html:has(body.redesign-preview) {
+// Only dark pages (home + portfolio redesign) — NOT blog posts (light content).
+html:has(body.redesign-preview.page-template-front-page-v2),
+html:has(body.redesign-preview.page-template-page-portfolio-v2) {
+    background-color: #050b15;
+}
+
+body.redesign-preview.page-template-front-page-v2,
+body.redesign-preview.page-template-page-portfolio-v2 {
     background-color: #050b15;
 }
 
@@ -25,7 +31,6 @@ html:has(body.redesign-preview) {
     $v2-text-muted: #dce1e9;
     $v2-overline: #6c7a90;
 
-    background-color: $v2-dark-deep;
     font-family: $v2-font;
 
     h1,
