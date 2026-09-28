@@ -203,6 +203,17 @@ function neamob_redesign_audit_form_overlay(): void
 add_action('wp_footer', 'neamob_redesign_audit_form_overlay', 5);
 
 /**
+ * Case study download popup — redesign previews + classic homepage partners.
+ */
+function neamob_case_study_form_overlay(): void
+{
+    if (neamob_is_redesign_preview() || is_front_page()) {
+        get_template_part('template-parts/case-study-form-overlay');
+    }
+}
+add_action('wp_footer', 'neamob_case_study_form_overlay', 5);
+
+/**
  * Copy post meta from one post to another (for creating redesign page copies).
  */
 function neamob_copy_post_meta(int $source_id, int $target_id, array $skip_keys = []): void

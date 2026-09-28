@@ -660,20 +660,7 @@ if ($faqs->have_posts()):
 endif;
 ?>
 
-<!-- Case Study Download Form (overlay) -->
-<div class="case-study-form-overlay" id="case-study-form-overlay">
-    <div class="case-study-form-overlay__backdrop"></div>
-    <div class="case-study-form-overlay__form">
-        <button type="button" class="case-study-form-overlay__close" aria-label="Close">&times;</button>
-        <h3 class="case-study-form-overlay__title">Download Case Study</h3>
-        <p class="case-study-form-overlay__text">Enter your details to access the presentation.</p>
-        <?php
-        if (class_exists('WPCF7')) {
-            echo do_shortcode('[contact-form-7 id="6261" title="Case Study Download"]');
-        }
-        ?>
-    </div>
-</div>
+<!-- Case Study Download Form (overlay) — rendered in wp_footer -->
 
 <!-- Contact Form Section -->
 <?php get_template_part('template-parts/contact-form'); ?>

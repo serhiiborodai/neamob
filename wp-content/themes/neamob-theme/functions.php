@@ -1080,13 +1080,13 @@ function neamob_insert_single_post_mid_cta(string $content): string
             }
         }
 
-        $case_url = get_post_type_archive_link('case_study') ?: home_url('/case-studies/');
+        $illumin_case_url = 'https://drive.google.com/file/d/1grv4J3BA92UEglwit5LaFVnm0XzhP-bG/view';
 
         $case_cta = '<aside class="single-post__case-cta">'
             . '<div class="single-post__case-cta-content">'
             . '<h3 class="single-post__case-cta-title">What this looks like in practice</h3>'
             . '<p class="single-post__case-cta-text">One client, 12 months, full transparency: the strategy, the channels, and the results — including the numbers.</p>'
-            . '<a href="' . esc_url($case_url) . '" class="single-post__case-cta-link">Get the case study</a>'
+            . '<a href="' . esc_url($illumin_case_url) . '" class="single-post__case-cta-link" data-open-case-study-form data-redirect-url="' . esc_url($illumin_case_url) . '">Get the case study</a>'
             . '</div>';
 
         if ($photo_url !== '') {
