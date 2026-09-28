@@ -4109,7 +4109,6 @@ html:has(body.redesign-preview) {
     gap: 8px;
     min-height: 44px;
     padding: 10px 20px;
-    border-radius: 0;
     background: #0094ff;
     color: #fff;
     font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
