@@ -2949,33 +2949,7 @@
             border-radius: 5px;
             text-decoration: none;
             line-height: 1.2;
-            background: rgba(0, 148, 255, 0.12);
-            color: $primary-color;
-
-            &--blue {
-                background: rgba(0, 148, 255, 0.12);
-                color: #0094ff;
-            }
-
-            &--green {
-                background: rgba(0, 200, 83, 0.12);
-                color: #00c853;
-            }
-
-            &--purple {
-                background: rgba(138, 106, 255, 0.12);
-                color: #8a6aff;
-            }
-
-            &--orange {
-                background: rgba(255, 122, 0, 0.12);
-                color: #ff7a00;
-            }
-
-            &--grey {
-                background: rgba(107, 125, 148, 0.12);
-                color: #6b7d94;
-            }
+            // Colors: see _redesign-tokens.scss (Design/CM/BI/Strategy badge tokens)
         }
 
         .blog-card__date {

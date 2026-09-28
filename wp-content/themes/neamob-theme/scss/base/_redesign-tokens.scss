@@ -464,3 +464,53 @@
         --space-section: 96px;
     }
 }
+
+// ------------------------------------------------------------------
+// Category labels — Design / CM / BI / Strategy (home, blog, single)
+// Soft bg + accent text from Figma badge tokens
+// ------------------------------------------------------------------
+.redesign-preview {
+    .blog-card__category,
+    .blog-card--v2 .blog-card__category,
+    .blog-latest__category,
+    .single-post__category,
+    #page .single-post__category {
+        background: var(--color-badge-data-bg) !important;
+        color: var(--color-badge-data-text) !important;
+
+        &:hover {
+            background: var(--color-badge-data-bg) !important;
+            color: var(--color-badge-data-text) !important;
+            opacity: 0.92;
+        }
+
+        // BI / data — blue #EBF5FF / #0094FF
+        &--blue {
+            background: var(--color-badge-data-bg) !important;
+            color: var(--color-badge-data-text) !important;
+        }
+
+        // Campaign (CM) — green #E0FAEA / #00C853
+        &--green {
+            background: var(--color-badge-cm-bg) !important;
+            color: var(--color-badge-cm-text) !important;
+        }
+
+        // Design — purple #F2EEFF / #8A6AFF
+        &--purple {
+            background: var(--color-badge-design-bg) !important;
+            color: var(--color-badge-design-text) !important;
+        }
+
+        // Strategy — orange #FFF3E8 / #FF7A00
+        &--orange {
+            background: var(--color-badge-strategy-bg) !important;
+            color: var(--color-badge-strategy-text) !important;
+        }
+
+        &--grey {
+            background: rgba(107, 125, 148, 0.12) !important;
+            color: #6b7d94 !important;
+        }
+    }
+}

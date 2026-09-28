@@ -1953,18 +1953,20 @@ function neamob_get_category_color($category) {
     if ($color) {
         return $color;
     }
-    $slug = $category->slug ?? '';
+    $slug = strtolower($category->slug ?? '');
+    $name = strtolower($category->name ?? '');
+    $hay = $slug . ' ' . $name;
     // Design-purple; BI-blue; CM-green; strategy-orange
-    if (strpos($slug, 'analytics') !== false || strpos($slug, 'data') !== false || strpos($slug, 'bi') !== false) {
+    if (str_contains($hay, 'analytics') || str_contains($hay, 'data') || preg_match('/\bbi\b/', $hay)) {
         return 'blue';
     }
-    if (strpos($slug, 'creative') !== false || strpos($slug, 'design') !== false) {
+    if (str_contains($hay, 'creative') || str_contains($hay, 'design')) {
         return 'purple';
     }
-    if (strpos($slug, 'campaign') !== false || strpos($slug, 'cm') !== false) {
+    if (str_contains($hay, 'campaign') || preg_match('/\bcm\b/', $hay)) {
         return 'green';
     }
-    if (strpos($slug, 'strateg') !== false || strpos($slug, 'growth') !== false) {
+    if (str_contains($hay, 'strateg') || str_contains($hay, 'growth')) {
         return 'orange';
     }
     return 'grey';

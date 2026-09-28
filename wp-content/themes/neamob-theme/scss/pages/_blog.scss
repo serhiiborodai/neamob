@@ -534,38 +534,11 @@
   }
 
   &__category {
-    // Soft accent labels: solid @ 12% bg + solid text (Accent/* tokens)
-    background: rgba(0, 148, 255, 0.12) !important;
-    color: #0094ff !important;
+    // Colors: see _redesign-tokens.scss (Design/CM/BI/Strategy badge tokens)
     font-size: 11px;
     padding: 3px 7px 0;
     font-weight: 600;
     height: 19px;
-
-    &--blue {
-      background: rgba(0, 148, 255, 0.12) !important;
-      color: #0094ff !important;
-    }
-
-    &--green {
-      background: rgba(0, 200, 83, 0.12) !important;
-      color: #00c853 !important;
-    }
-
-    &--purple {
-      background: rgba(138, 106, 255, 0.12) !important;
-      color: #8a6aff !important;
-    }
-
-    &--orange {
-      background: rgba(255, 122, 0, 0.12) !important;
-      color: #ff7a00 !important;
-    }
-
-    &--grey {
-      background: rgba(107, 125, 148, 0.12) !important;
-      color: #6b7d94 !important;
-    }
   }
 
   &__date {
