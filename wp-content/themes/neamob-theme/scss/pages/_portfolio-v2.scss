@@ -117,9 +117,13 @@
             will-change: transform;
             backface-visibility: hidden;
             animation: portfolio-logos-scroll 40s linear infinite;
+            animation-play-state: running;
 
-            &:hover {
-                animation-play-state: paused;
+            // Only pause on real pointer hover — iOS Safari sticky :hover freezes the marquee.
+            @media (hover: hover) and (pointer: fine) {
+                &:hover {
+                    animation-play-state: paused;
+                }
             }
         }
 

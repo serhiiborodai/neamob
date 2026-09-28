@@ -9241,9 +9241,12 @@ html:has(body.redesign-preview) {
   will-change: transform;
   backface-visibility: hidden;
   animation: portfolio-logos-scroll 40s linear infinite;
+  animation-play-state: running;
 }
-.redesign-preview .portfolio-logos__track:hover {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .redesign-preview .portfolio-logos__track:hover {
+    animation-play-state: paused;
+  }
 }
 .redesign-preview .portfolio-logos__group {
   display: flex;

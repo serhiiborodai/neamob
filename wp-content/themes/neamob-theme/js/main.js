@@ -79,6 +79,8 @@
         var tracks = document.querySelectorAll('.portfolio-logos__track');
         if (!tracks.length) return;
 
+        var duration = window.matchMedia('(max-width: 640px)').matches ? '28s' : '40s';
+
         tracks.forEach(function (track) {
             var images = track.querySelectorAll('img');
             if (!images.length) return;
@@ -89,11 +91,11 @@
             function restart() {
                 if (restarted) return;
                 restarted = true;
-                var anim = track.style.animation;
+                // Explicit restore — clearing '' after 'none' is flaky on iOS Safari.
                 track.style.animation = 'none';
-                // force reflow
                 void track.offsetWidth;
-                track.style.animation = anim || '';
+                track.style.animation = 'portfolio-logos-scroll ' + duration + ' linear infinite';
+                track.style.animationPlayState = 'running';
             }
 
             function onOne() {
