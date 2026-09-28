@@ -2001,17 +2001,12 @@
             justify-content: space-between;
             padding-top: 0;
 
-            // Keep real boxes (never display:contents — breaks Swiper width calc)
+            // Slide wrappers stay as boxes on desktop grid; card size comes from .case-card-v2 (386×487).
+            // Stretch (width/height 100%) lives only under .is-mobile-swiper @ ≤640px.
             > .home-v2-carousel__slide {
                 display: block;
                 min-width: 0;
                 max-width: 100%;
-            }
-
-            > .home-v2-carousel__slide .case-card-v2 {
-                max-width: none;
-                width: 100%;
-                height: 100%;
             }
         }
 
