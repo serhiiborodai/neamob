@@ -5143,6 +5143,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 .redesign-preview .case-card-v2__media {
   aspect-ratio: 16/10;
   overflow: hidden;
+  border-radius: 15px;
   background: #e8eef5;
 }
 .redesign-preview .case-card-v2__media img {
