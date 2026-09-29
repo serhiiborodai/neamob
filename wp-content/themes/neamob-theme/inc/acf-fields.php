@@ -1944,16 +1944,32 @@ add_action('acf/init', 'neamob_register_theme_options');
 
 /**
  * Get category badge color for blog (from ACF term field or slug fallback)
+ * Known article categories keep fixed mapping so a bad ACF value cannot paint everything blue.
  */
 function neamob_get_category_color($category) {
     if (!$category || !is_object($category)) {
         return 'grey';
     }
+
+    // Canonical map from existing WP categories → Figma badge colors
+    // Creative & Design → purple, Campaign Management → green,
+    // Analytics & Reporting → blue, Strategy → orange
+    $slug = strtolower($category->slug ?? '');
+    $known = [
+        'creative-design'      => 'purple',
+        'campaign-management'  => 'green',
+        'analytics-reporting'  => 'blue',
+        'strategy'             => 'orange',
+        'growth-strategy'      => 'orange',
+    ];
+    if (isset($known[$slug])) {
+        return $known[$slug];
+    }
+
     $color = get_field('category_color', 'category_' . $category->term_id);
     if ($color) {
         return $color;
     }
-    $slug = strtolower($category->slug ?? '');
     $name = strtolower($category->name ?? '');
     $hay = $slug . ' ' . $name;
     // Design-purple; BI-blue; CM-green; strategy-orange
