@@ -233,3 +233,32 @@
   }
 }
 
+// Article category badges — Figma soft bg + accent text (site-wide)
+// Design purple / CM green / BI blue / Strategy orange
+@mixin article-category-badge-colors {
+  &--blue {
+    background: #ebf5ff;
+    color: #0094ff;
+  }
+
+  &--green {
+    background: #e0faea;
+    color: #00c853;
+  }
+
+  &--purple {
+    background: #f2eeff;
+    color: #8a6aff;
+  }
+
+  &--orange {
+    background: #fff3e8;
+    color: #ff7a00;
+  }
+
+  &--grey {
+    background: rgba(107, 125, 148, 0.12);
+    color: #6b7d94;
+  }
+}
+

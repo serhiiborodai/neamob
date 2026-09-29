@@ -149,27 +149,22 @@
 .blog-card__category {
   display: inline-block;
   padding: $spacing-1 $spacing-3;
-  background: rgba($primary-color, 0.1);
+  background: rgba(107, 125, 148, 0.12);
   border-radius: $radius;
   font-family: $font-family;
   font-size: $font-size-xs;
   font-weight: $font-weight-semibold;
-  color: $primary-color;
+  color: #6b7d94;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   text-decoration: none;
   transition: $transition;
 
   &:hover {
-    background: $primary-color;
-    color: $bg-white;
+    opacity: 0.92;
   }
 
-  &--blue { background: #0094ff; color: #fff; }
-  &--green { background: #00c853; color: #fff; }
-  &--purple { background: #8a6aff; color: #fff; }
-  &--orange { background: #ff7a00; color: #fff; }
-  &--grey { background: #9e9e9e; color: #fff; }
+  @include article-category-badge-colors;
 }
 
 .blog-card__date {
