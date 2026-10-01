@@ -1002,26 +1002,25 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         .hero-section__title {
             display: block;
-            font-family: $v2-font-heading;
-            font-size: 64px;
-            font-weight: 500;
-            line-height: 67px;
-            letter-spacing: -0.5px;
+            font-family: var(--font-family-title);
+            font-size: var(--font-hero-title-size);
+            font-weight: var(--font-hero-title-weight);
+            line-height: var(--font-hero-title-line-height);
+            letter-spacing: var(--font-hero-title-letter-spacing);
             margin: 0 0 13px;
             color: #fff;
 
             .hero-section__title-line {
                 display: block;
-                letter-spacing: -1px;
             }
 
             em,
             i {
-                font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+                font-family: var(--font-family-title-accent);
                 font-style: italic;
-                font-weight: 500;
-                font-size: 72px;
-                line-height: 80px;
+                font-weight: var(--font-hero-accent-weight);
+                font-size: var(--font-hero-accent-size);
+                line-height: var(--font-hero-accent-line-height);
                 letter-spacing: 0;
             }
         }
@@ -1029,10 +1028,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .hero-section__text {
             width: 100%;
             max-width: 580px;
-            font-family: $v2-font;
-            font-size: 20px;
-            font-weight: 400;
-            line-height: 30px;
+            font-family: var(--font-family-body);
+            font-size: var(--font-subtitle-l-size);
+            font-weight: var(--font-weight-xs);
+            line-height: var(--font-subtitle-l-line-height);
             margin: 0 0 33px;
             color: $v2-text-muted;
         }

@@ -107,16 +107,26 @@ function neamob_enqueue_scripts()
 {
     $theme_version = wp_get_theme()->get('Version');
 
-    // Google Fonts - Raleway, DM Sans & Playfair Display (hero serif accent)
-    // Redesign preview also needs Poppins (Figma NeaMob Website design system).
-    $google_fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&family=Raleway:wght@400;500;600;700;800&display=swap';
-    if (function_exists('neamob_is_redesign_preview') && neamob_is_redesign_preview()) {
-        $google_fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Raleway:wght@400;500;600;700;800&display=swap';
+    // Legacy pages: Google Fonts (Raleway / DM Sans / Playfair).
+    // Redesign: self-hosted Poppins + Playfair from assets/fonts (brand pack);
+    // keep Google only for DM Sans / Raleway fallbacks used outside redesign tokens.
+    $is_redesign = function_exists('neamob_is_redesign_preview') && neamob_is_redesign_preview();
+    if ($is_redesign) {
+        $fonts_css = get_template_directory() . '/assets/fonts/redesign-fonts.css';
+        wp_enqueue_style(
+            'neamob-redesign-fonts',
+            get_template_directory_uri() . '/assets/fonts/redesign-fonts.css',
+            [],
+            file_exists($fonts_css) ? (string) filemtime($fonts_css) : $theme_version
+        );
+        $google_fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap';
+    } else {
+        $google_fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&family=Raleway:wght@400;500;600;700;800&display=swap';
     }
     wp_enqueue_style(
         'google-fonts',
         $google_fonts,
-        [],
+        $is_redesign ? ['neamob-redesign-fonts'] : [],
         null
     );
 
