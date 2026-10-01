@@ -86,25 +86,25 @@
             if (!images.length) return;
 
             var pending = images.length;
-            var restarted = false;
+            var started = false;
 
-            function restart() {
-                if (restarted) return;
-                restarted = true;
-                // Explicit restore — clearing '' after 'none' is flaky on iOS Safari.
+            function start() {
+                if (started) return;
+                started = true;
                 track.style.animation = 'none';
                 void track.offsetWidth;
                 track.style.animation = 'portfolio-logos-scroll ' + duration + ' linear infinite';
+                track.classList.add('is-ready');
                 track.style.animationPlayState = 'running';
             }
 
             function onOne() {
                 pending -= 1;
-                if (pending <= 0) restart();
+                if (pending <= 0) start();
             }
 
             images.forEach(function (img) {
-                if (img.complete) {
+                if (img.complete && img.naturalWidth > 0) {
                     onOne();
                 } else {
                     img.addEventListener('load', onOne, { once: true });
@@ -112,8 +112,8 @@
                 }
             });
 
-            // safety: don't leave animation frozen if events never fire
-            setTimeout(restart, 3000);
+            // safety: don't leave logos frozen if events never fire
+            setTimeout(start, 2500);
         });
     }
 

@@ -115,14 +115,20 @@
             align-items: center;
             will-change: transform;
             backface-visibility: hidden;
+            // Start paused — JS starts animation only after images measure equal group widths.
+            // Otherwise translate3d(-50%) drifts and shows empty white pills in the seam.
             animation: portfolio-logos-scroll 40s linear infinite;
-            animation-play-state: running;
+            animation-play-state: paused;
 
             // Only pause on real pointer hover — iOS Safari sticky :hover freezes the marquee.
             @media (hover: hover) and (pointer: fine) {
-                &:hover {
+                &.is-ready:hover {
                     animation-play-state: paused;
                 }
+            }
+
+            &.is-ready {
+                animation-play-state: running;
             }
         }
 

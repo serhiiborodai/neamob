@@ -9284,12 +9284,15 @@ body.redesign-preview.page-template-page-portfolio-v2 {
   will-change: transform;
   backface-visibility: hidden;
   animation: portfolio-logos-scroll 40s linear infinite;
-  animation-play-state: running;
+  animation-play-state: paused;
 }
 @media (hover: hover) and (pointer: fine) {
-  .redesign-preview .portfolio-logos__track:hover {
+  .redesign-preview .portfolio-logos__track.is-ready:hover {
     animation-play-state: paused;
   }
+}
+.redesign-preview .portfolio-logos__track.is-ready {
+  animation-play-state: running;
 }
 .redesign-preview .portfolio-logos__group {
   display: flex;
