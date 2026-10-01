@@ -60,25 +60,23 @@ $logo_items_html = '';
 if (!empty($client_logos)) {
     ob_start();
     foreach ($client_logos as $logo_post) {
+        // Same as homepage wall: dark logo artwork on white pill chips.
         $logo_img = function_exists('neamob_get_client_logo_image')
-            ? neamob_get_client_logo_image($logo_post, 'dark')
+            ? neamob_get_client_logo_image($logo_post, 'light')
             : null;
         $logo_url = $logo_img['url'] ?? get_the_post_thumbnail_url($logo_post->ID, 'full');
         if (!$logo_url) {
             continue;
         }
-        $on_dark = !empty($logo_img['on_dark']);
         $link = get_field('client_logo_url', $logo_post->ID);
         // eager: lazy + off-screen duplicate group breaks translateX(-50%) loop as widths change
-        // Light/white logos (on_dark) sit on the dark hero without the white pill.
-        $item_class = 'portfolio-logos__item' . ($on_dark ? ' portfolio-logos__item--on-dark' : '');
-        echo '<div class="' . esc_attr($item_class) . '">';
+        echo '<div class="portfolio-logos__item">';
         if ($link) {
             echo '<a href="' . esc_url($link) . '" target="_blank" rel="noopener noreferrer">';
-            echo '<img src="' . esc_url(add_query_arg('v', '12', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
+            echo '<img src="' . esc_url(add_query_arg('v', '13', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
             echo '</a>';
         } else {
-            echo '<img src="' . esc_url(add_query_arg('v', '12', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
+            echo '<img src="' . esc_url(add_query_arg('v', '13', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
         }
         echo '</div>';
     }
@@ -161,7 +159,7 @@ if (!empty($client_logos)) {
                             tabindex="0"
                             aria-label="<?php echo esc_attr(sprintf(__('Play video%s', 'neamob'), $item['client'] ? ': ' . $item['client'] : '')); ?>"
                         >
-                            <video src="<?php echo esc_url($item['url']); ?>" muted loop playsinline preload="metadata"></video>
+                            <video data-src="<?php echo esc_url($item['url']); ?>" muted loop playsinline preload="none"></video>
                             <span class="portfolio-gallery__play" aria-hidden="true"></span>
                         </div>
                         <?php else: ?>
@@ -301,7 +299,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (item.is_video) {
             var label = 'Play video' + (item.client ? ': ' + item.client : '');
             html += '<div class="portfolio-gallery__media portfolio-gallery__media--video" data-portfolio-video-src="' + esc(item.url) + '" role="button" tabindex="0" aria-label="' + esc(label) + '">';
-            html += '<video src="' + esc(item.url) + '"' + (autoplayVideo ? ' autoplay' : '') + ' muted loop playsinline preload="metadata"></video>';
+            html += '<video data-src="' + esc(item.url) + '"' + (autoplayVideo ? ' data-autoplay="1"' : '') + ' muted loop playsinline preload="none"></video>';
             html += '<span class="portfolio-gallery__play" aria-hidden="true"></span>';
             html += '</div>';
         } else {
@@ -337,6 +335,25 @@ document.addEventListener('DOMContentLoaded', function() {
         return html;
     }
 
+    function hydrateVideo(video, play) {
+        if (!video) return;
+        var src = video.getAttribute('data-src');
+        if (src && !video.getAttribute('src')) {
+            video.setAttribute('src', src);
+            video.load();
+        }
+        if (play) {
+            var p = video.play();
+            if (p && typeof p.catch === 'function') p.catch(function() {});
+        }
+    }
+
+    function releaseVideo(video) {
+        if (!video) return;
+        if (!video.paused) video.pause();
+        // Keep src once loaded so looping carousel can reuse; only pause offscreen.
+    }
+
     function manageVideos(rootEl, trackEl) {
         var host = rootEl || viewport || gallery;
         var list = trackEl || track;
@@ -345,11 +362,12 @@ document.addEventListener('DOMContentLoaded', function() {
         var videos = list.querySelectorAll('video');
         for (var i = 0; i < videos.length; i++) {
             var vRect = videos[i].getBoundingClientRect();
-            var visible = vRect.right > galleryRect.left - 200 && vRect.left < galleryRect.right + 200;
-            if (visible && videos[i].paused) {
-                videos[i].play().catch(function() {});
-            } else if (!visible && !videos[i].paused) {
-                videos[i].pause();
+            var near = vRect.right > galleryRect.left - 400 && vRect.left < galleryRect.right + 400;
+            var visible = vRect.right > galleryRect.left - 80 && vRect.left < galleryRect.right + 80;
+            if (near) {
+                hydrateVideo(videos[i], visible);
+            } else if (!videos[i].paused) {
+                releaseVideo(videos[i]);
             }
         }
     }
@@ -449,6 +467,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         scrollPos = totalWidth;
         track.style.transform = 'translateX(' + (-scrollPos) + 'px)';
+        manageVideos(gallery, track);
 
         function animate() {
             scrollPos += speed;
