@@ -68,6 +68,16 @@ function neamob_register_client_logo_fields(): void
                 'type' => 'url',
                 'instructions' => 'If set, the logo becomes a clickable link on the site.',
             ],
+            [
+                'key' => 'field_client_logo_on_dark',
+                'label' => 'Logo on dark background (optional)',
+                'name' => 'client_logo_on_dark',
+                'type' => 'image',
+                'return_format' => 'id',
+                'preview_size' => 'medium',
+                'library' => 'all',
+                'instructions' => 'Light/white version for the portfolio redesign marquee (dark hero). Featured Image = dark version for the homepage logo wall.',
+            ],
         ],
         'location' => [
             [
@@ -151,12 +161,13 @@ function neamob_client_logo_admin_help(): void
         . '<strong>Client Logos — manage without a developer</strong>'
         . '<ol style="margin:8px 0 0 18px;">'
         . '<li><strong>Add Logo</strong> → company name in the Title field (what visitors see as alt text).</li>'
-        . '<li>Upload the logo as <strong>Featured Image</strong> (PNG with transparent background works best).</li>'
-        . '<li>Set <strong>Order</strong> in the “Page Attributes” / Order box: <code>0</code> = first on the site, then 1, 2, 3…</li>'
+        . '<li>Upload the <strong>dark</strong> logo as <strong>Featured Image</strong> (homepage logo wall, light background).</li>'
+        . '<li>Optional: <strong>Logo on dark background</strong> — light/white PNG for the portfolio redesign marquee.</li>'
+        . '<li>Set <strong>Order</strong> in the Order box: <code>0</code> = first on the site, then 1, 2, 3…</li>'
         . '<li>Optional: Website URL — makes the logo clickable.</li>'
         . '<li><strong>Publish</strong> to show it. Move to Trash to remove it from the homepage &amp; portfolio.</li>'
         . '</ol>'
-        . '<p style="margin:8px 0 0;">File names in Media Library do not matter — only the Featured Image art and the Order number do.</p>'
+        . '<p style="margin:8px 0 0;">File names in Media Library do not matter — Featured Image + Order (+ optional on-dark image) do.</p>'
         . '</div>';
 }
 add_action('admin_notices', 'neamob_client_logo_admin_help');
@@ -240,6 +251,43 @@ function neamob_get_client_logos(): array
 }
 
 /**
+ * Logo image URL for a surface.
+ * - light: Featured Image (dark artwork on light homepage wall)
+ * - dark: optional ACF light/white artwork for portfolio hero; falls back to Featured Image
+ *
+ * @return array{url:string,on_dark:bool}|null
+ */
+function neamob_get_client_logo_image($logo_post, string $surface = 'light'): ?array
+{
+    if (!$logo_post || empty($logo_post->ID)) {
+        return null;
+    }
+
+    $post_id = (int) $logo_post->ID;
+    $featured = get_the_post_thumbnail_url($post_id, 'full');
+
+    if ($surface === 'dark') {
+        $on_dark_id = get_field('client_logo_on_dark', $post_id);
+        if (is_array($on_dark_id) && isset($on_dark_id['ID'])) {
+            $on_dark_id = (int) $on_dark_id['ID'];
+        }
+        $on_dark_id = (int) $on_dark_id;
+        if ($on_dark_id > 0) {
+            $url = wp_get_attachment_image_url($on_dark_id, 'full');
+            if ($url) {
+                return ['url' => $url, 'on_dark' => true];
+            }
+        }
+    }
+
+    if (!$featured) {
+        return null;
+    }
+
+    return ['url' => $featured, 'on_dark' => false];
+}
+
+/**
  * Human title from numbered asset filename: "03-ilouz" → "Ilouz".
  */
 function neamob_client_logo_title_from_basename(string $basename): string
@@ -265,6 +313,7 @@ function neamob_client_logo_title_from_basename(string $basename): string
         'taboola'       => 'Taboola',
         'accolade'      => 'Accolade',
         'weber'         => 'Weber',
+        'kydeco'        => 'Kydeco',
     ];
     $key = strtolower($name);
     if (isset($map[$key])) {
@@ -312,6 +361,7 @@ function neamob_client_logo_known_urls(): array
         'Junkineering'     => 'https://www.junkineering.io/',
         'Funzy'            => 'https://www.funzy.games/',
         'PlayBox'          => '',
+        'Kydeco'           => '',
     ];
 }
 
@@ -408,9 +458,13 @@ function neamob_sync_client_logos_from_assets(bool $trash_missing = true): array
     }
 
     $files = glob($dir . '/*.png') ?: [];
-    // Prefer numbered files; natural sort → display order
+    // Prefer numbered files; natural sort → display order.
+    // Skip *-on-dark.png variants (attached via ACF, not separate CPT rows).
     $files = array_values(array_filter($files, static function ($path) {
-        return (bool) preg_match('/\/\d+-/', $path);
+        if (!preg_match('/\/\d+-/', $path)) {
+            return false;
+        }
+        return !str_ends_with(strtolower(basename($path)), '-on-dark.png');
     }));
     sort($files, SORT_NATURAL | SORT_FLAG_CASE);
     $result['files'] = count($files);

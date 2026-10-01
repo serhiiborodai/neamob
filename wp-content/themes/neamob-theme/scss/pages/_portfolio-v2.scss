@@ -163,6 +163,13 @@
                 height: auto;
                 object-fit: contain;
             }
+
+            // White/light logo variant — no white pill on dark portfolio hero
+            &--on-dark {
+                background: transparent;
+                box-shadow: none;
+                padding: 8px 12px;
+            }
         }
     }
 

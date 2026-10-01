@@ -131,7 +131,10 @@ if (!empty($client_logos)):
         <p class="logo-wall__title"><?php echo esc_html($logo_wall_title); ?></p>
         <div class="logo-wall__grid">
             <?php foreach ($client_logos as $logo_post):
-                $logo_url = get_the_post_thumbnail_url($logo_post->ID, 'full');
+                $logo_img = function_exists('neamob_get_client_logo_image')
+                    ? neamob_get_client_logo_image($logo_post, 'light')
+                    : null;
+                $logo_url = $logo_img['url'] ?? get_the_post_thumbnail_url($logo_post->ID, 'full');
                 if (!$logo_url) {
                     continue;
                 }
@@ -140,10 +143,10 @@ if (!empty($client_logos)):
             <div class="logo-wall__item">
                 <?php if ($link): ?>
                     <a href="<?php echo esc_url($link); ?>" target="_blank" rel="noopener noreferrer">
-                        <img src="<?php echo esc_url(add_query_arg('v', '11', $logo_url)); ?>" alt="<?php echo esc_attr($logo_post->post_title); ?>" loading="lazy">
+                        <img src="<?php echo esc_url(add_query_arg('v', '12', $logo_url)); ?>" alt="<?php echo esc_attr($logo_post->post_title); ?>" loading="lazy">
                     </a>
                 <?php else: ?>
-                    <img src="<?php echo esc_url(add_query_arg('v', '11', $logo_url)); ?>" alt="<?php echo esc_attr($logo_post->post_title); ?>" loading="lazy">
+                    <img src="<?php echo esc_url(add_query_arg('v', '12', $logo_url)); ?>" alt="<?php echo esc_attr($logo_post->post_title); ?>" loading="lazy">
                 <?php endif; ?>
             </div>
             <?php endforeach; ?>

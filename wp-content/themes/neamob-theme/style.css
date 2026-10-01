@@ -9299,6 +9299,11 @@ body.redesign-preview.page-template-page-portfolio-v2 {
   height: auto;
   object-fit: contain;
 }
+.redesign-preview .portfolio-logos__item--on-dark {
+  background: transparent;
+  box-shadow: none;
+  padding: 8px 12px;
+}
 @keyframes portfolio-logos-scroll {
   0% {
     transform: translate3d(0, 0, 0);

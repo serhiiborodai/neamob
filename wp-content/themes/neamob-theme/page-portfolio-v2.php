@@ -60,19 +60,25 @@ $logo_items_html = '';
 if (!empty($client_logos)) {
     ob_start();
     foreach ($client_logos as $logo_post) {
-        $logo_url = get_the_post_thumbnail_url($logo_post->ID, 'full');
+        $logo_img = function_exists('neamob_get_client_logo_image')
+            ? neamob_get_client_logo_image($logo_post, 'dark')
+            : null;
+        $logo_url = $logo_img['url'] ?? get_the_post_thumbnail_url($logo_post->ID, 'full');
         if (!$logo_url) {
             continue;
         }
+        $on_dark = !empty($logo_img['on_dark']);
         $link = get_field('client_logo_url', $logo_post->ID);
         // eager: lazy + off-screen duplicate group breaks translateX(-50%) loop as widths change
-        echo '<div class="portfolio-logos__item">';
+        // Light/white logos (on_dark) sit on the dark hero without the white pill.
+        $item_class = 'portfolio-logos__item' . ($on_dark ? ' portfolio-logos__item--on-dark' : '');
+        echo '<div class="' . esc_attr($item_class) . '">';
         if ($link) {
             echo '<a href="' . esc_url($link) . '" target="_blank" rel="noopener noreferrer">';
-            echo '<img src="' . esc_url(add_query_arg('v', '11', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
+            echo '<img src="' . esc_url(add_query_arg('v', '12', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
             echo '</a>';
         } else {
-            echo '<img src="' . esc_url(add_query_arg('v', '11', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
+            echo '<img src="' . esc_url(add_query_arg('v', '12', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
         }
         echo '</div>';
     }
