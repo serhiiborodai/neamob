@@ -345,6 +345,12 @@
     --space-5xl: 96px;
     --space-section: 160px;
 
+    // Control sizes (buttons / inputs)
+    --size-button-height: 44px;
+    --size-button-padding-y: var(--space-sm);
+    --size-button-padding-x: var(--space-lg);
+    --size-button-gap: var(--space-2xs);
+
     // ------------------------------------------------------------------
     // Radius
     // ------------------------------------------------------------------

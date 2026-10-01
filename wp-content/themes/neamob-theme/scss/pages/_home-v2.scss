@@ -19,7 +19,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     // Container maxWidth 1200 in first-screen; page frame 1512 wide.
     // Typography/color: use CSS tokens from _redesign-tokens.scss (var(--font-*), var(--color-*)).
     $v2-container: 1200px;
-    $v2-border: #d8e3eb;
+    $v2-border: var(--color-elements-stroke);
     $v2-link-dot-size: 8px;
 
     font-family: var(--font-family-body);
@@ -49,22 +49,22 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             width: $v2-link-dot-size;
             height: $v2-link-dot-size;
             border-radius: 50%;
-            background: $primary-color;
+            background: var(--color-brand-blue-50);
             flex-shrink: 0;
             transition: transform 0.2s ease, background 0.2s ease;
         }
 
         &:hover {
-            color: $primary-color;
+            color: var(--color-brand-blue-50);
 
             &::before {
-                background: $primary-dark;
+                background: var(--color-brand-blue-60);
                 transform: scale(1.15);
             }
         }
 
         &:active {
-            color: $primary-dark;
+            color: var(--color-brand-blue-60);
             opacity: 0.9;
         }
     }
@@ -76,7 +76,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         padding: 10px 22px;
         border: 1px solid $v2-border;
         border-radius: 999px;
-        background: #fff;
+        background: var(--color-navy-neutral-0);
         color: $text-dark;
         font-size: var(--font-size-s);
         font-weight: var(--font-weight-s);
@@ -84,13 +84,13 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 
         &:hover {
-            border-color: $primary-color;
-            color: $primary-color;
+            border-color: var(--color-brand-blue-50);
+            color: var(--color-brand-blue-50);
         }
 
         &:active {
-            border-color: $primary-dark;
-            color: $primary-dark;
+            border-color: var(--color-brand-blue-60);
+            color: var(--color-brand-blue-60);
             background: rgba(0, 148, 255, 0.06);
         }
     }
@@ -116,20 +116,20 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
-        height: 44px;
-        min-height: 44px;
+        gap: var(--size-button-gap);
+        height: var(--size-button-height);
+        min-height: var(--size-button-height);
         width: auto;
         min-width: 0;
         max-width: none;
         margin: 0;
-        padding: 12px 24px;
+        padding: var(--size-button-padding-y) var(--size-button-padding-x);
         border: 0;
         outline: none;
         box-shadow: none;
         border-radius: var(--radius-lg);
-        background: $primary-color;
-        color: #fff;
+        background: var(--color-button-primary-bg);
+        color: var(--color-button-primary-text);
         font-family: var(--font-family-body);
         font-size: var(--font-size-s);
         font-weight: var(--font-weight-s);
@@ -141,19 +141,19 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         .btn__dot {
             display: block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #fff;
+            width: var(--space-xs);
+            height: var(--space-xs);
+            border-radius: var(--radius-full);
+            background: var(--color-button-primary-text);
             flex-shrink: 0;
             position: static;
-            margin: 0 4px 0 0;
+            margin: 0 var(--space-2xs) 0 0;
         }
 
         &:hover {
-            background: $primary-dark;
+            background: var(--color-button-primary-bg-hover-click);
             opacity: 1;
-            color: #fff;
+            color: var(--color-button-primary-text);
         }
 
         &::before,
@@ -253,7 +253,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .nav-menu--v2 {
                 display: flex;
                 align-items: stretch;
-                gap: 48px;
+                gap: var(--space-2xl);
                 margin: 0;
                 padding: 0;
                 list-style: none;
@@ -269,7 +269,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     align-items: center;
                     gap: 6px;
                     height: 100%;
-                    color: #fff;
+                    color: var(--color-navy-neutral-0);
                     font-family: var(--font-family-body);
                     font-size: var(--font-size-xs);
                     font-weight: 100;
@@ -297,7 +297,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     background: var(--color-navy-neutral-90);
                     border: 1px solid var(--color-navy-neutral-70);
                     border-radius: var(--radius-lg);
-                    padding: 8px;
+                    padding: var(--space-xs);
                     min-width: 220px;
 
                     &::before {
@@ -310,7 +310,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     }
 
                     a {
-                        color: #fff;
+                        color: var(--color-navy-neutral-0);
                         font-family: var(--font-family-body);
                         font-size: var(--font-size-xs);
                         border-radius: var(--radius-md);
@@ -370,7 +370,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     &:hover > a,
                     &:focus-within > a,
                     &.is-mega-open > a {
-                        color: $primary-color;
+                        color: var(--color-brand-blue-50);
                     }
 
                     &:hover > a::after,
@@ -396,9 +396,9 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 221px));
                 justify-content: space-between;
-                column-gap: 40px;
-                row-gap: 24px;
-                padding: 32px;
+                column-gap: var(--space-1xl);
+                row-gap: var(--space-lg);
+                padding: var(--space-xl);
                 background: var(--color-navy-neutral-90);
                 box-sizing: border-box;
                 align-content: start;
@@ -408,7 +408,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .nav-mega__grid--stack {
                 grid-template-columns: minmax(0, 1fr);
                 justify-content: stretch;
-                row-gap: 24px;
+                row-gap: var(--space-lg);
                 align-content: start;
             }
 
@@ -417,7 +417,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 display: flex;
                 flex-direction: column;
                 align-items: stretch;
-                gap: 4px;
+                gap: var(--space-2xs);
                 text-decoration: none;
                 color: inherit;
                 max-width: 221px;
@@ -431,7 +431,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
                     .services-mega__title,
                     .nav-mega__title {
-                        color: #fff;
+                        color: var(--color-navy-neutral-0);
                     }
 
                     .services-mega__text,
@@ -450,7 +450,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .nav-mega__head {
                 display: flex;
                 align-items: center;
-                gap: 8px;
+                gap: var(--space-xs);
                 min-height: 26px;
             }
 
@@ -461,7 +461,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 border-radius: var(--radius-sm);
                 background:
                     linear-gradient(var(--icon-bg, rgba(0, 148, 255, 0.12)), var(--icon-bg, rgba(0, 148, 255, 0.12))),
-                    #fff;
+                    var(--color-navy-neutral-0);
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -480,7 +480,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 font-size: var(--font-size-s);
                 font-weight: var(--font-weight-xs);
                 line-height: var(--font-body-m-line-height);
-                color: #fff;
+                color: var(--color-navy-neutral-0);
                 white-space: nowrap;
             }
 
@@ -499,8 +499,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 flex-direction: column;
                 align-items: flex-start;
                 justify-content: center;
-                gap: 20px;
-                padding: 32px;
+                gap: var(--space-2md);
+                padding: var(--space-xl);
                 background: var(--color-navy-neutral-10);
                 box-sizing: border-box;
                 align-self: stretch;
@@ -510,7 +510,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .nav-mega__featured-copy {
                 display: flex;
                 flex-direction: column;
-                gap: 4px;
+                gap: var(--space-2xs);
                 max-width: 351px;
             }
 
@@ -534,7 +534,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 font-weight: var(--font-weight-s);
                 line-height: var(--font-h2-line-height);
                 letter-spacing: var(--font-h2-letter-spacing);
-                color: $primary-color;
+                color: var(--color-brand-blue-50);
             }
 
             .nav-mega__metric--sm {
@@ -631,7 +631,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 // Simple top-level items (Business Intelligence, Blog)
                 > li:not(.menu-item-has-children) > a {
                     display: block;
-                    color: #fff;
+                    color: var(--color-navy-neutral-0);
                     font-family: var(--font-family-body);
                     font-size: var(--font-size-m);
                     font-weight: var(--font-weight-xs);
@@ -646,8 +646,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 > .menu-item-has-children > a {
                     display: inline-flex;
                     align-items: center;
-                    gap: 8px;
-                    color: #fff;
+                    gap: var(--space-xs);
+                    color: var(--color-navy-neutral-0);
                     font-family: var(--font-family-body);
                     font-size: var(--font-size-m);
                     font-weight: var(--font-weight-xs);
@@ -670,7 +670,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 }
 
                 > .menu-item-has-children.is-mega-open > a {
-                    color: $primary-color;
+                    color: var(--color-brand-blue-50);
                 }
 
                 > .menu-item-has-children.is-mega-open > a::after {
@@ -685,7 +685,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 .nav-mega {
                     display: none;
                     flex-direction: column;
-                    gap: 24px;
+                    gap: var(--space-lg);
                     padding: 20px 0 4px;
                     position: static;
                     transform: none;
@@ -712,7 +712,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 .about-mega__grid {
                     display: flex;
                     flex-direction: column;
-                    gap: 20px;
+                    gap: var(--space-2md);
                     padding: 0;
                     margin: 0;
                     background: transparent;
@@ -724,9 +724,9 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     display: flex;
                     flex-direction: column;
                     align-items: stretch;
-                    gap: 4px;
+                    gap: var(--space-2xs);
                     max-width: none;
-                    color: #fff;
+                    color: var(--color-navy-neutral-0);
                     text-decoration: none;
                     padding: 0;
                     margin: 0;
@@ -743,7 +743,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 .nav-mega__head {
                     display: flex;
                     align-items: center;
-                    gap: 12px;
+                    gap: var(--space-sm);
                     min-height: 36px;
                 }
 
@@ -755,7 +755,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     border-radius: 10px;
                     background:
                         linear-gradient(var(--icon-bg, rgba(0, 148, 255, 0.12)), var(--icon-bg, rgba(0, 148, 255, 0.12))),
-                        #fff;
+                        var(--color-navy-neutral-0);
                     align-items: center;
                     justify-content: center;
                     flex-shrink: 0;
@@ -774,7 +774,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     font-size: var(--font-size-s);
                     font-weight: var(--font-weight-m);
                     line-height: 1.3;
-                    color: #fff;
+                    color: var(--color-navy-neutral-0);
                 }
 
                 .services-mega__text,
@@ -794,7 +794,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     flex-direction: column;
                     align-items: flex-start;
                     justify-content: flex-start;
-                    gap: 16px;
+                    gap: var(--space-md);
                     width: 100%;
                     padding: 20px;
                     border-radius: var(--radius-xl);
@@ -806,7 +806,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 .nav-mega__featured-copy {
                     display: flex;
                     flex-direction: column;
-                    gap: 4px;
+                    gap: var(--space-2xs);
                     max-width: none;
                 }
 
@@ -830,7 +830,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     font-weight: var(--font-weight-s);
                     line-height: 1.15;
                     letter-spacing: var(--font-h2-letter-spacing);
-                    color: $primary-color;
+                    color: var(--color-brand-blue-50);
                 }
 
                 .services-mega__desc,
@@ -849,11 +849,11 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
-                    gap: 8px;
-                    min-height: 44px;
+                    gap: var(--space-xs);
+                    min-height: var(--size-button-height);
                     padding: 10px 20px;
-                    background: $primary-color;
-                    color: #fff;
+                    background: var(--color-brand-blue-50);
+                    color: var(--color-navy-neutral-0);
                     font-family: var(--font-family-body);
                     font-size: 15px;
                     font-weight: var(--font-weight-s);
@@ -864,23 +864,23 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
                     .btn__dot {
                         display: block;
-                        width: 8px;
-                        height: 8px;
+                        width: var(--space-xs);
+                        height: var(--space-xs);
                         border-radius: 50%;
-                        background: #fff;
+                        background: var(--color-navy-neutral-0);
                         flex-shrink: 0;
                     }
 
                     &:hover {
-                        background: #0078cc;
-                        color: #fff;
+                        background: var(--color-brand-blue-60);
+                        color: var(--color-navy-neutral-0);
                     }
                 }
 
                 .sub-menu {
                     display: flex;
                     flex-direction: column;
-                    gap: 20px;
+                    gap: var(--space-2md);
                     padding: 20px 0 5px 0;
                 }
             }
@@ -932,7 +932,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         .container {
             @extend %v2-container;
-            color: #fff;
+            color: var(--color-navy-neutral-0);
             position: relative;
             height: auto;
             min-height: 621px;
@@ -999,7 +999,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             line-height: var(--font-hero-title-line-height);
             letter-spacing: var(--font-hero-title-letter-spacing);
             margin: 0 0 13px;
-            color: #fff;
+            color: var(--color-navy-neutral-0);
 
             .hero-section__title-line {
                 display: block;
@@ -1030,7 +1030,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .hero-section__stats {
             display: flex;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: var(--space-2md);
             width: 480px;
             flex-shrink: 0;
             margin: -4px 0 0;
@@ -1048,7 +1048,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             backdrop-filter: blur(20px) saturate(1.2);
             -webkit-backdrop-filter: blur(20px) saturate(1.2);
             box-shadow: none;
-            color: #fff;
+            color: var(--color-navy-neutral-0);
             display: flex;
             flex-direction: column;
             gap: 0;
@@ -1066,7 +1066,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             line-height: var(--font-h2-line-height);
             letter-spacing: 0;
             margin: 0;
-            color: #fff;
+            color: var(--color-navy-neutral-0);
         }
 
         .hero-stat-card__label {
@@ -1101,7 +1101,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .hero-section__grid {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 48px;
+                gap: var(--space-2xl);
             }
 
             .hero-section__content {
@@ -1171,7 +1171,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             .btn--hero-v2 {
-                padding: 12px 17px;
+                padding: var(--space-sm) 17px;
             }
 
             .hero-stat-card {
@@ -1190,7 +1190,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     // Logo wall (replaces marquee slider)
     // ------------------------------------------------------------------
     .logo-wall {
-        padding: 80px 0;
+        padding: var(--space-4xl) 0;
         background: var(--color-navy-neutral-5);
 
         .container {
@@ -1201,7 +1201,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         &__title {
-            margin: 0 0 32px;
+            margin: 0 0 var(--space-xl);
             text-align: center;
             font-family: var(--font-family-body);
             font-size: var(--font-size-2xs);
@@ -1209,7 +1209,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             letter-spacing: var(--font-overline-letter-spacing);
             line-height: var(--font-overline-line-height);
             text-transform: uppercase;
-            color: #495b75;
+            color: var(--color-text-body-white-background);
         }
 
         &__grid {
@@ -1218,7 +1218,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             align-items: center;
             justify-content: center;
             // Figma: ~10 logos / row; frame tops y=-33/31/95 → row-gap 20 (not 40)
-            gap: 20px;
+            gap: var(--space-2md);
             width: 1300px;
             max-width: 100%;
             margin: 0 auto;
@@ -1228,7 +1228,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 44px;
+            height: var(--size-button-height);
             flex: 0 0 auto;
 
             a {
@@ -1241,7 +1241,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             img {
                 display: block;
                 // Match Figma frame height; width follows asset aspect (no 120px crush)
-                height: 44px;
+                height: var(--size-button-height);
                 width: auto;
                 max-width: none;
                 object-fit: contain;
@@ -1261,7 +1261,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         @media (max-width: 640px) {
-            padding: 64px 0;
+            padding: var(--space-3xl) 0;
 
             &__grid {
                 gap: 34px;
@@ -1273,7 +1273,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     // Services grid v2
     // ------------------------------------------------------------------
     .services-section-v2 {
-        padding: 80px 0;
+        padding: var(--space-4xl) 0;
         background: var(--color-navy-neutral-5);
 
         .container {
@@ -1284,7 +1284,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
-            gap: 48px;
+            gap: var(--space-2xl);
         }
 
         &__title {
@@ -1298,7 +1298,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         &__grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
+            gap: var(--space-2md);
             width: auto;
             max-width: none;
             flex: 0 0 780px;
@@ -1336,7 +1336,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     }
 
     .service-card-v2 {
-        background: #fff;
+        background: var(--color-navy-neutral-0);
         border-radius: var(--radius-xl);
         border: 1px solid #e6ebf2;
         padding: 14px;
@@ -1401,7 +1401,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             &__link {
-                margin-top: 32px;
+                margin-top: var(--space-xl);
             }
         }
     }
@@ -1410,7 +1410,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     // CTA short form
     // ------------------------------------------------------------------
     .cta-short-section {
-        padding: 80px 0;
+        padding: var(--space-4xl) 0;
         background: var(--color-navy-neutral-10);
 
         .container {
@@ -1424,7 +1424,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         &__title {
-            margin: 0 0 12px;
+            margin: 0 0 var(--space-sm);
             font-family: var(--font-family-title);
             font-size: var(--font-size-3xl);
             font-weight: var(--font-weight-s);
@@ -1447,7 +1447,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .cta-short-form__row {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-            gap: 20px;
+            gap: var(--space-2md);
             align-items: start;
             max-width: 1200px;
         }
@@ -1455,13 +1455,13 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .cta-short-form__field {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: var(--space-2xs);
 
             // CF7 wraps fields in <p> — make the paragraph the flex column
             p {
                 display: flex;
                 flex-direction: column;
-                gap: 4px;
+                gap: var(--space-2xs);
                 margin: 0;
                 padding: 0;
             }
@@ -1481,7 +1481,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 color: #475368;
 
                 .required {
-                    color: $primary-color;
+                    color: var(--color-brand-blue-50);
                     margin-right: 2px;
                 }
             }
@@ -1512,10 +1512,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             select {
                 width: 100%;
                 min-height: 48px;
-                padding: 12px 14px;
+                padding: var(--space-sm) 14px;
                 border: 1px solid $v2-border;
                 border-radius: var(--radius-md);
-                background: #fff;
+                background: var(--color-navy-neutral-0);
                 color: $text-dark;
                 font-family: var(--font-family-body);
                 font-size: 15px;
@@ -1547,27 +1547,27 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             input[type='submit'],
             .wpcf7-submit {
                 // input::before does not paint — draw white dot via background
-                min-height: 44px;
-                height: 44px;
-                padding: 12px 24px 12px 36px;
+                min-height: var(--size-button-height);
+                height: var(--size-button-height);
+                padding: var(--space-sm) var(--space-lg) 12px 36px;
                 border: 0;
                 border-radius: var(--radius-lg);
-                color: #fff;
+                color: var(--color-navy-neutral-0);
                 font-family: var(--font-family-body);
                 font-weight: var(--font-weight-s);
                 font-size: var(--font-size-s);
                 line-height: var(--font-button-line-height);
                 cursor: pointer;
                 box-shadow: none;
-                background-color: $primary-color;
-                background-image: radial-gradient(circle closest-side, #fff 0 4px, transparent 4.5px);
+                background-color: var(--color-brand-blue-50);
+                background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 4px, transparent 4.5px);
                 background-repeat: no-repeat;
                 background-position: 18px 50%;
                 background-size: 8px 8px;
                 transition: background-color 0.2s ease, transform 0.15s ease;
 
                 &:hover {
-                    background-color: $primary-dark;
+                    background-color: var(--color-brand-blue-60);
                 }
 
                 &:active {
@@ -1605,7 +1605,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 padding: 0 10px;
                 font-size: 26px;
                 line-height: 1.3;
-                margin-bottom: 8px;
+                margin-bottom: var(--space-xs);
             }
 
             &__text {
@@ -1619,7 +1619,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 input,
                 select {
                     font-size: var(--font-size-xs);
-                    padding: 8px 14px 7px;
+                    padding: var(--space-xs) 14px 7px;
                 }
 
                 .wpcf7-not-valid-tip,
@@ -1636,7 +1636,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     .value-section--v2 {
         padding: 0;
         background: var(--color-navy-neutral-90);
-        color: #fff;
+        color: var(--color-navy-neutral-0);
 
         .container {
             @extend %v2-container;
@@ -1664,8 +1664,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             font-size: var(--font-size-3xl);
             font-weight: var(--font-weight-s);
             line-height: var(--font-h2-line-height);
-            margin: 0 0 12px;
-            color: #fff;
+            margin: 0 0 var(--space-sm);
+            color: var(--color-navy-neutral-0);
             max-width: 530px;
         }
 
@@ -1674,7 +1674,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             font-size: var(--font-size-m);
             line-height: var(--font-line-height-xl);
             color: var(--color-navy-neutral-20);
-            margin: 0 0 32px;
+            margin: 0 0 var(--space-xl);
             max-width: 530px;
             min-width: 530px;
         }
@@ -1729,7 +1729,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             position: relative;
             z-index: 1;
             margin-left: 20px;
-            margin-top: 16px;
+            margin-top: var(--space-md);
             width: calc(100% - 20px);
             height: 100%;
 
@@ -1757,7 +1757,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             line-height: var(--font-overline-line-height);
             text-transform: uppercase;
             color: var(--color-navy-neutral-50);
-            margin: 0 0 16px; // label → line
+            margin: 0 0 var(--space-md); // label → line
         }
 
         // Line under label, then gap to columns
@@ -1772,7 +1772,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .value-reports__columns {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 24px;
+            gap: var(--space-lg);
             text-align: center;
             margin: 0;
             padding: 0;
@@ -1786,7 +1786,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             letter-spacing: 0.08em;
             line-height: 1.25;
             text-transform: uppercase;
-            color: $primary-color;
+            color: var(--color-brand-blue-50);
             margin: 0 0 13px;
         }
 
@@ -1833,7 +1833,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         @media (max-width: 640px) {
             .container {
                 max-width: calc(100% - 32px);
-                padding: 64px 0 80px;
+                padding: var(--space-3xl) 0 80px;
             }
 
             .value-section__grid {
@@ -1929,7 +1929,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         .container {
             @extend %v2-container;
-            padding: 80px 0;
+            padding: var(--space-4xl) 0;
         }
 
         .case-studies-section__header {
@@ -1951,11 +1951,11 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            height: 44px;
-            padding: 12px 24px;
+            height: var(--size-button-height);
+            padding: var(--space-sm) var(--space-lg);
             border: 1px solid $v2-border;
             border-radius: var(--radius-lg); // Figma: rounded rect, not pill
-            background: #fff;
+            background: var(--color-navy-neutral-0);
             color: $text-dark;
             font-family: var(--font-family-body);
             font-size: var(--font-size-s);
@@ -1973,13 +1973,13 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             &:hover {
-                border-color: $primary-color;
-                color: $primary-color;
+                border-color: var(--color-brand-blue-50);
+                color: var(--color-brand-blue-50);
             }
 
             &:active {
-                border-color: $primary-dark;
-                color: $primary-dark;
+                border-color: var(--color-brand-blue-60);
+                color: var(--color-brand-blue-60);
                 background: rgba(0, 148, 255, 0.06);
             }
         }
@@ -1989,7 +1989,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             width: $v2-link-dot-size;
             height: $v2-link-dot-size;
             border-radius: 50%;
-            background: $primary-color;
+            background: var(--color-brand-blue-50);
             flex-shrink: 0;
             margin: 0;
             position: static;
@@ -1998,7 +1998,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .case-studies-grid--v2 {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 386px));
-            gap: 20px;
+            gap: var(--space-2md);
             justify-content: space-between;
             padding-top: 0;
 
@@ -2020,7 +2020,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         @media (max-width: 640px) {
             .container {
                 max-width: calc(100% - 32px);
-                padding: 64px 0;
+                padding: var(--space-3xl) 0;
             }
 
             .case-studies-section__header {
@@ -2067,7 +2067,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     }
 
     .case-card-v2 {
-        background: #fff;
+        background: var(--color-navy-neutral-0);
         border-radius: var(--radius-xl);
         overflow: hidden;
         border: 1px solid #e6ebf2;
@@ -2103,14 +2103,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: flex;
             flex-direction: column;
             flex: 1;
-            background: #fff;
+            background: var(--color-navy-neutral-0);
         }
 
         &__header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: var(--space-sm);
             margin-bottom: 14px;
             min-height: 32px;
         }
@@ -2178,7 +2178,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         &__link {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: var(--space-xs);
             font-family: var(--font-family-body);
             font-size: var(--font-size-s);
             font-weight: var(--font-weight-m);
@@ -2191,16 +2191,16 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             margin-top: 0;
 
             &:hover {
-                color: #0078cc;
+                color: var(--color-brand-blue-60);
             }
         }
 
         &__link-dot {
             display: block;
-            width: 8px;
-            height: 8px;
+            width: var(--space-xs);
+            height: var(--space-xs);
             border-radius: 50%;
-            background: $primary-color;
+            background: var(--color-brand-blue-50);
             flex-shrink: 0;
         }
 
@@ -2247,7 +2247,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             &__header {
-                padding: 12px 10px 0;
+                padding: var(--space-sm) 10px 0;
                 margin-bottom: 10px;
             }
 
@@ -2275,7 +2275,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         .container {
             @extend %v2-container;
-            padding: 80px 0;
+            padding: var(--space-4xl) 0;
         }
 
         &__panel {
@@ -2297,7 +2297,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             padding: 20px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: var(--space-md);
             overflow: visible;
             min-height: 0;
         }
@@ -2307,7 +2307,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             align-items: center;
             width: 100%;
             min-height: 80px;
-            padding: 16px 16px 16px 70px;
+            padding: var(--space-md) 16px 16px 70px;
             border: 0;
             border-radius: var(--radius-lg);
             background: transparent;
@@ -2315,7 +2315,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             cursor: pointer;
             color: rgba(255, 255, 255, 0.55);
             position: relative;
-            gap: 16px;
+            gap: var(--space-md);
 
             // Figma: left dash — same size for all tabs
             &::before {
@@ -2333,10 +2333,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             &.is-active {
                 background: #1a283c;
-                color: #fff;
+                color: var(--color-navy-neutral-0);
 
                 &::before {
-                    background: $primary-color;
+                    background: var(--color-brand-blue-50);
                 }
 
                 .testimonials-v2__tab-text span {
@@ -2383,7 +2383,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         &__counter {
             font-size: var(--font-size-2xs);
             font-weight: var(--font-weight-m);
-            color: $primary-color;
+            color: var(--color-brand-blue-50);
             margin-bottom: 28px;
         }
 
@@ -2397,7 +2397,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             font-size: var(--font-size-3xl);
             font-weight: 100;
             line-height: 1.26;
-            color: #fff;
+            color: var(--color-navy-neutral-0);
             margin: 0 0 auto;
 
             &::before {
@@ -2428,8 +2428,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: $primary-color;
-            color: #fff;
+            background: var(--color-brand-blue-50);
+            color: var(--color-navy-neutral-0);
             font-weight: var(--font-weight-xs);
             font-size: var(--font-size-xl);
         }
@@ -2444,7 +2444,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             gap: 0;
 
             strong {
-                color: #fff;
+                color: var(--color-navy-neutral-0);
                 font-size: var(--font-size-m);
                 font-weight: var(--font-weight-xs);
             }
@@ -2465,7 +2465,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 border-bottom: 1px solid rgba(255, 255, 255, 0.12);
                 flex-direction: row;
                 overflow-x: auto;
-                padding: 12px;
+                padding: var(--space-sm);
             }
 
             &__tab {
@@ -2479,7 +2479,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         @media (max-width: 640px) {
             .container {
-                padding: 48px 0;
+                padding: var(--space-2xl) 0;
             }
 
             &__panel {
@@ -2513,7 +2513,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             &__author {
-                margin-top: 48px;
+                margin-top: var(--space-2xl);
             }
 
             &.is-mobile-swiper {
@@ -2584,7 +2584,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         .container {
             @extend %v2-container;
-            padding: 80px 0;
+            padding: var(--space-4xl) 0;
         }
 
         .comparison-section__title {
@@ -2600,8 +2600,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .comparison-grid--v2 {
             border: 1px solid var(--color-navy-neutral-20);
             border-radius: var(--radius-lg);
-            background: #fff;
-            padding: 24px 10px 10px;
+            background: var(--color-navy-neutral-0);
+            padding: var(--space-lg) 10px 10px;
             overflow-x: auto;
         }
 
@@ -2642,7 +2642,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             line-height: var(--font-body-l-line-height);
             color: $text-dark;
             text-align: center;
-            padding: 12px 16px 28px;
+            padding: var(--space-sm) 16px 28px;
         }
 
         .comparison-grid__th--feature {
@@ -2703,11 +2703,11 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .comparison-section__title {
                 font-size: 26px;
                 line-height: 1.25;
-                margin: 0 0 16px;
+                margin: 0 0 var(--space-md);
             }
 
             .comparison-grid--v2 {
-                padding: 16px 6px 6px;
+                padding: var(--space-md) 6px 6px;
                 border-radius: var(--radius-lg);
             }
 
@@ -2717,7 +2717,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             .comparison-grid__th,
             .comparison-grid__td {
-                padding: 16px 8px;
+                padding: var(--space-md) 8px;
             }
 
             .comparison-grid__th {
@@ -2773,7 +2773,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             @extend %v2-pill-link;
             position: static;
             margin-bottom: 0;
-            padding: 8px 27px;
+            padding: var(--space-xs) 27px;
             border-radius: 10px;
 
             // Kill legacy ::before from .blog-section__link (double dots)
@@ -2789,7 +2789,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             width: $v2-link-dot-size;
             height: $v2-link-dot-size;
             border-radius: 50%;
-            background: $primary-color;
+            background: var(--color-brand-blue-50);
             flex-shrink: 0;
             position: static;
             margin: 0;
@@ -2798,7 +2798,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .blog-grid--v2 {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 24px;
+            gap: var(--space-lg);
             padding-top: 15px;
 
             > .home-v2-carousel__slide {
@@ -2826,7 +2826,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         @media (max-width: 640px) {
-            padding: 48px 0 82px;
+            padding: var(--space-2xl) 0 82px;
 
             .container {
                 max-width: calc(100% - 32px);
@@ -2834,7 +2834,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             .blog-section__header {
-                margin-bottom: 16px;
+                margin-bottom: var(--space-md);
             }
 
             .blog-section__title {
@@ -2889,7 +2889,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         min-height: 100%;
         display: flex;
         flex-direction: column;
-        background: #fff;
+        background: var(--color-navy-neutral-0);
         border: 0;
         border-radius: var(--radius-xl);
         overflow: hidden;
@@ -2932,7 +2932,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: var(--space-sm);
             padding-top: 18px;
             margin-bottom: 22px;
         }
@@ -2942,7 +2942,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
-            padding: 4px 9px;
+            padding: var(--space-2xs) 9px;
             border-radius: 5px;
             text-decoration: none;
             line-height: 1.2;
@@ -2968,7 +2968,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 text-decoration: none;
 
                 &:hover {
-                    color: $primary-color;
+                    color: var(--color-brand-blue-50);
                 }
             }
         }
@@ -2999,7 +2999,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .blog-card__title {
                 font-size: var(--font-size-m);
                 line-height: 1.5;
-                margin-bottom: 12px;
+                margin-bottom: var(--space-sm);
             }
 
             .blog-card__excerpt {
@@ -3032,7 +3032,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     // Partners v2
     .our-partners--v2 {
         background: var(--color-navy-neutral-5);
-        padding: 80px 0;
+        padding: var(--space-4xl) 0;
 
         .container {
             @extend %v2-container;
@@ -3049,8 +3049,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         .our-partners__grid--v2 {
             display: flex;
-            gap: 20px;
-            color: #fff;
+            gap: var(--space-2md);
+            color: var(--color-navy-neutral-0);
         }
 
         @media (max-width: 900px) {
@@ -3108,15 +3108,15 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         max-width: 100%;
         border-radius: 15px;
         padding: 21px 18px;
-        color: #fff;
+        color: var(--color-navy-neutral-0);
         display: flex;
         flex-direction: column;
 
         @media (max-width: 640px) {
-            padding: 12px 14px;
+            padding: var(--space-sm) 14px;
 
             .partner-card-v2__logo {
-                margin-bottom: 12px;
+                margin-bottom: var(--space-sm);
             }
 
             .partner-card-v2__image {
@@ -3188,14 +3188,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 transform: translate(-50%, -50%);
                 border-style: solid;
                 border-width: 10px 0 10px 16px;
-                border-color: transparent transparent transparent #fff;
+                border-color: transparent transparent transparent var(--color-navy-neutral-0);
             }
         }
 
         &__text {
             font-size: var(--font-size-xs);
             line-height: 1.6;
-            color: #fff;
+            color: var(--color-navy-neutral-0);
         }
 
         &__downloads {
@@ -3214,7 +3214,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         &__downloads-buttons {
             display: flex;
-            gap: 16px;
+            gap: var(--space-md);
         }
 
         &__download-btn {
@@ -3223,7 +3223,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             border: 0;
             background: transparent;
             border-radius: 0;
-            color: #fff;
+            color: var(--color-navy-neutral-0);
             padding: 0;
             font-family: var(--font-family-body);
             font-size: var(--font-size-s);
@@ -3234,14 +3234,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             text-underline-offset: 3px;
 
             &:hover {
-                color: $primary-color;
+                color: var(--color-brand-blue-50);
                 background: transparent;
             }
         }
 
         &__cta {
             @extend %v2-dot-link;
-            color: #fff;
+            color: var(--color-navy-neutral-0);
             margin: 21px 0 13px;
         }
 
@@ -3261,7 +3261,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     .faq-section--v2 {
         margin-bottom: 0;
         background: var(--color-navy-neutral-5);
-        padding: 80px 0 59px;
+        padding: var(--space-4xl) 0 59px;
 
         .container {
             @extend %v2-container;
@@ -3271,7 +3271,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .faq-section__grid {
             display: flex;
             justify-content: space-between;
-            gap: 48px;
+            gap: var(--space-2xl);
         }
 
         .faq-section__sidebar {
@@ -3322,7 +3322,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             .faq-section__title {
                 font-size: 26px;
-                margin-bottom: 8px;
+                margin-bottom: var(--space-xs);
             }
 
             .faq-section__text {
@@ -3340,7 +3340,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     }
 
     .faq-item--v2 {
-        background: #fff;
+        background: var(--color-navy-neutral-0);
         border: 1px solid $v2-border;
         border-radius: var(--radius-lg);
         margin-bottom: 20px;
@@ -3360,7 +3360,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: var(--space-md);
             padding: 0;
             cursor: pointer;
         }
@@ -3382,12 +3382,12 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             width: 33px;
             height: 33px;
             border-radius: 4px;
-            background: $primary-color;
+            background: var(--color-brand-blue-50);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            color: #fff;
+            color: var(--color-navy-neutral-0);
 
             svg {
                 width: 22px;
@@ -3416,7 +3416,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         .faq-item__answer {
-            padding: 16px 0 0;
+            padding: var(--space-md) 0 0;
         }
 
         .faq-item__answer-text {
@@ -3429,7 +3429,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     // Contact form v2 — OWN layout (not CTA short). Figma: dark fields, 2-col name row, tall inputs.
     .contact-form-section--v2 {
         background: var(--color-navy-neutral-90);
-        color: #fff;
+        color: var(--color-navy-neutral-0);
 
         .container {
             @extend %v2-container;
@@ -3451,12 +3451,12 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         .contact-form-section__title {
-            margin: 0 0 12px;
+            margin: 0 0 var(--space-sm);
             font-family: var(--font-family-title);
             font-size: var(--font-size-3xl);
             font-weight: var(--font-weight-s);
             line-height: var(--font-h2-line-height);
-            color: #fff;
+            color: var(--color-navy-neutral-0);
         }
 
         .contact-form-section__text {
@@ -3470,7 +3470,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         .contact-form-section__image {
             position: relative;
-            margin-top: 40px;
+            margin-top: var(--space-1xl);
 
             img {
                 position: absolute;
@@ -3491,7 +3491,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .wpcf7-form {
                 display: flex;
                 flex-direction: column;
-                gap: 16px;
+                gap: var(--space-md);
                 margin: 0;
             }
 
@@ -3499,7 +3499,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .form-row {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
-                gap: 20px;
+                gap: var(--space-2md);
                 margin: 0;
 
                 &:not(:has(> :nth-child(2))) {
@@ -3528,13 +3528,13 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
                 .required,
                 .wpcf7-form-control-wrap + .required {
-                    color: $primary-color;
+                    color: var(--color-brand-blue-50);
                 }
 
                 .required-asterisk {
                     position: absolute;
                     left: 0;
-                    color: $primary-color;
+                    color: var(--color-brand-blue-50);
                     font-weight: var(--font-weight-xs);
                 }
             }
@@ -3562,7 +3562,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     width: 32px;
                     height: 32px;
                     border-radius: 4px;
-                    background: url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6L8 10L12 6' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center $primary-color;
+                    background: url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6L8 10L12 6' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center var(--color-brand-blue-50);
                     pointer-events: none;
                 }
             }
@@ -3574,7 +3574,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 box-sizing: border-box;
                 border: 1px solid #0f2740;
                 background: #0a1c30;
-                color: #fff;
+                color: var(--color-navy-neutral-0);
                 outline: 0;
                 border-radius: var(--radius-md);
                 margin: 0;
@@ -3603,7 +3603,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 color: rgba(220, 225, 233, 0.72);
 
                 option {
-                    color: #fff;
+                    color: var(--color-navy-neutral-0);
                     background: #0a1c30;
                 }
             }
@@ -3615,16 +3615,16 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 display: block;
                 min-height: 48px;
                 height: 48px;
-                padding: 12px 28px 12px 40px;
+                padding: var(--space-sm) 28px 12px 40px;
                 border: 0;
                 border-radius: var(--radius-lg);
-                color: #fff;
+                color: var(--color-navy-neutral-0);
                 font-family: var(--font-family-body);
                 font-weight: var(--font-weight-s);
                 font-size: var(--font-size-s);
                 cursor: pointer;
-                background-color: $primary-color;
-                background-image: radial-gradient(circle closest-side, #fff 0 4px, transparent 4.5px);
+                background-color: var(--color-brand-blue-50);
+                background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 4px, transparent 4.5px);
                 background-repeat: no-repeat;
                 background-position: 18px 50%;
                 background-size: 8px 8px;
@@ -3720,7 +3720,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         color: rgba(255, 255, 255, 0.88);
 
         .footer-main--v2 {
-            padding: 80px 0 40px;
+            padding: var(--space-4xl) 0 40px;
         }
 
         .container {
@@ -3730,11 +3730,11 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .footer-grid--v2 {
             display: grid;
             grid-template-columns: repeat(6, minmax(0, 1fr));
-            gap: 24px;
+            gap: var(--space-lg);
         }
 
         .footer-column__title {
-            margin: 0 0 16px;
+            margin: 0 0 var(--space-md);
             font-size: var(--font-size-2xs);
             font-weight: var(--font-weight-m);
             letter-spacing: 0.08em;
@@ -3746,7 +3746,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 text-decoration: none;
 
                 &:hover {
-                    color: #fff;
+                    color: var(--color-navy-neutral-0);
                 }
             }
         }
@@ -3761,7 +3761,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             a {
-                color: #fff;
+                color: var(--color-navy-neutral-0);
                 text-decoration: none;
                 font-size: var(--font-size-xs);
                 line-height: 2;
@@ -3780,7 +3780,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .footer-bottom__inner {
             display: flex;
             justify-content: space-between;
-            gap: 16px;
+            gap: var(--space-md);
             align-items: center;
             flex-wrap: wrap;
         }
@@ -3793,7 +3793,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         .footer-legal a:hover {
-            color: #fff;
+            color: var(--color-navy-neutral-0);
         }
 
         .footer-legal .separator {
@@ -3827,7 +3827,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         display: none;
         align-items: center;
         justify-content: center;
-        padding: 24px;
+        padding: var(--space-lg);
 
         &.is-active {
             display: flex;
@@ -3956,7 +3956,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .cta-short-form__field {
                 display: flex;
                 flex-direction: column;
-                gap: 8px; // label → input ≈11px measured; 4 was wrong
+                gap: var(--space-xs); // label → input ≈11px measured; 4 was wrong
 
                 label {
                     display: block;
@@ -3968,7 +3968,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     color: var(--color-navy-neutral-50);
 
                     .required {
-                        color: $primary-color;
+                        color: var(--color-brand-blue-50);
                         margin-right: 2px;
                     }
                 }
@@ -3984,10 +3984,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     width: 100%;
                     height: 48px;
                     min-height: 48px;
-                    padding: 12px 14px;
-                    border: 1px solid #d8e3eb;
+                    padding: var(--space-sm) 14px;
+                    border: 1px solid var(--color-elements-stroke);
                     border-radius: var(--radius-md);
-                    background: #fff;
+                    background: var(--color-navy-neutral-0);
                     color: $text-dark;
                     font-family: var(--font-family-body);
                     appearance: none;
@@ -4021,21 +4021,21 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 .wpcf7-submit {
                     min-width: 127px; // Figma submit width
                     width: auto;
-                    min-height: 44px;
-                    height: 44px;
+                    min-height: var(--size-button-height);
+                    height: var(--size-button-height);
                     margin: 0;
-                    padding: 12px 24px 12px 36px; // left 36 under the 8px dot
+                    padding: var(--space-sm) var(--space-lg) 12px 36px; // left 36 under the 8px dot
                     border: 0;
                     border-radius: var(--radius-lg);
-                    color: #fff;
+                    color: var(--color-navy-neutral-0);
                     font-family: var(--font-family-body);
                     font-weight: var(--font-weight-s);
                     line-height: var(--font-button-line-height);
                     cursor: pointer;
                     box-shadow: none;
-                    background-color: $primary-color;
+                    background-color: var(--color-brand-blue-50);
                     // 8px ball, center at x=18 (padding-left 36 → ball in the left pad)
-                    background-image: radial-gradient(circle closest-side, #fff 0 4px, transparent 4.5px);
+                    background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 4px, transparent 4.5px);
                     background-repeat: no-repeat;
                     background-position: 18px 50%;
                     background-size: 8px 8px;
@@ -4077,11 +4077,11 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         height: auto;
         align-items: center;
         justify-content: center;
-        gap: 8px;
+        gap: var(--space-xs);
 
         .swiper-pagination-bullet {
-            width: 8px;
-            height: 8px;
+            width: var(--space-xs);
+            height: var(--space-xs);
             margin: 0 !important;
             border-radius: 999px;
             background: #9aa8b8;
