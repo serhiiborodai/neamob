@@ -37,7 +37,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     %v2-dot-link {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
+        gap: var(--space-10);
         font-size: var(--font-size-s);
         font-weight: var(--font-weight-s);
         color: $text-dark;
@@ -72,10 +72,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     %v2-pill-link {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        padding: 10px 22px;
-        border: 1px solid $v2-border;
-        border-radius: 999px;
+        gap: var(--space-10);
+        padding: var(--space-10) var(--space-22);
+        border: var(--space-px) solid $v2-border;
+        border-radius: var(--radius-full);
         background: var(--color-navy-neutral-0);
         color: $text-dark;
         font-size: var(--font-size-s);
@@ -106,7 +106,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
     %v2-container {
         width: $v2-container;
-        max-width: calc(100% - 40px);
+        max-width: calc(100% - var(--space-1xl));
         margin: 0 auto;
     }
 
@@ -199,7 +199,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         // Shared shell (desktop + mobile)
         overflow: visible;
         background: var(--color-navy-neutral-90);
-        border-bottom: 1px solid var(--color-navy-neutral-70);
+        border-bottom: var(--space-px) solid var(--color-navy-neutral-70);
         height: 84px;
 
         .container {
@@ -267,7 +267,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 > li > a {
                     display: inline-flex;
                     align-items: center;
-                    gap: 6px;
+                    gap: var(--space-6);
                     height: 100%;
                     color: var(--color-navy-neutral-0);
                     font-family: var(--font-family-body);
@@ -283,9 +283,9 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 > .menu-item-has-children > a::after {
                     content: '';
                     display: inline-block;
-                    width: 10px;
-                    height: 6px;
-                    margin-top: 1px;
+                    width: var(--space-10);
+                    height: var(--space-6);
+                    margin-top: var(--space-px);
                     flex-shrink: 0;
                     transition: transform 0.2s ease;
                     background: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -295,7 +295,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     top: 100%;
                     margin-top: 0;
                     background: var(--color-navy-neutral-90);
-                    border: 1px solid var(--color-navy-neutral-70);
+                    border: var(--space-px) solid var(--color-navy-neutral-70);
                     border-radius: var(--radius-lg);
                     padding: var(--space-xs);
                     min-width: 220px;
@@ -306,7 +306,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                         left: 0;
                         right: 0;
                         bottom: 100%;
-                        height: 24px;
+                        height: var(--space-lg);
                     }
 
                     a {
@@ -314,7 +314,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                         font-family: var(--font-family-body);
                         font-size: var(--font-size-xs);
                         border-radius: var(--radius-md);
-                        padding: 10px 12px;
+                        padding: var(--space-10) var(--space-sm);
 
                         &:hover {
                             background: rgba(255, 255, 255, 0.06);
@@ -339,10 +339,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                         display: none;
                         grid-template-columns: 546fr 415fr;
                         align-items: stretch;
-                        width: min(961px, calc(100vw - 40px));
+                        width: min(961px, calc(100vw - var(--space-1xl)));
                         overflow: hidden;
-                        border-radius: 0 0 16px 16px;
-                        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+                        border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+                        box-shadow: 0 var(--space-lg) var(--space-2xl) rgba(0, 0, 0, 0.28);
                     }
 
                     &:hover .services-mega,
@@ -361,7 +361,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 .menu-item--work .work-mega,
                 .menu-item--about .about-mega {
                     grid-template-columns: minmax(280px, 0.95fr) minmax(280px, 1fr);
-                    width: min(760px, calc(100vw - 40px));
+                    width: min(760px, calc(100vw - var(--space-1xl)));
                 }
 
                 .menu-item--services,
@@ -422,8 +422,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 color: inherit;
                 max-width: 221px;
                 border-radius: 10px;
-                padding: 6px 8px;
-                margin: -6px -8px;
+                padding: var(--space-6) var(--space-xs);
+                margin: -var(--space-6) -var(--space-xs);
                 transition: background 0.2s ease, transform 0.15s ease;
 
                 &:hover {
@@ -442,7 +442,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
                 &:active {
                     background: rgba(255, 255, 255, 0.1);
-                    transform: translateY(1px);
+                    transform: translateY(var(--space-px));
                 }
             }
 
@@ -451,13 +451,13 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 display: flex;
                 align-items: center;
                 gap: var(--space-xs);
-                min-height: 26px;
+                min-height: var(--space-26);
             }
 
             .services-mega__icon,
             .nav-mega__icon {
-                width: 24px;
-                height: 24px;
+                width: var(--space-lg);
+                height: var(--space-lg);
                 border-radius: var(--radius-sm);
                 background:
                     linear-gradient(var(--icon-bg, rgba(0, 148, 255, 0.12)), var(--icon-bg, rgba(0, 148, 255, 0.12))),
@@ -468,8 +468,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 flex-shrink: 0;
 
                 img {
-                    width: 14px;
-                    height: 14px;
+                    width: var(--space-14);
+                    height: var(--space-14);
                     display: block;
                 }
             }
@@ -539,7 +539,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             .nav-mega__metric--sm {
                 font-size: 32px;
-                line-height: 40px;
+                line-height: var(--space-1xl);
             }
 
             .services-mega__desc,
@@ -594,8 +594,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .menu-mobile__toggle {
                 display: block;
                 position: absolute;
-                right: 1px;
-                top: 5px;
+                right: var(--space-px);
+                top: var(--space-5);
                 z-index: 120;
                 cursor: pointer;
             }
@@ -616,9 +616,9 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 display: flex;
                 flex-direction: column;
                 align-items: stretch;
-                gap: 28px;
+                gap: var(--space-28);
                 margin: 0;
-                padding: 28px 20px 40px;
+                padding: var(--space-28) var(--space-2md) var(--space-1xl);
                 overflow: auto;
                 transition: left 0.5s ease;
                 list-style: none;
@@ -661,9 +661,9 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 > .menu-item-has-children > a::after {
                     content: '';
                     display: inline-block;
-                    width: 12px;
+                    width: var(--space-sm);
                     height: 7px;
-                    margin-top: 1px;
+                    margin-top: var(--space-px);
                     flex-shrink: 0;
                     transition: transform 0.2s ease;
                     background: url("data:image/svg+xml,%3Csvg width='12' height='7' viewBox='0 0 12 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -686,7 +686,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     display: none;
                     flex-direction: column;
                     gap: var(--space-lg);
-                    padding: 20px 0 4px;
+                    padding: var(--space-2md) 0 var(--space-2xs);
                     position: static;
                     transform: none;
                     width: auto;
@@ -744,14 +744,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     display: flex;
                     align-items: center;
                     gap: var(--space-sm);
-                    min-height: 36px;
+                    min-height: var(--space-36);
                 }
 
                 .services-mega__icon,
                 .nav-mega__icon {
                     display: flex !important;
-                    width: 36px;
-                    height: 36px;
+                    width: var(--space-36);
+                    height: var(--space-36);
                     border-radius: 10px;
                     background:
                         linear-gradient(var(--icon-bg, rgba(0, 148, 255, 0.12)), var(--icon-bg, rgba(0, 148, 255, 0.12))),
@@ -761,8 +761,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     flex-shrink: 0;
 
                     img {
-                        width: 16px;
-                        height: 16px;
+                        width: var(--space-md);
+                        height: var(--space-md);
                         display: block;
                     }
                 }
@@ -780,7 +780,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 .services-mega__text,
                 .nav-mega__text {
                     display: block !important;
-                    padding-left: 48px; // align under title (36 icon + 12 gap)
+                    padding-left: var(--space-2xl); // align under title (36 icon + 12 gap)
                     font-family: var(--font-family-body);
                     font-size: var(--font-size-xs);
                     font-weight: var(--font-weight-xs);
@@ -796,7 +796,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     justify-content: flex-start;
                     gap: var(--space-md);
                     width: 100%;
-                    padding: 20px;
+                    padding: var(--space-2md);
                     border-radius: var(--radius-xl);
                     background: var(--color-navy-neutral-10);
                     box-sizing: border-box;
@@ -851,11 +851,11 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     justify-content: center;
                     gap: var(--space-xs);
                     min-height: var(--size-button-height);
-                    padding: 10px 20px;
+                    padding: var(--space-10) var(--space-2md);
                     background: var(--color-brand-blue-50);
                     color: var(--color-navy-neutral-0);
                     font-family: var(--font-family-body);
-                    font-size: 15px;
+                    font-size: var(--font-size-15);
                     font-weight: var(--font-weight-s);
                     line-height: 1.2;
                     text-decoration: none;
@@ -881,7 +881,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     display: flex;
                     flex-direction: column;
                     gap: var(--space-2md);
-                    padding: 20px 0 5px 0;
+                    padding: var(--space-2md) 0 var(--space-5) 0;
                 }
             }
 
@@ -892,7 +892,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         @media (max-width: 640px) {
-            height: 64px;
+            height: var(--space-3xl);
 
             .container {
                 padding: 0;
@@ -900,11 +900,11 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             .site-logo__text {
-                padding: 2px 0 0;
+                padding: var(--space-2) 0 0;
             }
 
             .menu-mobile__toggle {
-                top: 12px;
+                top: var(--space-sm);
                 right: 0;
             }
         }
@@ -913,7 +913,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     // Sticky header offset on mobile redesign
     @media (max-width: 640px) {
         #page.site {
-            padding-top: 64px;
+            padding-top: var(--space-3xl);
         }
     }
 
@@ -936,12 +936,12 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             position: relative;
             height: auto;
             min-height: 621px;
-            padding: 160px 0;
+            padding: var(--space-section) 0;
             z-index: 1;
             display: flex;
             align-items: center;
             width: $v2-container;
-            max-width: calc(100% - 40px);
+            max-width: calc(100% - var(--space-1xl));
             margin: 0 auto;
         }
 
@@ -998,7 +998,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             font-weight: var(--font-hero-title-weight);
             line-height: var(--font-hero-title-line-height);
             letter-spacing: var(--font-hero-title-letter-spacing);
-            margin: 0 0 13px;
+            margin: 0 0 var(--space-13);
             color: var(--color-navy-neutral-0);
 
             .hero-section__title-line {
@@ -1031,9 +1031,9 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: flex;
             flex-wrap: wrap;
             gap: var(--space-2md);
-            width: 480px;
+            width: var(--size-480);
             flex-shrink: 0;
-            margin: -4px 0 0;
+            margin: -var(--space-2xs) 0 0;
         }
 
         .hero-stat-card {
@@ -1041,12 +1041,12 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             width: 230px;
             height: 140px;
             min-height: 140px;
-            padding: 20px;
+            padding: var(--space-2md);
             border-radius: var(--radius-2xl);
             border: 1.15px solid rgba(120, 160, 210, 0.28);
             background: rgba(6, 21, 38, 0.28);
-            backdrop-filter: blur(20px) saturate(1.2);
-            -webkit-backdrop-filter: blur(20px) saturate(1.2);
+            backdrop-filter: blur(var(--space-2md)) saturate(1.2);
+            -webkit-backdrop-filter: blur(var(--space-2md)) saturate(1.2);
             box-shadow: none;
             color: var(--color-navy-neutral-0);
             display: flex;
@@ -1055,7 +1055,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             justify-content: flex-start;
 
             &:first-child {
-                padding-left: 16px;
+                padding-left: var(--space-md);
             }
         }
 
@@ -1087,7 +1087,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             line-height: var(--font-overline-line-height);
             text-transform: uppercase;
             color: var(--color-navy-neutral-50);
-            margin: 12px 0 0;
+            margin: var(--space-sm) 0 0;
         }
 
         @media (max-width: 1199px) {
@@ -1095,7 +1095,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             .container {
                 min-height: 0;
-                padding: 96px 0 80px;
+                padding: var(--space-5xl) 0 var(--space-4xl);
             }
 
             .hero-section__grid {
@@ -1137,7 +1137,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         @media (max-width: 640px) {
             .container {
                 padding: 103px 0 98px;
-                max-width: calc(100% - 32px);
+                max-width: calc(100% - var(--space-xl));
             }
 
             .hero-section__grid {
@@ -1146,12 +1146,12 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             .hero-section__stats {
                 grid-template-columns: 1fr;
-                gap: 14px;
+                gap: var(--space-14);
                 max-width: none;
             }
 
             .hero-section__title {
-                margin: 0 0 5px;
+                margin: 0 0 var(--space-5);
                 font-size: var(--font-size-3xl);
 
                 .hero-section__title-line:first-child {
@@ -1167,7 +1167,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .hero-section__text {
                 font-size: var(--font-size-m);
                 line-height: 1.6;
-                margin-bottom: 23px;
+                margin-bottom: var(--space-23);
             }
 
             .btn--hero-v2 {
@@ -1176,7 +1176,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             .hero-stat-card {
                 width: 172px;
-                padding: 22px 12px 20px 20px;
+                padding: var(--space-22) var(--space-sm) var(--space-2md) var(--space-2md);
             }
 
             .hero-stat-card__value {
@@ -1196,7 +1196,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .container {
             // Wider than $v2-container (1200) so logo-wall__grid can be 1300
             width: 1300px;
-            max-width: calc(100% - 40px);
+            max-width: calc(100% - var(--space-1xl));
             margin: 0 auto;
         }
 
@@ -1249,14 +1249,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         @media (max-width: 900px) {
-            padding: 56px 0;
+            padding: var(--space-56) 0;
 
             &__item {
-                height: 36px;
+                height: var(--space-36);
             }
 
             &__item img {
-                height: 36px;
+                height: var(--space-36);
             }
         }
 
@@ -1307,7 +1307,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         @media (max-width: 900px) {
             &__layout {
                 flex-direction: column;
-                gap: 28px;
+                gap: var(--space-28);
             }
 
             &__grid {
@@ -1322,15 +1322,15 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             padding: 66px 0;
 
             .container {
-                max-width: calc(100% - 32px);
+                max-width: calc(100% - var(--space-xl));
             }
 
             &__layout {
-                gap: 22px;
+                gap: var(--space-22);
             }
 
             &__grid {
-                gap: 11px;
+                gap: var(--space-11);
             }
         }
     }
@@ -1338,14 +1338,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     .service-card-v2 {
         background: var(--color-navy-neutral-0);
         border-radius: var(--radius-xl);
-        border: 1px solid #e6ebf2;
-        padding: 14px;
+        border: var(--space-px) solid #e6ebf2;
+        padding: var(--space-14);
         display: flex;
         flex-direction: column;
         min-height: 100%;
 
         &__icon {
-            width: 48px;
+            width: var(--space-2xl);
             height: 42px;
             border-radius: var(--radius-lg);
             background: var(--icon-bg, rgba(0, 148, 255, 0.12));
@@ -1355,13 +1355,13 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             margin-bottom: 17px;
 
             img {
-                width: 24px;
-                height: 24px;
+                width: var(--space-lg);
+                height: var(--space-lg);
             }
         }
 
         &__title {
-            margin: 0 0 6px;
+            margin: 0 0 var(--space-6);
             font-family: var(--font-family-title);
             font-size: var(--font-size-xl);
             font-weight: var(--font-weight-s); // Medium (was Semibold)
@@ -1388,16 +1388,16 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         @media (max-width: 640px) {
-            padding: 11px;
+            padding: var(--space-11);
 
             &__icon {
                 width: 42px;
-                margin-bottom: 14px;
+                margin-bottom: var(--space-14);
             }
 
             &__title {
                 font-size: var(--font-size-m);
-                margin: 0 0 10px;
+                margin: 0 0 var(--space-10);
             }
 
             &__link {
@@ -1482,7 +1482,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
                 .required {
                     color: var(--color-brand-blue-50);
-                    margin-right: 2px;
+                    margin-right: var(--space-2);
                 }
             }
 
@@ -1498,7 +1498,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .cf7-custom-error {
                 position: absolute;
                 left: 0;
-                top: calc(100% + 4px);
+                top: calc(100% + var(--space-2xs));
                 margin: 0;
                 z-index: 1;
             }
@@ -1511,14 +1511,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             input,
             select {
                 width: 100%;
-                min-height: 48px;
-                padding: var(--space-sm) 14px;
-                border: 1px solid $v2-border;
+                min-height: var(--space-2xl);
+                padding: var(--space-sm) var(--space-14);
+                border: var(--space-px) solid $v2-border;
                 border-radius: var(--radius-md);
                 background: var(--color-navy-neutral-0);
                 color: $text-dark;
                 font-family: var(--font-family-body);
-                font-size: 15px;
+                font-size: var(--font-size-15);
                 font-weight: var(--font-weight-xs);
                 appearance: none;
             }
@@ -1526,8 +1526,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             select {
                 background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%230094ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
                 background-repeat: no-repeat;
-                background-position: right 14px center;
-                padding-right: 40px;
+                background-position: right var(--space-14) center;
+                padding-right: var(--space-1xl);
             }
         }
 
@@ -1536,7 +1536,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             align-items: flex-end;
             height: auto;
             // label line-height 16 + gap 4 → align with inputs when row is start-aligned
-            padding-top: 20px;
+            padding-top: var(--space-2md);
 
             p {
                 margin: 0;
@@ -1549,7 +1549,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 // input::before does not paint — draw white dot via background
                 min-height: var(--size-button-height);
                 height: var(--size-button-height);
-                padding: var(--space-sm) var(--space-lg) 12px 36px;
+                padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-36);
                 border: 0;
                 border-radius: var(--radius-lg);
                 color: var(--color-navy-neutral-0);
@@ -1560,10 +1560,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 cursor: pointer;
                 box-shadow: none;
                 background-color: var(--color-brand-blue-50);
-                background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 4px, transparent 4.5px);
+                background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 var(--space-2xs), transparent 4.5px);
                 background-repeat: no-repeat;
-                background-position: 18px 50%;
-                background-size: 8px 8px;
+                background-position: var(--space-18) 50%;
+                background-size: var(--space-xs) var(--space-xs);
                 transition: background-color 0.2s ease, transform 0.15s ease;
 
                 &:hover {
@@ -1572,7 +1572,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
                 &:active {
                     background-color: var(--color-brand-blue-70);
-                    transform: translateY(1px);
+                    transform: translateY(var(--space-px));
                 }
 
                 &::before,
@@ -1602,8 +1602,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             &__title {
                 letter-spacing: var(--font-hero-title-letter-spacing);
-                padding: 0 10px;
-                font-size: 26px;
+                padding: 0 var(--space-10);
+                font-size: var(--font-size-26);
                 line-height: 1.3;
                 margin-bottom: var(--space-xs);
             }
@@ -1619,7 +1619,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 input,
                 select {
                     font-size: var(--font-size-xs);
-                    padding: var(--space-xs) 14px 7px;
+                    padding: var(--space-xs) var(--space-14) 7px;
                 }
 
                 .wpcf7-not-valid-tip,
@@ -1640,7 +1640,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         .container {
             @extend %v2-container;
-            padding: 62px 0 80px;
+            padding: 62px 0 var(--space-4xl);
         }
 
         .value-section__grid {
@@ -1648,8 +1648,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             align-items: center;
             justify-content: space-between;
             gap: 25px;
-            margin-bottom: 20px;
-            min-height: 480px;
+            margin-bottom: var(--space-2md);
+            min-height: var(--size-480);
         }
 
         .value-section__content {
@@ -1692,7 +1692,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             position: relative;
             flex: 0 0 670px;
             width: 670px;
-            height: 480px;
+            height: var(--size-480);
             padding-top: 0;
             min-height: 0;
         }
@@ -1701,7 +1701,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .value-stats-card--v2 {
             position: absolute;
             top: -3px;
-            left: -36px;
+            left: -var(--space-36);
             z-index: 2;
             width: 260px;
             max-width: none;
@@ -1728,9 +1728,9 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .value-laptop--v2 {
             position: relative;
             z-index: 1;
-            margin-left: 20px;
+            margin-left: var(--space-2md);
             margin-top: var(--space-md);
-            width: calc(100% - 20px);
+            width: calc(100% - var(--space-2md));
             height: 100%;
 
             img {
@@ -1763,9 +1763,9 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         // Line under label, then gap to columns
         .value-reports__rule {
             width: 100%;
-            height: 1px;
+            height: var(--space-px);
             background: rgba(255, 255, 255, 0.12);
-            margin: 0 0 15px;
+            margin: 0 0 var(--space-15);
             border: 0;
         }
 
@@ -1787,7 +1787,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             line-height: 1.25;
             text-transform: uppercase;
             color: var(--color-brand-blue-50);
-            margin: 0 0 13px;
+            margin: 0 0 var(--space-13);
         }
 
         .value-reports__column-items {
@@ -1832,8 +1832,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         @media (max-width: 640px) {
             .container {
-                max-width: calc(100% - 32px);
-                padding: var(--space-3xl) 0 80px;
+                max-width: calc(100% - var(--space-xl));
+                padding: var(--space-3xl) 0 var(--space-4xl);
             }
 
             .value-section__grid {
@@ -1849,7 +1849,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .value-section__title {
                 font-size: 25px;
                 line-height: 1.4;
-                margin-bottom: 6px;
+                margin-bottom: var(--space-6);
                 width: auto;
                 max-width: none;
             }
@@ -1859,7 +1859,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 max-width: none;
                 min-width: 0;
                 line-height: 1.6;
-                margin-bottom: 21px;
+                margin-bottom: var(--space-21);
             }
 
             .value-section__visual {
@@ -1904,20 +1904,20 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             .value-reports__label {
-                margin: 0 0 23px;
+                margin: 0 0 var(--space-23);
             }
 
             .value-reports__rule {
-                margin: 0 0 11px;
+                margin: 0 0 var(--space-11);
             }
 
             .value-reports__columns {
                 text-align: center;
-                gap: 23px;
+                gap: var(--space-23);
             }
 
             .value-reports__column-title {
-                margin: 0 0 9px;
+                margin: 0 0 var(--space-9);
             }
         }
     }
@@ -1936,7 +1936,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 40px;
+            margin-bottom: var(--space-1xl);
         }
 
         .case-studies-section__title {
@@ -1950,10 +1950,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .case-studies-section__link--v2 {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: var(--space-10);
             height: var(--size-button-height);
             padding: var(--space-sm) var(--space-lg);
-            border: 1px solid $v2-border;
+            border: var(--space-px) solid $v2-border;
             border-radius: var(--radius-lg); // Figma: rounded rect, not pill
             background: var(--color-navy-neutral-0);
             color: $text-dark;
@@ -2019,7 +2019,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         @media (max-width: 640px) {
             .container {
-                max-width: calc(100% - 32px);
+                max-width: calc(100% - var(--space-xl));
                 padding: var(--space-3xl) 0;
             }
 
@@ -2028,7 +2028,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             .case-studies-section__title {
-                font-size: 26px;
+                font-size: var(--font-size-26);
                 line-height: 1.2;
             }
 
@@ -2070,7 +2070,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         background: var(--color-navy-neutral-0);
         border-radius: var(--radius-xl);
         overflow: hidden;
-        border: 1px solid #e6ebf2;
+        border: var(--space-px) solid #e6ebf2;
         box-shadow: none;
         display: flex;
         flex-direction: column;
@@ -2080,7 +2080,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         &__media {
             aspect-ratio: 16 / 10;
             overflow: hidden;
-            border-radius: 15px;
+            border-radius: var(--radius-15);
             background: #e8eef5;
 
             img {
@@ -2099,7 +2099,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         &__body {
             position: relative;
-            padding: 20px 22px 24px;
+            padding: var(--space-2md) var(--space-22) var(--space-lg);
             display: flex;
             flex-direction: column;
             flex: 1;
@@ -2111,14 +2111,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             align-items: center;
             justify-content: space-between;
             gap: var(--space-sm);
-            margin-bottom: 14px;
-            min-height: 32px;
+            margin-bottom: var(--space-14);
+            min-height: var(--space-xl);
         }
 
         &__brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: var(--space-10);
             min-width: 0;
             flex: 1;
         }
@@ -2129,7 +2129,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             flex-shrink: 0;
 
             img {
-                max-height: 28px;
+                max-height: var(--space-28);
                 width: auto;
                 max-width: 120px;
                 object-fit: contain;
@@ -2139,7 +2139,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         &__name {
             font-family: var(--font-family-title);
-            font-size: 15px;
+            font-size: var(--font-size-15);
             font-weight: var(--font-weight-m);
             line-height: 1.25;
             color: $text-dark;
@@ -2149,8 +2149,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         &__badge {
-            padding: 1px 7px;
-            border-radius: 999px;
+            padding: var(--space-px) 7px;
+            border-radius: var(--radius-full);
             background: #dcfce7;
             color: var(--color-growth-green-50);
             font-family: var(--font-family-body);
@@ -2186,8 +2186,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             color: var(--color-navy-neutral-90);
             text-decoration: none;
             position: absolute;
-            bottom: 24px;
-            left: 23px;
+            bottom: var(--space-lg);
+            left: var(--space-23);
             margin-top: 0;
 
             &:hover {
@@ -2243,16 +2243,16 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             &__body {
                 position: static;
-                padding: 0 0 16px;
+                padding: 0 0 var(--space-md);
             }
 
             &__header {
-                padding: var(--space-sm) 10px 0;
-                margin-bottom: 10px;
+                padding: var(--space-sm) var(--space-10) 0;
+                margin-bottom: var(--space-10);
             }
 
             &__text {
-                padding: 0 10px;
+                padding: 0 var(--space-10);
                 margin-bottom: 60px;
             }
 
@@ -2260,7 +2260,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 position: static;
                 bottom: auto;
                 left: auto;
-                padding-left: 14px;
+                padding-left: var(--space-14);
                 font-size: var(--font-size-s);
                 font-weight: var(--font-weight-xs);
                 color: var(--color-navy-neutral-90);
@@ -2281,7 +2281,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         &__panel {
             display: grid;
             grid-template-columns: 258px minmax(0, 1fr);
-            border: 1px solid var(--color-navy-neutral-70);
+            border: var(--space-px) solid var(--color-navy-neutral-70);
             border-radius: var(--radius-2xl);
             overflow: hidden;
             // Grow with all tabs — fixed 600px was clipping 7–8th (counter showed 08, sidebar only 6)
@@ -2293,8 +2293,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         &__tabs {
-            border-right: 1px solid var(--color-navy-neutral-70);
-            padding: 20px;
+            border-right: var(--space-px) solid var(--color-navy-neutral-70);
+            padding: var(--space-2md);
             display: flex;
             flex-direction: column;
             gap: var(--space-md);
@@ -2306,8 +2306,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: flex;
             align-items: center;
             width: 100%;
-            min-height: 80px;
-            padding: var(--space-md) 16px 16px 70px;
+            min-height: var(--space-4xl);
+            padding: var(--space-md) var(--space-md) var(--space-md) 70px;
             border: 0;
             border-radius: var(--radius-lg);
             background: transparent;
@@ -2321,11 +2321,11 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             &::before {
                 content: '';
                 position: absolute;
-                left: 12px;
+                left: var(--space-sm);
                 top: 50%;
                 transform: translateY(-50%);
                 width: 41px;
-                height: 4px;
+                height: var(--space-2xs);
                 border-radius: 4px;
                 background: rgba(255, 255, 255, 0.28);
                 display: block;
@@ -2348,11 +2348,11 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         &__tab-text {
             display: flex;
             flex-direction: column;
-            gap: 1px;
+            gap: var(--space-px);
 
             strong {
                 font-family: var(--font-family-body);
-                font-size: 15px;
+                font-size: var(--font-size-15);
                 font-weight: var(--font-weight-xs);
             }
 
@@ -2384,11 +2384,11 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             font-size: var(--font-size-2xs);
             font-weight: var(--font-weight-m);
             color: var(--color-brand-blue-50);
-            margin-bottom: 28px;
+            margin-bottom: var(--space-28);
         }
 
         &__counter-sep {
-            margin: 0 1px;
+            margin: 0 var(--space-px);
             opacity: 0.6;
         }
 
@@ -2412,14 +2412,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         &__author {
             display: flex;
             align-items: center;
-            gap: 14px;
-            margin-top: 36px;
+            gap: var(--space-14);
+            margin-top: var(--space-36);
         }
 
         &__avatar,
         &__avatar-img {
-            width: 56px;
-            height: 56px;
+            width: var(--space-56);
+            height: var(--space-56);
             border-radius: 50%;
             flex-shrink: 0;
         }
@@ -2462,7 +2462,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             &__tabs {
                 border-right: 0;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+                border-bottom: var(--space-px) solid rgba(255, 255, 255, 0.12);
                 flex-direction: row;
                 overflow-x: auto;
                 padding: var(--space-sm);
@@ -2488,7 +2488,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 min-height: auto;
                 display: flex;
                 flex-direction: column;
-                padding-bottom: 10px;
+                padding-bottom: var(--space-10);
             }
 
             &__tabs {
@@ -2496,16 +2496,16 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             &__content {
-                padding: 46px 30px 24px;
+                padding: 46px 30px var(--space-lg);
                 height: auto;
             }
 
             &__counter {
-                margin-bottom: 21px;
+                margin-bottom: var(--space-21);
             }
 
             &__quote {
-                font-size: 26px;
+                font-size: var(--font-size-26);
                 white-space: normal;
                 overflow-wrap: break-word;
                 word-break: break-word;
@@ -2524,8 +2524,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     width: 100%;
                     max-width: 100%;
                     height: auto;
-                    padding: 46px 0 8px;
-                    margin-bottom: 40px;
+                    padding: 46px 0 var(--space-xs);
+                    margin-bottom: var(--space-1xl);
                     box-sizing: border-box;
                 }
 
@@ -2588,7 +2588,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         .comparison-section__title {
-            margin: 0 0 40px;
+            margin: 0 0 var(--space-1xl);
             font-family: var(--font-family-title);
             font-size: var(--font-size-3xl);
             font-weight: var(--font-weight-s);
@@ -2598,10 +2598,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         .comparison-grid--v2 {
-            border: 1px solid var(--color-navy-neutral-20);
+            border: var(--space-px) solid var(--color-navy-neutral-20);
             border-radius: var(--radius-lg);
             background: var(--color-navy-neutral-0);
-            padding: var(--space-lg) 10px 10px;
+            padding: var(--space-lg) var(--space-10) var(--space-10);
             overflow-x: auto;
         }
 
@@ -2627,8 +2627,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: table-cell;
             vertical-align: middle;
             font-family: var(--font-family-body);
-            border-bottom: 1px solid #e6ebf2;
-            border-right: 1px solid #e6ebf2;
+            border-bottom: var(--space-px) solid #e6ebf2;
+            border-right: var(--space-px) solid #e6ebf2;
         }
 
         .comparison-grid__th:last-child,
@@ -2642,25 +2642,25 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             line-height: var(--font-body-l-line-height);
             color: $text-dark;
             text-align: center;
-            padding: var(--space-sm) 16px 28px;
+            padding: var(--space-sm) var(--space-md) var(--space-28);
         }
 
         .comparison-grid__th--feature {
             text-align: left;
             width: 28%;
-            padding-left: 24px;
-            padding-right: 16px;
+            padding-left: var(--space-lg);
+            padding-right: var(--space-md);
         }
 
         .comparison-grid__th--brand {
             width: 18%;
-            padding-bottom: 20px;
+            padding-bottom: var(--space-2md);
         }
 
         .comparison-grid__logo {
             display: block;
-            width: 40px;
-            height: 40px;
+            width: var(--space-1xl);
+            height: var(--space-1xl);
             margin: 0 auto;
             object-fit: contain;
         }
@@ -2671,19 +2671,19 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             font-weight: var(--font-weight-xs);
             line-height: var(--font-body-m-line-height);
             color: #475368;
-            padding: 28px 20px 28px 24px;
+            padding: var(--space-28) var(--space-2md) var(--space-28) var(--space-lg);
             width: 28%;
         }
 
         .comparison-grid__td--icon {
             text-align: center;
-            padding: 28px 12px;
+            padding: var(--space-28) var(--space-sm);
             width: 18%;
         }
 
         .comparison-grid__icon {
-            width: 32px;
-            height: 32px;
+            width: var(--space-xl);
+            height: var(--space-xl);
             display: inline-block;
             vertical-align: middle;
         }
@@ -2696,18 +2696,18 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         @media (max-width: 640px) {
             .container {
-                max-width: calc(100% - 28px);
+                max-width: calc(100% - var(--space-28));
                 padding: 41px 0;
             }
 
             .comparison-section__title {
-                font-size: 26px;
+                font-size: var(--font-size-26);
                 line-height: 1.25;
                 margin: 0 0 var(--space-md);
             }
 
             .comparison-grid--v2 {
-                padding: var(--space-md) 6px 6px;
+                padding: var(--space-md) var(--space-6) var(--space-6);
                 border-radius: var(--radius-lg);
             }
 
@@ -2717,30 +2717,30 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             .comparison-grid__th,
             .comparison-grid__td {
-                padding: var(--space-md) 8px;
+                padding: var(--space-md) var(--space-xs);
             }
 
             .comparison-grid__th {
                 font-size: var(--font-size-xs);
                 line-height: var(--font-button-line-height);
-                padding-bottom: 16px;
+                padding-bottom: var(--space-md);
             }
 
             .comparison-grid__th--feature,
             .comparison-grid__td--feature {
-                padding-left: 12px;
+                padding-left: var(--space-sm);
                 font-size: var(--font-size-xs);
                 line-height: var(--font-body-s-line-height);
             }
 
             .comparison-grid__logo {
-                width: 32px;
-                height: 32px;
+                width: var(--space-xl);
+                height: var(--space-xl);
             }
 
             .comparison-grid__icon {
-                width: 28px;
-                height: 28px;
+                width: var(--space-28);
+                height: var(--space-28);
             }
         }
     }
@@ -2760,7 +2760,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 23px;
+            margin-bottom: var(--space-23);
         }
 
         .blog-section__title {
@@ -2799,7 +2799,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: var(--space-lg);
-            padding-top: 15px;
+            padding-top: var(--space-15);
 
             > .home-v2-carousel__slide {
                 display: block;
@@ -2829,7 +2829,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             padding: var(--space-2xl) 0 82px;
 
             .container {
-                max-width: calc(100% - 32px);
+                max-width: calc(100% - var(--space-xl));
                 padding: 0;
             }
 
@@ -2838,7 +2838,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             .blog-section__title {
-                font-size: 26px;
+                font-size: var(--font-size-26);
             }
 
             .blog-card,
@@ -2924,8 +2924,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .blog-card__title,
         .blog-card__excerpt,
         .blog-card__author {
-            padding-left: 20px;
-            padding-right: 20px;
+            padding-left: var(--space-2md);
+            padding-right: var(--space-2md);
         }
 
         .blog-card__meta {
@@ -2933,8 +2933,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             justify-content: space-between;
             align-items: center;
             gap: var(--space-sm);
-            padding-top: 18px;
-            margin-bottom: 22px;
+            padding-top: var(--space-18);
+            margin-bottom: var(--space-22);
         }
 
         .blog-card__category {
@@ -2942,7 +2942,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
-            padding: var(--space-2xs) 9px;
+            padding: var(--space-2xs) var(--space-9);
             border-radius: 5px;
             text-decoration: none;
             line-height: 1.2;
@@ -2957,7 +2957,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         .blog-card__title {
-            margin: 0 0 9px;
+            margin: 0 0 var(--space-9);
             font-family: var(--font-family-title);
             font-size: var(--font-size-xl);
             font-weight: var(--font-weight-s);
@@ -2977,14 +2977,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             font-size: var(--font-size-xs);
             line-height: 1.55;
             color: $text-color;
-            margin: 0 0 18px;
+            margin: 0 0 var(--space-18);
             flex: 1;
         }
 
         .blog-card__author {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: var(--space-10);
             padding-bottom: 17px;
             margin-top: auto;
             color: $text-dark;
@@ -2993,7 +2993,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         @media (max-width: 640px) {
             .blog-card__meta {
                 padding-top: 27px;
-                margin-bottom: 10px;
+                margin-bottom: var(--space-10);
             }
 
             .blog-card__title {
@@ -3003,20 +3003,20 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             .blog-card__excerpt {
-                margin: 0 0 10px;
+                margin: 0 0 var(--space-10);
             }
         }
 
         .blog-card__author-avatar {
-            width: 32px;
-            height: 32px;
+            width: var(--space-xl);
+            height: var(--space-xl);
             overflow: hidden;
             border-radius: 50%;
             flex-shrink: 0;
 
             img {
-                width: 32px;
-                height: 32px;
+                width: var(--space-xl);
+                height: var(--space-xl);
                 border-radius: 50%;
                 object-fit: cover;
             }
@@ -3061,15 +3061,15 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         @media (max-width: 640px) {
-            padding: 96px 0;
+            padding: var(--space-5xl) 0;
 
             .container {
-                max-width: calc(100% - 32px);
+                max-width: calc(100% - var(--space-xl));
                 padding: 0;
             }
 
             .our-partners__title {
-                font-size: 26px;
+                font-size: var(--font-size-26);
                 margin-bottom: 29px;
             }
 
@@ -3106,29 +3106,29 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         background: var(--color-navy-neutral-90);
         flex: 0 0 385px;
         max-width: 100%;
-        border-radius: 15px;
-        padding: 21px 18px;
+        border-radius: var(--radius-15);
+        padding: var(--space-21) var(--space-18);
         color: var(--color-navy-neutral-0);
         display: flex;
         flex-direction: column;
 
         @media (max-width: 640px) {
-            padding: var(--space-sm) 14px;
+            padding: var(--space-sm) var(--space-14);
 
             .partner-card-v2__logo {
                 margin-bottom: var(--space-sm);
             }
 
             .partner-card-v2__image {
-                margin-bottom: -2px;
+                margin-bottom: -var(--space-2);
             }
         }
 
         &__logo {
-            margin-bottom: 20px;
+            margin-bottom: var(--space-2md);
 
             img {
-                max-height: 48px;
+                max-height: var(--space-2xl);
                 width: auto;
             }
         }
@@ -3150,7 +3150,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         &__image--playable {
             position: relative;
             cursor: pointer;
-            margin: -9px 0 26px;
+            margin: -var(--space-9) 0 var(--space-26);
 
             img {
                 max-height: 220px;
@@ -3175,8 +3175,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         &__play {
-            width: 56px;
-            height: 56px;
+            width: var(--space-56);
+            height: var(--space-56);
             border-radius: 50%;
             background: rgba(255, 0, 0, 0.9);
 
@@ -3187,7 +3187,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 left: 54%;
                 transform: translate(-50%, -50%);
                 border-style: solid;
-                border-width: 10px 0 10px 16px;
+                border-width: var(--space-10) 0 var(--space-10) var(--space-md);
                 border-color: transparent transparent transparent var(--color-navy-neutral-0);
             }
         }
@@ -3199,7 +3199,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         &__downloads {
-            margin: 24px 0 0;
+            margin: var(--space-lg) 0 0;
         }
 
         &__downloads-label {
@@ -3209,7 +3209,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             letter-spacing: 0.06em;
             text-transform: uppercase;
             color: rgba(255, 255, 255, 0.72);
-            margin-bottom: 10px;
+            margin-bottom: var(--space-10);
         }
 
         &__downloads-buttons {
@@ -3242,7 +3242,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         &__cta {
             @extend %v2-dot-link;
             color: var(--color-navy-neutral-0);
-            margin: 21px 0 13px;
+            margin: var(--space-21) 0 var(--space-13);
         }
 
         &__cta-dot {
@@ -3277,7 +3277,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .faq-section__sidebar {
             width: 300px;
             flex-shrink: 0;
-            padding-top: 8px;
+            padding-top: var(--space-xs);
         }
 
         .faq-section__title {
@@ -3289,7 +3289,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             font-size: var(--font-size-m);
             line-height: 1.7;
             color: $text-color;
-            padding-top: 11px;
+            padding-top: var(--space-11);
             margin-bottom: 31px;
         }
 
@@ -3313,22 +3313,22 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             .container {
                 padding: 0;
-                max-width: calc(100% - 32px);
+                max-width: calc(100% - var(--space-xl));
             }
 
             .faq-section__grid {
-                gap: 22px;
+                gap: var(--space-22);
             }
 
             .faq-section__title {
-                font-size: 26px;
+                font-size: var(--font-size-26);
                 margin-bottom: var(--space-xs);
             }
 
             .faq-section__text {
                 padding: 0;
                 line-height: 1.6;
-                margin-bottom: 22px;
+                margin-bottom: var(--space-22);
             }
         }
     }
@@ -3336,23 +3336,23 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     .faq-list--v2 {
         width: 780px;
         max-width: 100%;
-        padding: 9px 0 0;
+        padding: var(--space-9) 0 0;
     }
 
     .faq-item--v2 {
         background: var(--color-navy-neutral-0);
-        border: 1px solid $v2-border;
+        border: var(--space-px) solid $v2-border;
         border-radius: var(--radius-lg);
-        margin-bottom: 20px;
+        margin-bottom: var(--space-2md);
         overflow: visible;
         position: relative;
 
         @media (max-width: 640px) {
-            padding: 13px 10px 12px;
+            padding: var(--space-13) var(--space-10) var(--space-sm);
 
             .faq-item__icon--v2 {
-                right: 12px;
-                top: 12px;
+                right: var(--space-sm);
+                top: var(--space-sm);
             }
         }
 
@@ -3372,7 +3372,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             color: $text-dark;
             margin: 0;
             flex: 1;
-            padding-right: 40px;
+            padding-right: var(--space-1xl);
         }
 
         .faq-item__icon--v2 {
@@ -3390,8 +3390,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             color: var(--color-navy-neutral-0);
 
             svg {
-                width: 22px;
-                height: 22px;
+                width: var(--space-22);
+                height: var(--space-22);
                 transform: rotate(-45deg);
                 transition: transform 0.3s ease;
             }
@@ -3433,18 +3433,18 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         .container {
             @extend %v2-container;
-            padding: 60px 10px;
+            padding: 60px var(--space-10);
         }
 
         .contact-form-section__grid {
             display: flex;
             justify-content: space-between;
-            gap: 64px;
+            gap: var(--space-3xl);
             align-items: flex-start;
         }
 
         .contact-form-section__content {
-            width: 480px;
+            width: var(--size-480);
             flex-shrink: 0;
             position: relative;
             min-height: 560px;
@@ -3476,7 +3476,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 position: absolute;
                 top: -135px;
                 left: calc((100vw - 1200px) / -2);
-                width: 480px;
+                width: var(--size-480);
                 max-width: none;
                 height: auto;
                 opacity: 1;
@@ -3516,9 +3516,9 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 display: flex;
                 flex-direction: column;
                 align-items: stretch;
-                gap: 6px;
+                gap: var(--space-6);
                 margin: 0;
-                padding: 0 0 0 5px;
+                padding: 0 0 0 var(--space-5);
                 position: relative;
                 font-family: var(--font-family-body);
                 font-size: var(--font-size-xs);
@@ -3543,7 +3543,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             .wpcf7-form-control-wrap {
                 display: block;
                 width: 100%;
-                margin: 0 0 0 -5px;
+                margin: 0 0 0 -var(--space-5);
                 padding: 0;
                 position: relative;
 
@@ -3557,10 +3557,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     content: '';
                     position: absolute;
                     top: 50%;
-                    right: 10px;
+                    right: var(--space-10);
                     transform: translateY(-50%);
-                    width: 32px;
-                    height: 32px;
+                    width: var(--space-xl);
+                    height: var(--space-xl);
                     border-radius: 4px;
                     background: url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6L8 10L12 6' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center var(--color-brand-blue-50);
                     pointer-events: none;
@@ -3572,14 +3572,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             textarea.wpcf7-form-control {
                 width: 100%;
                 box-sizing: border-box;
-                border: 1px solid #0f2740;
+                border: var(--space-px) solid #0f2740;
                 background: #0a1c30;
                 color: var(--color-navy-neutral-0);
                 outline: 0;
                 border-radius: var(--radius-md);
                 margin: 0;
                 font-family: var(--font-family-body);
-                font-size: 15px;
+                font-size: var(--font-size-15);
                 font-weight: var(--font-weight-xs);
                 line-height: 1.4;
             }
@@ -3588,14 +3588,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             select.wpcf7-form-control {
                 min-height: 52px;
                 height: 52px;
-                padding: 14px 48px 14px 14px;
+                padding: var(--space-14) var(--space-2xl) var(--space-14) var(--space-14);
             }
 
             textarea.wpcf7-form-control {
                 resize: none;
                 min-height: 140px;
                 height: 140px;
-                padding: 14px;
+                padding: var(--space-14);
             }
 
             select.wpcf7-form-control {
@@ -3611,11 +3611,11 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             // Submit row — right aligned, not squashed
             .wpcf7-submit {
                 align-self: flex-end;
-                margin: 8px 0 0 auto;
+                margin: var(--space-xs) 0 0 auto;
                 display: block;
-                min-height: 48px;
-                height: 48px;
-                padding: var(--space-sm) 28px 12px 40px;
+                min-height: var(--space-2xl);
+                height: var(--space-2xl);
+                padding: var(--space-sm) var(--space-28) var(--space-sm) var(--space-1xl);
                 border: 0;
                 border-radius: var(--radius-lg);
                 color: var(--color-navy-neutral-0);
@@ -3624,10 +3624,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 font-size: var(--font-size-s);
                 cursor: pointer;
                 background-color: var(--color-brand-blue-50);
-                background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 4px, transparent 4.5px);
+                background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 var(--space-2xs), transparent 4.5px);
                 background-repeat: no-repeat;
-                background-position: 18px 50%;
-                background-size: 8px 8px;
+                background-position: var(--space-18) 50%;
+                background-size: var(--space-xs) var(--space-xs);
 
                 &::before,
                 &::after {
@@ -3647,7 +3647,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 input,
                 select,
                 textarea {
-                    font-size: 15px;
+                    font-size: var(--font-size-15);
                 }
 
                 .wpcf7-submit,
@@ -3688,17 +3688,17 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         @media (max-width: 640px) {
             .container {
-                max-width: calc(100% - 32px);
+                max-width: calc(100% - var(--space-xl));
                 padding: 57px 0 0;
             }
 
             .contact-form-section__grid {
-                gap: 11px;
+                gap: var(--space-11);
             }
 
             .contact-form-section__title {
-                font-size: 26px;
-                margin-bottom: 5px;
+                font-size: var(--font-size-26);
+                margin-bottom: var(--space-5);
             }
 
             .contact-form-section__text {
@@ -3707,7 +3707,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             }
 
             .contact-form-section__form label {
-                gap: 9px;
+                gap: var(--space-9);
             }
         }
     }
@@ -3720,7 +3720,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         color: rgba(255, 255, 255, 0.88);
 
         .footer-main--v2 {
-            padding: var(--space-4xl) 0 40px;
+            padding: var(--space-4xl) 0 var(--space-1xl);
         }
 
         .container {
@@ -3757,7 +3757,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             padding: 0;
 
             li + li {
-                margin-top: 10px;
+                margin-top: var(--space-10);
             }
 
             a {
@@ -3773,8 +3773,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         .footer-bottom--v2 {
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 18px 0 24px;
+            border-top: var(--space-px) solid rgba(255, 255, 255, 0.08);
+            padding: var(--space-18) 0 var(--space-lg);
         }
 
         .footer-bottom__inner {
@@ -3797,7 +3797,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         .footer-legal .separator {
-            margin: 0 10px;
+            margin: 0 var(--space-10);
             opacity: 0.5;
         }
 
@@ -3849,28 +3849,28 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             z-index: 1;
             width: 100%;
             max-width: 580px;
-            max-height: calc(100vh - 48px);
+            max-height: calc(100vh - var(--space-2xl));
             overflow: auto;
             box-sizing: border-box;
-            padding: 64px 21px 20px;
+            padding: var(--space-3xl) var(--space-21) var(--space-2md);
             border-radius: var(--radius-lg); // Figma 12 — NOT 24 (@2x PNG looked like 24px)
             background: var(--color-navy-neutral-10);
-            box-shadow: 0 24px 64px rgba(6, 21, 38, 0.28);
+            box-shadow: 0 var(--space-lg) var(--space-3xl) rgba(6, 21, 38, 0.28);
         }
 
         &__close {
             position: absolute;
-            top: 20px;
-            right: 16px;
-            width: 32px;
-            height: 32px;
+            top: var(--space-2md);
+            right: var(--space-md);
+            width: var(--space-xl);
+            height: var(--space-xl);
             padding: 0;
             border: 0;
             border-radius: 0;
             background: transparent;
             color: var(--color-navy-neutral-50);
             font-size: 24px;
-            line-height: 32px;
+            line-height: var(--space-xl);
             cursor: pointer;
 
             &:hover {
@@ -3879,7 +3879,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         &__title {
-            margin: 0 0 9px;
+            margin: 0 0 var(--space-9);
             font-family: var(--font-family-title);
             font-size: var(--font-size-xl);
             font-weight: var(--font-weight-s);
@@ -3888,7 +3888,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         }
 
         &__text {
-            margin: 0 0 23px;
+            margin: 0 0 var(--space-23);
             font-family: var(--font-family-body);
             font-size: var(--font-size-m);
             font-weight: var(--font-weight-xs);
@@ -3922,7 +3922,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
             input,
             select {
-                font-size: 15px !important;
+                font-size: var(--font-size-15) !important;
             }
 
             .wpcf7-submit {
@@ -3949,7 +3949,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 display: flex;
                 flex-direction: column;
                 align-items: stretch;
-                gap: 15px;
+                gap: var(--space-15);
                 max-width: none;
             }
 
@@ -3969,7 +3969,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
                     .required {
                         color: var(--color-brand-blue-50);
-                        margin-right: 2px;
+                        margin-right: var(--space-2);
                     }
                 }
 
@@ -3982,10 +3982,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                 input,
                 select {
                     width: 100%;
-                    height: 48px;
-                    min-height: 48px;
-                    padding: var(--space-sm) 14px;
-                    border: 1px solid var(--color-elements-stroke);
+                    height: var(--space-2xl);
+                    min-height: var(--space-2xl);
+                    padding: var(--space-sm) var(--space-14);
+                    border: var(--space-px) solid var(--color-elements-stroke);
                     border-radius: var(--radius-md);
                     background: var(--color-navy-neutral-0);
                     color: $text-dark;
@@ -4002,8 +4002,8 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     color: #9aa8b8;
                     background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%230094ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
                     background-repeat: no-repeat;
-                    background-position: right 14px center;
-                    padding-right: 40px;
+                    background-position: right var(--space-14) center;
+                    padding-right: var(--space-1xl);
 
                     option {
                         color: $text-dark;
@@ -4024,7 +4024,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     min-height: var(--size-button-height);
                     height: var(--size-button-height);
                     margin: 0;
-                    padding: var(--space-sm) var(--space-lg) 12px 36px; // left 36 under the 8px dot
+                    padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-36); // left 36 under the 8px dot
                     border: 0;
                     border-radius: var(--radius-lg);
                     color: var(--color-navy-neutral-0);
@@ -4035,10 +4035,10 @@ body.redesign-preview.page-template-page-portfolio-v2 {
                     box-shadow: none;
                     background-color: var(--color-brand-blue-50);
                     // 8px ball, center at x=18 (padding-left 36 → ball in the left pad)
-                    background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 4px, transparent 4.5px);
+                    background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 var(--space-2xs), transparent 4.5px);
                     background-repeat: no-repeat;
-                    background-position: 18px 50%;
-                    background-size: 8px 8px;
+                    background-position: var(--space-18) 50%;
+                    background-size: var(--space-xs) var(--space-xs);
 
                     &::before,
                     &::after {
@@ -4051,7 +4051,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
         @media (max-width: 640px) {
             &__dialog {
-                padding: 48px 20px 20px;
+                padding: var(--space-2xl) var(--space-2md) var(--space-2md);
                 border-radius: var(--radius-lg);
             }
 
@@ -4063,7 +4063,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             &__text {
                 font-size: var(--font-size-s);
                 line-height: var(--font-body-m-line-height);
-                margin-bottom: 20px;
+                margin-bottom: var(--space-2md);
             }
         }
     }
@@ -4072,7 +4072,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     .home-v2-pagination {
         display: none;
         position: static;
-        margin: 20px auto 0;
+        margin: var(--space-2md) auto 0;
         width: auto;
         height: auto;
         align-items: center;
@@ -4083,14 +4083,14 @@ body.redesign-preview.page-template-page-portfolio-v2 {
             width: var(--space-xs);
             height: var(--space-xs);
             margin: 0 !important;
-            border-radius: 999px;
+            border-radius: var(--radius-full);
             background: #9aa8b8;
             opacity: 1;
             transition: width 0.25s ease, background-color 0.25s ease;
         }
 
         .swiper-pagination-bullet-active {
-            width: 28px;
+            width: var(--space-28);
             background: #6b7c93;
         }
 
@@ -4137,7 +4137,7 @@ body.redesign-preview.page-template-page-portfolio-v2 {
 
     .testimonials-v2.is-mobile-swiper .testimonials-v2__pagination.home-v2-pagination {
         display: flex;
-        margin: 0 auto 28px;
+        margin: 0 auto var(--space-28);
     }
 
     // Google reCAPTCHA badge — override inline styles

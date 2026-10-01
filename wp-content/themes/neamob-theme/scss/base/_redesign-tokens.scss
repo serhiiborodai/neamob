@@ -259,6 +259,8 @@
     --font-size-4xl: 56px;
     --font-size-5xl: 64px;
     --font-size-6xl: 72px;
+    --font-size-15: 15px; // off-scale, high frequency in redesign
+    --font-size-26: 26px;
 
     --font-line-height-3xs: 18px;
     --font-line-height-2xs: 18px;
@@ -351,6 +353,27 @@
     --size-button-padding-x: var(--space-lg);
     --size-button-gap: var(--space-2xs);
 
+    // High-frequency off-scale spacing (used >5× in redesign pages)
+    --space-px: 1px;
+    --space-2: 2px;
+    --space-5: 5px;
+    --space-6: 6px;
+    --space-9: 9px;
+    --space-10: 10px;
+    --space-11: 11px;
+    --space-13: 13px;
+    --space-14: 14px;
+    --space-15: 15px;
+    --space-18: 18px;
+    --space-21: 21px;
+    --space-22: 22px;
+    --space-23: 23px;
+    --space-26: 26px;
+    --space-28: 28px;
+    --space-36: 36px;
+    --space-56: 56px;
+    --size-480: 480px;
+
     // ------------------------------------------------------------------
     // Radius
     // ------------------------------------------------------------------
@@ -360,6 +383,7 @@
     --radius-lg: 12px;
     --radius-xl: 16px;
     --radius-2xl: 24px;
+    --radius-15: 15px; // case-card media etc.
     --radius-full: 999px;
 
     // ------------------------------------------------------------------

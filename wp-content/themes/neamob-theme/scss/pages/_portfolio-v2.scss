@@ -18,11 +18,11 @@
         color: var(--color-navy-neutral-0);
         text-align: center;
         background: var(--color-navy-neutral-90);
-        padding: 63px 0 64px;
+        padding: 63px 0 var(--space-3xl);
 
         .container {
             width: $pf-container;
-            max-width: calc(100% - 40px);
+            max-width: calc(100% - var(--space-1xl));
             margin: 0 auto;
             position: relative;
             z-index: 1;
@@ -50,7 +50,7 @@
         }
 
         &__title {
-            margin: 0 0 15px;
+            margin: 0 0 var(--space-15);
             font-family: var(--font-family-title);
             font-size: var(--font-size-5xl);
             font-weight: var(--font-weight-s);
@@ -60,7 +60,7 @@
         }
 
         &__text {
-            margin: 0 0 22px;
+            margin: 0 0 var(--space-22);
             max-width: 640px;
             font-family: var(--font-family-body);
             font-size: var(--font-size-m);
@@ -94,7 +94,7 @@
             position: absolute;
             top: 0;
             bottom: 0;
-            width: 48px;
+            width: var(--space-2xl);
             z-index: 2;
             pointer-events: none;
         }
@@ -131,7 +131,7 @@
             align-items: center;
             flex-shrink: 0;
             gap: var(--space-md);
-            padding-right: 16px;
+            padding-right: var(--space-md);
         }
 
         &__item {
@@ -144,7 +144,7 @@
             padding: var(--space-xs) var(--space-md);
             background: var(--color-navy-neutral-0);
             border-radius: var(--radius-md);
-            box-shadow: 0 4px 16px rgba(0, 10, 24, 0.12);
+            box-shadow: 0 var(--space-2xs) var(--space-md) rgba(0, 10, 24, 0.12);
             box-sizing: border-box;
 
             a {
@@ -156,7 +156,7 @@
 
             img {
                 display: block;
-                max-height: 28px;
+                max-height: var(--space-28);
                 max-width: 140px;
                 width: auto;
                 height: auto;
@@ -167,7 +167,7 @@
             &--on-dark {
                 background: transparent;
                 box-shadow: none;
-                padding: var(--space-xs) 12px;
+                padding: var(--space-xs) var(--space-sm);
             }
         }
     }
@@ -187,21 +187,21 @@
 
         > .container {
             width: $pf-container;
-            max-width: calc(100% - 40px);
+            max-width: calc(100% - var(--space-1xl));
             margin: 0 auto;
         }
 
         .portfolio-tabs {
             width: 500px;
             max-width: 100%;
-            margin: 0 auto 23px;
-            padding: 18px 0;
-            border: 1px solid #eee;
+            margin: 0 auto var(--space-23);
+            padding: var(--space-18) 0;
+            border: var(--space-px) solid #eee;
             border-radius: var(--radius-md);
             box-sizing: border-box;
 
             &__btn {
-                padding: 2px 10px;
+                padding: var(--space-2) var(--space-10);
             }
         }
 
@@ -224,7 +224,7 @@
             height: auto;
             flex-shrink: 0;
             background: var(--color-navy-neutral-0);
-            border: 1px solid rgba(216, 227, 235, 0.7);
+            border: var(--space-px) solid rgba(216, 227, 235, 0.7);
             box-shadow: none;
             border-radius: var(--radius-xl);
             overflow: hidden;
@@ -236,7 +236,7 @@
             flex-shrink: 0;
             overflow: hidden;
             background: #eef2f6;
-            border-radius: var(--radius-xl) 16px 0 0;
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
 
             img,
             video {
@@ -256,8 +256,8 @@
                 -webkit-tap-highlight-color: transparent;
 
                 &:focus-visible {
-                    outline: 2px solid var(--color-brand-blue-50);
-                    outline-offset: -2px;
+                    outline: var(--space-2) solid var(--color-brand-blue-50);
+                    outline-offset: -var(--space-2);
                 }
             }
         }
@@ -266,13 +266,13 @@
             position: absolute;
             left: 50%;
             top: 50%;
-            width: 56px;
-            height: 56px;
+            width: var(--space-56);
+            height: var(--space-56);
             margin: 0;
             transform: translate(-50%, -50%);
             border-radius: 50%;
             background: rgba(6, 21, 38, 0.55);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 var(--space-2xs) var(--space-md) rgba(0, 0, 0, 0.2);
             pointer-events: none;
             transition: transform 0.15s ease, background 0.15s ease;
 
@@ -283,7 +283,7 @@
                 top: 50%;
                 transform: translate(-40%, -50%);
                 border-style: solid;
-                border-width: 9px 0 9px 15px;
+                border-width: var(--space-9) 0 var(--space-9) var(--space-15);
                 border-color: transparent transparent transparent var(--color-navy-neutral-0);
             }
         }
@@ -298,7 +298,7 @@
             flex-direction: column;
             align-items: flex-start;
             gap: var(--space-xs);
-            padding: var(--space-md) 16px 18px;
+            padding: var(--space-md) var(--space-md) var(--space-18);
             min-height: 120px;
             background: var(--color-navy-neutral-0);
         }
@@ -327,8 +327,8 @@
             display: inline-flex;
             align-items: center;
             margin-top: auto;
-            padding: var(--space-2xs) 10px;
-            border-radius: 999px;
+            padding: var(--space-2xs) var(--space-10);
+            border-radius: var(--radius-full);
             background: #eef2f6;
             font-family: var(--font-family-body);
             font-size: 11px;
@@ -341,7 +341,7 @@
 
         .portfolio-gallery__pagination.home-v2-pagination {
             display: none;
-            margin: 24px auto 0;
+            margin: var(--space-lg) auto 0;
         }
 
         .portfolio-gallery__loader {
@@ -370,8 +370,8 @@
         }
 
         .portfolio-gallery__spinner {
-            width: 36px;
-            height: 36px;
+            width: var(--space-36);
+            height: var(--space-36);
             border-radius: 50%;
             border: 3px solid rgba(0, 10, 24, 0.12);
             border-top-color: var(--color-brand-blue-50);
@@ -380,8 +380,8 @@
 
         // Mobile only: paired cards in one slide
         .portfolio-gallery.is-mobile-swiper {
-            margin: 0 auto 40px;
-            max-width: calc(100% - 40px);
+            margin: 0 auto var(--space-1xl);
+            max-width: calc(100% - var(--space-1xl));
             width: $pf-container;
 
             &::before,
@@ -428,7 +428,7 @@
 
         @media (max-width: 640px) {
             .portfolio-gallery.is-mobile-swiper {
-                max-width: calc(100% - 32px);
+                max-width: calc(100% - var(--space-xl));
 
                 .portfolio-gallery__slide {
                     flex-direction: column;
@@ -456,7 +456,7 @@
         justify-content: space-between;
         gap: var(--space-lg);
         margin: 0;
-        padding: 20px 35px;
+        padding: var(--space-2md) 35px;
         border-radius: var(--radius-xl);
         background: var(--color-navy-neutral-90);
         box-sizing: border-box;
@@ -484,13 +484,13 @@
 
         &__title {
             font-size: var(--font-size-3xl);
-            margin-bottom: 9px;
+            margin-bottom: var(--space-9);
         }
 
         &__text {
             font-size: var(--font-size-xs);
             line-height: 1.6;
-            margin-bottom: 21px;
+            margin-bottom: var(--space-21);
         }
 
         &__media {
@@ -504,7 +504,7 @@
 
     @media (max-width: 900px) {
         .portfolio-hero-v2 {
-            padding: 96px 0 56px;
+            padding: var(--space-5xl) 0 var(--space-56);
 
             &__title {
                 font-size: var(--font-size-3xl);
@@ -512,14 +512,14 @@
 
             &__text {
                 font-size: var(--font-size-s);
-                margin-bottom: 20px;
+                margin-bottom: var(--space-2md);
             }
         }
 
         .portfolio-logos {
             &::before,
             &::after {
-                width: 28px;
+                width: var(--space-28);
             }
 
             &__track {
@@ -527,19 +527,19 @@
             }
 
             &__item {
-                height: 48px;
-                min-width: 80px;
-                padding: var(--space-xs) 14px;
+                height: var(--space-2xl);
+                min-width: var(--space-4xl);
+                padding: var(--space-xs) var(--space-14);
 
                 img {
-                    max-height: 28px;
+                    max-height: var(--space-28);
                     max-width: 110px;
                 }
             }
         }
 
         .portfolio-gallery-wrap {
-            padding-top: 32px;
+            padding-top: var(--space-xl);
 
             .portfolio-tabs {
                 width: 100%;
@@ -557,17 +557,17 @@
             }
 
             .portfolio-gallery__play {
-                width: 48px;
-                height: 48px;
+                width: var(--space-2xl);
+                height: var(--space-2xl);
 
                 &::after {
-                    border-width: var(--space-xs) 0 8px 13px;
+                    border-width: var(--space-xs) 0 var(--space-xs) var(--space-13);
                 }
             }
 
             .portfolio-gallery.is-mobile-swiper .portfolio-gallery__body {
                 min-height: 108px;
-                padding: 14px 14px 16px;
+                padding: var(--space-14) var(--space-14) var(--space-md);
             }
         }
 
@@ -575,7 +575,7 @@
             flex-direction: column;
             align-items: flex-start;
             gap: var(--space-2md);
-            padding: var(--space-lg) 20px;
+            padding: var(--space-lg) var(--space-2md);
 
             &__text {
                 font-size: var(--font-size-l);
