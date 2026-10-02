@@ -6,9 +6,12 @@
  */
 ?>
 
-    <?php if ((function_exists('neamob_is_redesign_active') && neamob_is_redesign_active()) || (function_exists('neamob_is_redesign_preview') && neamob_is_redesign_preview())): ?>
-        <?php get_template_part('template-parts/footer-v2'); ?>
-    <?php else: ?>
+    <?php
+    $footer_v2 = !function_exists('neamob_use_header_v2') || neamob_use_header_v2();
+    if ($footer_v2):
+        get_template_part('template-parts/footer-v2');
+    else:
+    ?>
     <footer id="colophon" class="site-footer">
         <!-- Footer Main -->
         <div class="footer-main">
