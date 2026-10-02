@@ -181,13 +181,14 @@ $testimonial_items = [];
 if ($testimonials->have_posts()) {
     while ($testimonials->have_posts()) {
         $testimonials->the_post();
-        $name = get_field('author_name') ?: get_the_title();
+        $tid = get_the_ID();
+        $name = get_field('author_name', $tid) ?: get_the_title();
         // Strip "Name - Company" leftovers if author_name fell back to full title.
         $name_plain = html_entity_decode((string) $name, ENT_QUOTES, 'UTF-8');
         if (preg_match('/^(.+?)\s*[–—-]\s*.+$/u', $name_plain, $name_match)) {
             $name = trim($name_match[1]);
         }
-        $company = get_field('company_name') ?: '';
+        $company = get_field('company_name', $tid) ?: '';
         if ($company === '') {
             $title_for_company = html_entity_decode(get_the_title(), ENT_QUOTES, 'UTF-8');
             if (preg_match('/[–—-]\s*(.+)$/u', $title_for_company, $company_match)) {
@@ -198,7 +199,7 @@ if ($testimonials->have_posts()) {
         if (stripos($name, 'Gottlib') !== false) {
             $company = 'Taboola';
         }
-        $position = get_field('author_position') ?: '';
+        $position = get_field('author_position', $tid) ?: '';
         // Avoid "CEO of Ilouz Group, Ilouz Group" when position already contains company.
         $role_line = $position;
         if ($company !== '') {
@@ -214,13 +215,13 @@ if ($testimonials->have_posts()) {
         }
         $initials = substr($initials, 0, 2);
         $testimonial_items[] = [
-            'quote'     => get_field('testimonial_quote'),
+            'quote'     => get_field('testimonial_quote', $tid),
             'name'      => $name,
             'company'   => $company,
             'position'  => $position,
             'role_line' => $role_line,
             'initials'  => $initials,
-            'photo'     => get_field('author_photo'),
+            'photo'     => get_field('author_photo', $tid),
         ];
     }
     wp_reset_postdata();

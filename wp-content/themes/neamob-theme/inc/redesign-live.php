@@ -172,6 +172,7 @@ add_filter('body_class', 'neamob_redesign_live_body_class', 20);
 
 /**
  * When home is live on /, read ACF from home-redesign (content source) without mutating /home.
+ * Only remap the front-page post itself — never CPT loops (testimonials, cases, logos, …).
  */
 function neamob_redesign_live_acf_post_id($null, $post_id)
 {
@@ -183,23 +184,32 @@ function neamob_redesign_live_acf_post_id($null, $post_id)
         return $null;
     }
 
-    // Don't override explicit get_field(..., $other_id) calls.
     $front_id = (int) get_option('page_on_front');
-    if ($post_id) {
-        $resolved = is_numeric($post_id) ? (int) $post_id : 0;
-        if ($resolved && $resolved !== $front_id) {
-            return $null;
-        }
-        if (is_string($post_id) && !is_numeric($post_id) && $post_id !== 'option') {
-            // options / user_ / term_ etc.
-            if (strpos($post_id, '_') !== false || $post_id === 'option') {
-                return $null;
-            }
-        }
+    if (!$front_id) {
+        return $null;
     }
 
     $src = get_page_by_path('home-redesign');
-    return $src ? (int) $src->ID : $null;
+    if (!$src) {
+        return $null;
+    }
+    $src_id = (int) $src->ID;
+
+    // Explicit get_field(..., $id): remap only when targeting the front page.
+    if ($post_id) {
+        if (is_numeric($post_id) && (int) $post_id === $front_id) {
+            return $src_id;
+        }
+        return $null;
+    }
+
+    // Implicit get_field('x'): remap only while global $post is still the front page.
+    global $post;
+    if ($post instanceof WP_Post && (int) $post->ID === $front_id) {
+        return $src_id;
+    }
+
+    return $null;
 }
 add_filter('acf/pre_load_post_id', 'neamob_redesign_live_acf_post_id', 10, 2);
 
