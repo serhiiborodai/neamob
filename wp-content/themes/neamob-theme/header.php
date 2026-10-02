@@ -53,7 +53,10 @@ f.parentNode.insertBefore(j, f);
                 class="skip-link screen-reader-text" href="#main"><?php esc_html_e('Skip to content', 'neamob-theme'); ?>
             </a>
 
-            <header id="masthead" class="site-header<?php echo ((function_exists('neamob_is_redesign_active') && neamob_is_redesign_active()) || (function_exists('neamob_is_redesign_preview') && neamob_is_redesign_preview())) ? ' site-header--v2' : ''; ?>">
+            <?php
+            $header_v2 = !function_exists('neamob_use_header_v2') || neamob_use_header_v2();
+            ?>
+            <header id="masthead" class="site-header<?php echo $header_v2 ? ' site-header--v2' : ''; ?>">
                 <div class="container">
                     <div
                         class="site-header__inner">
@@ -78,7 +81,7 @@ f.parentNode.insertBefore(j, f);
                             <span class="menu-mobile__toggle">
                                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/icons/menu.svg'); ?>" alt="" width="40" height="40">
                             </span>
-                            <?php if ((function_exists('neamob_is_redesign_active') && neamob_is_redesign_active()) || (function_exists('neamob_is_redesign_preview') && neamob_is_redesign_preview())): ?>
+                            <?php if ($header_v2): ?>
                                 <ul id="primary-menu" class="nav-menu nav-menu--v2">
                                     <li class="menu-item-has-children menu-item--services">
                                         <a href="<?php echo esc_url(home_url('/services/')); ?>">Services</a>
@@ -252,12 +255,10 @@ f.parentNode.insertBefore(j, f);
 
                         <!-- CTA Button -->
                         <?php
-                        $is_redesign = (function_exists('neamob_is_redesign_active') && neamob_is_redesign_active())
-                            || (function_exists('neamob_is_redesign_preview') && neamob_is_redesign_preview());
-                        $cta_text = $is_redesign
+                        $cta_text = $header_v2
                             ? 'Book a Free Audit'
                             : neamob_get_theme_option('header_cta_text', "Let's Chat");
-                        $cta_url = $is_redesign
+                        $cta_url = $header_v2
                             ? '#audit-form'
                             : neamob_get_theme_option('header_cta_url', '/contact');
                         $cta_href = (strpos($cta_url, 'http') === 0 || strpos($cta_url, '#') === 0)
@@ -266,9 +267,9 @@ f.parentNode.insertBefore(j, f);
                         ?>
                         <div class="header-cta">
                             <a href="<?php echo esc_url($cta_href); ?>"
-                               class="btn btn--cta<?php echo $is_redesign ? ' btn--cta-v2' : ''; ?>"
-                               <?php echo $is_redesign ? ' data-open-audit-form' : ''; ?>>
-                                <?php if ($is_redesign): ?>
+                               class="btn btn--cta<?php echo $header_v2 ? ' btn--cta-v2' : ''; ?>"
+                               <?php echo $header_v2 ? ' data-open-audit-form' : ''; ?>>
+                                <?php if ($header_v2): ?>
                                     <span class="btn__dot"></span>
                                     <span><?php echo esc_html($cta_text); ?></span>
                                 <?php else: ?>

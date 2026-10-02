@@ -14,24 +14,16 @@ body.redesign-preview.page-template-page-portfolio-v2 {
     background-color: #050b15;
 }
 
-.redesign-preview {
+.redesign-preview,
+body.has-header-v2 {
     // Figma NeaMob Website → hp update (file JVtdT0W6KQBaNYdvkSZFNy, node 6601:31392)
     // Container maxWidth 1200 in first-screen; page frame 1512 wide.
     // Typography/color: use CSS tokens from _redesign-tokens.scss (var(--font-*), var(--color-*)).
+    // Shared with body.has-header-v2 so mega-header works on classic pages too;
+    // page-level type (body/h1 fonts) stays scoped to .redesign-preview only (below).
     $v2-container: 1200px;
     $v2-border: var(--color-elements-stroke);
     $v2-link-dot-size: 8px;
-
-    font-family: var(--font-family-body);
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        font-family: var(--font-family-title);
-    }
 
     // Pill link with blue dot (View More, Read More)
     %v2-dot-link {
@@ -4149,5 +4141,19 @@ body.redesign-preview.page-template-page-portfolio-v2 {
         .grecaptcha-badge {
             bottom: 54px !important;
         }
+    }
+}
+
+// Redesign page typography only — do not restyle classic page content when header is global.
+.redesign-preview {
+    font-family: var(--font-family-body);
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-family-title);
     }
 }

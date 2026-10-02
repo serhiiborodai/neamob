@@ -17,6 +17,23 @@ const NEAMOB_REDESIGN_LIVE_OPTION = 'neamob_redesign_live';
 const NEAMOB_REDESIGN_LIVE_SURFACES = ['home', 'portfolio', 'posts'];
 
 /**
+ * Global redesign header (mega menus + mobile drawer) on every page.
+ */
+function neamob_use_header_v2(): bool
+{
+    return true;
+}
+
+function neamob_header_v2_body_class(array $classes): array
+{
+    if (neamob_use_header_v2() && !in_array('has-header-v2', $classes, true)) {
+        $classes[] = 'has-header-v2';
+    }
+    return $classes;
+}
+add_filter('body_class', 'neamob_header_v2_body_class', 5);
+
+/**
  * Default flags (all off).
  *
  * @return array{home:bool,portfolio:bool,posts:bool}

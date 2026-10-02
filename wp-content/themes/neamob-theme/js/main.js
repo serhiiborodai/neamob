@@ -1209,7 +1209,12 @@
      * mobile/tablet: accordion toggle (Services / Work / About)
      */
     function initHeaderMegaMenus() {
-        if (!document.body.classList.contains('redesign-preview')) return;
+        if (
+            !document.body.classList.contains('has-header-v2')
+            && !document.body.classList.contains('redesign-preview')
+        ) {
+            return;
+        }
 
         var items = document.querySelectorAll('.menu-item--services, .menu-item--work, .menu-item--about');
         if (!items.length) return;

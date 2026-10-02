@@ -137,12 +137,13 @@ function neamob_enqueue_scripts()
 {
     $theme_version = wp_get_theme()->get('Version');
 
-    // Legacy pages: Google Fonts (Raleway / DM Sans / Playfair).
-    // Redesign: self-hosted Poppins + Playfair from assets/fonts (brand pack);
-    // keep Google only for DM Sans / Raleway fallbacks used outside redesign tokens.
+    // Header v2 (global) + redesign surfaces: self-hosted Poppins + Playfair.
+    // Classic page body still uses Google DM Sans / Raleway for non-redesign content.
+    $header_v2 = function_exists('neamob_use_header_v2') && neamob_use_header_v2();
     $is_redesign = (function_exists('neamob_is_redesign_active') && neamob_is_redesign_active())
         || (function_exists('neamob_is_redesign_preview') && neamob_is_redesign_preview());
-    if ($is_redesign) {
+    $needs_redesign_fonts = $header_v2 || $is_redesign;
+    if ($needs_redesign_fonts) {
         $fonts_css = get_template_directory() . '/assets/fonts/redesign-fonts.css';
         wp_enqueue_style(
             'neamob-redesign-fonts',
@@ -157,7 +158,7 @@ function neamob_enqueue_scripts()
     wp_enqueue_style(
         'google-fonts',
         $google_fonts,
-        $is_redesign ? ['neamob-redesign-fonts'] : [],
+        $needs_redesign_fonts ? ['neamob-redesign-fonts'] : [],
         null
     );
 

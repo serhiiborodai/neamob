@@ -1,11 +1,13 @@
 // ==========================================================================
-// Redesign design tokens — CSS custom properties on body.redesign-preview
+// Redesign design tokens — CSS custom properties
+// On body.redesign-preview (full redesign pages) and body.has-header-v2 (global header).
 // Source: Figma Variables (Colors / Typography / Spacing / Radius / Grid)
 // Parentheses from Figma names stripped for valid CSS (ember-orange, etc.)
 // Semantic Light = default; Dark overrides via [data-theme="dark"] / .theme-dark
 // ==========================================================================
 
-.redesign-preview {
+.redesign-preview,
+body.has-header-v2 {
     // ------------------------------------------------------------------
     // Alpha
     // ------------------------------------------------------------------
@@ -446,7 +448,8 @@
 
 // Mobile type + spacing scale
 @media (max-width: 640px) {
-    .redesign-preview {
+    .redesign-preview,
+    body.has-header-v2 {
         --font-size-2xs: 11px;
         --font-size-xs: 14px;
         --font-size-s: 15px;

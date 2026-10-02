@@ -207,14 +207,15 @@ add_filter('show_admin_bar', static function ($show) {
 });
 
 /**
- * Audit booking popup (Figma 6454:24966) — redesign preview + live surfaces.
+ * Audit booking popup — global header CTA + redesign surfaces.
  */
 function neamob_redesign_audit_form_overlay(): void
 {
+    $header_v2 = function_exists('neamob_use_header_v2') && neamob_use_header_v2();
     $active = function_exists('neamob_is_redesign_active')
         ? neamob_is_redesign_active()
         : neamob_is_redesign_preview();
-    if (!$active) {
+    if (!$header_v2 && !$active) {
         return;
     }
 
