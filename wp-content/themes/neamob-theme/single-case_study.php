@@ -112,7 +112,7 @@ if (empty($challenge) && empty($solution) && empty($results)) {
                 <!-- Navigation -->
                 <?php
                 $prev_post = get_previous_post();
-                while ($prev_post && get_field('show_on_homepage', $prev_post->ID)) {
+                while ($prev_post && function_exists('neamob_case_study_is_homepage_only_shell') && neamob_case_study_is_homepage_only_shell((int) $prev_post->ID)) {
                     $GLOBALS['post'] = $prev_post;
                     setup_postdata($prev_post);
                     $prev_post = get_previous_post();
@@ -120,7 +120,7 @@ if (empty($challenge) && empty($solution) && empty($results)) {
                 wp_reset_postdata();
 
                 $next_post = get_next_post();
-                while ($next_post && get_field('show_on_homepage', $next_post->ID)) {
+                while ($next_post && function_exists('neamob_case_study_is_homepage_only_shell') && neamob_case_study_is_homepage_only_shell((int) $next_post->ID)) {
                     $GLOBALS['post'] = $next_post;
                     setup_postdata($next_post);
                     $next_post = get_next_post();

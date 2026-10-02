@@ -1202,7 +1202,7 @@ function neamob_register_acf_fields() {
                 'name' => 'show_on_homepage',
                 'type' => 'true_false',
                 'ui' => 1,
-                'instructions' => 'If enabled, this case study will appear on the homepage and will be hidden from the Case Studies archive page.',
+                'instructions' => 'Show this case on the homepage. Empty homepage-only shells stay hidden from the archive and have no single page; full cases with Challenge/Solution/Results stay public everywhere.',
             ],
             [
                 'key' => 'field_case_homepage_card_image',

@@ -29,24 +29,53 @@ function neamob_admin_base_tag() {
 add_action('admin_head', 'neamob_admin_base_tag', 1);
 
 /**
- * Return 404 for homepage-only case studies (no individual page).
+ * Homepage-only case shells (Sensibo/CCFA cards) have show_on_homepage but no case body.
+ * Full cases (e.g. Ilouz) may also be on the homepage — those must stay public everywhere.
+ */
+function neamob_case_study_is_homepage_only_shell(int $post_id): bool
+{
+    if (!function_exists('get_field') || !get_field('show_on_homepage', $post_id)) {
+        return false;
+    }
+
+    if (get_field('case_challenge', $post_id) || get_field('case_solution', $post_id) || get_field('case_results', $post_id)) {
+        return false;
+    }
+
+    $post = get_post($post_id);
+    if ($post && trim((string) $post->post_content) !== '') {
+        return false;
+    }
+
+    return true;
+}
+
+/**
+ * Return 404 for homepage-only case shells (no individual page).
+ * Full case studies that also appear on the homepage stay accessible.
  */
 function neamob_block_homepage_case_studies() {
-    if (is_singular('case_study') && get_field('show_on_homepage', get_the_ID())) {
-        global $wp_query;
-        $wp_query->set_404();
-        status_header(404);
-        nocache_headers();
-        $template = get_404_template();
-        if ($template) {
-            include $template;
-        } else {
-            get_header();
-            echo '<main style="padding:80px 20px;text-align:center;"><h1>404 — Page not found</h1></main>';
-            get_footer();
-        }
-        exit;
+    if (!is_singular('case_study')) {
+        return;
     }
+
+    if (!neamob_case_study_is_homepage_only_shell(get_queried_object_id())) {
+        return;
+    }
+
+    global $wp_query;
+    $wp_query->set_404();
+    status_header(404);
+    nocache_headers();
+    $template = get_404_template();
+    if ($template) {
+        include $template;
+    } else {
+        get_header();
+        echo '<main style="padding:80px 20px;text-align:center;"><h1>404 — Page not found</h1></main>';
+        get_footer();
+    }
+    exit;
 }
 add_action('template_redirect', 'neamob_block_homepage_case_studies');
 

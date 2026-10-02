@@ -4,24 +4,12 @@
  */
 get_header();
 
-// Get all case studies
+// Get case studies for archive: exclude homepage-only shells, keep full cases even if also on home.
 $case_studies = new WP_Query([
     'post_type' => 'case_study',
     'posts_per_page' => -1,
     'orderby' => 'date',
     'order' => 'DESC',
-    'meta_query' => [
-        'relation' => 'OR',
-        [
-            'key' => 'show_on_homepage',
-            'value' => '1',
-            'compare' => '!=',
-        ],
-        [
-            'key' => 'show_on_homepage',
-            'compare' => 'NOT EXISTS',
-        ],
-    ],
 ]);
 
 $first_post = null;
@@ -32,6 +20,9 @@ if ($case_studies->have_posts()) {
     while ($case_studies->have_posts()) {
         $case_studies->the_post();
         $post = get_post();
+        if (function_exists('neamob_case_study_is_homepage_only_shell') && neamob_case_study_is_homepage_only_shell((int) $post->ID)) {
+            continue;
+        }
         $all_posts[] = $post;
         if ($count === 0) {
             $first_post = $post;
