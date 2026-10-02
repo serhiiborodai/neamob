@@ -16,6 +16,7 @@ require_once get_template_directory() . '/inc/gallery-metabox.php';
 require_once get_template_directory() . '/inc/faq-metabox.php';
 require_once get_template_directory() . '/inc/google-sheets.php';
 require_once get_template_directory() . '/inc/redesign-preview.php';
+require_once get_template_directory() . '/inc/redesign-live.php';
 require_once get_template_directory() . '/inc/client-logos.php';
 require_once get_template_directory() . '/inc/comparison-table.php';
 
@@ -110,7 +111,8 @@ function neamob_enqueue_scripts()
     // Legacy pages: Google Fonts (Raleway / DM Sans / Playfair).
     // Redesign: self-hosted Poppins + Playfair from assets/fonts (brand pack);
     // keep Google only for DM Sans / Raleway fallbacks used outside redesign tokens.
-    $is_redesign = function_exists('neamob_is_redesign_preview') && neamob_is_redesign_preview();
+    $is_redesign = (function_exists('neamob_is_redesign_active') && neamob_is_redesign_active())
+        || (function_exists('neamob_is_redesign_preview') && neamob_is_redesign_preview());
     if ($is_redesign) {
         $fonts_css = get_template_directory() . '/assets/fonts/redesign-fonts.css';
         wp_enqueue_style(
@@ -1068,7 +1070,9 @@ function neamob_insert_single_post_mid_cta(string $content): string
         return $content;
     }
 
-    if (!function_exists('neamob_is_redesign_preview') || !neamob_is_redesign_preview()) {
+    $is_redesign = (function_exists('neamob_is_redesign_active') && neamob_is_redesign_active())
+        || (function_exists('neamob_is_redesign_preview') && neamob_is_redesign_preview());
+    if (!$is_redesign) {
         return $content;
     }
 

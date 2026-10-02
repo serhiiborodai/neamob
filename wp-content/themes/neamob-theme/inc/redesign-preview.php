@@ -75,11 +75,16 @@ function neamob_redesign_preview_access_control(): void
 add_action('template_redirect', 'neamob_redesign_preview_access_control', 0);
 
 /**
- * Use the v2 single template for redesign blog posts.
+ * Use the v2 single template for redesign blog posts (preview copy or live flag).
  */
 function neamob_redesign_single_template(string $template): string
 {
-    if (!is_singular('post') || !neamob_is_redesign_preview()) {
+    if (!is_singular('post')) {
+        return $template;
+    }
+
+    $live = function_exists('neamob_is_redesign_live') && neamob_is_redesign_live('posts');
+    if (!neamob_is_redesign_preview() && !$live) {
         return $template;
     }
 
@@ -154,7 +159,8 @@ add_filter('rank_math/sitemap/exclude_object', 'neamob_redesign_preview_exclude_
 
 function neamob_redesign_preview_body_class(array $classes): array
 {
-    if (neamob_is_redesign_preview()) {
+    // Live surfaces add the class via neamob_redesign_live_body_class(); preview URLs here.
+    if (neamob_is_redesign_preview() && !in_array('redesign-preview', $classes, true)) {
         $classes[] = 'redesign-preview';
     }
     return $classes;
@@ -167,10 +173,16 @@ add_filter('body_class', 'neamob_redesign_preview_body_class');
  */
 function neamob_redesign_preview_theme_color(): void
 {
-    if (!neamob_is_redesign_preview()) {
+    $active = function_exists('neamob_is_redesign_active')
+        ? neamob_is_redesign_active()
+        : neamob_is_redesign_preview();
+    if (!$active) {
         return;
     }
-    $dark = is_page_template('front-page-v2.php') || is_page_template('page-portfolio-v2.php');
+    $dark = is_page_template('front-page-v2.php')
+        || is_page_template('page-portfolio-v2.php')
+        || (function_exists('neamob_is_redesign_live') && neamob_is_redesign_live('home') && is_front_page())
+        || (function_exists('neamob_is_redesign_live') && neamob_is_redesign_live('portfolio') && is_page('portfolio'));
     if ($dark) {
         echo '<meta name="theme-color" content="#050b15">' . "\n";
         echo '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">' . "\n";
@@ -195,11 +207,14 @@ add_filter('show_admin_bar', static function ($show) {
 });
 
 /**
- * Audit booking popup (Figma 6454:24966) — available on all redesign previews.
+ * Audit booking popup (Figma 6454:24966) — redesign preview + live surfaces.
  */
 function neamob_redesign_audit_form_overlay(): void
 {
-    if (!neamob_is_redesign_preview()) {
+    $active = function_exists('neamob_is_redesign_active')
+        ? neamob_is_redesign_active()
+        : neamob_is_redesign_preview();
+    if (!$active) {
         return;
     }
 
@@ -208,11 +223,14 @@ function neamob_redesign_audit_form_overlay(): void
 add_action('wp_footer', 'neamob_redesign_audit_form_overlay', 5);
 
 /**
- * Case study download popup — redesign previews + classic homepage partners.
+ * Case study download popup — redesign surfaces + classic homepage partners.
  */
 function neamob_case_study_form_overlay(): void
 {
-    if (neamob_is_redesign_preview() || is_front_page()) {
+    $active = function_exists('neamob_is_redesign_active')
+        ? neamob_is_redesign_active()
+        : neamob_is_redesign_preview();
+    if ($active || is_front_page()) {
         get_template_part('template-parts/case-study-form-overlay');
     }
 }

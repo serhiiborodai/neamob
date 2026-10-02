@@ -739,7 +739,8 @@ add_action('init', 'neamob_ensure_home_cta_short_form', 20);
  */
 function neamob_cf7_disable_autop($autop)
 {
-    if (function_exists('neamob_is_redesign_preview') && neamob_is_redesign_preview()) {
+    if ((function_exists('neamob_is_redesign_active') && neamob_is_redesign_active())
+        || (function_exists('neamob_is_redesign_preview') && neamob_is_redesign_preview())) {
         return false;
     }
     return $autop;
