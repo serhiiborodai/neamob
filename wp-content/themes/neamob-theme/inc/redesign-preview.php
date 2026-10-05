@@ -49,6 +49,7 @@ function neamob_is_redesign_preview(): bool
 
 /**
  * Restrict redesign previews to administrators.
+ * Guests/non-admins are sent to the live equivalents — never to wp-login.
  */
 function neamob_redesign_preview_access_control(): void
 {
@@ -60,17 +61,52 @@ function neamob_redesign_preview_access_control(): void
         return;
     }
 
-    if (is_user_logged_in()) {
-        status_header(403);
-        nocache_headers();
-        wp_die(
-            esc_html__('This preview page is available to site administrators only.', 'neamob-theme'),
-            esc_html__('Access denied', 'neamob-theme'),
-            ['response' => 403]
-        );
+    $target = home_url('/');
+
+    if (is_page()) {
+        $slug = get_post_field('post_name', get_queried_object_id());
+        if ($slug === 'portfolio-redesign') {
+            $target = home_url('/portfolio/');
+        } elseif ($slug === 'home-redesign') {
+            $target = home_url('/');
+        }
+    } elseif (is_singular('post')) {
+        $preview_id = get_queried_object_id();
+        $preview = get_post($preview_id);
+        $clean_title = $preview
+            ? (preg_replace('/\s*\(Redesign\)\s*$/i', '', $preview->post_title) ?: $preview->post_title)
+            : '';
+        $source = 0;
+        if ($clean_title !== '') {
+            $candidates = get_posts([
+                'post_type'              => 'post',
+                'post_status'            => 'publish',
+                'posts_per_page'         => 20,
+                's'                      => $clean_title,
+                'post__not_in'           => [$preview_id],
+                'fields'                 => 'ids',
+                'no_found_rows'          => true,
+                'update_post_meta_cache' => false,
+                'update_post_term_cache' => false,
+            ]);
+            foreach ($candidates as $cid) {
+                $candidate = get_post((int) $cid);
+                if ($candidate && strcasecmp($candidate->post_title, $clean_title) === 0) {
+                    $source = (int) $cid;
+                    break;
+                }
+            }
+        }
+        if ($source) {
+            $target = get_permalink($source);
+        } else {
+            $posts_page = (int) get_option('page_for_posts');
+            $target = $posts_page ? get_permalink($posts_page) : home_url('/blog/');
+        }
     }
 
-    auth_redirect();
+    wp_safe_redirect($target, 301);
+    exit;
 }
 add_action('template_redirect', 'neamob_redesign_preview_access_control', 0);
 
@@ -198,8 +234,57 @@ function neamob_redesign_preview_post_ids(): array
 }
 
 /**
- * Hide redesign preview posts from public blog archives / home queries.
- * Prevents "(Redesign)" cards and auth_redirect when visitors click them.
+ * IDs of redesign preview pages (home-redesign / portfolio-redesign).
+ *
+ * @return int[]
+ */
+function neamob_redesign_preview_page_ids(): array
+{
+    static $ids = null;
+    if ($ids !== null) {
+        return $ids;
+    }
+
+    $ids = [];
+    foreach (NEAMOB_REDESIGN_PAGE_SLUGS as $slug) {
+        $page = get_page_by_path($slug);
+        if ($page) {
+            $ids[] = (int) $page->ID;
+        }
+    }
+
+    $ids = array_values(array_unique($ids));
+    return $ids;
+}
+
+/**
+ * Whether a post/page ID is a redesign preview object.
+ */
+function neamob_is_redesign_preview_id(int $post_id): bool
+{
+    if ($post_id <= 0) {
+        return false;
+    }
+
+    if (in_array($post_id, neamob_redesign_preview_post_ids(), true)) {
+        return true;
+    }
+
+    if (in_array($post_id, neamob_redesign_preview_page_ids(), true)) {
+        return true;
+    }
+
+    $slug = (string) get_post_field('post_name', $post_id);
+    if ($slug === NEAMOB_REDESIGN_POST_SLUG || in_array($slug, NEAMOB_REDESIGN_PAGE_SLUGS, true)) {
+        return true;
+    }
+
+    return (bool) get_post_meta($post_id, NEAMOB_REDESIGN_POST_META, true);
+}
+
+/**
+ * Hide redesign preview posts/pages from public loops, search, and archives.
+ * Prevents "(Redesign)" cards and login redirects when visitors click them.
  */
 function neamob_redesign_preview_exclude_from_queries(WP_Query $query): void
 {
@@ -211,7 +296,11 @@ function neamob_redesign_preview_exclude_from_queries(WP_Query $query): void
         return;
     }
 
-    $exclude = neamob_redesign_preview_post_ids();
+    $exclude = array_merge(
+        neamob_redesign_preview_post_ids(),
+        // Search can return pages too
+        $query->is_search() ? neamob_redesign_preview_page_ids() : []
+    );
     if (!$exclude) {
         return;
     }
@@ -223,6 +312,18 @@ function neamob_redesign_preview_exclude_from_queries(WP_Query $query): void
 add_action('pre_get_posts', 'neamob_redesign_preview_exclude_from_queries');
 
 /**
+ * Keep preview pages out of auto menus / page lists.
+ */
+function neamob_redesign_preview_exclude_from_page_lists(array $exclude): array
+{
+    return array_values(array_unique(array_merge(
+        array_map('intval', $exclude),
+        neamob_redesign_preview_page_ids()
+    )));
+}
+add_filter('wp_list_pages_excludes', 'neamob_redesign_preview_exclude_from_page_lists');
+
+/**
  * Strip "(Redesign)" suffix if a preview title ever leaks into the frontend.
  */
 function neamob_redesign_preview_clean_title(string $title, $post_id = 0): string
@@ -232,13 +333,61 @@ function neamob_redesign_preview_clean_title(string $title, $post_id = 0): strin
     }
 
     $post_id = (int) $post_id;
-    if ($post_id && (get_post_meta($post_id, NEAMOB_REDESIGN_POST_META, true) || get_post_field('post_name', $post_id) === NEAMOB_REDESIGN_POST_SLUG)) {
+    if ($post_id && neamob_is_redesign_preview_id($post_id)) {
+        return preg_replace('/\s*\(Redesign\)\s*$/i', '', $title) ?: $title;
+    }
+
+    // Also scrub if the visible title still carries the suffix
+    if (preg_match('/\s*\(Redesign\)\s*$/i', $title)) {
         return preg_replace('/\s*\(Redesign\)\s*$/i', '', $title) ?: $title;
     }
 
     return $title;
 }
 add_filter('the_title', 'neamob_redesign_preview_clean_title', 10, 2);
+
+/**
+ * One-shot: rename existing preview objects so "(Redesign)" is gone in admin too.
+ */
+function neamob_redesign_preview_strip_titles(): void
+{
+    if (get_option('neamob_redesign_preview_titles_stripped') === '1') {
+        return;
+    }
+
+    $map = [
+        'home-redesign'      => 'Home',
+        'portfolio-redesign' => 'Portfolio',
+    ];
+
+    foreach ($map as $slug => $clean) {
+        $page = get_page_by_path($slug);
+        if ($page && $page->post_title !== $clean) {
+            wp_update_post([
+                'ID'         => $page->ID,
+                'post_title' => $clean,
+            ]);
+        }
+    }
+
+    foreach (neamob_redesign_preview_post_ids() as $pid) {
+        $post = get_post($pid);
+        if (!$post) {
+            continue;
+        }
+        $title = $post->post_title;
+        $clean = preg_replace('/\s*\(Redesign\)\s*$/i', '', $title);
+        if ($clean && $clean !== $title) {
+            wp_update_post([
+                'ID'         => $pid,
+                'post_title' => $clean,
+            ]);
+        }
+    }
+
+    update_option('neamob_redesign_preview_titles_stripped', '1', false);
+}
+add_action('after_setup_theme', 'neamob_redesign_preview_strip_titles', 25);
 
 function neamob_redesign_preview_body_class(array $classes): array
 {
@@ -364,7 +513,7 @@ function neamob_setup_redesign_preview_content(): void
         $home_redesign = get_page_by_path('home-redesign');
         if (!$home_redesign) {
             $home_id = wp_insert_post([
-                'post_title'   => 'Home (Redesign)',
+                'post_title'   => 'Home',
                 'post_name'    => 'home-redesign',
                 'post_status'  => 'publish',
                 'post_type'    => 'page',
@@ -384,7 +533,7 @@ function neamob_setup_redesign_preview_content(): void
         $portfolio_redesign = get_page_by_path('portfolio-redesign');
         if (!$portfolio_redesign) {
             $portfolio_id = wp_insert_post([
-                'post_title'   => 'Portfolio (Redesign)',
+                'post_title'   => 'Portfolio',
                 'post_name'    => 'portfolio-redesign',
                 'post_status'  => 'publish',
                 'post_type'    => 'page',
@@ -413,7 +562,7 @@ function neamob_setup_redesign_preview_content(): void
 
         if (!$blog_redesign) {
             $post_id = wp_insert_post([
-                'post_title'   => $source_post->post_title . ' (Redesign)',
+                'post_title'   => $source_post->post_title,
                 'post_name'    => NEAMOB_REDESIGN_POST_SLUG,
                 'post_status'  => 'publish',
                 'post_type'    => 'post',
