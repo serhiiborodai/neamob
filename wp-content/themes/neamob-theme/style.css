@@ -4105,6 +4105,7 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
   body.has-header-v2 #masthead.site-header--v2 .main-nav.to-show .nav-menu--v2,
   body.has-header-v2 #masthead.site-header--v2 .main-nav.to-show #primary-menu.nav-menu--v2 {
     left: 0;
+    padding-bottom: 140px;
   }
 }
 @media (max-width: 640px) {
