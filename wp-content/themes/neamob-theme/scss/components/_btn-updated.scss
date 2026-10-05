@@ -140,12 +140,12 @@ $btn-u-white: #ffffff;
     }
 }
 
-// Optical micro-nudge: label 2px down (primary / secondary only). Dot untouched.
+// Optical micro-nudge: label 1px down (primary / secondary only). Dot untouched.
 @mixin btn-updated-label-nudge-down {
     > .btn-updated__label,
     > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*='__dot']) {
         position: relative;
-        top: 2px;
+        top: 1px;
     }
 }
 
@@ -188,8 +188,8 @@ $btn-u-white: #ffffff;
     min-height: $btn-u-height;
     max-height: $btn-u-height;
     // left pad 24 + icon 16 + gap 4 = 44 to text start; paint dot at center of icon slot
-    // Optical: text 2px down via asymmetric pad; height + dot (50%) stay put
-    padding: 14px $btn-u-pad-x 10px 44px;
+    // Optical: text 1px down via asymmetric pad; height + dot (50%) stay put
+    padding: 13px $btn-u-pad-x 11px 44px;
     border: 0;
     border-radius: $btn-u-radius;
     color: $btn-u-white;
