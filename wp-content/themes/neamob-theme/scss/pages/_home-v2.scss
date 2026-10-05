@@ -255,9 +255,7 @@ body.has-header-v2 {
             }
 
             .services-mega__grid,
-            .nav-mega__grid,
-            .work-mega__grid,
-            .about-mega__grid {
+            .nav-mega__grid {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 221px));
                 justify-content: space-between;
@@ -568,8 +566,8 @@ body.has-header-v2 {
                     display: flex;
                     flex-direction: column;
                     gap: 14px; // item margin-bottom from QA
+                    margin: 0 0 9px;
                     padding: 0;
-                    margin: 0;
                     background: transparent;
                     width: auto;
                 }
