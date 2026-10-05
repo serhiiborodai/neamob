@@ -98,7 +98,7 @@ while (have_posts()):
 
                                 <button type="submit" class="btn-updated btn-updated--primary job-apply-form__submit">
                                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                                    Submit
+                                    <span class="btn-updated__label">Submit</span>
                                 </button>
                             </form>
                         <?php endif; ?>

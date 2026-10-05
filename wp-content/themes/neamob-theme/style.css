@@ -11768,6 +11768,11 @@ body.has-header-v2 .grecaptcha-badge {
 .btn-updated--primary .blog-section__link-dot svg {
   display: none !important;
 }
+.btn-updated--primary > .btn-updated__label,
+.btn-updated--primary > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
+  position: relative;
+  top: -1px;
+}
 .btn-updated--primary {
   width: fit-content;
   max-width: none;
@@ -11913,6 +11918,11 @@ body.has-header-v2 .grecaptcha-badge {
 .btn-updated--secondary .blog-section__link-dot img,
 .btn-updated--secondary .blog-section__link-dot svg {
   display: none !important;
+}
+.btn-updated--secondary > .btn-updated__label,
+.btn-updated--secondary > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
+  position: relative;
+  top: -1px;
 }
 .btn-updated--secondary {
   width: fit-content;
@@ -12060,6 +12070,11 @@ body.has-header-v2 .grecaptcha-badge {
 .btn-updated--secondary-inverse .blog-section__link-dot img,
 .btn-updated--secondary-inverse .blog-section__link-dot svg {
   display: none !important;
+}
+.btn-updated--secondary-inverse > .btn-updated__label,
+.btn-updated--secondary-inverse > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
+  position: relative;
+  top: -1px;
 }
 .btn-updated--secondary-inverse {
   width: fit-content;
@@ -12229,6 +12244,15 @@ body.has-header-v2 .grecaptcha-badge {
   color: #061526;
   box-shadow: none;
 }
+.btn-updated--ghost .btn-updated__dot,
+.btn-updated--ghost .btn__dot,
+.btn-updated--ghost .btn-dot,
+.btn-updated--ghost .case-card-v2__link-dot,
+.btn-updated--ghost .partner-card-v2__cta-dot,
+.btn-updated--ghost .partner-card__cta-dot,
+.btn-updated--ghost .service-card-v2__link-dot {
+  top: 1px;
+}
 .btn-updated--ghost:hover, .btn-updated--ghost:focus-visible, .btn-updated--ghost:active {
   background: transparent;
   color: #007bdb;
@@ -12370,6 +12394,15 @@ body.has-header-v2 .grecaptcha-badge {
   background: transparent;
   color: #061526;
   box-shadow: none;
+}
+.btn-updated--ghost-inverse .btn-updated__dot,
+.btn-updated--ghost-inverse .btn__dot,
+.btn-updated--ghost-inverse .btn-dot,
+.btn-updated--ghost-inverse .case-card-v2__link-dot,
+.btn-updated--ghost-inverse .partner-card-v2__cta-dot,
+.btn-updated--ghost-inverse .partner-card__cta-dot,
+.btn-updated--ghost-inverse .service-card-v2__link-dot {
+  top: 1px;
 }
 .btn-updated--ghost-inverse:hover, .btn-updated--ghost-inverse:focus-visible, .btn-updated--ghost-inverse:active {
   background: transparent;
@@ -14578,6 +14611,73 @@ body.has-header-v2 .portfolio-cta-v2__btn .blog-section__link-dot svg,
 .redesign-preview .portfolio-cta-v2__btn .blog-section__link-dot svg {
   display: none !important;
 }
+body.has-header-v2 .btn--hero > .btn-updated__label,
+body.has-header-v2 .btn--hero > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .btn--hero-v2 > .btn-updated__label,
+body.has-header-v2 .btn--hero-v2 > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .btn--cta > .btn-updated__label,
+body.has-header-v2 .btn--cta > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .btn--cta-v2 > .btn-updated__label,
+body.has-header-v2 .btn--cta-v2 > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .btn--primary > .btn-updated__label,
+body.has-header-v2 .btn--primary > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .faq-section__cta > .btn-updated__label,
+body.has-header-v2 .faq-section__cta > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .faq-section__cta--v2 > .btn-updated__label,
+body.has-header-v2 .faq-section__cta--v2 > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .service-hero__btn > .btn-updated__label,
+body.has-header-v2 .service-hero__btn > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .bi-hero__btn > .btn-updated__label,
+body.has-header-v2 .bi-hero__btn > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .single-post__cta-btn > .btn-updated__label,
+body.has-header-v2 .single-post__cta-btn > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .cs-rehab__btn--primary > .btn-updated__label,
+body.has-header-v2 .cs-rehab__btn--primary > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .job-apply-form__submit > .btn-updated__label,
+body.has-header-v2 .job-apply-form__submit > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .neamob-contact-form__submit > .btn-updated__label,
+body.has-header-v2 .neamob-contact-form__submit > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .wp-block-button__link > .btn-updated__label,
+body.has-header-v2 .wp-block-button__link > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .portfolio-hero-v2__cta > .btn-updated__label,
+body.has-header-v2 .portfolio-hero-v2__cta > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .portfolio-cta-v2__btn > .btn-updated__label,
+body.has-header-v2 .portfolio-cta-v2__btn > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .btn--hero > .btn-updated__label,
+.redesign-preview .btn--hero > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .btn--hero-v2 > .btn-updated__label,
+.redesign-preview .btn--hero-v2 > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .btn--cta > .btn-updated__label,
+.redesign-preview .btn--cta > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .btn--cta-v2 > .btn-updated__label,
+.redesign-preview .btn--cta-v2 > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .btn--primary > .btn-updated__label,
+.redesign-preview .btn--primary > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .faq-section__cta > .btn-updated__label,
+.redesign-preview .faq-section__cta > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .faq-section__cta--v2 > .btn-updated__label,
+.redesign-preview .faq-section__cta--v2 > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .service-hero__btn > .btn-updated__label,
+.redesign-preview .service-hero__btn > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .bi-hero__btn > .btn-updated__label,
+.redesign-preview .bi-hero__btn > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .single-post__cta-btn > .btn-updated__label,
+.redesign-preview .single-post__cta-btn > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .cs-rehab__btn--primary > .btn-updated__label,
+.redesign-preview .cs-rehab__btn--primary > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .job-apply-form__submit > .btn-updated__label,
+.redesign-preview .job-apply-form__submit > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .neamob-contact-form__submit > .btn-updated__label,
+.redesign-preview .neamob-contact-form__submit > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .wp-block-button__link > .btn-updated__label,
+.redesign-preview .wp-block-button__link > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .portfolio-hero-v2__cta > .btn-updated__label,
+.redesign-preview .portfolio-hero-v2__cta > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .portfolio-cta-v2__btn > .btn-updated__label,
+.redesign-preview .portfolio-cta-v2__btn > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
+  position: relative;
+  top: -1px;
+}
 body.has-header-v2 .btn--hero,
 body.has-header-v2 .btn--hero-v2,
 body.has-header-v2 .btn--cta,
@@ -15310,6 +15410,21 @@ body.has-header-v2 .case-studies-section__link--v2 .blog-section__link-dot svg,
 .redesign-preview .case-studies-section__link--v2 .blog-section__link-dot svg {
   display: none !important;
 }
+body.has-header-v2 .btn--secondary > .btn-updated__label,
+body.has-header-v2 .btn--secondary > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .blog-section__link--v2 > .btn-updated__label,
+body.has-header-v2 .blog-section__link--v2 > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+body.has-header-v2 .case-studies-section__link--v2 > .btn-updated__label,
+body.has-header-v2 .case-studies-section__link--v2 > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .btn--secondary > .btn-updated__label,
+.redesign-preview .btn--secondary > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .blog-section__link--v2 > .btn-updated__label,
+.redesign-preview .blog-section__link--v2 > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .case-studies-section__link--v2 > .btn-updated__label,
+.redesign-preview .case-studies-section__link--v2 > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
+  position: relative;
+  top: -1px;
+}
 body.has-header-v2 .btn--secondary,
 body.has-header-v2 .blog-section__link--v2,
 body.has-header-v2 .case-studies-section__link--v2,
@@ -15550,6 +15665,13 @@ body.has-header-v2 .cs-rehab__btn--outline .blog-section__link-dot svg,
 .redesign-preview .cs-rehab__btn--outline .blog-section__link-dot img,
 .redesign-preview .cs-rehab__btn--outline .blog-section__link-dot svg {
   display: none !important;
+}
+body.has-header-v2 .cs-rehab__btn--outline > .btn-updated__label,
+body.has-header-v2 .cs-rehab__btn--outline > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+.redesign-preview .cs-rehab__btn--outline > .btn-updated__label,
+.redesign-preview .cs-rehab__btn--outline > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
+  position: relative;
+  top: -1px;
 }
 body.has-header-v2 .cs-rehab__btn--outline,
 .redesign-preview .cs-rehab__btn--outline {
@@ -16586,6 +16708,106 @@ body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--
   color: #061526;
   box-shadow: none;
 }
+body.has-header-v2 .case-card-v2__link .btn-updated__dot,
+body.has-header-v2 .case-card-v2__link .btn__dot,
+body.has-header-v2 .case-card-v2__link .btn-dot,
+body.has-header-v2 .case-card-v2__link .case-card-v2__link-dot,
+body.has-header-v2 .case-card-v2__link .partner-card-v2__cta-dot,
+body.has-header-v2 .case-card-v2__link .partner-card__cta-dot,
+body.has-header-v2 .case-card-v2__link .service-card-v2__link-dot,
+body.has-header-v2 .case-card__link .btn-updated__dot,
+body.has-header-v2 .case-card__link .btn__dot,
+body.has-header-v2 .case-card__link .btn-dot,
+body.has-header-v2 .case-card__link .case-card-v2__link-dot,
+body.has-header-v2 .case-card__link .partner-card-v2__cta-dot,
+body.has-header-v2 .case-card__link .partner-card__cta-dot,
+body.has-header-v2 .case-card__link .service-card-v2__link-dot,
+body.has-header-v2 .partner-card-v2__cta .btn-updated__dot,
+body.has-header-v2 .partner-card-v2__cta .btn__dot,
+body.has-header-v2 .partner-card-v2__cta .btn-dot,
+body.has-header-v2 .partner-card-v2__cta .case-card-v2__link-dot,
+body.has-header-v2 .partner-card-v2__cta .partner-card-v2__cta-dot,
+body.has-header-v2 .partner-card-v2__cta .partner-card__cta-dot,
+body.has-header-v2 .partner-card-v2__cta .service-card-v2__link-dot,
+body.has-header-v2 .partner-card__cta .btn-updated__dot,
+body.has-header-v2 .partner-card__cta .btn__dot,
+body.has-header-v2 .partner-card__cta .btn-dot,
+body.has-header-v2 .partner-card__cta .case-card-v2__link-dot,
+body.has-header-v2 .partner-card__cta .partner-card-v2__cta-dot,
+body.has-header-v2 .partner-card__cta .partner-card__cta-dot,
+body.has-header-v2 .partner-card__cta .service-card-v2__link-dot,
+body.has-header-v2 .service-card-v2__link .btn-updated__dot,
+body.has-header-v2 .service-card-v2__link .btn__dot,
+body.has-header-v2 .service-card-v2__link .btn-dot,
+body.has-header-v2 .service-card-v2__link .case-card-v2__link-dot,
+body.has-header-v2 .service-card-v2__link .partner-card-v2__cta-dot,
+body.has-header-v2 .service-card-v2__link .partner-card__cta-dot,
+body.has-header-v2 .service-card-v2__link .service-card-v2__link-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .btn-updated__dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .btn__dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .btn-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .case-card-v2__link-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .partner-card-v2__cta-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .partner-card__cta-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .service-card-v2__link-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .btn-updated__dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .btn__dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .btn-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .case-card-v2__link-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .partner-card-v2__cta-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .partner-card__cta-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .service-card-v2__link-dot,
+.redesign-preview .case-card-v2__link .btn-updated__dot,
+.redesign-preview .case-card-v2__link .btn__dot,
+.redesign-preview .case-card-v2__link .btn-dot,
+.redesign-preview .case-card-v2__link .case-card-v2__link-dot,
+.redesign-preview .case-card-v2__link .partner-card-v2__cta-dot,
+.redesign-preview .case-card-v2__link .partner-card__cta-dot,
+.redesign-preview .case-card-v2__link .service-card-v2__link-dot,
+.redesign-preview .case-card__link .btn-updated__dot,
+.redesign-preview .case-card__link .btn__dot,
+.redesign-preview .case-card__link .btn-dot,
+.redesign-preview .case-card__link .case-card-v2__link-dot,
+.redesign-preview .case-card__link .partner-card-v2__cta-dot,
+.redesign-preview .case-card__link .partner-card__cta-dot,
+.redesign-preview .case-card__link .service-card-v2__link-dot,
+.redesign-preview .partner-card-v2__cta .btn-updated__dot,
+.redesign-preview .partner-card-v2__cta .btn__dot,
+.redesign-preview .partner-card-v2__cta .btn-dot,
+.redesign-preview .partner-card-v2__cta .case-card-v2__link-dot,
+.redesign-preview .partner-card-v2__cta .partner-card-v2__cta-dot,
+.redesign-preview .partner-card-v2__cta .partner-card__cta-dot,
+.redesign-preview .partner-card-v2__cta .service-card-v2__link-dot,
+.redesign-preview .partner-card__cta .btn-updated__dot,
+.redesign-preview .partner-card__cta .btn__dot,
+.redesign-preview .partner-card__cta .btn-dot,
+.redesign-preview .partner-card__cta .case-card-v2__link-dot,
+.redesign-preview .partner-card__cta .partner-card-v2__cta-dot,
+.redesign-preview .partner-card__cta .partner-card__cta-dot,
+.redesign-preview .partner-card__cta .service-card-v2__link-dot,
+.redesign-preview .service-card-v2__link .btn-updated__dot,
+.redesign-preview .service-card-v2__link .btn__dot,
+.redesign-preview .service-card-v2__link .btn-dot,
+.redesign-preview .service-card-v2__link .case-card-v2__link-dot,
+.redesign-preview .service-card-v2__link .partner-card-v2__cta-dot,
+.redesign-preview .service-card-v2__link .partner-card__cta-dot,
+.redesign-preview .service-card-v2__link .service-card-v2__link-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .btn-updated__dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .btn__dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .btn-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .case-card-v2__link-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .partner-card-v2__cta-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .partner-card__cta-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .service-card-v2__link-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .btn-updated__dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .btn__dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .btn-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .case-card-v2__link-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .partner-card-v2__cta-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .partner-card__cta-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .service-card-v2__link-dot {
+  top: 1px;
+}
 body.has-header-v2 .case-card-v2__link:hover, body.has-header-v2 .case-card-v2__link:focus-visible, body.has-header-v2 .case-card-v2__link:active,
 body.has-header-v2 .case-card__link:hover,
 body.has-header-v2 .case-card__link:focus-visible,
@@ -16964,6 +17186,36 @@ body.has-header-v2 .partner-card__cta,
   color: #061526;
   box-shadow: none;
 }
+body.has-header-v2 .partner-card-v2__cta .btn-updated__dot,
+body.has-header-v2 .partner-card-v2__cta .btn__dot,
+body.has-header-v2 .partner-card-v2__cta .btn-dot,
+body.has-header-v2 .partner-card-v2__cta .case-card-v2__link-dot,
+body.has-header-v2 .partner-card-v2__cta .partner-card-v2__cta-dot,
+body.has-header-v2 .partner-card-v2__cta .partner-card__cta-dot,
+body.has-header-v2 .partner-card-v2__cta .service-card-v2__link-dot,
+body.has-header-v2 .partner-card__cta .btn-updated__dot,
+body.has-header-v2 .partner-card__cta .btn__dot,
+body.has-header-v2 .partner-card__cta .btn-dot,
+body.has-header-v2 .partner-card__cta .case-card-v2__link-dot,
+body.has-header-v2 .partner-card__cta .partner-card-v2__cta-dot,
+body.has-header-v2 .partner-card__cta .partner-card__cta-dot,
+body.has-header-v2 .partner-card__cta .service-card-v2__link-dot,
+.redesign-preview .partner-card-v2__cta .btn-updated__dot,
+.redesign-preview .partner-card-v2__cta .btn__dot,
+.redesign-preview .partner-card-v2__cta .btn-dot,
+.redesign-preview .partner-card-v2__cta .case-card-v2__link-dot,
+.redesign-preview .partner-card-v2__cta .partner-card-v2__cta-dot,
+.redesign-preview .partner-card-v2__cta .partner-card__cta-dot,
+.redesign-preview .partner-card-v2__cta .service-card-v2__link-dot,
+.redesign-preview .partner-card__cta .btn-updated__dot,
+.redesign-preview .partner-card__cta .btn__dot,
+.redesign-preview .partner-card__cta .btn-dot,
+.redesign-preview .partner-card__cta .case-card-v2__link-dot,
+.redesign-preview .partner-card__cta .partner-card-v2__cta-dot,
+.redesign-preview .partner-card__cta .partner-card__cta-dot,
+.redesign-preview .partner-card__cta .service-card-v2__link-dot {
+  top: 1px;
+}
 body.has-header-v2 .partner-card-v2__cta:hover, body.has-header-v2 .partner-card-v2__cta:focus-visible, body.has-header-v2 .partner-card-v2__cta:active,
 body.has-header-v2 .partner-card__cta:hover,
 body.has-header-v2 .partner-card__cta:focus-visible,
@@ -17134,7 +17386,7 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit,
   height: 44px;
   min-height: 44px;
   max-height: 44px;
-  padding: 12px 24px 12px 44px;
+  padding: 11px 24px 13px 44px;
   border: 0;
   border-radius: 12px;
   color: #ffffff;
@@ -17571,6 +17823,19 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:disabled,
 #masthead.site-header--v2 .nav-mega__cta .blog-section__link-dot img,
 #masthead.site-header--v2 .nav-mega__cta .blog-section__link-dot svg {
   display: none !important;
+}
+#masthead.site-header--v2 .header-cta .btn--cta > .btn-updated__label,
+#masthead.site-header--v2 .header-cta .btn--cta > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 > .btn-updated__label,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+#masthead.site-header--v2 .header-cta .btn-updated--primary > .btn-updated__label,
+#masthead.site-header--v2 .header-cta .btn-updated--primary > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+#masthead.site-header--v2 .services-mega__cta > .btn-updated__label,
+#masthead.site-header--v2 .services-mega__cta > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]),
+#masthead.site-header--v2 .nav-mega__cta > .btn-updated__label,
+#masthead.site-header--v2 .nav-mega__cta > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
+  position: relative;
+  top: -1px;
 }
 #masthead.site-header--v2 .header-cta .btn--cta,
 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2,

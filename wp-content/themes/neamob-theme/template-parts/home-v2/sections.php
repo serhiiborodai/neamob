@@ -47,7 +47,7 @@ $stats_card_url = add_query_arg('v', '2', get_template_directory_uri() . '/asset
                 <p class="value-section__text"><?php echo esc_html($value_text); ?></p>
                 <a href="<?php echo esc_url($value_button_url); ?>" class="btn-updated btn-updated--primary" data-open-audit-form>
                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                    <span><?php echo esc_html($value_button_text); ?></span>
+                    <span class="btn-updated__label"><?php echo esc_html($value_button_text); ?></span>
                 </a>
             </div>
             <div class="value-section__visual">
@@ -102,7 +102,7 @@ if ($case_studies->have_posts()):
             <h2 class="case-studies-section__title">Case studies</h2>
             <a href="<?php echo esc_url(get_post_type_archive_link('case_study')); ?>" class="btn-updated btn-updated--secondary case-studies-section__link case-studies-section__link--v2">
                 <span class="btn-updated__dot" aria-hidden="true"></span>
-                View More
+                <span class="btn-updated__label">View More</span>
             </a>
         </div>
         <div class="home-v2-carousel" data-home-v2-carousel>
@@ -152,12 +152,12 @@ if ($case_studies->have_posts()):
                             <?php elseif ($read_more_url): ?>
                                 <a href="<?php echo esc_url($read_more_url); ?>" class="btn-updated btn-updated--ghost case-card-v2__link">
                                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                                    Read More
+                                    <span class="btn-updated__label">Read More</span>
                                 </a>
                             <?php else: ?>
                                 <a href="<?php echo esc_url(get_permalink()); ?>" class="btn-updated btn-updated--ghost case-card-v2__link">
                                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                                    Read More
+                                    <span class="btn-updated__label">Read More</span>
                                 </a>
                             <?php endif; ?>
                         </div>
@@ -348,7 +348,8 @@ if ($blog_posts->have_posts()):
             <h2 class="blog-section__title">Blog</h2>
             <a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>" class="btn-updated btn-updated--secondary blog-section__link blog-section__link--v2">
                 <span class="btn-updated__dot" aria-hidden="true"></span>
-                View More
+                <span class="btn-updated__label">View More</span>
+
             </a>
         </div>
         <div class="home-v2-carousel" data-home-v2-carousel>
@@ -462,7 +463,7 @@ $has_partners = !empty($partner_cards);
                     <?php else: ?>
                 <a href="<?php echo esc_url($cta['url']); ?>" class="btn-updated btn-updated--ghost-inverse partner-card-v2__cta" <?php echo !empty($cta['target']) ? 'target="' . esc_attr($cta['target']) . '"' : ''; ?>>
                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                    <?php echo esc_html($cta['title'] ?: 'Learn More'); ?>
+                    <span class="btn-updated__label"><?php echo esc_html($cta['title'] ?: 'Learn More'); ?></span>
                 </a>
                     <?php endif;
                 endif; ?>
@@ -530,7 +531,7 @@ if ($faqs->have_posts()):
                 <p class="faq-section__text">Got more questions? Reach out to us. We're always here to help!</p>
                 <a href="<?php echo esc_url($faq_cta_url); ?>" class="btn-updated btn-updated--primary faq-section__cta faq-section__cta--v2" data-open-audit-form>
                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                    <?php echo esc_html($faq_cta_text); ?>
+                    <span class="btn-updated__label"><?php echo esc_html($faq_cta_text); ?></span>
                 </a>
             </div>
             <div class="faq-list faq-list--v2">

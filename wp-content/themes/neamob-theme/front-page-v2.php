@@ -90,7 +90,7 @@ $value_tags = get_field('value_tags');
                 <p class="hero-section__text"><?php echo esc_html($hero_text); ?></p>
                 <a href="<?php echo esc_url($hero_button_url); ?>" class="btn-updated btn-updated--primary" data-open-audit-form>
                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                    <span><?php echo esc_html($hero_button_text); ?></span>
+                    <span class="btn-updated__label"><?php echo esc_html($hero_button_text); ?></span>
                 </a>
             </div>
             <?php if (!empty($hero_stats)): ?>
@@ -190,7 +190,7 @@ if (!empty($service_pages)):
                     <p class="service-card-v2__text"><?php echo esc_html($short_desc); ?></p>
                     <a href="<?php echo esc_url(get_permalink($pid)); ?>" class="btn-updated btn-updated--ghost service-card-v2__link">
                         <span class="btn-updated__dot" aria-hidden="true"></span>
-                        Read More
+                        <span class="btn-updated__label">Read More</span>
                     </a>
                 </article>
                 <?php endforeach; ?>

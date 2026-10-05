@@ -123,7 +123,7 @@ if (!empty($client_logos)) {
         <div class="container portfolio-hero-v2__cta-wrap">
             <a href="#audit-form" class="btn-updated btn-updated--primary portfolio-hero-v2__cta" data-open-audit-form>
                 <span class="btn-updated__dot" aria-hidden="true"></span>
-                <span><?php echo esc_html($hero_cta_text); ?></span>
+                <span class="btn-updated__label"><?php echo esc_html($hero_cta_text); ?></span>
             </a>
         </div>
     </section>
@@ -195,7 +195,7 @@ if (!empty($client_logos)) {
                 <p class="portfolio-cta-v2__text">Ready to take your marketing to the next level?</p>
                 <a href="#audit-form" class="btn-updated btn-updated--primary portfolio-cta-v2__btn" data-open-audit-form>
                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                    <span>Book a Free Audit</span>
+                    <span class="btn-updated__label">Book a Free Audit</span>
                 </a>
             </div>
         </div>

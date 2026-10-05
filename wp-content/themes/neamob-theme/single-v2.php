@@ -111,7 +111,7 @@ if (is_array($faq_items) && !empty($faq_items)):
             <div class="faq-section__sidebar">
                 <h2 class="faq-section__title">FAQs</h2>
                 <p class="faq-section__text">Got more questions? Reach out to us. We're always here to help!</p>
-                <a href="#audit-form" class="btn-updated btn-updated--primary faq-section__cta" data-open-audit-form><span class="btn-updated__dot" aria-hidden="true"></span>Book a Free Audit</a>
+                <a href="#audit-form" class="btn-updated btn-updated--primary faq-section__cta" data-open-audit-form><span class="btn-updated__dot" aria-hidden="true"></span><span class="btn-updated__label">Book a Free Audit</span></a>
             </div>
             <div class="faq-list">
                 <?php foreach ($faq_items as $i => $faq_item):

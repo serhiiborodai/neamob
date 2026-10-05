@@ -1158,7 +1158,7 @@ function neamob_insert_single_post_mid_cta(string $content): string
             . '<p class="single-post__cta-text">Ready to take your marketing to the next level?</p>'
             . '<a href="#audit-form" class="btn-updated btn-updated--primary single-post__cta-btn" data-open-audit-form>'
             . '<span class="btn-updated__dot" aria-hidden="true"></span>'
-            . 'Let\'s chat'
+            . '<span class="btn-updated__label">Let\'s chat</span>'
             . '</a>'
             . '</div>';
 

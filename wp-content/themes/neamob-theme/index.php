@@ -43,7 +43,7 @@ get_header();
                             <footer class="post-card__footer">
                                 <a href="<?php the_permalink(); ?>" class="btn-updated btn-updated--secondary">
                                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                                    <?php esc_html_e('Read More', 'neamob-theme'); ?>
+                                    <span class="btn-updated__label"><?php esc_html_e('Read More', 'neamob-theme'); ?></span>
                                 </a>
                             </footer>
                         </div>

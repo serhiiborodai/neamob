@@ -33,7 +33,7 @@ $value_tags = get_field('value_tags', $front_page_id);
                 <p class="value-section__text"><?php echo esc_html($value_text); ?></p>
                 <a href="#contact-form" class="btn-updated btn-updated--primary">
                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                    <span><?php echo esc_html($value_button_text); ?></span>
+                    <span class="btn-updated__label"><?php echo esc_html($value_button_text); ?></span>
                 </a>
             </div>
             <div class="value-section__visual">

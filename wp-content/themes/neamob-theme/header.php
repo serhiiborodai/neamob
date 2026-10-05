@@ -138,7 +138,7 @@ f.parentNode.insertBefore(j, f);
                                                 </div>
                                                 <a href="#audit-form" class="btn-updated btn-updated--primary services-mega__cta" data-open-audit-form>
                                                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                                                    <span>Book a Free Audit</span>
+                                                    <span class="btn-updated__label">Book a Free Audit</span>
                                                 </a>
                                             </aside>
                                         </div>
@@ -187,7 +187,7 @@ f.parentNode.insertBefore(j, f);
                                                 </div>
                                                 <a href="#audit-form" class="btn-updated btn-updated--primary nav-mega__cta" data-open-audit-form>
                                                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                                                    <span>Book a Free Audit</span>
+                                                    <span class="btn-updated__label">Book a Free Audit</span>
                                                 </a>
                                             </aside>
                                         </div>
@@ -235,7 +235,7 @@ f.parentNode.insertBefore(j, f);
                                                 </div>
                                                 <a href="#audit-form" class="btn-updated btn-updated--primary nav-mega__cta" data-open-audit-form>
                                                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                                                    <span>Book a Free Audit</span>
+                                                    <span class="btn-updated__label">Book a Free Audit</span>
                                                 </a>
                                             </aside>
                                         </div>
@@ -271,7 +271,7 @@ f.parentNode.insertBefore(j, f);
                                <?php echo $header_v2 ? ' data-open-audit-form' : ''; ?>>
                                 <?php if ($header_v2): ?>
                                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                                    <span><?php echo esc_html($cta_text); ?></span>
+                                    <span class="btn-updated__label"><?php echo esc_html($cta_text); ?></span>
                                 <?php else: ?>
                                     <span><?php echo esc_html($cta_text); ?></span>
                                     <svg width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

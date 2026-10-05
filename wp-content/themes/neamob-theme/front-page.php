@@ -48,7 +48,7 @@ $value_tags = get_field('value_tags');
             <p class="hero-section__text"><?php echo esc_html($hero_text); ?></p>
             <a href="#contact-form" class="btn-updated btn-updated--primary">
                 <span class="btn-updated__dot" aria-hidden="true"></span>
-                <span><?php echo esc_html($hero_button_text); ?></span>
+                <span class="btn-updated__label"><?php echo esc_html($hero_button_text); ?></span>
             </a>
         </div>
     </div>
@@ -169,7 +169,7 @@ endif;
                 <p class="value-section__text"><?php echo esc_html($value_text); ?></p>
                 <a href="#contact-form" class="btn-updated btn-updated--primary">
                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                    <span><?php echo esc_html($value_button_text); ?></span>
+                    <span class="btn-updated__label"><?php echo esc_html($value_button_text); ?></span>
                 </a>
             </div>
             <div class="value-section__visual">
@@ -555,7 +555,7 @@ $has_partners = !empty($partner_cards);
                 <?php else: ?>
                 <a href="<?php echo esc_url($cta['url']); ?>" class="btn-updated btn-updated--ghost-inverse partner-card__cta" <?php echo !empty($cta['target']) ? 'target="' . esc_attr($cta['target']) . '"' : ''; ?>>
                     <span class="btn-updated__dot" aria-hidden="true"></span>
-                    <?php echo esc_html($cta['title'] ?: 'Learn More'); ?>
+                    <span class="btn-updated__label"><?php echo esc_html($cta['title'] ?: 'Learn More'); ?></span>
                 </a>
                 <?php endif; ?>
                 <?php endif; ?>
@@ -632,7 +632,7 @@ if ($faqs->have_posts()):
                 <div class="faq-section__sidebar">
                     <h2 class="faq-section__title">FAQs</h2>
                     <p class="faq-section__text">Got more questions? Reach out to us. We're always here to help!</p>
-                    <a href="/contact" class="btn-updated btn-updated--primary faq-section__cta"><span class="btn-updated__dot" aria-hidden="true"></span>Let's Chat</a>
+                    <a href="/contact" class="btn-updated btn-updated--primary faq-section__cta"><span class="btn-updated__dot" aria-hidden="true"></span><span class="btn-updated__label">Let's Chat</span></a>
                 </div>
                 <div class="faq-list">
                     <?php $first = true; ?>

@@ -140,9 +140,19 @@ $btn-u-white: #ffffff;
     }
 }
 
+// Optical micro-nudge: label 1px up (primary / secondary only). Dot untouched.
+@mixin btn-updated-label-nudge-up {
+    > .btn-updated__label,
+    > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*='__dot']) {
+        position: relative;
+        top: -1px;
+    }
+}
+
 @mixin btn-updated-primary {
     @include btn-updated-reset;
     @include btn-updated-dot($btn-u-white);
+    @include btn-updated-label-nudge-up;
     width: fit-content;
     max-width: none;
     min-width: 0;
@@ -178,7 +188,8 @@ $btn-u-white: #ffffff;
     min-height: $btn-u-height;
     max-height: $btn-u-height;
     // left pad 24 + icon 16 + gap 4 = 44 to text start; paint dot at center of icon slot
-    padding: $btn-u-pad-y $btn-u-pad-x $btn-u-pad-y 44px;
+    // Optical: text 1px up via asymmetric pad; height + dot (50%) stay put
+    padding: 11px $btn-u-pad-x 13px 44px;
     border: 0;
     border-radius: $btn-u-radius;
     color: $btn-u-white;
@@ -210,6 +221,7 @@ $btn-u-white: #ffffff;
 @mixin btn-updated-secondary {
     @include btn-updated-reset;
     @include btn-updated-dot($btn-u-primary);
+    @include btn-updated-label-nudge-up;
     width: fit-content;
     max-width: none;
     min-width: 0;
@@ -267,6 +279,17 @@ $btn-u-white: #ffffff;
     background: transparent;
     color: $btn-u-text;
     box-shadow: none;
+
+    // Optical: point 1px down on frameless (ghost) buttons
+    .btn-updated__dot,
+    .btn__dot,
+    .btn-dot,
+    .case-card-v2__link-dot,
+    .partner-card-v2__cta-dot,
+    .partner-card__cta-dot,
+    .service-card-v2__link-dot {
+        top: 1px;
+    }
 
     &:hover,
     &:focus-visible,
