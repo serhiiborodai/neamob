@@ -4012,7 +4012,6 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
     justify-content: flex-start;
     gap: 0;
     width: 285px;
-    max-width: 100%;
     margin: 0 0 14px -20px;
     padding: 31px 32px 32px;
     border-radius: var(--radius-xl);
