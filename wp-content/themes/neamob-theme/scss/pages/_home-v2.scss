@@ -455,6 +455,9 @@ body.has-header-v2 {
                 cursor: pointer;
             }
 
+            // Figma Updated_mobile_menu / menu-bar (6836:25500):
+            // pad 16/18, gap 16; top-level BodyS 14/18; icons 24×24 r=5; chevron 12.
+            // CTA: .btn-updated--primary as-is.
             .nav-menu--v2,
             #primary-menu.nav-menu--v2 {
                 position: fixed;
@@ -466,14 +469,14 @@ body.has-header-v2 {
                 top: 0;
                 left: -100vw;
                 font-family: var(--font-family-body);
-                font-size: var(--font-size-m);
-                line-height: 1.35;
+                font-size: var(--font-size-xs);
+                line-height: var(--font-body-s-line-height);
                 display: flex;
                 flex-direction: column;
                 align-items: stretch;
-                gap: var(--space-28);
+                gap: var(--space-md); // 16 — menu-bar itemSpacing
                 margin: 0;
-                padding: var(--space-28) var(--space-2md) var(--space-1xl);
+                padding: var(--space-md) 18px var(--space-1xl); // top 16, left/right 18
                 overflow: auto;
                 transition: left 0.5s ease;
                 list-style: none;
@@ -483,30 +486,30 @@ body.has-header-v2 {
                     display: block;
                 }
 
-                // Simple top-level items (Business Intelligence, Blog)
+                // Simple top-level (BI / Blog) — Updated/Body/BodyS Inverse
                 > li:not(.menu-item-has-children) > a {
                     display: block;
                     color: var(--color-navy-neutral-0);
                     font-family: var(--font-family-body);
-                    font-size: var(--font-size-m);
+                    font-size: var(--font-size-xs); // 14
                     font-weight: var(--font-weight-xs);
-                    line-height: 1.35;
+                    line-height: 18px;
                     height: auto;
                     padding: 0;
                     white-space: normal;
                     text-decoration: none;
                 }
 
-                // Accordion parents (Services / Work / About)
+                // Accordion parents — .menu-item-updated
                 > .menu-item-has-children > a {
                     display: inline-flex;
                     align-items: center;
-                    gap: var(--space-xs);
+                    gap: var(--space-2xs); // 4
                     color: var(--color-navy-neutral-0);
                     font-family: var(--font-family-body);
-                    font-size: var(--font-size-m);
+                    font-size: var(--font-size-xs); // 14
                     font-weight: var(--font-weight-xs);
-                    line-height: 1.35;
+                    line-height: 18px;
                     height: auto;
                     padding: 0;
                     white-space: normal;
@@ -516,21 +519,20 @@ body.has-header-v2 {
                 > .menu-item-has-children > a::after {
                     content: '';
                     display: inline-block;
-                    width: var(--space-sm);
-                    height: 7px;
-                    margin-top: var(--space-px);
+                    width: 12px;
+                    height: 12px;
                     flex-shrink: 0;
                     transition: transform 0.2s ease;
-                    background: url("data:image/svg+xml,%3Csvg width='12' height='7' viewBox='0 0 12 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+                    background: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
                 }
 
                 > .menu-item-has-children.is-mega-open > a {
-                    color: var(--color-brand-blue-50);
+                    color: var(--color-brand-blue-50); // Text/brand #0094FF
                 }
 
                 > .menu-item-has-children.is-mega-open > a::after {
                     transform: rotate(180deg);
-                    background: url("data:image/svg+xml,%3Csvg width='12' height='7' viewBox='0 0 12 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%230094FF' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+                    background: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%230094FF' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
                 }
 
                 // Dropdown panels — collapsed until accordion opens
@@ -540,8 +542,8 @@ body.has-header-v2 {
                 .nav-mega {
                     display: none;
                     flex-direction: column;
-                    gap: var(--space-lg);
-                    padding: var(--space-2md) 0 var(--space-2xs);
+                    gap: var(--space-md); // 16
+                    padding: var(--space-md) 0 0;
                     position: static;
                     transform: none;
                     width: auto;
@@ -567,19 +569,20 @@ body.has-header-v2 {
                 .about-mega__grid {
                     display: flex;
                     flex-direction: column;
-                    gap: var(--space-2md);
+                    gap: var(--space-md); // 16 — repeating items
                     padding: 0;
                     margin: 0;
                     background: transparent;
                     width: auto;
                 }
 
+                // Repeating service / mega row
                 .services-mega__item,
                 .nav-mega__item {
                     display: flex;
                     flex-direction: column;
                     align-items: stretch;
-                    gap: var(--space-2xs);
+                    gap: var(--space-2xs); // title → desc
                     max-width: none;
                     color: var(--color-navy-neutral-0);
                     text-decoration: none;
@@ -598,16 +601,16 @@ body.has-header-v2 {
                 .nav-mega__head {
                     display: flex;
                     align-items: center;
-                    gap: var(--space-sm);
-                    min-height: var(--space-36);
+                    gap: var(--space-sm); // 12
+                    min-height: 24px;
                 }
 
                 .services-mega__icon,
                 .nav-mega__icon {
                     display: flex !important;
-                    width: var(--space-36);
-                    height: var(--space-36);
-                    border-radius: 10px;
+                    width: 24px;
+                    height: 24px;
+                    border-radius: 5px; // Figma radius/sm on badge
                     background:
                         linear-gradient(var(--icon-bg, rgba(0, 148, 255, 0.12)), var(--icon-bg, rgba(0, 148, 255, 0.12))),
                         var(--color-navy-neutral-0);
@@ -616,8 +619,8 @@ body.has-header-v2 {
                     flex-shrink: 0;
 
                     img {
-                        width: var(--space-md);
-                        height: var(--space-md);
+                        width: 14px;
+                        height: 14px;
                         display: block;
                     }
                 }
@@ -625,35 +628,22 @@ body.has-header-v2 {
                 .services-mega__title,
                 .nav-mega__title {
                     display: block;
-                    font-family: var(--font-family-title);
-                    font-size: var(--font-size-m); // 18 — match Figma mobile submenu
-                    font-weight: var(--font-weight-s);
-                    line-height: 1.35;
+                    font-family: var(--font-family-body);
+                    font-size: var(--font-size-xs); // 14
+                    font-weight: var(--font-weight-s); // 500
+                    line-height: 18px;
                     color: var(--color-navy-neutral-0);
                 }
 
                 .services-mega__text,
                 .nav-mega__text {
                     display: block !important;
-                    padding-left: var(--space-2xl); // align under title (36 icon + 12 gap)
+                    padding-left: 36px; // 24 icon + 12 gap
                     font-family: var(--font-family-body);
-                    font-size: var(--font-size-s); // 16
+                    font-size: var(--font-size-xs); // BodyS / Size/xs
                     font-weight: var(--font-weight-xs);
-                    line-height: 1.45;
-                    color: var(--color-navy-neutral-50);
-                }
-
-                .services-mega__item,
-                .nav-mega__item {
-                    gap: var(--space-sm);
-                    padding: var(--space-2xs) 0;
-                }
-
-                .services-mega__grid,
-                .nav-mega__grid,
-                .work-mega__grid,
-                .about-mega__grid {
-                    gap: var(--space-lg);
+                    line-height: var(--font-body-s-line-height); // 22
+                    color: #8c7a9d; // Text/tertiary from Figma
                 }
 
                 .services-mega__featured,
@@ -664,7 +654,8 @@ body.has-header-v2 {
                     justify-content: flex-start;
                     gap: var(--space-md);
                     width: 100%;
-                    padding: var(--space-2md);
+                    max-width: 285px;
+                    padding: var(--space-md);
                     border-radius: var(--radius-xl);
                     background: var(--color-navy-neutral-10);
                     box-sizing: border-box;
@@ -682,22 +673,22 @@ body.has-header-v2 {
                 .nav-mega__label {
                     margin: 0;
                     font-family: var(--font-family-body);
-                    font-size: 11px;
-                    font-weight: var(--font-weight-m);
-                    line-height: 1.3;
-                    letter-spacing: var(--font-overline-letter-spacing);
+                    font-size: var(--font-overline-size); // 12
+                    font-weight: var(--font-overline-weight); // 600
+                    line-height: 18px;
+                    letter-spacing: var(--font-overline-letter-spacing); // 0.8px
                     text-transform: uppercase;
-                    color: var(--color-navy-neutral-30);
+                    color: #8cc5d3; // Text/disabled from Figma
                 }
 
                 .services-mega__metric,
                 .nav-mega__metric {
                     margin: 0;
                     font-family: var(--font-family-title);
-                    font-size: 36px;
-                    font-weight: var(--font-weight-s);
-                    line-height: 1.15;
-                    letter-spacing: var(--font-h2-letter-spacing);
+                    font-size: 40px; // Size/3xl — keep desktop value on mobile menu
+                    font-weight: var(--font-weight-s); // 500
+                    line-height: 50px;
+                    letter-spacing: var(--font-h2-letter-spacing); // -0.2px
                     color: var(--color-brand-blue-50);
                 }
 
@@ -705,14 +696,14 @@ body.has-header-v2 {
                 .nav-mega__desc {
                     margin: 0;
                     font-family: var(--font-family-body);
-                    font-size: var(--font-size-xs);
+                    font-size: var(--font-size-xs); // BodyS
                     font-weight: var(--font-weight-xs);
-                    line-height: 1.45;
-                    color: var(--color-navy-neutral-60);
+                    line-height: var(--font-body-s-line-height);
+                    color: #47556a; // Text/secondary from Figma
                     max-width: none;
                 }
 
-                // CTA chrome: .btn-updated--primary only. Placement in mega column:
+                // CTA: shared .btn-updated--primary — do not restyle chrome here
                 .services-mega__cta,
                 .nav-mega__cta {
                     align-self: flex-start;
@@ -721,8 +712,8 @@ body.has-header-v2 {
                 .sub-menu {
                     display: flex;
                     flex-direction: column;
-                    gap: var(--space-2md);
-                    padding: var(--space-2md) 0 var(--space-5) 0;
+                    gap: var(--space-md);
+                    padding: var(--space-md) 0 0;
                 }
             }
 
