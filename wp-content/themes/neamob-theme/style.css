@@ -11771,7 +11771,7 @@ body.has-header-v2 .grecaptcha-badge {
 .btn-updated--primary > .btn-updated__label,
 .btn-updated--primary > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
   position: relative;
-  top: -1px;
+  top: 2px;
 }
 .btn-updated--primary {
   width: fit-content;
@@ -11922,7 +11922,7 @@ body.has-header-v2 .grecaptcha-badge {
 .btn-updated--secondary > .btn-updated__label,
 .btn-updated--secondary > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
   position: relative;
-  top: -1px;
+  top: 2px;
 }
 .btn-updated--secondary {
   width: fit-content;
@@ -12074,7 +12074,7 @@ body.has-header-v2 .grecaptcha-badge {
 .btn-updated--secondary-inverse > .btn-updated__label,
 .btn-updated--secondary-inverse > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
   position: relative;
-  top: -1px;
+  top: 2px;
 }
 .btn-updated--secondary-inverse {
   width: fit-content;
@@ -14676,7 +14676,7 @@ body.has-header-v2 .portfolio-cta-v2__btn > span:not(.btn-updated__dot):not(.btn
 .redesign-preview .portfolio-cta-v2__btn > .btn-updated__label,
 .redesign-preview .portfolio-cta-v2__btn > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
   position: relative;
-  top: -1px;
+  top: 2px;
 }
 body.has-header-v2 .btn--hero,
 body.has-header-v2 .btn--hero-v2,
@@ -15423,7 +15423,7 @@ body.has-header-v2 .case-studies-section__link--v2 > span:not(.btn-updated__dot)
 .redesign-preview .case-studies-section__link--v2 > .btn-updated__label,
 .redesign-preview .case-studies-section__link--v2 > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
   position: relative;
-  top: -1px;
+  top: 2px;
 }
 body.has-header-v2 .btn--secondary,
 body.has-header-v2 .blog-section__link--v2,
@@ -15671,7 +15671,7 @@ body.has-header-v2 .cs-rehab__btn--outline > span:not(.btn-updated__dot):not(.bt
 .redesign-preview .cs-rehab__btn--outline > .btn-updated__label,
 .redesign-preview .cs-rehab__btn--outline > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
   position: relative;
-  top: -1px;
+  top: 2px;
 }
 body.has-header-v2 .cs-rehab__btn--outline,
 .redesign-preview .cs-rehab__btn--outline {
@@ -17386,7 +17386,7 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit,
   height: 44px;
   min-height: 44px;
   max-height: 44px;
-  padding: 11px 24px 13px 44px;
+  padding: 14px 24px 10px 44px;
   border: 0;
   border-radius: 12px;
   color: #ffffff;
@@ -17835,7 +17835,7 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:disabled,
 #masthead.site-header--v2 .nav-mega__cta > .btn-updated__label,
 #masthead.site-header--v2 .nav-mega__cta > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*=__dot]) {
   position: relative;
-  top: -1px;
+  top: 2px;
 }
 #masthead.site-header--v2 .header-cta .btn--cta,
 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2,

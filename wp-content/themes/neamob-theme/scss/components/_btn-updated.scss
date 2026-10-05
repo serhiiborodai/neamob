@@ -140,19 +140,19 @@ $btn-u-white: #ffffff;
     }
 }
 
-// Optical micro-nudge: label 1px up (primary / secondary only). Dot untouched.
-@mixin btn-updated-label-nudge-up {
+// Optical micro-nudge: label 2px down (primary / secondary only). Dot untouched.
+@mixin btn-updated-label-nudge-down {
     > .btn-updated__label,
     > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*='__dot']) {
         position: relative;
-        top: -1px;
+        top: 2px;
     }
 }
 
 @mixin btn-updated-primary {
     @include btn-updated-reset;
     @include btn-updated-dot($btn-u-white);
-    @include btn-updated-label-nudge-up;
+    @include btn-updated-label-nudge-down;
     width: fit-content;
     max-width: none;
     min-width: 0;
@@ -188,8 +188,8 @@ $btn-u-white: #ffffff;
     min-height: $btn-u-height;
     max-height: $btn-u-height;
     // left pad 24 + icon 16 + gap 4 = 44 to text start; paint dot at center of icon slot
-    // Optical: text 1px up via asymmetric pad; height + dot (50%) stay put
-    padding: 11px $btn-u-pad-x 13px 44px;
+    // Optical: text 2px down via asymmetric pad; height + dot (50%) stay put
+    padding: 14px $btn-u-pad-x 10px 44px;
     border: 0;
     border-radius: $btn-u-radius;
     color: $btn-u-white;
@@ -221,7 +221,7 @@ $btn-u-white: #ffffff;
 @mixin btn-updated-secondary {
     @include btn-updated-reset;
     @include btn-updated-dot($btn-u-primary);
-    @include btn-updated-label-nudge-up;
+    @include btn-updated-label-nudge-down;
     width: fit-content;
     max-width: none;
     min-width: 0;
