@@ -4010,10 +4010,11 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    gap: var(--space-md);
-    width: 100%;
-    max-width: 285px;
-    padding: var(--space-md);
+    gap: 0;
+    width: 285px;
+    max-width: 100%;
+    margin: 0 0 14px -20px;
+    padding: 31px 32px 32px;
     border-radius: var(--radius-xl);
     background: var(--color-navy-neutral-10);
     box-sizing: border-box;
@@ -4029,6 +4030,7 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
+    margin: 0 0 8px;
     max-width: none;
   }
   .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega__label,
@@ -4056,7 +4058,7 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
   body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .nav-mega__metric,
   body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .services-mega__metric,
   body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .nav-mega__metric {
-    margin: 0;
+    margin: 0 0 -1px -4px;
     font-family: var(--font-family-title);
     font-size: 40px;
     font-weight: var(--font-weight-s);
