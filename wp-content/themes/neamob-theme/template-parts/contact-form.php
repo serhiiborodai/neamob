@@ -84,7 +84,10 @@ $contact_text = neamob_get_theme_option('contact_form_text', "Ready to take your
                             <label class="neamob-contact-form__label">Leave us a message</label>
                             <textarea name="message" class="neamob-contact-form__textarea" rows="4"></textarea>
                         </div>
-                        <button type="submit" class="neamob-contact-form__submit">Submit</button>
+                        <button type="submit" class="btn-updated btn-updated--primary neamob-contact-form__submit">
+                            <span class="btn-updated__dot" aria-hidden="true"></span>
+                            <span class="btn-updated__label">Submit</span>
+                        </button>
                     </form>
                 <?php } ?>
             </div>

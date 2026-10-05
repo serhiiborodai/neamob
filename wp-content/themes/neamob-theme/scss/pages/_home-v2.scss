@@ -23,69 +23,9 @@ body.has-header-v2 {
     // page-level type (body/h1 fonts) stays scoped to .redesign-preview only (below).
     $v2-container: 1200px;
     $v2-border: var(--color-elements-stroke);
-    $v2-link-dot-size: 8px;
 
-    // Pill link with blue dot (View More, Read More)
-    %v2-dot-link {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-10);
-        font-size: var(--font-size-s);
-        font-weight: var(--font-weight-s);
-        color: $text-dark;
-        text-decoration: none;
-        transition: color 0.2s ease, opacity 0.2s ease;
-
-        &::before {
-            content: '';
-            width: $v2-link-dot-size;
-            height: $v2-link-dot-size;
-            border-radius: 50%;
-            background: var(--color-brand-blue-50);
-            flex-shrink: 0;
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-
-        &:hover {
-            color: var(--color-brand-blue-50);
-
-            &::before {
-                background: var(--color-brand-blue-60);
-                transform: scale(1.15);
-            }
-        }
-
-        &:active {
-            color: var(--color-brand-blue-60);
-            opacity: 0.9;
-        }
-    }
-
-    %v2-pill-link {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-10);
-        padding: var(--space-10) var(--space-22);
-        border: var(--space-px) solid $v2-border;
-        border-radius: var(--radius-full);
-        background: var(--color-navy-neutral-0);
-        color: $text-dark;
-        font-size: var(--font-size-s);
-        font-weight: var(--font-weight-s);
-        text-decoration: none;
-        transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-
-        &:hover {
-            border-color: var(--color-brand-blue-50);
-            color: var(--color-brand-blue-50);
-        }
-
-        &:active {
-            border-color: var(--color-brand-blue-60);
-            color: var(--color-brand-blue-60);
-            background: rgba(0, 148, 255, 0.06);
-        }
-    }
+    // Button chrome lives in components/_btn-updated.scss (.btn-updated--*).
+    // Placeholders for link pills removed — do not reintroduce template aliases.
 
     %v2-section-title {
         margin: 0;
@@ -772,37 +712,10 @@ body.has-header-v2 {
                     max-width: none;
                 }
 
+                // CTA chrome: .btn-updated--primary only. Placement in mega column:
                 .services-mega__cta,
                 .nav-mega__cta {
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: var(--space-xs);
-                    min-height: var(--size-button-height);
-                    padding: var(--space-10) var(--space-2md);
-                    background: var(--color-brand-blue-50);
-                    color: var(--color-navy-neutral-0);
-                    font-family: var(--font-family-body);
-                    font-size: var(--font-size-15);
-                    font-weight: var(--font-weight-s);
-                    line-height: 1.2;
-                    text-decoration: none;
-                    box-sizing: border-box;
-                    white-space: nowrap;
-
-                    .btn__dot {
-                        display: block;
-                        width: var(--space-xs);
-                        height: var(--space-xs);
-                        border-radius: 50%;
-                        background: var(--color-navy-neutral-0);
-                        flex-shrink: 0;
-                    }
-
-                    &:hover {
-                        background: var(--color-brand-blue-60);
-                        color: var(--color-navy-neutral-0);
-                    }
+                    align-self: flex-start;
                 }
 
                 .sub-menu {
@@ -1311,13 +1224,9 @@ body.has-header-v2 {
         }
 
         &__link {
-            @extend %v2-dot-link;
+            // .btn-updated--ghost
             margin-top: 34px;
             align-self: flex-start;
-        }
-
-        &__link-dot {
-            display: none;
         }
 
         @media (max-width: 640px) {
@@ -1477,36 +1386,9 @@ body.has-header-v2 {
                 align-items: flex-end;
             }
 
+            // Submit chrome: .btn-updated--primary-input (CF7 filter). Layout only here.
             input[type='submit'],
             .wpcf7-submit {
-                // input::before does not paint — draw white dot via background
-                min-height: var(--size-button-height);
-                height: var(--size-button-height);
-                padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-36);
-                border: 0;
-                border-radius: var(--radius-lg);
-                color: var(--color-navy-neutral-0);
-                font-family: var(--font-family-body);
-                font-weight: var(--font-weight-s);
-                font-size: var(--font-size-s);
-                line-height: var(--font-button-line-height);
-                cursor: pointer;
-                box-shadow: none;
-                background-color: var(--color-brand-blue-50);
-                background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 var(--space-2xs), transparent 4.5px);
-                background-repeat: no-repeat;
-                background-position: var(--space-18) 50%;
-                background-size: var(--space-xs) var(--space-xs);
-                transition: background-color 0.2s ease, transform 0.15s ease;
-
-                // Hover+click / Active — Figma Btn-updated (#007bdb), no translateY
-                &:hover,
-                &:focus-visible,
-                &:active {
-                    background-color: #007bdb;
-                    transform: none;
-                }
-
                 &::before,
                 &::after {
                     content: none;
@@ -3111,13 +2993,8 @@ body.has-header-v2 {
         }
 
         &__cta {
-            @extend %v2-dot-link;
-            color: var(--color-navy-neutral-0);
+            // .btn-updated--ghost-inverse
             margin: var(--space-21) 0 var(--space-13);
-        }
-
-        &__cta-dot {
-            display: none;
         }
 
         iframe {

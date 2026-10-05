@@ -752,6 +752,20 @@ function neamob_count_job_application($contact_form)
 }
 add_action('wpcf7_mail_sent', 'neamob_count_job_application');
 
+/**
+ * CF7 submit → Btn-updated primary-input (markup classes; CSS has no CF7 aliases).
+ */
+add_filter('wpcf7_form_elements', function ($html) {
+    if (!is_string($html) || $html === '' || str_contains($html, 'btn-updated--primary-input')) {
+        return $html;
+    }
+    return preg_replace(
+        '/\b(class=(["\']))([^"\']*\bwpcf7-submit\b[^"\']*)(\2)/',
+        '$1$3 btn-updated btn-updated--primary-input$4',
+        $html
+    );
+});
+
 // Case Study meta box removed — use ACF (Case Study Details) instead
 
 /**

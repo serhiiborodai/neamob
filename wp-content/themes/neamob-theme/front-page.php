@@ -268,7 +268,10 @@ if ($case_studies->have_posts()):
         <div class="container">
             <div class="case-studies-section__header">
                 <h2 class="case-studies-section__title">Case studies</h2>
-                <a href="<?php echo get_post_type_archive_link('case_study'); ?>" class="btn-updated btn-updated--ghost case-studies-section__link">View More</a>
+                <a href="<?php echo get_post_type_archive_link('case_study'); ?>" class="btn-updated btn-updated--ghost case-studies-section__link">
+                    <span class="btn-updated__dot" aria-hidden="true"></span>
+                    <span class="btn-updated__label">View More</span>
+                </a>
             </div>
             <div
                 class="case-studies-grid">
@@ -435,7 +438,10 @@ if ($blog_posts->have_posts()):
         <div class="container">
             <div class="blog-section__header">
                 <h2 class="blog-section__title">Blog</h2>
-                <a href="<?php echo get_permalink(get_option('page_for_posts')); ?>" class="btn-updated btn-updated--ghost blog-section__link">Read More</a>
+                <a href="<?php echo get_permalink(get_option('page_for_posts')); ?>" class="btn-updated btn-updated--ghost blog-section__link">
+                    <span class="btn-updated__dot" aria-hidden="true"></span>
+                    <span class="btn-updated__label">Read More</span>
+                </a>
             </div>
             <div
                 class="blog-grid">

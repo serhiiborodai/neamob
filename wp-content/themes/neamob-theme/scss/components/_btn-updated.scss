@@ -1,32 +1,18 @@
 // ==========================================================================
-// Btn-updated — Figma COMPONENT_SET 6367:17925 (pixel source of truth)
+// Btn-updated — Figma COMPONENT_SET 6367:17925
 //
-// Measured from file (do NOT route through --space-* — those shrink on mobile):
+// Markup API (use these everywhere; page BEM = layout only):
+//   class="btn-updated btn-updated--primary"
+//   class="btn-updated btn-updated--primary-input"   // CF7 <input>
+//   class="btn-updated btn-updated--secondary"
+//   class="btn-updated btn-updated--secondary-inverse"
+//   class="btn-updated btn-updated--ghost"
+//   class="btn-updated btn-updated--ghost-inverse"
+//   class="btn-updated btn-updated--tertiary"
+//   class="btn-updated btn-updated--tertiary-inverse"
+//   .btn-updated__dot | .btn-updated__label
 //
-// States (Figma property State): Default | Hover+click (=Active) | Inverse
-// Hover+click is the 2nd Primary in the set (darker #007bdb) and the Active
-// chip in Ghost / Secondary / Tertiary rows — :hover, :active, :focus-visible,
-// and .is-active / [data-state="hover-click"] must all match it. No translateY.
-//
-// Primary / Secondary (Default + Hover+click + Inverse Secondary):
-//   height 44 | pad 24/12 | gap 4 | radius 12 | Poppins 16/20/500 ls 0.2
-//   icon slot 16×16, visible Point 8×8 centered → visual dot→text = 8px
-//   Primary fill #0094ff → Hover+click #007bdb | text/dot white
-//   Secondary stroke INSIDE 1px #bcc5d3 → Hover+click #007bdb text+stroke | dot stays #0094ff
-//
-// Ghost (Default + Inverse + Hover+click):
-//   height 28 | pad-y 4 | pad-x 0 | gap 4 | same type + 16×16 icon slot
-//   text #061526 (inverse #fff) → Hover+click #007bdb | dot stays #0094ff
-//
-// Tertiary (Default + Inverse + Hover+click):
-//   height 28 | pad-y 4 | pad-x 0 | underline INSIDE 1px bottom only | no icon
-//   text+underline #061526 (inverse #fff) → Hover+click #007bdb
-//
-// Public API:
-//   .btn-updated
-//   .btn-updated--primary | --secondary | --secondary-inverse
-//   .btn-updated--ghost | --ghost-inverse | --tertiary | --tertiary-inverse
-//   .btn-updated__dot   (16×16 slot; paints 8×8 via ::after)
+// No template/legacy aliases in this file.
 // ==========================================================================
 
 $btn-u-height: 44px;
@@ -49,15 +35,7 @@ $btn-u-secondary-stroke: #bcc5d3;
 $btn-u-text: #061526;
 $btn-u-white: #ffffff;
 
-@mixin btn-updated-type {
-    font-family: 'Poppins', var(--font-family-body, sans-serif);
-    font-size: $btn-u-font-size;
-    font-weight: $btn-u-font-weight;
-    letter-spacing: $btn-u-letter-spacing;
-    line-height: $btn-u-line-height;
-}
-
-@mixin btn-updated-reset {
+.btn-updated {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -71,9 +49,12 @@ $btn-u-white: #ffffff;
     text-decoration: none;
     white-space: nowrap;
     vertical-align: middle;
-    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease,
-        border-color 0.2s ease;
-    @include btn-updated-type;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    font-family: 'Poppins', var(--font-family-body, sans-serif);
+    font-size: $btn-u-font-size;
+    font-weight: $btn-u-font-weight;
+    letter-spacing: $btn-u-letter-spacing;
+    line-height: $btn-u-line-height;
 
     &::before,
     &::after {
@@ -81,14 +62,11 @@ $btn-u-white: #ffffff;
         display: none !important;
     }
 
-    // Kill legacy translateY / lift on interactive states — Figma has none
     &:hover,
     &:focus-visible,
     &:active,
-    &.is-active,
-    &[data-state='hover-click'],
-    &[aria-pressed='true'] {
-        transform: none !important;
+    &.is-active {
+        transform: none;
         opacity: 1;
     }
 
@@ -97,84 +75,44 @@ $btn-u-white: #ffffff;
     }
 }
 
-// Shared Hover+click (= Active) selectors — keep in sync with Figma State
-@mixin btn-updated-interactive {
-    &:hover,
-    &:focus-visible,
-    &:active,
-    &.is-active,
-    &[data-state='hover-click'],
-    &[aria-pressed='true'] {
-        @content;
+.btn-updated__dot {
+    box-sizing: border-box;
+    display: block;
+    width: $btn-u-icon;
+    height: $btn-u-icon;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    flex-shrink: 0;
+    position: relative;
+    background: transparent;
+    overflow: visible;
+
+    &::before,
+    &::after {
+        content: '' !important;
+        display: block !important;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: $btn-u-dot;
+        height: $btn-u-dot;
+        margin: (-$btn-u-dot * 0.5) 0 0 (-$btn-u-dot * 0.5);
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    img,
+    svg {
+        display: none !important;
     }
 }
 
-// 16×16 icon slot + 8×8 Point centered (matches Figma point-icon-updated)
-@mixin btn-updated-dot($fill) {
-    .btn-updated__dot,
-    .btn__dot,
-    .btn-dot,
-    .single-post__cta-dot,
-    .cs-rehab__btn-dot,
-    .job-apply-form__submit-dot,
-    .case-card-v2__link-dot,
-    .partner-card-v2__cta-dot,
-    .partner-card__cta-dot,
-    .service-card-v2__link-dot,
-    .case-studies-section__link-dot,
-    .blog-section__link-dot {
-        box-sizing: border-box;
-        display: block;
-        width: $btn-u-icon;
-        height: $btn-u-icon;
-        margin: 0;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        flex-shrink: 0;
-        position: relative;
-        top: auto;
-        left: auto;
-        right: auto;
-        bottom: auto;
-        overflow: visible;
-
-        &::before,
-        &::after {
-            content: '' !important;
-            display: block !important;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: $btn-u-dot;
-            height: $btn-u-dot;
-            margin: (-$btn-u-dot * 0.5) 0 0 (-$btn-u-dot * 0.5);
-            border-radius: 50%;
-            background: $fill;
-        }
-
-        // legacy nested img/svg inside dots
-        img,
-        svg {
-            display: none !important;
-        }
-    }
+.btn-updated__label {
+    position: relative;
 }
 
-// Optical micro-nudge: label 1px down (primary / secondary only). Dot untouched.
-@mixin btn-updated-label-nudge-down {
-    > .btn-updated__label,
-    > span:not(.btn-updated__dot):not(.btn__dot):not(.btn-dot):not([class*='__dot']) {
-        position: relative;
-        top: 1px;
-    }
-}
-
-@mixin btn-updated-primary {
-    @include btn-updated-reset;
-    @include btn-updated-dot($btn-u-white);
-    @include btn-updated-label-nudge-down;
+.btn-updated.btn-updated--primary {
     width: fit-content;
     max-width: none;
     min-width: 0;
@@ -187,7 +125,19 @@ $btn-u-white: #ffffff;
     background: $btn-u-primary;
     color: $btn-u-white;
 
-    @include btn-updated-interactive {
+    .btn-updated__dot::before,
+    .btn-updated__dot::after {
+        background: $btn-u-white;
+    }
+
+    > .btn-updated__label {
+        top: 1px;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-active {
         background: $btn-u-primary-hover;
         color: $btn-u-white;
         box-shadow: none;
@@ -201,14 +151,13 @@ $btn-u-white: #ffffff;
     }
 }
 
-// CF7 <input type=submit> — no child node; fake 16-slot + 8-dot in padding
-@mixin btn-updated-primary-input {
-    @include btn-updated-reset;
+.btn-updated.btn-updated--primary-input {
+    width: fit-content;
+    max-width: none;
+    min-width: 0;
     height: $btn-u-height;
     min-height: $btn-u-height;
     max-height: $btn-u-height;
-    // left pad 24 + icon 16 + gap 4 = 44 to text start; paint dot at center of icon slot
-    // Optical: text 1px down via asymmetric pad; height + dot (50%) stay put
     padding: 13px $btn-u-pad-x 11px 44px;
     border: 0;
     border-radius: $btn-u-radius;
@@ -220,15 +169,16 @@ $btn-u-white: #ffffff;
         transparent 4.5px
     );
     background-repeat: no-repeat;
-    // icon slot starts at x=24, center of 8px dot = 24+8 = 32
     background-position: 32px 50%;
     background-size: 8px 8px;
     appearance: none;
 
-    @include btn-updated-interactive {
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-active {
         background-color: $btn-u-primary-hover;
         color: $btn-u-white;
-        transform: none !important;
     }
 
     &:disabled {
@@ -237,10 +187,7 @@ $btn-u-white: #ffffff;
     }
 }
 
-@mixin btn-updated-secondary {
-    @include btn-updated-reset;
-    @include btn-updated-dot($btn-u-primary);
-    @include btn-updated-label-nudge-down;
+.btn-updated.btn-updated--secondary {
     width: fit-content;
     max-width: none;
     min-width: 0;
@@ -248,18 +195,28 @@ $btn-u-white: #ffffff;
     min-height: $btn-u-height;
     max-height: $btn-u-height;
     padding: $btn-u-pad-y $btn-u-pad-x;
-    // Figma strokeAlign INSIDE — use inset shadow so 44h + pad 12 stay exact
     border: 0;
     border-radius: $btn-u-radius;
     background: transparent;
     color: $btn-u-text;
     box-shadow: inset 0 0 0 1px $btn-u-secondary-stroke;
 
-    @include btn-updated-interactive {
+    .btn-updated__dot::before,
+    .btn-updated__dot::after {
+        background: $btn-u-primary;
+    }
+
+    > .btn-updated__label {
+        top: 1px;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-active {
         color: $btn-u-primary-hover;
         background: transparent;
-        // Hover+click: stroke #007bdb — must win over reset (no box-shadow:none on hover)
-        box-shadow: inset 0 0 0 1px $btn-u-primary-hover !important;
+        box-shadow: inset 0 0 0 1px $btn-u-primary-hover;
     }
 
     &:disabled,
@@ -270,19 +227,40 @@ $btn-u-white: #ffffff;
     }
 }
 
-@mixin btn-updated-secondary-inverse {
-    @include btn-updated-secondary;
+.btn-updated.btn-updated--secondary-inverse {
+    width: fit-content;
+    max-width: none;
+    min-width: 0;
+    height: $btn-u-height;
+    min-height: $btn-u-height;
+    max-height: $btn-u-height;
+    padding: $btn-u-pad-y $btn-u-pad-x;
+    border: 0;
+    border-radius: $btn-u-radius;
+    background: transparent;
     color: $btn-u-white;
+    box-shadow: inset 0 0 0 1px $btn-u-secondary-stroke;
 
-    @include btn-updated-interactive {
+    .btn-updated__dot::before,
+    .btn-updated__dot::after {
+        background: $btn-u-primary;
+    }
+
+    > .btn-updated__label {
+        top: 1px;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-active {
         color: $btn-u-primary-hover;
-        box-shadow: inset 0 0 0 1px $btn-u-primary-hover !important;
+        background: transparent;
+        box-shadow: inset 0 0 0 1px $btn-u-primary-hover;
     }
 }
 
-@mixin btn-updated-ghost {
-    @include btn-updated-reset;
-    @include btn-updated-dot($btn-u-primary);
+.btn-updated.btn-updated--ghost {
     width: fit-content;
     max-width: none;
     min-width: 0;
@@ -296,32 +274,59 @@ $btn-u-white: #ffffff;
     color: $btn-u-text;
     box-shadow: none;
 
-    // Optical: point 1px down on frameless (ghost) buttons
-    .btn-updated__dot,
-    .btn__dot,
-    .btn-dot,
-    .case-card-v2__link-dot,
-    .partner-card-v2__cta-dot,
-    .partner-card__cta-dot,
-    .service-card-v2__link-dot {
+    .btn-updated__dot {
         top: 1px;
+
+        &::before,
+        &::after {
+            background: $btn-u-primary;
+        }
     }
 
-    @include btn-updated-interactive {
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-active {
         background: transparent;
         color: $btn-u-primary-hover;
         box-shadow: none;
     }
 }
 
-@mixin btn-updated-ghost-inverse {
-    @include btn-updated-ghost;
+.btn-updated.btn-updated--ghost-inverse {
+    width: fit-content;
+    max-width: none;
+    min-width: 0;
+    height: $btn-u-ghost-height;
+    min-height: $btn-u-ghost-height;
+    max-height: $btn-u-ghost-height;
+    padding: $btn-u-ghost-pad-y 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     color: $btn-u-white;
+    box-shadow: none;
+
+    .btn-updated__dot {
+        top: 1px;
+
+        &::before,
+        &::after {
+            background: $btn-u-primary;
+        }
+    }
+
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-active {
+        background: transparent;
+        color: $btn-u-primary-hover;
+        box-shadow: none;
+    }
 }
 
-@mixin btn-updated-tertiary {
-    @include btn-updated-reset;
-    @include btn-updated-label-nudge-down;
+.btn-updated.btn-updated--tertiary {
     gap: 0;
     width: fit-content;
     max-width: none;
@@ -332,172 +337,59 @@ $btn-u-white: #ffffff;
     padding: $btn-u-ghost-pad-y 0;
     border: 0;
     border-radius: 0;
-    // INSIDE bottom stroke only — no border-bottom (legacy)
     background: transparent;
     color: $btn-u-text;
     box-shadow: inset 0 -1px 0 0 $btn-u-text;
-    text-decoration: none !important;
-    border-bottom: 0 !important;
+    text-decoration: none;
+    border-bottom: 0;
 
-    @include btn-updated-interactive {
+    > .btn-updated__label {
+        top: 1px;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-active {
         background: transparent;
-        color: $btn-u-primary-hover !important;
-        box-shadow: inset 0 -1px 0 0 $btn-u-primary-hover !important;
-        opacity: 1 !important;
-        text-decoration: none !important;
-        border-bottom: 0 !important;
+        color: $btn-u-primary-hover;
+        box-shadow: inset 0 -1px 0 0 $btn-u-primary-hover;
+        opacity: 1;
+        text-decoration: none;
+        border-bottom: 0;
     }
 }
 
-// Inverse Tertiary — white type + underline (dark surfaces); Hover+click → #007bdb
-@mixin btn-updated-tertiary-inverse {
-    @include btn-updated-tertiary;
+.btn-updated.btn-updated--tertiary-inverse {
+    gap: 0;
+    width: fit-content;
+    max-width: none;
+    min-width: 0;
+    height: $btn-u-ghost-height;
+    min-height: $btn-u-ghost-height;
+    max-height: $btn-u-ghost-height;
+    padding: $btn-u-ghost-pad-y 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     color: $btn-u-white;
     box-shadow: inset 0 -1px 0 0 $btn-u-white;
-}
+    text-decoration: none;
+    border-bottom: 0;
 
-// --------------------------------------------------------------------------
-// Public classes
-// --------------------------------------------------------------------------
-
-.btn-updated {
-    @include btn-updated-reset;
-}
-
-.btn-updated--primary {
-    @include btn-updated-primary;
-}
-
-.btn-updated--secondary {
-    @include btn-updated-secondary;
-}
-
-.btn-updated--secondary-inverse {
-    @include btn-updated-secondary-inverse;
-}
-
-.btn-updated--ghost {
-    @include btn-updated-ghost;
-}
-
-.btn-updated--ghost-inverse {
-    @include btn-updated-ghost-inverse;
-}
-
-.btn-updated--tertiary {
-    @include btn-updated-tertiary;
-}
-
-.btn-updated--tertiary-inverse {
-    @include btn-updated-tertiary-inverse;
-}
-
-// Standalone slot (fill comes from variant mixin when nested)
-.btn-updated__dot {
-    box-sizing: border-box;
-    display: block;
-    width: $btn-u-icon;
-    height: $btn-u-icon;
-    flex-shrink: 0;
-    position: relative;
-    background: transparent;
-}
-
-// --------------------------------------------------------------------------
-// Legacy aliases — same pixel values. Do not put specs here.
-// --------------------------------------------------------------------------
-body.has-header-v2,
-.redesign-preview {
-    .btn--hero,
-    .btn--hero-v2,
-    .btn--cta,
-    .btn--cta-v2,
-    .btn--primary,
-    .faq-section__cta,
-    .faq-section__cta--v2,
-    .service-hero__btn,
-    .bi-hero__btn,
-    .single-post__cta-btn,
-    .cs-rehab__btn--primary,
-    .job-apply-form__submit,
-    .neamob-contact-form__submit,
-    .wp-block-button__link,
-    .portfolio-hero-v2__cta,
-    .portfolio-cta-v2__btn {
-        @include btn-updated-primary;
-
-        // kill legacy FAQ/home outline + absolute ::before dot + fixed 197px
-        &::before,
-        &::after {
-            content: none !important;
-            display: none !important;
-        }
+    > .btn-updated__label {
+        top: 1px;
     }
 
-    .hero-section .btn--hero,
-    .hero-section .btn-updated--primary,
-    .service-hero__btn,
-    .bi-hero__btn {
-        width: fit-content;
-    }
-
-    .btn--secondary,
-    .blog-section__link--v2,
-    .case-studies-section__link--v2 {
-        @include btn-updated-secondary;
-    }
-
-    .cs-rehab__btn--outline {
-        @include btn-updated-secondary-inverse;
-    }
-
-    .case-card-v2__link,
-    .case-card__link,
-    .partner-card-v2__cta,
-    .partner-card__cta,
-    .service-card-v2__link,
-    .blog-section__link:not(.blog-section__link--v2),
-    .case-studies-section__link:not(.case-studies-section__link--v2) {
-        @include btn-updated-ghost;
-    }
-
-    .partner-card-v2__cta,
-    .partner-card__cta {
-        @include btn-updated-ghost-inverse;
-    }
-
-    .single-post__case-cta-link {
-        // Case CTA sits on dark navy — Inverse Default, Hover+click #007bdb
-        @include btn-updated-tertiary-inverse;
-    }
-
-    input.wpcf7-submit,
-    input[type='submit'].wpcf7-submit,
-    .cta-short-form__submit .wpcf7-submit,
-    .contact-form-section--v2 .wpcf7-submit,
-    .job-apply-card .wpcf7-form input.wpcf7-submit {
-        @include btn-updated-primary-input;
-    }
-}
-
-#masthead.site-header--v2 {
-    .header-cta .btn--cta,
-    .header-cta .btn--cta.btn--cta-v2,
-    .header-cta .btn-updated--primary,
-    .services-mega__cta,
-    .nav-mega__cta {
-        @include btn-updated-primary;
-    }
-}
-
-// Beat page-level :active translateY / brand-blue-70 on CF7 submits (Hover+click)
-body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit,
-body.has-header-v2 .cta-short-form__submit input[type='submit'],
-.redesign-preview .cta-short-section .cta-short-form__submit .wpcf7-submit,
-.redesign-preview .cta-short-form__submit input[type='submit'] {
-    @include btn-updated-interactive {
-        background-color: $btn-u-primary-hover !important;
-        color: $btn-u-white !important;
-        transform: none !important;
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-active {
+        background: transparent;
+        color: $btn-u-primary-hover;
+        box-shadow: inset 0 -1px 0 0 $btn-u-primary-hover;
+        opacity: 1;
+        text-decoration: none;
+        border-bottom: 0;
     }
 }

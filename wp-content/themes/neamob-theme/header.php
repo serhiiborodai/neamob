@@ -267,17 +267,10 @@ f.parentNode.insertBefore(j, f);
                         ?>
                         <div class="header-cta">
                             <a href="<?php echo esc_url($cta_href); ?>"
-                               class="btn-updated btn-updated--primary<?php echo $header_v2 ? '' : ' btn btn--cta'; ?>"
+                               class="btn-updated btn-updated--primary"
                                <?php echo $header_v2 ? ' data-open-audit-form' : ''; ?>>
-                                <?php if ($header_v2): ?>
-                                    <span class="btn-updated__dot" aria-hidden="true"></span>
-                                    <span class="btn-updated__label"><?php echo esc_html($cta_text); ?></span>
-                                <?php else: ?>
-                                    <span><?php echo esc_html($cta_text); ?></span>
-                                    <svg width="20" height="20" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                <?php endif; ?>
+                                <span class="btn-updated__dot" aria-hidden="true"></span>
+                                <span class="btn-updated__label"><?php echo esc_html($cta_text); ?></span>
                             </a>
                         </div>
 
