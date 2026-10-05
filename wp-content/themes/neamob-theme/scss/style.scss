@@ -24,7 +24,7 @@ Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-com
 @import 'base/redesign-tokens';
 
 @import 'components/common';
-@import 'components/btn-updated';
+// btn-updated imported LAST so Figma pixel specs beat page/legacy chrome
 
 // @import 'base/typography';
 
@@ -60,6 +60,9 @@ Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-com
 @import 'pages/bi';
 @import 'pages/case-studies-archive';
 @import 'pages/case-study';
+
+// Figma Btn-updated 6367:17925 — must load after page SCSS so pad/gap/radius win
+@import 'components/btn-updated';
 
 // @import 'blocks/custom-blocks';
 // @import 'blocks/patterns';

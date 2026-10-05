@@ -1,21 +1,55 @@
 // ==========================================================================
-// Btn-updated — Figma node 6367:17925
-// Public API (use these in HTML):
+// Btn-updated — Figma COMPONENT_SET 6367:17925 (pixel source of truth)
+//
+// Measured from file (do NOT route through --space-* — those shrink on mobile):
+//
+// Primary / Secondary (Default + Hover + Inverse Secondary):
+//   height 44 | pad 24/12 | gap 4 | radius 12 | Poppins 16/20/500 ls 0.2
+//   icon slot 16×16, visible Point 8×8 centered → visual dot→text = 8px
+//   Primary fill #0094ff → hover #007bdb | text/dot white
+//   Secondary stroke INSIDE 1px #bcc5d3 → hover #007bdb | text #061526 | dot #0094ff
+//
+// Ghost (Default + Inverse + Hover):
+//   height 28 | pad-y 4 | pad-x 0 | gap 4 | same type + 16×16 icon slot
+//   text #061526 (inverse #fff) → hover #007bdb | dot #0094ff
+//
+// Tertiary (Default + Inverse + Hover):
+//   height 28 | pad-y 4 | pad-x 0 | underline INSIDE 1px bottom only | no icon
+//   text+underline #061526 (inverse #fff) → hover #007bdb
+//
+// Public API:
 //   .btn-updated
 //   .btn-updated--primary | --secondary | --secondary-inverse
-//   .btn-updated--ghost   | --ghost-inverse | --tertiary
-//   .btn-updated__dot
-// Layout wrappers (margin/position) stay on section classes.
-// Legacy selectors below are aliases only — edit the mixins / .btn-updated--*
-// variants, not the alias list, to change look & states.
+//   .btn-updated--ghost | --ghost-inverse | --tertiary
+//   .btn-updated__dot   (16×16 slot; paints 8×8 via ::after)
 // ==========================================================================
 
+$btn-u-height: 44px;
+$btn-u-pad-x: 24px;
+$btn-u-pad-y: 12px;
+$btn-u-gap: 4px;
+$btn-u-radius: 12px;
+$btn-u-icon: 16px;
+$btn-u-dot: 8px;
+$btn-u-font-size: 16px;
+$btn-u-line-height: 20px;
+$btn-u-font-weight: 500;
+$btn-u-letter-spacing: 0.2px;
+$btn-u-ghost-height: 28px;
+$btn-u-ghost-pad-y: 4px;
+
+$btn-u-primary: #0094ff;
+$btn-u-primary-hover: #007bdb;
+$btn-u-secondary-stroke: #bcc5d3;
+$btn-u-text: #061526;
+$btn-u-white: #ffffff;
+
 @mixin btn-updated-type {
-    font-family: var(--font-family-body);
-    font-size: var(--font-button-size);
-    font-weight: var(--font-button-weight);
-    letter-spacing: var(--font-button-letter-spacing);
-    line-height: var(--font-button-line-height);
+    font-family: 'Poppins', var(--font-family-body, sans-serif);
+    font-size: $btn-u-font-size;
+    font-weight: $btn-u-font-weight;
+    letter-spacing: $btn-u-letter-spacing;
+    line-height: $btn-u-line-height;
 }
 
 @mixin btn-updated-reset {
@@ -23,20 +57,23 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--size-button-gap);
+    gap: $btn-u-gap;
+    margin: 0;
     outline: none;
     box-shadow: none;
     transform: none;
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    vertical-align: middle;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease;
     @include btn-updated-type;
 
     &::before,
     &::after {
-        content: none;
-        display: none;
+        content: none !important;
+        display: none !important;
     }
 
     &:hover {
@@ -44,8 +81,13 @@
         box-shadow: none;
         opacity: 1;
     }
+
+    svg {
+        display: none !important;
+    }
 }
 
+// 16×16 icon slot + 8×8 Point centered (matches Figma point-icon-updated)
 @mixin btn-updated-dot($fill) {
     .btn-updated__dot,
     .btn__dot,
@@ -55,44 +97,70 @@
     .job-apply-form__submit-dot,
     .case-card-v2__link-dot,
     .partner-card-v2__cta-dot,
+    .partner-card__cta-dot,
     .service-card-v2__link-dot,
     .case-studies-section__link-dot,
     .blog-section__link-dot {
+        box-sizing: border-box;
         display: block;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: $fill;
-        flex-shrink: 0;
-        position: static;
+        width: $btn-u-icon;
+        height: $btn-u-icon;
         margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        flex-shrink: 0;
+        position: relative;
         top: auto;
         left: auto;
+        right: auto;
+        bottom: auto;
+        overflow: visible;
+
+        &::before,
+        &::after {
+            content: '' !important;
+            display: block !important;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: $btn-u-dot;
+            height: $btn-u-dot;
+            margin: (-$btn-u-dot * 0.5) 0 0 (-$btn-u-dot * 0.5);
+            border-radius: 50%;
+            background: $fill;
+        }
+
+        // legacy nested img/svg inside dots
+        img,
+        svg {
+            display: none !important;
+        }
     }
 }
 
-// --------------------------------------------------------------------------
-// Variants (single source of truth for size / pad / radius / states)
-// --------------------------------------------------------------------------
-
-// Primary — 44h, r12, pad 24/12, gap 4, #0094ff, white type + white 8px dot
-// Hover+click: #007bdb
 @mixin btn-updated-primary {
     @include btn-updated-reset;
-    @include btn-updated-dot(var(--color-navy-neutral-0));
-    height: var(--size-button-height);
-    min-height: var(--size-button-height);
-    padding: var(--size-button-padding-y) var(--size-button-padding-x);
+    @include btn-updated-dot($btn-u-white);
+    width: fit-content;
+    max-width: none;
+    min-width: 0;
+    height: $btn-u-height;
+    min-height: $btn-u-height;
+    max-height: $btn-u-height;
+    padding: $btn-u-pad-y $btn-u-pad-x;
     border: 0;
-    border-radius: var(--radius-lg);
-    background: var(--color-button-primary-bg);
-    color: var(--color-button-primary-text);
+    border-radius: $btn-u-radius;
+    background: $btn-u-primary;
+    color: $btn-u-white;
 
     &:hover,
     &:focus-visible,
     &:active {
-        background: var(--color-button-primary-bg-hover-click);
-        color: var(--color-button-primary-text);
+        background: $btn-u-primary-hover;
+        color: $btn-u-white;
+        box-shadow: none;
     }
 
     &:disabled,
@@ -103,27 +171,34 @@
     }
 }
 
-// <input type=submit> cannot host a child dot — paint it with background
+// CF7 <input type=submit> — no child node; fake 16-slot + 8-dot in padding
 @mixin btn-updated-primary-input {
     @include btn-updated-reset;
-    height: var(--size-button-height);
-    min-height: var(--size-button-height);
-    padding: var(--size-button-padding-y) var(--size-button-padding-x) var(--size-button-padding-y) 36px;
+    height: $btn-u-height;
+    min-height: $btn-u-height;
+    max-height: $btn-u-height;
+    // left pad 24 + icon 16 + gap 4 = 44 to text start; paint dot at center of icon slot
+    padding: $btn-u-pad-y $btn-u-pad-x $btn-u-pad-y 44px;
     border: 0;
-    border-radius: var(--radius-lg);
-    color: var(--color-button-primary-text);
-    background-color: var(--color-button-primary-bg);
-    background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 4px, transparent 4.5px);
+    border-radius: $btn-u-radius;
+    color: $btn-u-white;
+    background-color: $btn-u-primary;
+    background-image: radial-gradient(
+        circle closest-side,
+        $btn-u-white 0 4px,
+        transparent 4.5px
+    );
     background-repeat: no-repeat;
-    background-position: 18px 50%;
+    // icon slot starts at x=24, center of 8px dot = 24+8 = 32
+    background-position: 32px 50%;
     background-size: 8px 8px;
     appearance: none;
 
     &:hover,
     &:focus-visible,
     &:active {
-        background-color: var(--color-button-primary-bg-hover-click);
-        color: var(--color-button-primary-text);
+        background-color: $btn-u-primary-hover;
+        color: $btn-u-white;
     }
 
     &:disabled {
@@ -132,25 +207,29 @@
     }
 }
 
-// Secondary — stroke #bcc5d3, text #061526, blue 8px dot
-// Hover: stroke+text #007bdb
 @mixin btn-updated-secondary {
     @include btn-updated-reset;
-    @include btn-updated-dot(var(--color-brand-blue-50));
-    height: var(--size-button-height);
-    min-height: var(--size-button-height);
-    padding: var(--size-button-padding-y) var(--size-button-padding-x);
-    border: 1px solid var(--color-button-secondary-stroke);
-    border-radius: var(--radius-lg);
+    @include btn-updated-dot($btn-u-primary);
+    width: fit-content;
+    max-width: none;
+    min-width: 0;
+    height: $btn-u-height;
+    min-height: $btn-u-height;
+    max-height: $btn-u-height;
+    padding: $btn-u-pad-y $btn-u-pad-x;
+    // Figma strokeAlign INSIDE — use inset shadow so 44h + pad 12 stay exact
+    border: 0;
+    border-radius: $btn-u-radius;
     background: transparent;
-    color: var(--color-button-secondary-text);
+    color: $btn-u-text;
+    box-shadow: inset 0 0 0 1px $btn-u-secondary-stroke;
 
     &:hover,
     &:focus-visible,
     &:active {
-        border-color: var(--color-button-secondary-hover-stroke);
-        color: var(--color-button-secondary-hover-text);
+        color: $btn-u-primary-hover;
         background: transparent;
+        box-shadow: inset 0 0 0 1px $btn-u-primary-hover;
     }
 
     &:disabled,
@@ -163,65 +242,71 @@
 
 @mixin btn-updated-secondary-inverse {
     @include btn-updated-secondary;
-    color: var(--color-button-secondary-text-inverse);
+    color: $btn-u-white;
 
     &:hover,
     &:focus-visible,
     &:active {
-        color: var(--color-button-secondary-hover-text);
-        border-color: var(--color-button-secondary-hover-stroke);
+        color: $btn-u-primary-hover;
+        box-shadow: inset 0 0 0 1px $btn-u-primary-hover;
     }
 }
 
-// Ghost — no box, pad-y 4, gap 4, text #061526, blue 8px dot. Hover text #007bdb
 @mixin btn-updated-ghost {
     @include btn-updated-reset;
-    @include btn-updated-dot(var(--color-brand-blue-50));
-    height: auto;
-    min-height: 28px;
-    padding: 4px 0;
+    @include btn-updated-dot($btn-u-primary);
+    width: fit-content;
+    max-width: none;
+    min-width: 0;
+    height: $btn-u-ghost-height;
+    min-height: $btn-u-ghost-height;
+    max-height: $btn-u-ghost-height;
+    padding: $btn-u-ghost-pad-y 0;
     border: 0;
     border-radius: 0;
     background: transparent;
-    color: var(--color-button-ghost-text);
+    color: $btn-u-text;
+    box-shadow: none;
 
     &:hover,
     &:focus-visible,
     &:active {
         background: transparent;
-        color: var(--color-button-ghost-text-hover-click);
+        color: $btn-u-primary-hover;
+        box-shadow: none;
     }
 }
 
 @mixin btn-updated-ghost-inverse {
     @include btn-updated-ghost;
-    color: var(--color-button-ghost-text-inverse);
+    color: $btn-u-white;
 }
 
-// Tertiary — text + 1px underline stroke, no dot
 @mixin btn-updated-tertiary {
     @include btn-updated-reset;
     gap: 0;
-    height: auto;
-    min-height: 28px;
-    padding: 4px 0;
+    height: $btn-u-ghost-height;
+    min-height: $btn-u-ghost-height;
+    max-height: $btn-u-ghost-height;
+    padding: $btn-u-ghost-pad-y 0;
     border: 0;
-    border-bottom: 1px solid var(--color-button-tertiary-stroke);
     border-radius: 0;
+    // INSIDE bottom stroke only
     background: transparent;
-    color: var(--color-button-tertiary-text);
+    color: $btn-u-text;
+    box-shadow: inset 0 -1px 0 0 $btn-u-text;
 
     &:hover,
     &:focus-visible,
     &:active {
         background: transparent;
-        color: var(--color-button-tertiary-hover-text);
-        border-bottom-color: var(--color-button-tertiary-hover-stroke);
+        color: $btn-u-primary-hover;
+        box-shadow: inset 0 -1px 0 0 $btn-u-primary-hover;
     }
 }
 
 // --------------------------------------------------------------------------
-// Public component classes — edit THESE (via mixins above) to restyle sitewide
+// Public classes
 // --------------------------------------------------------------------------
 
 .btn-updated {
@@ -252,28 +337,19 @@
     @include btn-updated-tertiary;
 }
 
+// Standalone slot (fill comes from variant mixin when nested)
 .btn-updated__dot {
+    box-sizing: border-box;
     display: block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+    width: $btn-u-icon;
+    height: $btn-u-icon;
     flex-shrink: 0;
-}
-
-.btn-updated--primary .btn-updated__dot {
-    background: var(--color-navy-neutral-0);
-}
-
-.btn-updated--secondary .btn-updated__dot,
-.btn-updated--secondary-inverse .btn-updated__dot,
-.btn-updated--ghost .btn-updated__dot,
-.btn-updated--ghost-inverse .btn-updated__dot {
-    background: var(--color-brand-blue-50);
+    position: relative;
+    background: transparent;
 }
 
 // --------------------------------------------------------------------------
-// Legacy aliases — same look, so old markup / missed spots still match.
-// Do not put visual specs here. Add new CTAs with .btn-updated--* instead.
+// Legacy aliases — same pixel values. Do not put specs here.
 // --------------------------------------------------------------------------
 body.has-header-v2,
 .redesign-preview {
@@ -294,6 +370,13 @@ body.has-header-v2,
     .portfolio-hero-v2__cta,
     .portfolio-cta-v2__btn {
         @include btn-updated-primary;
+
+        // kill legacy FAQ/home outline + absolute ::before dot + fixed 197px
+        &::before,
+        &::after {
+            content: none !important;
+            display: none !important;
+        }
     }
 
     .hero-section .btn--hero,
@@ -304,7 +387,6 @@ body.has-header-v2,
     }
 
     .btn--secondary,
-    .cs-rehab__btn--outline,
     .blog-section__link--v2,
     .case-studies-section__link--v2 {
         @include btn-updated-secondary;

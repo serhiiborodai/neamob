@@ -477,14 +477,6 @@ body.has-header-v2 {
                 color: var(--color-navy-neutral-60);
                 max-width: 351px;
             }
-
-            .services-mega__cta,
-            .nav-mega__cta,
-            .header-cta .btn-updated--primary,
-            .header-cta .btn--cta,
-            .header-cta .btn--cta.btn--cta-v2 {
-                @include btn-updated-primary;
-            }
         }
 
         // ---- Mobile / tablet: same drawer as pre-redesign (#primary-menu slide-in) ----
@@ -1104,10 +1096,6 @@ body.has-header-v2 {
                 font-size: var(--font-size-m);
                 line-height: 1.6;
                 margin-bottom: var(--space-23);
-            }
-
-            .btn--hero-v2 {
-                padding: var(--space-sm) 17px;
             }
 
             .hero-stat-card {
@@ -1892,52 +1880,16 @@ body.has-header-v2 {
             margin: 0;
         }
 
+        // Chrome from .btn-updated--secondary — only kill legacy ::before dots here
         .case-studies-section__link--v2 {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-10);
-            height: var(--size-button-height);
-            padding: var(--space-sm) var(--space-lg);
-            border: var(--space-px) solid $v2-border;
-            border-radius: var(--radius-lg); // Figma: rounded rect, not pill
-            background: var(--color-navy-neutral-0);
-            color: $text-dark;
-            font-family: var(--font-family-body);
-            font-size: var(--font-size-s);
-            font-weight: var(--font-weight-s);
-            text-decoration: none;
             position: static;
             margin: 0;
-            transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 
-            // Kill legacy ::before from .case-studies-section__link in _home.scss
             &::before,
             &::after {
-                content: none;
-                display: none;
+                content: none !important;
+                display: none !important;
             }
-
-            &:hover {
-                border-color: var(--color-brand-blue-50);
-                color: var(--color-brand-blue-50);
-            }
-
-            &:active {
-                border-color: var(--color-brand-blue-60);
-                color: var(--color-brand-blue-60);
-                background: rgba(0, 148, 255, 0.06);
-            }
-        }
-
-        .case-studies-section__link-dot {
-            display: block;
-            width: $v2-link-dot-size;
-            height: $v2-link-dot-size;
-            border-radius: 50%;
-            background: var(--color-brand-blue-50);
-            flex-shrink: 0;
-            margin: 0;
-            position: static;
         }
 
         .case-studies-grid--v2 {
@@ -2120,33 +2072,12 @@ body.has-header-v2 {
             overflow: hidden;
         }
 
+        // Layout only — chrome from .btn-updated--ghost (Figma 6367:17925)
         &__link {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-xs);
-            font-family: var(--font-family-body);
-            font-size: var(--font-size-s);
-            font-weight: var(--font-weight-s); // Medium, not SemiBold
-            line-height: 1.2;
-            color: var(--color-navy-neutral-90);
-            text-decoration: none;
             position: absolute;
             bottom: var(--space-lg);
             left: var(--space-23);
             margin-top: 0;
-
-            &:hover {
-                color: var(--color-brand-blue-60);
-            }
-        }
-
-        &__link-dot {
-            display: block;
-            width: var(--space-xs);
-            height: var(--space-xs);
-            border-radius: 50%;
-            background: var(--color-brand-blue-50);
-            flex-shrink: 0;
         }
 
         &__soon {
@@ -2205,10 +2136,6 @@ body.has-header-v2 {
                 position: static;
                 bottom: auto;
                 left: auto;
-                padding-left: var(--space-14);
-                font-size: var(--font-size-s);
-                font-weight: var(--font-weight-xs);
-                color: var(--color-navy-neutral-90);
             }
         }
     }
@@ -2714,30 +2641,16 @@ body.has-header-v2 {
             font-size: var(--font-size-3xl);
         }
 
+        // Chrome from .btn-updated--secondary — only kill legacy ::before
         .blog-section__link--v2 {
-            @extend %v2-pill-link;
             position: static;
             margin-bottom: 0;
-            padding: var(--space-xs) 27px;
-            border-radius: 10px;
 
-            // Kill legacy ::before from .blog-section__link (double dots)
             &::before,
             &::after {
-                content: none;
-                display: none;
+                content: none !important;
+                display: none !important;
             }
-        }
-
-        .blog-section__link-dot {
-            display: block;
-            width: $v2-link-dot-size;
-            height: $v2-link-dot-size;
-            border-radius: 50%;
-            background: var(--color-brand-blue-50);
-            flex-shrink: 0;
-            position: static;
-            margin: 0;
         }
 
         .blog-grid--v2 {
@@ -3254,7 +3167,6 @@ body.has-header-v2 {
 
         .faq-section__cta--v2,
         .faq-section__cta--v2.btn-updated--primary {
-            @include btn-updated-primary;
             text-decoration: none;
         }
 
