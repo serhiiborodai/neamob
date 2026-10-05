@@ -712,9 +712,9 @@ body.has-header-v2 {
                 .nav-mega__title {
                     display: block;
                     font-family: var(--font-family-title);
-                    font-size: var(--font-size-s);
-                    font-weight: var(--font-weight-m);
-                    line-height: 1.3;
+                    font-size: var(--font-size-m); // 18 — match Figma mobile submenu
+                    font-weight: var(--font-weight-s);
+                    line-height: 1.35;
                     color: var(--color-navy-neutral-0);
                 }
 
@@ -723,10 +723,23 @@ body.has-header-v2 {
                     display: block !important;
                     padding-left: var(--space-2xl); // align under title (36 icon + 12 gap)
                     font-family: var(--font-family-body);
-                    font-size: var(--font-size-xs);
+                    font-size: var(--font-size-s); // 16
                     font-weight: var(--font-weight-xs);
                     line-height: 1.45;
                     color: var(--color-navy-neutral-50);
+                }
+
+                .services-mega__item,
+                .nav-mega__item {
+                    gap: var(--space-sm);
+                    padding: var(--space-2xs) 0;
+                }
+
+                .services-mega__grid,
+                .nav-mega__grid,
+                .work-mega__grid,
+                .about-mega__grid {
+                    gap: var(--space-lg);
                 }
 
                 .services-mega__featured,
@@ -1187,6 +1200,11 @@ body.has-header-v2 {
                 max-width: none;
                 object-fit: contain;
             }
+
+            // KyDeco wordmark reads larger than peers at the same box height
+            &--kydeco img {
+                height: calc(var(--size-button-height) * 0.72);
+            }
         }
 
         @media (max-width: 900px) {
@@ -1198,6 +1216,10 @@ body.has-header-v2 {
 
             &__item img {
                 height: var(--space-36);
+            }
+
+            &__item--kydeco img {
+                height: calc(var(--space-36) * 0.72);
             }
         }
 
@@ -2122,7 +2144,7 @@ body.has-header-v2 {
             gap: var(--space-xs);
             font-family: var(--font-family-body);
             font-size: var(--font-size-s);
-            font-weight: var(--font-weight-m);
+            font-weight: var(--font-weight-s); // Medium, not SemiBold
             line-height: 1.2;
             color: var(--color-navy-neutral-90);
             text-decoration: none;
@@ -2903,10 +2925,19 @@ body.has-header-v2 {
             font-size: var(--font-size-xl);
             font-weight: var(--font-weight-s);
             line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: calc(1.3em * 2);
 
             a {
                 color: $text-dark;
                 text-decoration: none;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
 
                 &:hover {
                     color: var(--color-brand-blue-50);
@@ -2920,6 +2951,11 @@ body.has-header-v2 {
             color: $text-color;
             margin: 0 0 var(--space-18);
             flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: calc(1.55em * 2);
         }
 
         .blog-card__author {
@@ -3250,6 +3286,16 @@ body.has-header-v2 {
         }
 
         @media (max-width: 640px) {
+            padding: var(--space-3xl) 0 var(--space-4xl);
+            overflow: visible;
+
+            .faq-list--v2 {
+                padding-bottom: var(--space-md);
+                overflow: visible;
+            }
+        }
+
+        @media (max-width: 640px) {
             padding: 66px 0 59px;
 
             .container {
@@ -3290,10 +3336,33 @@ body.has-header-v2 {
 
         @media (max-width: 640px) {
             padding: var(--space-13) var(--space-10) var(--space-sm);
+            margin-bottom: var(--space-md);
+            overflow: visible;
+
+            .faq-item__header {
+                align-items: flex-start;
+                gap: var(--space-sm);
+                padding-right: 0;
+            }
+
+            .faq-item__question {
+                font-size: var(--font-size-s);
+                line-height: 1.35;
+                padding-right: 0;
+                // Keep text clear of the absolute arrow button
+                max-width: calc(100% - 44px);
+            }
 
             .faq-item__icon--v2 {
+                position: absolute;
                 right: var(--space-sm);
                 top: var(--space-sm);
+                flex-shrink: 0;
+            }
+
+            // Last FAQ was clipped at bottom on iPhone Safari
+            &:last-child {
+                margin-bottom: var(--space-lg);
             }
         }
 
@@ -3314,6 +3383,7 @@ body.has-header-v2 {
             margin: 0;
             flex: 1;
             padding-right: var(--space-1xl);
+            min-width: 0;
         }
 
         .faq-item__icon--v2 {
@@ -3676,14 +3746,24 @@ body.has-header-v2 {
 
         .footer-column__title {
             margin: 0 0 var(--space-md);
+            font-family: var(--font-family-body);
             font-size: var(--font-size-2xs);
             font-weight: var(--font-weight-m);
+            line-height: 1.35;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: rgba(255, 255, 255, 0.45);
 
+            // Linked titles (BI / About / Blog) must match plain titles exactly
             a {
+                display: inline;
                 color: inherit;
+                font: inherit;
+                font-size: inherit;
+                font-weight: inherit;
+                letter-spacing: inherit;
+                line-height: inherit;
+                text-transform: inherit;
                 text-decoration: none;
 
                 &:hover {

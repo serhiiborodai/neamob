@@ -139,8 +139,13 @@ if (!empty($client_logos)):
                     continue;
                 }
                 $link = get_field('client_logo_url', $logo_post->ID);
+                if (!$link && function_exists('neamob_client_logo_known_urls')) {
+                    $known = neamob_client_logo_known_urls();
+                    $link = $known[$logo_post->post_title] ?? '';
+                }
+                $item_mod = 'logo-wall__item--' . sanitize_title($logo_post->post_title);
             ?>
-            <div class="logo-wall__item">
+            <div class="logo-wall__item <?php echo esc_attr($item_mod); ?>">
                 <?php if ($link): ?>
                     <a href="<?php echo esc_url($link); ?>" target="_blank" rel="noopener noreferrer">
                         <img src="<?php echo esc_url(add_query_arg('v', '12', $logo_url)); ?>" alt="<?php echo esc_attr($logo_post->post_title); ?>" loading="lazy">

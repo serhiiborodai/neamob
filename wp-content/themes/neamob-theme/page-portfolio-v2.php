@@ -69,8 +69,13 @@ if (!empty($client_logos)) {
             continue;
         }
         $link = get_field('client_logo_url', $logo_post->ID);
+        if (!$link && function_exists('neamob_client_logo_known_urls')) {
+            $known = neamob_client_logo_known_urls();
+            $link = $known[$logo_post->post_title] ?? '';
+        }
+        $item_mod = 'portfolio-logos__item--' . sanitize_title($logo_post->post_title);
         // eager: lazy + off-screen duplicate group breaks translateX(-50%) loop as widths change
-        echo '<div class="portfolio-logos__item">';
+        echo '<div class="portfolio-logos__item ' . esc_attr($item_mod) . '">';
         if ($link) {
             echo '<a href="' . esc_url($link) . '" target="_blank" rel="noopener noreferrer">';
             echo '<img src="' . esc_url(add_query_arg('v', '13', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';

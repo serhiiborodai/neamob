@@ -240,7 +240,7 @@
     }
 
     &__text {
-        font-family: 'Raleway';
+        font-family: var(--font-family-title);
         line-height: 1.5;
         font-weight: 400;
 
@@ -293,7 +293,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-family: 'Raleway', sans-serif;
+            font-family: var(--font-family-title);
             font-size: 15px;
             font-weight: 500;
             color: #6b7280;

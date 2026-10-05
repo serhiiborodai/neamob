@@ -425,6 +425,9 @@ $blog_posts = new WP_Query([
     'post_type' => 'post',
     'posts_per_page' => 3,
     'post_status' => 'publish',
+    'post__not_in' => function_exists('neamob_redesign_preview_post_ids')
+        ? neamob_redesign_preview_post_ids()
+        : [],
 ]);
 if ($blog_posts->have_posts()):
     ?>

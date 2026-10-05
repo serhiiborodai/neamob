@@ -169,6 +169,11 @@
                 object-fit: contain;
             }
 
+            &--kydeco img {
+                max-height: calc(var(--space-28) * 0.72);
+                max-width: 110px;
+            }
+
             // White/light logo variant — no white pill on dark portfolio hero
             &--on-dark {
                 background: transparent;

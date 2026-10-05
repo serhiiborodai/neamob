@@ -331,18 +331,14 @@ $comparison_logo = get_template_directory_uri() . '/assets/icons/redesign/compar
 
 <!-- Blog (Redesign) -->
 <?php
-$exclude_post = get_posts([
-    'name' => 'blog-post-redesign',
-    'post_type' => 'post',
-    'posts_per_page' => 1,
-    'post_status' => 'publish',
-    'fields' => 'ids',
-]);
+$exclude_post = function_exists('neamob_redesign_preview_post_ids')
+    ? neamob_redesign_preview_post_ids()
+    : [];
 $blog_posts = new WP_Query([
     'post_type' => 'post',
     'posts_per_page' => 3,
     'post_status' => 'publish',
-    'post__not_in' => !empty($exclude_post) ? $exclude_post : [],
+    'post__not_in' => $exclude_post,
 ]);
 if ($blog_posts->have_posts()):
 ?>

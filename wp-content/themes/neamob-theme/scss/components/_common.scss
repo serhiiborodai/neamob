@@ -237,7 +237,7 @@
     .cky-preference-title {
       color: #000a18 !important;
       font-size: 24px;
-      font-family: 'DM Sans';
+      font-family: var(--font-family-body);
       font-weight: 500;
     }
 
@@ -254,7 +254,7 @@
       p {
         font-size: 16px;
         color: #495b75;
-        font-family: 'Raleway';
+        font-family: var(--font-family-title);
         line-height: 1.5;
         margin-bottom: 15px;
       }
@@ -264,7 +264,7 @@
   .cky-accordion-header-wrapper .cky-accordion-header-des p {
     font-size: 16px;
     color: #495b75;
-    font-family: 'Raleway';
+    font-family: var(--font-family-title);
     line-height: 1.5;
   }
 }
@@ -277,7 +277,7 @@ body {
       font-size: 16px;
       font-weight: 600;
       line-height: 1.25;
-      font-family: 'DM Sans';
+      font-family: var(--font-family-body);
       background: #495b75 !important;
       color: #f9f7f1 !important;
       border: 2px solid #495b75 !important;
@@ -305,7 +305,7 @@ body {
 
       #site-navigation {
         display: flex;
-        font-family: 'Raleway';
+        font-family: var(--font-family-title);
         font-size: 16px;
         line-height: 1.4;
         padding: 15px 0 0;
@@ -400,7 +400,7 @@ body.page-simple .site-main {
   .page-content {
     width: 1180px;
     margin: 0 auto;
-    font-family: 'Raleway';
+    font-family: var(--font-family-title);
     padding-bottom: 103px;
 
     p {
@@ -465,7 +465,7 @@ body.page-simple .site-main {
         z-index: 99;
         top: 0;
         left: -100vw;
-        font-family: 'Raleway';
+        font-family: var(--font-family-title);
         font-size: 16px;
         line-height: 1.4;
         display: flex;
@@ -675,7 +675,7 @@ body.page-simple .site-main {
       font-size: 14px;
       font-weight: 400;
       color: #495b75;
-      font-family: 'Raleway';
+      font-family: var(--font-family-title);
     }
   }
 

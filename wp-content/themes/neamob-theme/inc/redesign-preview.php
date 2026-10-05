@@ -157,6 +157,89 @@ function neamob_redesign_preview_exclude_from_sitemap(bool $exclude, string $typ
 }
 add_filter('rank_math/sitemap/exclude_object', 'neamob_redesign_preview_exclude_from_sitemap', 10, 3);
 
+/**
+ * IDs of redesign preview posts that must never appear in public blog loops.
+ *
+ * @return int[]
+ */
+function neamob_redesign_preview_post_ids(): array
+{
+    static $ids = null;
+    if ($ids !== null) {
+        return $ids;
+    }
+
+    $ids = [];
+    $by_slug = get_posts([
+        'name'           => NEAMOB_REDESIGN_POST_SLUG,
+        'post_type'      => 'post',
+        'post_status'    => 'any',
+        'posts_per_page' => 1,
+        'fields'         => 'ids',
+    ]);
+    if (!empty($by_slug)) {
+        $ids = array_merge($ids, $by_slug);
+    }
+
+    $by_meta = get_posts([
+        'post_type'      => 'post',
+        'post_status'    => 'any',
+        'posts_per_page' => 50,
+        'fields'         => 'ids',
+        'meta_key'       => NEAMOB_REDESIGN_POST_META,
+        'meta_value'     => '1',
+    ]);
+    if (!empty($by_meta)) {
+        $ids = array_merge($ids, $by_meta);
+    }
+
+    $ids = array_values(array_unique(array_map('intval', $ids)));
+    return $ids;
+}
+
+/**
+ * Hide redesign preview posts from public blog archives / home queries.
+ * Prevents "(Redesign)" cards and auth_redirect when visitors click them.
+ */
+function neamob_redesign_preview_exclude_from_queries(WP_Query $query): void
+{
+    if (is_admin() || !$query->is_main_query()) {
+        return;
+    }
+
+    if (!$query->is_home() && !$query->is_category() && !$query->is_tag() && !$query->is_search() && !$query->is_author() && !$query->is_date()) {
+        return;
+    }
+
+    $exclude = neamob_redesign_preview_post_ids();
+    if (!$exclude) {
+        return;
+    }
+
+    $existing = $query->get('post__not_in');
+    $existing = is_array($existing) ? $existing : [];
+    $query->set('post__not_in', array_values(array_unique(array_merge($existing, $exclude))));
+}
+add_action('pre_get_posts', 'neamob_redesign_preview_exclude_from_queries');
+
+/**
+ * Strip "(Redesign)" suffix if a preview title ever leaks into the frontend.
+ */
+function neamob_redesign_preview_clean_title(string $title, $post_id = 0): string
+{
+    if (is_admin()) {
+        return $title;
+    }
+
+    $post_id = (int) $post_id;
+    if ($post_id && (get_post_meta($post_id, NEAMOB_REDESIGN_POST_META, true) || get_post_field('post_name', $post_id) === NEAMOB_REDESIGN_POST_SLUG)) {
+        return preg_replace('/\s*\(Redesign\)\s*$/i', '', $title) ?: $title;
+    }
+
+    return $title;
+}
+add_filter('the_title', 'neamob_redesign_preview_clean_title', 10, 2);
+
 function neamob_redesign_preview_body_class(array $classes): array
 {
     // Live surfaces add the class via neamob_redesign_live_body_class(); preview URLs here.

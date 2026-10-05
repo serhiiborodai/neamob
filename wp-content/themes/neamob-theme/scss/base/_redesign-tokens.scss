@@ -499,6 +499,24 @@ body.has-header-v2 {
 }
 
 // ------------------------------------------------------------------
+// Site-wide typography — Poppins when v2 header is active (all live pages)
+// Classic page SCSS still hardcodes Raleway/DM Sans in places; body + headings
+// pick up the redesign stack, and legacy stacks are remapped below.
+// ------------------------------------------------------------------
+body.has-header-v2 {
+    font-family: var(--font-family-body);
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-family-title);
+    }
+}
+
+// ------------------------------------------------------------------
 // Category labels — Design / CM / BI / Strategy (site-wide: home, blog, single)
 // Soft bg + accent text — Full website Desktop + Mobile
 // Design #F2EEFF/#8A6AFF | CM #E0FAEA/#00C853 | BI #EBF5FF/#0094FF | Strategy #FFF3E8/#FF7A00

@@ -361,7 +361,7 @@ function neamob_client_logo_known_urls(): array
         'Junkineering'     => 'https://www.junkineering.io/',
         'Funzy'            => 'https://www.funzy.games/',
         'PlayBox'          => '',
-        'Kydeco'           => '',
+        'Kydeco'           => 'https://kydeco.com/',
     ];
 }
 

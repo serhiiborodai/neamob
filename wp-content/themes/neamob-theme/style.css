@@ -29,7 +29,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 1rem;
   line-height: 1.625;
   color: #495b75;
@@ -303,9 +303,9 @@ body.has-header-v2 {
   --color-text-on-brand: var(--color-navy-neutral-0);
   --color-text-success: var(--color-growth-green-50);
   --color-text-danger: var(--color-ember-orange-50);
-  --font-family-title: 'Poppins', DM Sans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+  --font-family-title: 'Poppins', Poppins, DM Sans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
   --font-family-title-accent: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-family-body: 'Poppins', DM Sans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+  --font-family-body: 'Poppins', Poppins, DM Sans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
   --font-weight-2xs: 500;
   --font-weight-xs: 400;
   --font-weight-s: 500;
@@ -516,6 +516,18 @@ body.has-header-v2 {
     --space-section: 96px;
   }
 }
+body.has-header-v2 {
+  font-family: var(--font-family-body);
+}
+body.has-header-v2 h1,
+body.has-header-v2 h2,
+body.has-header-v2 h3,
+body.has-header-v2 h4,
+body.has-header-v2 h5,
+body.has-header-v2 h6 {
+  font-family: var(--font-family-title);
+}
+
 .blog-card__category:hover,
 .blog-card--v2 .blog-card__category:hover,
 .blog-latest__category:hover,
@@ -761,7 +773,7 @@ body.has-header-v2 {
 .cky-preference-center .cky-preference-header .cky-preference-title {
   color: #000a18 !important;
   font-size: 24px;
-  font-family: "DM Sans";
+  font-family: var(--font-family-body);
   font-weight: 500;
 }
 .cky-preference-center .cky-preference-header .cky-btn-close img {
@@ -774,14 +786,14 @@ body.has-header-v2 {
 .cky-preference-center .cky-preference-body-wrapper .cky-preference-content-wrapper p {
   font-size: 16px;
   color: #495b75;
-  font-family: "Raleway";
+  font-family: var(--font-family-title);
   line-height: 1.5;
   margin-bottom: 15px;
 }
 .cky-preference-center .cky-accordion-header-wrapper .cky-accordion-header-des p {
   font-size: 16px;
   color: #495b75;
-  font-family: "Raleway";
+  font-family: var(--font-family-title);
   line-height: 1.5;
 }
 
@@ -792,7 +804,7 @@ body .cky-prefrence-btn-wrapper .cky-btn {
   font-size: 16px;
   font-weight: 600;
   line-height: 1.25;
-  font-family: "DM Sans";
+  font-family: var(--font-family-body);
   background: #495b75 !important;
   color: #f9f7f1 !important;
   border: 2px solid #495b75 !important;
@@ -815,7 +827,7 @@ body .cky-prefrence-btn-wrapper .cky-btn {
   }
   #masthead .site-header__inner #site-navigation {
     display: flex;
-    font-family: "Raleway";
+    font-family: var(--font-family-title);
     font-size: 16px;
     line-height: 1.4;
     padding: 15px 0 0;
@@ -895,7 +907,7 @@ body.cookie-policy .site-main .page-content,
 body.page-simple .site-main .page-content {
   width: 1180px;
   margin: 0 auto;
-  font-family: "Raleway";
+  font-family: var(--font-family-title);
   padding-bottom: 103px;
 }
 body.privacy-policy .site-main .page-content p,
@@ -963,7 +975,7 @@ body.page-simple .site-main .page-content ul li:before {
     z-index: 99;
     top: 0;
     left: -100vw;
-    font-family: "Raleway";
+    font-family: var(--font-family-title);
     font-size: 16px;
     line-height: 1.4;
     display: flex;
@@ -1146,7 +1158,7 @@ body.page-simple .site-main .page-content ul li:before {
   font-size: 14px;
   font-weight: 400;
   color: #495b75;
-  font-family: "Raleway";
+  font-family: var(--font-family-title);
 }
 .cky-consent-container.cky-consent-container .cky-notice-btn-wrapper {
   margin-top: 28px;
@@ -3063,7 +3075,7 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:active,
 }
 
 .testimonial-card__text {
-  font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 2.5rem;
   font-weight: 700;
   line-height: 1.3;
@@ -3096,14 +3108,14 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:active,
 }
 
 .testimonial-card__name {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 1rem;
   font-weight: 500;
   color: #f9fafb;
 }
 
 .testimonial-card__position {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 0.875rem;
   color: rgba(249, 250, 251, 0.6);
 }
@@ -3144,7 +3156,7 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:active,
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 1rem;
   color: rgba(249, 250, 251, 0.6);
   cursor: pointer;
@@ -3279,7 +3291,7 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:active,
 }
 .services-section__label {
   text-transform: uppercase;
-  font-family: "DM Sans";
+  font-family: var(--font-family-body);
   font-size: 14px;
   position: absolute;
   left: 0;
@@ -3628,7 +3640,7 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:active,
   padding: 30px 0 0;
   text-align: right;
   font-size: 18px;
-  font-family: "Raleway";
+  font-family: var(--font-family-title);
 }
 .testimonials-section .testimonial-cursor {
   position: absolute;
@@ -3637,7 +3649,7 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:active,
   border-radius: 50%;
   background: #0094ff;
   color: #fff;
-  font-family: "Raleway", sans-serif;
+  font-family: var(--font-family-title);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -6132,9 +6144,9 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
   body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .nav-mega__title {
     display: block;
     font-family: var(--font-family-title);
-    font-size: var(--font-size-s);
-    font-weight: var(--font-weight-m);
-    line-height: 1.3;
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-s);
+    line-height: 1.35;
     color: var(--color-navy-neutral-0);
   }
   .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega__text,
@@ -6148,10 +6160,39 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
     display: block !important;
     padding-left: var(--space-2xl);
     font-family: var(--font-family-body);
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-s);
     font-weight: var(--font-weight-xs);
     line-height: 1.45;
     color: var(--color-navy-neutral-50);
+  }
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega__item,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .nav-mega__item,
+  .redesign-preview #masthead.site-header--v2 #primary-menu.nav-menu--v2 .services-mega__item,
+  .redesign-preview #masthead.site-header--v2 #primary-menu.nav-menu--v2 .nav-mega__item,
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega__item,
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .nav-mega__item,
+  body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .services-mega__item,
+  body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .nav-mega__item {
+    gap: var(--space-sm);
+    padding: var(--space-2xs) 0;
+  }
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega__grid,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .nav-mega__grid,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .work-mega__grid,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .about-mega__grid,
+  .redesign-preview #masthead.site-header--v2 #primary-menu.nav-menu--v2 .services-mega__grid,
+  .redesign-preview #masthead.site-header--v2 #primary-menu.nav-menu--v2 .nav-mega__grid,
+  .redesign-preview #masthead.site-header--v2 #primary-menu.nav-menu--v2 .work-mega__grid,
+  .redesign-preview #masthead.site-header--v2 #primary-menu.nav-menu--v2 .about-mega__grid,
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega__grid,
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .nav-mega__grid,
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .work-mega__grid,
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .about-mega__grid,
+  body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .services-mega__grid,
+  body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .nav-mega__grid,
+  body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .work-mega__grid,
+  body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .about-mega__grid {
+    gap: var(--space-lg);
   }
   .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega__featured,
   .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .nav-mega__featured,
@@ -6649,6 +6690,10 @@ body.has-header-v2 .logo-wall__item img {
   max-width: none;
   object-fit: contain;
 }
+.redesign-preview .logo-wall__item--kydeco img,
+body.has-header-v2 .logo-wall__item--kydeco img {
+  height: calc(var(--size-button-height) * 0.72);
+}
 @media (max-width: 900px) {
   .redesign-preview .logo-wall,
   body.has-header-v2 .logo-wall {
@@ -6661,6 +6706,10 @@ body.has-header-v2 .logo-wall__item img {
   .redesign-preview .logo-wall__item img,
   body.has-header-v2 .logo-wall__item img {
     height: var(--space-36);
+  }
+  .redesign-preview .logo-wall__item--kydeco img,
+  body.has-header-v2 .logo-wall__item--kydeco img {
+    height: calc(var(--space-36) * 0.72);
   }
 }
 @media (max-width: 640px) {
@@ -7578,7 +7627,7 @@ body.has-header-v2 .case-card-v2__link {
   gap: var(--space-xs);
   font-family: var(--font-family-body);
   font-size: var(--font-size-s);
-  font-weight: var(--font-weight-m);
+  font-weight: var(--font-weight-s);
   line-height: 1.2;
   color: var(--color-navy-neutral-90);
   text-decoration: none;
@@ -8347,11 +8396,20 @@ body.has-header-v2 .blog-card--v2 .blog-card__title {
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-s);
   line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
 }
 .redesign-preview .blog-card--v2 .blog-card__title a,
 body.has-header-v2 .blog-card--v2 .blog-card__title a {
   color: #000a18;
   text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .redesign-preview .blog-card--v2 .blog-card__title a:hover,
 body.has-header-v2 .blog-card--v2 .blog-card__title a:hover {
@@ -8364,6 +8422,11 @@ body.has-header-v2 .blog-card--v2 .blog-card__excerpt {
   color: #495b75;
   margin: 0 0 var(--space-18);
   flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 3.1em;
 }
 .redesign-preview .blog-card--v2 .blog-card__author,
 body.has-header-v2 .blog-card--v2 .blog-card__author {
@@ -8770,6 +8833,18 @@ body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 {
 @media (max-width: 640px) {
   .redesign-preview .faq-section--v2,
   body.has-header-v2 .faq-section--v2 {
+    padding: var(--space-3xl) 0 var(--space-4xl);
+    overflow: visible;
+  }
+  .redesign-preview .faq-section--v2 .faq-list--v2,
+  body.has-header-v2 .faq-section--v2 .faq-list--v2 {
+    padding-bottom: var(--space-md);
+    overflow: visible;
+  }
+}
+@media (max-width: 640px) {
+  .redesign-preview .faq-section--v2,
+  body.has-header-v2 .faq-section--v2 {
     padding: 66px 0 59px;
   }
   .redesign-preview .faq-section--v2 .container,
@@ -8812,11 +8887,32 @@ body.has-header-v2 .faq-item--v2 {
   .redesign-preview .faq-item--v2,
   body.has-header-v2 .faq-item--v2 {
     padding: var(--space-13) var(--space-10) var(--space-sm);
+    margin-bottom: var(--space-md);
+    overflow: visible;
+  }
+  .redesign-preview .faq-item--v2 .faq-item__header,
+  body.has-header-v2 .faq-item--v2 .faq-item__header {
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding-right: 0;
+  }
+  .redesign-preview .faq-item--v2 .faq-item__question,
+  body.has-header-v2 .faq-item--v2 .faq-item__question {
+    font-size: var(--font-size-s);
+    line-height: 1.35;
+    padding-right: 0;
+    max-width: calc(100% - 44px);
   }
   .redesign-preview .faq-item--v2 .faq-item__icon--v2,
   body.has-header-v2 .faq-item--v2 .faq-item__icon--v2 {
+    position: absolute;
     right: var(--space-sm);
     top: var(--space-sm);
+    flex-shrink: 0;
+  }
+  .redesign-preview .faq-item--v2:last-child,
+  body.has-header-v2 .faq-item--v2:last-child {
+    margin-bottom: var(--space-lg);
   }
 }
 .redesign-preview .faq-item--v2 .faq-item__header,
@@ -8837,6 +8933,7 @@ body.has-header-v2 .faq-item--v2 .faq-item__question {
   margin: 0;
   flex: 1;
   padding-right: var(--space-1xl);
+  min-width: 0;
 }
 .redesign-preview .faq-item--v2 .faq-item__icon--v2,
 body.has-header-v2 .faq-item--v2 .faq-item__icon--v2 {
@@ -9195,15 +9292,24 @@ body.has-header-v2 .site-footer--v2 .footer-grid--v2 {
 .redesign-preview .site-footer--v2 .footer-column__title,
 body.has-header-v2 .site-footer--v2 .footer-column__title {
   margin: 0 0 var(--space-md);
+  font-family: var(--font-family-body);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-m);
+  line-height: 1.35;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.45);
 }
 .redesign-preview .site-footer--v2 .footer-column__title a,
 body.has-header-v2 .site-footer--v2 .footer-column__title a {
+  display: inline;
   color: inherit;
+  font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
   text-decoration: none;
 }
 .redesign-preview .site-footer--v2 .footer-column__title a:hover,
@@ -9773,7 +9879,7 @@ body.has-header-v2 .grecaptcha-badge {
   font-size: 16px;
   font-weight: 200;
   line-height: 1.5;
-  font-family: "Raleway";
+  font-family: var(--font-family-title);
   color: #495b75;
 }
 .single-job-grid .single-job-body h2 {
@@ -10612,12 +10718,22 @@ body.has-header-v2 .grecaptcha-badge {
 .blog-grid-section .blog-grid {
   display: flex;
   flex-wrap: wrap;
+  align-items: stretch;
   margin-bottom: 80px;
   gap: 0 19px;
 }
 .blog-grid-section .blog-card {
   width: calc(33.3334% - 13px);
   margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.blog-grid-section .blog-card__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 .blog-grid-section .blog-card__placeholder {
   width: 100%;
@@ -10634,15 +10750,20 @@ body.has-header-v2 .grecaptcha-badge {
   border-radius: 10px;
   display: block;
   overflow: hidden;
+  flex-shrink: 0;
 }
 .blog-grid-section .blog-card__image img {
-  width: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   border-radius: 10px;
+  display: block;
 }
 .blog-grid-section .blog-card__meta {
   display: flex;
   justify-content: space-between;
   margin-bottom: 16px;
+  flex-shrink: 0;
 }
 .blog-grid-section .blog-card__category {
   border-radius: 4px;
@@ -10679,21 +10800,36 @@ body.has-header-v2 .grecaptcha-badge {
   padding-top: 2px;
   padding-right: 9px;
 }
+.blog-grid-section .blog-card__title {
+  margin: 0 0 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
 .blog-grid-section .blog-card__title a {
   color: #000a18;
   font-size: 20px;
   line-height: 1.4;
   font-weight: 500;
-  display: block;
-  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0;
 }
 .blog-grid-section .blog-card__excerpt {
   font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
-  height: 45px;
-  overflow: hidden;
   margin-bottom: 17px;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 3em;
 }
 .blog-grid-section .blog-card__author {
   display: flex;
@@ -10701,6 +10837,22 @@ body.has-header-v2 .grecaptcha-badge {
   gap: 8px;
   text-transform: capitalize;
   font-size: 14px;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+.blog-grid-section .blog-card__author-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.blog-grid-section .blog-card__author-avatar img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 .blog-grid-section .blog-card__author-name {
   color: #000a18;
@@ -10867,7 +11019,7 @@ body.has-header-v2 .grecaptcha-badge {
   font-size: 16px;
   font-weight: 400;
   color: #000a18;
-  font-family: "Raleway";
+  font-family: var(--font-family-title);
 }
 #page .single-post__navigation {
   font-size: 14px;
@@ -10971,7 +11123,7 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .redesign-preview #page .single-post__case-cta-title {
   margin: 0 0 13px;
-  font-family: "Poppins", "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-family-title);
   font-size: 22px;
   font-weight: 500;
   line-height: 1.35;
@@ -10981,7 +11133,7 @@ body.has-header-v2 .grecaptcha-badge {
   margin: 0 0 20px;
   width: 220px;
   max-width: 100%;
-  font-family: "Poppins", "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-family-title);
   font-size: 14px;
   font-weight: 400;
   line-height: 1.55;
@@ -10991,7 +11143,7 @@ body.has-header-v2 .grecaptcha-badge {
   display: inline-block;
   align-self: flex-start;
   margin-top: 0;
-  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-family-body);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.4;
@@ -11032,7 +11184,7 @@ body.has-header-v2 .grecaptcha-badge {
 .redesign-preview #page .single-post__cta-text {
   margin: 0;
   max-width: none;
-  font-family: "Poppins", "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-family-title);
   font-size: 22px;
   font-weight: 500;
   line-height: 1.35;
@@ -11049,7 +11201,7 @@ body.has-header-v2 .grecaptcha-badge {
   border-radius: 12px;
   background: #0094ff;
   color: #fff;
-  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-family-body);
   font-size: 16px;
   font-weight: 500;
   line-height: 20px;
@@ -11139,11 +11291,26 @@ body.has-header-v2 .grecaptcha-badge {
   }
   .blog-latest__image {
     flex: 0 0 auto;
-    height: 342px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/10;
+    max-height: none;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .blog-latest__image picture {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
   .blog-latest__image img {
-    min-height: 100%;
-    min-width: 100%;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
   }
   .blog-latest__meta {
     margin-bottom: 17px;
@@ -11458,7 +11625,7 @@ body.has-header-v2 .grecaptcha-badge {
   font-size: 16px;
   line-height: 1.5;
   font-weight: 400;
-  font-family: "Raleway";
+  font-family: var(--font-family-title);
 }
 .service-whatwedo__number {
   flex: 0 0 203px;
@@ -11589,7 +11756,7 @@ body.has-header-v2 .grecaptcha-badge {
   width: 350px;
   font-size: 14px;
   padding: 17px 0;
-  font-family: "Raleway";
+  font-family: var(--font-family-title);
   justify-content: center;
   border-radius: 8px;
   margin-bottom: 40px;
@@ -11984,6 +12151,10 @@ body.has-header-v2 .grecaptcha-badge {
   width: auto;
   height: auto;
   object-fit: contain;
+}
+.redesign-preview .portfolio-logos__item--kydeco img {
+  max-height: calc(var(--space-28) * 0.72);
+  max-width: 110px;
 }
 .redesign-preview .portfolio-logos__item--on-dark {
   background: transparent;
@@ -12897,7 +13068,7 @@ body.has-header-v2 .grecaptcha-badge {
   margin-bottom: 20px;
 }
 .single-case__text {
-  font-family: "Raleway";
+  font-family: var(--font-family-title);
   line-height: 1.5;
   font-weight: 400;
 }
@@ -12943,7 +13114,7 @@ body.has-header-v2 .grecaptcha-badge {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: "Raleway", sans-serif;
+  font-family: var(--font-family-title);
   font-size: 15px;
   font-weight: 500;
   color: #6b7280;
@@ -13097,7 +13268,7 @@ body.has-header-v2 .grecaptcha-badge {
   align-self: flex-start;
   background: rgba(24, 99, 220, 0.15);
   color: #0094ff;
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
   font-weight: 600;
   text-transform: uppercase;
@@ -13107,14 +13278,14 @@ body.has-header-v2 .grecaptcha-badge {
   line-height: 1.25;
 }
 .cs-rehab__hero-title {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 64px;
   font-weight: 500;
   line-height: 1.3;
   color: #fff;
 }
 .cs-rehab__hero-text {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 18px;
   font-weight: 400;
   line-height: 1.5;
@@ -13132,7 +13303,7 @@ body.has-header-v2 .grecaptcha-badge {
   gap: 10px;
   padding: 12px 20px;
   border-radius: 4px;
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.25;
@@ -13200,7 +13371,7 @@ body.has-header-v2 .grecaptcha-badge {
   box-shadow: 0 8px 36px rgba(0, 0, 0, 0.1);
 }
 .cs-rehab__stat-number {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 56px;
   font-weight: 500;
   line-height: 1.3;
@@ -13210,7 +13381,7 @@ body.has-header-v2 .grecaptcha-badge {
   color: #16a34a;
 }
 .cs-rehab__stat-label {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.45;
@@ -13239,7 +13410,7 @@ body.has-header-v2 .grecaptcha-badge {
   max-width: 604px;
 }
 .cs-rehab__section-tag {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.25;
@@ -13247,7 +13418,7 @@ body.has-header-v2 .grecaptcha-badge {
   text-transform: uppercase;
 }
 .cs-rehab__section-title {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 56px;
   font-weight: 500;
   line-height: 1.3;
@@ -13257,7 +13428,7 @@ body.has-header-v2 .grecaptcha-badge {
   color: #fff;
 }
 .cs-rehab__section-subtitle {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 18px;
   font-weight: 400;
   line-height: 1.5;
@@ -13305,7 +13476,7 @@ body.has-header-v2 .grecaptcha-badge {
   gap: 8px;
 }
 .cs-rehab__challenge-body h3 {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 24px;
   font-weight: 500;
   line-height: 1.4;
@@ -13313,7 +13484,7 @@ body.has-header-v2 .grecaptcha-badge {
   margin: 0;
 }
 .cs-rehab__challenge-body p {
-  font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
@@ -13353,7 +13524,7 @@ body.has-header-v2 .grecaptcha-badge {
   height: 24px;
 }
 .cs-rehab__result-number {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 48px;
   font-weight: 500;
   line-height: 1.32;
@@ -13363,7 +13534,7 @@ body.has-header-v2 .grecaptcha-badge {
   color: #00c853;
 }
 .cs-rehab__result-label {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.45;
@@ -13384,7 +13555,7 @@ body.has-header-v2 .grecaptcha-badge {
   gap: 12px;
 }
 .cs-rehab__results-item p {
-  font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
@@ -13418,7 +13589,7 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .cs-rehab__comparison-header {
   padding: 10px;
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.25;
@@ -13461,18 +13632,18 @@ body.has-header-v2 .grecaptcha-badge {
   line-height: 1.5;
 }
 .cs-rehab__comparison-cell--area {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-weight: 500;
   color: #495b75;
 }
 .cs-rehab__comparison-cell--before {
-  font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-weight: 400;
   color: #495b75;
   background: rgba(217, 224, 234, 0.5);
 }
 .cs-rehab__comparison-cell--after {
-  font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-weight: 500;
   color: #0094ff;
   background: rgba(0, 148, 255, 0.1);
@@ -13515,7 +13686,7 @@ body.has-header-v2 .grecaptcha-badge {
   gap: 8px;
 }
 .cs-rehab__service-body h3 {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 24px;
   font-weight: 500;
   line-height: 1.4;
@@ -13523,7 +13694,7 @@ body.has-header-v2 .grecaptcha-badge {
   margin: 0;
 }
 .cs-rehab__service-body p {
-  font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
@@ -13538,7 +13709,7 @@ body.has-header-v2 .grecaptcha-badge {
 .cs-rehab__tags span {
   background: #e8f1fc;
   color: #1863dc;
-  font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Poppins", "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 12px;
   font-weight: 500;
   padding: 4px 10px;

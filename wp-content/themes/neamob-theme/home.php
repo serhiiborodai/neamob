@@ -7,15 +7,20 @@
 
 get_header();
 
+$preview_exclude = function_exists('neamob_redesign_preview_post_ids')
+    ? neamob_redesign_preview_post_ids()
+    : [];
+
 // Get the latest post for hero
 $latest_post = new WP_Query([
     'posts_per_page' => 1,
     'post_status' => 'publish',
+    'post__not_in' => $preview_exclude,
 ]);
 
 // Get paged posts (excluding the latest one on first page)
 $paged = get_query_var('paged') ? get_query_var('paged') : 1;
-$exclude_ids = [];
+$exclude_ids = $preview_exclude;
 
 if ($paged === 1 && $latest_post->have_posts()) {
     $latest_post->the_post();
@@ -27,7 +32,7 @@ $blog_posts = new WP_Query([
     'posts_per_page' => 9,
     'paged' => $paged,
     'post_status' => 'publish',
-    'post__not_in' => $paged === 1 ? $exclude_ids : [],
+    'post__not_in' => $exclude_ids,
 ]);
 
 // Get blog categories for tabs
@@ -143,7 +148,7 @@ $blog_categories = get_terms([
                         </h3>
                         <p class="blog-card__excerpt"><?php echo wp_trim_words(get_the_excerpt(), 20); ?></p>
                         <div class="blog-card__author">
-                            <?php echo get_avatar(get_the_author_meta('ID'), 32); ?>
+                            <span class="blog-card__author-avatar"><?php echo get_avatar(get_the_author_meta('ID'), 64); ?></span>
                             <span class="blog-card__author-name"><?php the_author(); ?></span>
                         </div>
                     </div>
