@@ -609,23 +609,10 @@
     color: rgba(255, 255, 255, 0.88);
   }
 
+  // Chrome from .btn-updated--tertiary-inverse — only layout placement here
   &__case-cta-link {
-    display: inline-block;
     align-self: flex-start;
     margin-top: 0;
-    font-family: var(--font-family-body);
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.4;
-    color: #fff;
-    text-decoration: none;
-    border-bottom: 1px solid;
-    transition: opacity 0.2s ease;
-
-    &:hover {
-      color: #fff;
-      opacity: 0.8;
-    }
   }
 
   &__case-cta-media {

@@ -1130,7 +1130,7 @@ function neamob_insert_single_post_mid_cta(string $content): string
             . '<div class="single-post__case-cta-content">'
             . '<h3 class="single-post__case-cta-title">What this looks like in practice</h3>'
             . '<p class="single-post__case-cta-text">One client, 12 months, full transparency: the strategy, the channels, and the results — including the numbers.</p>'
-            . '<a href="' . esc_url($illumin_case_url) . '" class="btn-updated btn-updated--tertiary single-post__case-cta-link" data-open-case-study-form data-redirect-url="' . esc_url($illumin_case_url) . '">Get the case study</a>'
+            . '<a href="' . esc_url($illumin_case_url) . '" class="btn-updated btn-updated--tertiary-inverse single-post__case-cta-link" data-open-case-study-form data-redirect-url="' . esc_url($illumin_case_url) . '"><span class="btn-updated__label">Get the case study</span></a>'
             . '</div>';
 
         if ($photo_url !== '') {

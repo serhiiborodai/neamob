@@ -25,7 +25,7 @@
 // Public API:
 //   .btn-updated
 //   .btn-updated--primary | --secondary | --secondary-inverse
-//   .btn-updated--ghost | --ghost-inverse | --tertiary
+//   .btn-updated--ghost | --ghost-inverse | --tertiary | --tertiary-inverse
 //   .btn-updated__dot   (16×16 slot; paints 8×8 via ::after)
 // ==========================================================================
 
@@ -321,23 +321,39 @@ $btn-u-white: #ffffff;
 
 @mixin btn-updated-tertiary {
     @include btn-updated-reset;
+    @include btn-updated-label-nudge-down;
     gap: 0;
+    width: fit-content;
+    max-width: none;
+    min-width: 0;
     height: $btn-u-ghost-height;
     min-height: $btn-u-ghost-height;
     max-height: $btn-u-ghost-height;
     padding: $btn-u-ghost-pad-y 0;
     border: 0;
     border-radius: 0;
-    // INSIDE bottom stroke only
+    // INSIDE bottom stroke only — no border-bottom (legacy)
     background: transparent;
     color: $btn-u-text;
     box-shadow: inset 0 -1px 0 0 $btn-u-text;
+    text-decoration: none !important;
+    border-bottom: 0 !important;
 
     @include btn-updated-interactive {
         background: transparent;
-        color: $btn-u-primary-hover;
+        color: $btn-u-primary-hover !important;
         box-shadow: inset 0 -1px 0 0 $btn-u-primary-hover !important;
+        opacity: 1 !important;
+        text-decoration: none !important;
+        border-bottom: 0 !important;
     }
+}
+
+// Inverse Tertiary — white type + underline (dark surfaces); Hover+click → #007bdb
+@mixin btn-updated-tertiary-inverse {
+    @include btn-updated-tertiary;
+    color: $btn-u-white;
+    box-shadow: inset 0 -1px 0 0 $btn-u-white;
 }
 
 // --------------------------------------------------------------------------
@@ -370,6 +386,10 @@ $btn-u-white: #ffffff;
 
 .btn-updated--tertiary {
     @include btn-updated-tertiary;
+}
+
+.btn-updated--tertiary-inverse {
+    @include btn-updated-tertiary-inverse;
 }
 
 // Standalone slot (fill comes from variant mixin when nested)
@@ -447,7 +467,8 @@ body.has-header-v2,
     }
 
     .single-post__case-cta-link {
-        @include btn-updated-tertiary;
+        // Case CTA sits on dark navy — Inverse Default, Hover+click #007bdb
+        @include btn-updated-tertiary-inverse;
     }
 
     input.wpcf7-submit,
