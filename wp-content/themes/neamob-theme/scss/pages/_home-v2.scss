@@ -455,9 +455,7 @@ body.has-header-v2 {
                 cursor: pointer;
             }
 
-            // Figma Updated_mobile_menu / menu-bar (6836:25500):
-            // pad 16/18, gap 16; top-level BodyS 14/18; icons 24×24 r=5; chevron 12.
-            // CTA: .btn-updated--primary as-is.
+            // Mobile QA inline → SCSS (pad/title/text/item gap). CTA: btn-updated as-is.
             .nav-menu--v2,
             #primary-menu.nav-menu--v2 {
                 position: fixed;
@@ -474,9 +472,9 @@ body.has-header-v2 {
                 display: flex;
                 flex-direction: column;
                 align-items: stretch;
-                gap: var(--space-md); // 16 — menu-bar itemSpacing
+                gap: var(--space-md);
                 margin: 0;
-                padding: var(--space-md) 18px var(--space-1xl); // top 16, left/right 18
+                padding: 24px 32px 0;
                 overflow: auto;
                 transition: left 0.5s ease;
                 list-style: none;
@@ -542,8 +540,8 @@ body.has-header-v2 {
                 .nav-mega {
                     display: none;
                     flex-direction: column;
-                    gap: var(--space-md); // 16
-                    padding: var(--space-md) 0 0;
+                    gap: var(--space-md);
+                    padding: 29px 4px 0;
                     position: static;
                     transform: none;
                     width: auto;
@@ -569,7 +567,7 @@ body.has-header-v2 {
                 .about-mega__grid {
                     display: flex;
                     flex-direction: column;
-                    gap: var(--space-md); // 16 — repeating items
+                    gap: 14px; // item margin-bottom from QA
                     padding: 0;
                     margin: 0;
                     background: transparent;
@@ -582,7 +580,7 @@ body.has-header-v2 {
                     display: flex;
                     flex-direction: column;
                     align-items: stretch;
-                    gap: var(--space-2xs); // title → desc
+                    gap: var(--space-2xs);
                     max-width: none;
                     color: var(--color-navy-neutral-0);
                     text-decoration: none;
@@ -610,7 +608,7 @@ body.has-header-v2 {
                     display: flex !important;
                     width: 24px;
                     height: 24px;
-                    border-radius: 5px; // Figma radius/sm on badge
+                    border-radius: 5px;
                     background:
                         linear-gradient(var(--icon-bg, rgba(0, 148, 255, 0.12)), var(--icon-bg, rgba(0, 148, 255, 0.12))),
                         var(--color-navy-neutral-0);
@@ -629,7 +627,7 @@ body.has-header-v2 {
                 .nav-mega__title {
                     display: block;
                     font-family: var(--font-family-body);
-                    font-size: var(--font-size-xs); // 14
+                    font-size: 16px;
                     font-weight: var(--font-weight-s); // 500
                     line-height: 18px;
                     color: var(--color-navy-neutral-0);
@@ -638,12 +636,14 @@ body.has-header-v2 {
                 .services-mega__text,
                 .nav-mega__text {
                     display: block !important;
-                    padding-left: 36px; // 24 icon + 12 gap
+                    padding: 0;
+                    width: 200px;
+                    max-width: 100%;
                     font-family: var(--font-family-body);
-                    font-size: var(--font-size-xs); // BodyS / Size/xs
+                    font-size: var(--font-size-xs);
                     font-weight: var(--font-weight-xs);
-                    line-height: var(--font-body-s-line-height); // 22
-                    color: #8c7a9d; // Text/tertiary from Figma
+                    line-height: var(--font-body-s-line-height);
+                    color: #8c7a9d;
                 }
 
                 .services-mega__featured,

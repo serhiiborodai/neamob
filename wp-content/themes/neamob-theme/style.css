@@ -3748,7 +3748,7 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
     align-items: stretch;
     gap: var(--space-md);
     margin: 0;
-    padding: var(--space-md) 18px var(--space-1xl);
+    padding: 24px 32px 0;
     overflow: auto;
     transition: left 0.5s ease;
     list-style: none;
@@ -3836,7 +3836,7 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
     display: none;
     flex-direction: column;
     gap: var(--space-md);
-    padding: var(--space-md) 0 0;
+    padding: 29px 4px 0;
     position: static;
     transform: none;
     width: auto;
@@ -3884,7 +3884,7 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
   body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .about-mega__grid {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    gap: 14px;
     padding: 0;
     margin: 0;
     background: transparent;
@@ -3979,7 +3979,7 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
   body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .nav-mega__title {
     display: block;
     font-family: var(--font-family-body);
-    font-size: var(--font-size-xs);
+    font-size: 16px;
     font-weight: var(--font-weight-s);
     line-height: 18px;
     color: var(--color-navy-neutral-0);
@@ -3993,7 +3993,9 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
   body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .services-mega__text,
   body.has-header-v2 #masthead.site-header--v2 #primary-menu.nav-menu--v2 .nav-mega__text {
     display: block !important;
-    padding-left: 36px;
+    padding: 0;
+    width: 200px;
+    max-width: 100%;
     font-family: var(--font-family-body);
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-xs);
