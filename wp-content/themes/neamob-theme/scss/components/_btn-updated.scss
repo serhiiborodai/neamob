@@ -1,6 +1,13 @@
 // ==========================================================================
-// Btn-updated — Figma node 6367:17925 (entire variant set, one pull)
-// Primary / Secondary / Ghost / Tertiary. Do not restyle tabs, play, nav arrows.
+// Btn-updated — Figma node 6367:17925
+// Public API (use these in HTML):
+//   .btn-updated
+//   .btn-updated--primary | --secondary | --secondary-inverse
+//   .btn-updated--ghost   | --ghost-inverse | --tertiary
+//   .btn-updated__dot
+// Layout wrappers (margin/position) stay on section classes.
+// Legacy selectors below are aliases only — edit the mixins / .btn-updated--*
+// variants, not the alias list, to change look & states.
 // ==========================================================================
 
 @mixin btn-updated-type {
@@ -40,6 +47,7 @@
 }
 
 @mixin btn-updated-dot($fill) {
+    .btn-updated__dot,
     .btn__dot,
     .btn-dot,
     .single-post__cta-dot,
@@ -47,6 +55,7 @@
     .job-apply-form__submit-dot,
     .case-card-v2__link-dot,
     .partner-card-v2__cta-dot,
+    .service-card-v2__link-dot,
     .case-studies-section__link-dot,
     .blog-section__link-dot {
         display: block;
@@ -62,7 +71,11 @@
     }
 }
 
-// State=Default,Role=Primary — 44h, r12, pad 24/12, gap 4, #0094ff, white type + white 8px dot
+// --------------------------------------------------------------------------
+// Variants (single source of truth for size / pad / radius / states)
+// --------------------------------------------------------------------------
+
+// Primary — 44h, r12, pad 24/12, gap 4, #0094ff, white type + white 8px dot
 // Hover+click: #007bdb
 @mixin btn-updated-primary {
     @include btn-updated-reset;
@@ -80,6 +93,13 @@
     &:active {
         background: var(--color-button-primary-bg-hover-click);
         color: var(--color-button-primary-text);
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
     }
 }
 
@@ -105,10 +125,15 @@
         background-color: var(--color-button-primary-bg-hover-click);
         color: var(--color-button-primary-text);
     }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
 }
 
-// State=Default,Role=Secondary — stroke #bcc5d3, text #061526, blue 8px dot
-// Inverse: white text. Hover: stroke+text #007bdb
+// Secondary — stroke #bcc5d3, text #061526, blue 8px dot
+// Hover: stroke+text #007bdb
 @mixin btn-updated-secondary {
     @include btn-updated-reset;
     @include btn-updated-dot(var(--color-brand-blue-50));
@@ -126,6 +151,13 @@
         border-color: var(--color-button-secondary-hover-stroke);
         color: var(--color-button-secondary-hover-text);
         background: transparent;
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
     }
 }
 
@@ -189,7 +221,59 @@
 }
 
 // --------------------------------------------------------------------------
-// Apply to real CTAs only. Layout wrappers (margin/position) stay in page SCSS.
+// Public component classes — edit THESE (via mixins above) to restyle sitewide
+// --------------------------------------------------------------------------
+
+.btn-updated {
+    @include btn-updated-reset;
+}
+
+.btn-updated--primary {
+    @include btn-updated-primary;
+}
+
+.btn-updated--secondary {
+    @include btn-updated-secondary;
+}
+
+.btn-updated--secondary-inverse {
+    @include btn-updated-secondary-inverse;
+}
+
+.btn-updated--ghost {
+    @include btn-updated-ghost;
+}
+
+.btn-updated--ghost-inverse {
+    @include btn-updated-ghost-inverse;
+}
+
+.btn-updated--tertiary {
+    @include btn-updated-tertiary;
+}
+
+.btn-updated__dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.btn-updated--primary .btn-updated__dot {
+    background: var(--color-navy-neutral-0);
+}
+
+.btn-updated--secondary .btn-updated__dot,
+.btn-updated--secondary-inverse .btn-updated__dot,
+.btn-updated--ghost .btn-updated__dot,
+.btn-updated--ghost-inverse .btn-updated__dot {
+    background: var(--color-brand-blue-50);
+}
+
+// --------------------------------------------------------------------------
+// Legacy aliases — same look, so old markup / missed spots still match.
+// Do not put visual specs here. Add new CTAs with .btn-updated--* instead.
 // --------------------------------------------------------------------------
 body.has-header-v2,
 .redesign-preview {
@@ -213,6 +297,7 @@ body.has-header-v2,
     }
 
     .hero-section .btn--hero,
+    .hero-section .btn-updated--primary,
     .service-hero__btn,
     .bi-hero__btn {
         width: fit-content;
@@ -260,6 +345,7 @@ body.has-header-v2,
 #masthead.site-header--v2 {
     .header-cta .btn--cta,
     .header-cta .btn--cta.btn--cta-v2,
+    .header-cta .btn-updated--primary,
     .services-mega__cta,
     .nav-mega__cta {
         @include btn-updated-primary;

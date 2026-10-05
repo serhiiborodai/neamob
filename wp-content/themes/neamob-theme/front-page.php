@@ -46,8 +46,8 @@ $value_tags = get_field('value_tags');
         <div class="hero-section__content">
             <h1 class="hero-section__title"><?php echo wp_kses_post($hero_title); ?></h1>
             <p class="hero-section__text"><?php echo esc_html($hero_text); ?></p>
-            <a href="#contact-form" class="btn btn--hero">
-                <span class="btn__dot"></span>
+            <a href="#contact-form" class="btn-updated btn-updated--primary">
+                <span class="btn-updated__dot" aria-hidden="true"></span>
                 <span><?php echo esc_html($hero_button_text); ?></span>
             </a>
         </div>
@@ -167,8 +167,8 @@ endif;
             <div class="value-section__content">
                 <h2 class="value-section__title"><?php echo esc_html($value_title); ?></h2>
                 <p class="value-section__text"><?php echo esc_html($value_text); ?></p>
-                <a href="#contact-form" class="btn btn--hero">
-                    <span class="btn__dot"></span>
+                <a href="#contact-form" class="btn-updated btn-updated--primary">
+                    <span class="btn-updated__dot" aria-hidden="true"></span>
                     <span><?php echo esc_html($value_button_text); ?></span>
                 </a>
             </div>
@@ -268,7 +268,7 @@ if ($case_studies->have_posts()):
         <div class="container">
             <div class="case-studies-section__header">
                 <h2 class="case-studies-section__title">Case studies</h2>
-                <a href="<?php echo get_post_type_archive_link('case_study'); ?>" class="case-studies-section__link">View More</a>
+                <a href="<?php echo get_post_type_archive_link('case_study'); ?>" class="btn-updated btn-updated--ghost case-studies-section__link">View More</a>
             </div>
             <div
                 class="case-studies-grid">
@@ -435,7 +435,7 @@ if ($blog_posts->have_posts()):
         <div class="container">
             <div class="blog-section__header">
                 <h2 class="blog-section__title">Blog</h2>
-                <a href="<?php echo get_permalink(get_option('page_for_posts')); ?>" class="blog-section__link">Read More</a>
+                <a href="<?php echo get_permalink(get_option('page_for_posts')); ?>" class="btn-updated btn-updated--ghost blog-section__link">Read More</a>
             </div>
             <div
                 class="blog-grid">
@@ -553,8 +553,8 @@ $has_partners = !empty($partner_cards);
                     </div>
                 </div>
                 <?php else: ?>
-                <a href="<?php echo esc_url($cta['url']); ?>" class="partner-card__cta" <?php echo !empty($cta['target']) ? 'target="' . esc_attr($cta['target']) . '"' : ''; ?>>
-                    <span class="partner-card__cta-dot"></span>
+                <a href="<?php echo esc_url($cta['url']); ?>" class="btn-updated btn-updated--ghost-inverse partner-card__cta" <?php echo !empty($cta['target']) ? 'target="' . esc_attr($cta['target']) . '"' : ''; ?>>
+                    <span class="btn-updated__dot" aria-hidden="true"></span>
                     <?php echo esc_html($cta['title'] ?: 'Learn More'); ?>
                 </a>
                 <?php endif; ?>
@@ -632,7 +632,7 @@ if ($faqs->have_posts()):
                 <div class="faq-section__sidebar">
                     <h2 class="faq-section__title">FAQs</h2>
                     <p class="faq-section__text">Got more questions? Reach out to us. We're always here to help!</p>
-                    <a href="/contact" class="faq-section__cta"><span class="btn__dot" aria-hidden="true"></span>Let's Chat</a>
+                    <a href="/contact" class="btn-updated btn-updated--primary faq-section__cta"><span class="btn-updated__dot" aria-hidden="true"></span>Let's Chat</a>
                 </div>
                 <div class="faq-list">
                     <?php $first = true; ?>

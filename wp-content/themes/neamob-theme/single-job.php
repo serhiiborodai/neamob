@@ -96,8 +96,8 @@ while (have_posts()):
                                     </div>
                                 </div>
 
-                                <button type="submit" class="job-apply-form__submit">
-                                    <span class="job-apply-form__submit-dot"></span>
+                                <button type="submit" class="btn-updated btn-updated--primary job-apply-form__submit">
+                                    <span class="btn-updated__dot" aria-hidden="true"></span>
                                     Submit
                                 </button>
                             </form>

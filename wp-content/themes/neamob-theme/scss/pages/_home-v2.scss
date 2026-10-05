@@ -102,31 +102,15 @@ body.has-header-v2 {
         margin: 0 auto;
     }
 
-    // Figma Btn-updated Primary: 209×44, r=12, pad 24/12, gap 4, Poppins Medium 16
-    // Mixin (not placeholder) so it can be used inside media queries.
-    @mixin v2-primary-cta {
-        @include btn-updated-primary;
-    }
-
-    .btn--cta,
-    .btn--cta.btn--cta-v2 {
-        @include v2-primary-cta;
-        transform: none;
-
-        &:hover {
-            transform: none;
-            box-shadow: none;
-        }
-    }
-
-    .btn--hero.btn--hero-v2,
-    .btn--hero-v2,
+    // Primary CTA look comes from .btn-updated--primary (components/_btn-updated.scss).
+    // Keep only layout tweaks here.
+    .btn-updated--primary.faq-section__cta--v2,
     .faq-section__cta--v2 {
-        @include v2-primary-cta;
         position: relative;
     }
 
     @media (max-width: 1199px) {
+        .hero-section--v2 .btn-updated--primary,
         .btn--hero.btn--hero-v2,
         .btn--hero-v2 {
             margin-left: 0;
@@ -495,13 +479,11 @@ body.has-header-v2 {
             }
 
             .services-mega__cta,
-            .nav-mega__cta {
-                @include v2-primary-cta;
-            }
-
+            .nav-mega__cta,
+            .header-cta .btn-updated--primary,
             .header-cta .btn--cta,
             .header-cta .btn--cta.btn--cta-v2 {
-                @include v2-primary-cta;
+                @include btn-updated-primary;
             }
         }
 
@@ -3270,8 +3252,9 @@ body.has-header-v2 {
             margin-bottom: 31px;
         }
 
-        .faq-section__cta--v2 {
-            @include v2-primary-cta;
+        .faq-section__cta--v2,
+        .faq-section__cta--v2.btn-updated--primary {
+            @include btn-updated-primary;
             text-decoration: none;
         }
 

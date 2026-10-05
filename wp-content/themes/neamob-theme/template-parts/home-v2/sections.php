@@ -45,8 +45,8 @@ $stats_card_url = add_query_arg('v', '2', get_template_directory_uri() . '/asset
             <div class="value-section__content">
                 <h2 class="value-section__title"><?php echo esc_html($value_title); ?></h2>
                 <p class="value-section__text"><?php echo esc_html($value_text); ?></p>
-                <a href="<?php echo esc_url($value_button_url); ?>" class="btn btn--hero btn--hero-v2" data-open-audit-form>
-                    <span class="btn__dot"></span>
+                <a href="<?php echo esc_url($value_button_url); ?>" class="btn-updated btn-updated--primary" data-open-audit-form>
+                    <span class="btn-updated__dot" aria-hidden="true"></span>
                     <span><?php echo esc_html($value_button_text); ?></span>
                 </a>
             </div>
@@ -100,8 +100,8 @@ if ($case_studies->have_posts()):
     <div class="container">
         <div class="case-studies-section__header">
             <h2 class="case-studies-section__title">Case studies</h2>
-            <a href="<?php echo esc_url(get_post_type_archive_link('case_study')); ?>" class="case-studies-section__link case-studies-section__link--v2">
-                <span class="case-studies-section__link-dot"></span>
+            <a href="<?php echo esc_url(get_post_type_archive_link('case_study')); ?>" class="btn-updated btn-updated--secondary case-studies-section__link case-studies-section__link--v2">
+                <span class="btn-updated__dot" aria-hidden="true"></span>
                 View More
             </a>
         </div>
@@ -150,13 +150,13 @@ if ($case_studies->have_posts()):
                             <?php if ($coming_soon): ?>
                                 <span class="case-card-v2__soon">Coming Soon</span>
                             <?php elseif ($read_more_url): ?>
-                                <a href="<?php echo esc_url($read_more_url); ?>" class="case-card-v2__link">
-                                    <span class="case-card-v2__link-dot" aria-hidden="true"></span>
+                                <a href="<?php echo esc_url($read_more_url); ?>" class="btn-updated btn-updated--ghost case-card-v2__link">
+                                    <span class="btn-updated__dot" aria-hidden="true"></span>
                                     Read More
                                 </a>
                             <?php else: ?>
-                                <a href="<?php echo esc_url(get_permalink()); ?>" class="case-card-v2__link">
-                                    <span class="case-card-v2__link-dot" aria-hidden="true"></span>
+                                <a href="<?php echo esc_url(get_permalink()); ?>" class="btn-updated btn-updated--ghost case-card-v2__link">
+                                    <span class="btn-updated__dot" aria-hidden="true"></span>
                                     Read More
                                 </a>
                             <?php endif; ?>
@@ -346,8 +346,8 @@ if ($blog_posts->have_posts()):
     <div class="container">
         <div class="blog-section__header">
             <h2 class="blog-section__title">Blog</h2>
-            <a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>" class="blog-section__link blog-section__link--v2">
-                <span class="blog-section__link-dot"></span>
+            <a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>" class="btn-updated btn-updated--secondary blog-section__link blog-section__link--v2">
+                <span class="btn-updated__dot" aria-hidden="true"></span>
                 View More
             </a>
         </div>
@@ -460,8 +460,8 @@ $has_partners = !empty($partner_cards);
                     </div>
                 </div>
                     <?php else: ?>
-                <a href="<?php echo esc_url($cta['url']); ?>" class="partner-card-v2__cta" <?php echo !empty($cta['target']) ? 'target="' . esc_attr($cta['target']) . '"' : ''; ?>>
-                    <span class="partner-card-v2__cta-dot"></span>
+                <a href="<?php echo esc_url($cta['url']); ?>" class="btn-updated btn-updated--ghost-inverse partner-card-v2__cta" <?php echo !empty($cta['target']) ? 'target="' . esc_attr($cta['target']) . '"' : ''; ?>>
+                    <span class="btn-updated__dot" aria-hidden="true"></span>
                     <?php echo esc_html($cta['title'] ?: 'Learn More'); ?>
                 </a>
                     <?php endif;
@@ -528,8 +528,8 @@ if ($faqs->have_posts()):
             <div class="faq-section__sidebar">
                 <h2 class="faq-section__title">FAQs</h2>
                 <p class="faq-section__text">Got more questions? Reach out to us. We're always here to help!</p>
-                <a href="<?php echo esc_url($faq_cta_url); ?>" class="faq-section__cta faq-section__cta--v2" data-open-audit-form>
-                    <span class="btn__dot"></span>
+                <a href="<?php echo esc_url($faq_cta_url); ?>" class="btn-updated btn-updated--primary faq-section__cta faq-section__cta--v2" data-open-audit-form>
+                    <span class="btn-updated__dot" aria-hidden="true"></span>
                     <?php echo esc_html($faq_cta_text); ?>
                 </a>
             </div>

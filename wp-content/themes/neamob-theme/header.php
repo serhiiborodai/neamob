@@ -136,8 +136,8 @@ f.parentNode.insertBefore(j, f);
                                                     <p class="services-mega__metric">+468%</p>
                                                     <p class="services-mega__desc">Qualified leads for Canadian Centre for Addictions</p>
                                                 </div>
-                                                <a href="#audit-form" class="btn btn--cta btn--cta-v2 services-mega__cta" data-open-audit-form>
-                                                    <span class="btn__dot"></span>
+                                                <a href="#audit-form" class="btn-updated btn-updated--primary services-mega__cta" data-open-audit-form>
+                                                    <span class="btn-updated__dot" aria-hidden="true"></span>
                                                     <span>Book a Free Audit</span>
                                                 </a>
                                             </aside>
@@ -185,8 +185,8 @@ f.parentNode.insertBefore(j, f);
                                                     <p class="nav-mega__metric">1,200+</p>
                                                     <p class="nav-mega__desc">Creatives shipped for 30+ brands.</p>
                                                 </div>
-                                                <a href="#audit-form" class="btn btn--cta btn--cta-v2 nav-mega__cta" data-open-audit-form>
-                                                    <span class="btn__dot"></span>
+                                                <a href="#audit-form" class="btn-updated btn-updated--primary nav-mega__cta" data-open-audit-form>
+                                                    <span class="btn-updated__dot" aria-hidden="true"></span>
                                                     <span>Book a Free Audit</span>
                                                 </a>
                                             </aside>
@@ -233,8 +233,8 @@ f.parentNode.insertBefore(j, f);
                                                     <p class="nav-mega__metric">30+</p>
                                                     <p class="nav-mega__desc">Happy employees.</p>
                                                 </div>
-                                                <a href="#audit-form" class="btn btn--cta btn--cta-v2 nav-mega__cta" data-open-audit-form>
-                                                    <span class="btn__dot"></span>
+                                                <a href="#audit-form" class="btn-updated btn-updated--primary nav-mega__cta" data-open-audit-form>
+                                                    <span class="btn-updated__dot" aria-hidden="true"></span>
                                                     <span>Book a Free Audit</span>
                                                 </a>
                                             </aside>
@@ -267,10 +267,10 @@ f.parentNode.insertBefore(j, f);
                         ?>
                         <div class="header-cta">
                             <a href="<?php echo esc_url($cta_href); ?>"
-                               class="btn btn--cta<?php echo $header_v2 ? ' btn--cta-v2' : ''; ?>"
+                               class="btn-updated btn-updated--primary<?php echo $header_v2 ? '' : ' btn btn--cta'; ?>"
                                <?php echo $header_v2 ? ' data-open-audit-form' : ''; ?>>
                                 <?php if ($header_v2): ?>
-                                    <span class="btn__dot"></span>
+                                    <span class="btn-updated__dot" aria-hidden="true"></span>
                                     <span><?php echo esc_html($cta_text); ?></span>
                                 <?php else: ?>
                                     <span><?php echo esc_html($cta_text); ?></span>

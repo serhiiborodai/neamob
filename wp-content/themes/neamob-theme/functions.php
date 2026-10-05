@@ -330,7 +330,7 @@ function neamob_register_block_patterns()
     <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
     <div class="wp-block-buttons">
         <!-- wp:button {"className":"btn btn--primary"} -->
-        <div class="wp-block-button btn btn--primary"><a class="wp-block-button__link wp-element-button">Get Started</a></div>
+        <div class="wp-block-button btn-updated btn-updated--primary"><a class="wp-block-button__link wp-element-button btn-updated btn-updated--primary">Get Started</a></div>
         <!-- /wp:button -->
     </div>
     <!-- /wp:buttons -->
@@ -401,7 +401,7 @@ function neamob_register_block_patterns()
     <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
     <div class="wp-block-buttons">
         <!-- wp:button {"className":"btn btn--primary"} -->
-        <div class="wp-block-button btn btn--primary"><a class="wp-block-button__link wp-element-button">Contact Us</a></div>
+        <div class="wp-block-button btn-updated btn-updated--primary"><a class="wp-block-button__link wp-element-button btn-updated btn-updated--primary">Contact Us</a></div>
         <!-- /wp:button -->
     </div>
     <!-- /wp:buttons -->
@@ -1130,7 +1130,7 @@ function neamob_insert_single_post_mid_cta(string $content): string
             . '<div class="single-post__case-cta-content">'
             . '<h3 class="single-post__case-cta-title">What this looks like in practice</h3>'
             . '<p class="single-post__case-cta-text">One client, 12 months, full transparency: the strategy, the channels, and the results — including the numbers.</p>'
-            . '<a href="' . esc_url($illumin_case_url) . '" class="single-post__case-cta-link" data-open-case-study-form data-redirect-url="' . esc_url($illumin_case_url) . '">Get the case study</a>'
+            . '<a href="' . esc_url($illumin_case_url) . '" class="btn-updated btn-updated--tertiary single-post__case-cta-link" data-open-case-study-form data-redirect-url="' . esc_url($illumin_case_url) . '">Get the case study</a>'
             . '</div>';
 
         if ($photo_url !== '') {
@@ -1156,8 +1156,8 @@ function neamob_insert_single_post_mid_cta(string $content): string
     if (!str_contains($content, 'class="single-post__cta"')) {
         $chat_cta = '<div class="single-post__cta">'
             . '<p class="single-post__cta-text">Ready to take your marketing to the next level?</p>'
-            . '<a href="#audit-form" class="single-post__cta-btn" data-open-audit-form>'
-            . '<span class="single-post__cta-dot" aria-hidden="true"></span>'
+            . '<a href="#audit-form" class="btn-updated btn-updated--primary single-post__cta-btn" data-open-audit-form>'
+            . '<span class="btn-updated__dot" aria-hidden="true"></span>'
             . 'Let\'s chat'
             . '</a>'
             . '</div>';

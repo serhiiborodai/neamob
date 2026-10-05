@@ -41,8 +41,8 @@ get_header();
                             </div>
                             
                             <footer class="post-card__footer">
-                                <a href="<?php the_permalink(); ?>" class="btn btn--secondary">
-                                    <span class="btn__dot" aria-hidden="true"></span>
+                                <a href="<?php the_permalink(); ?>" class="btn-updated btn-updated--secondary">
+                                    <span class="btn-updated__dot" aria-hidden="true"></span>
                                     <?php esc_html_e('Read More', 'neamob-theme'); ?>
                                 </a>
                             </footer>

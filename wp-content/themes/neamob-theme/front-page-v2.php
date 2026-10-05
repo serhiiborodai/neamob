@@ -88,8 +88,8 @@ $value_tags = get_field('value_tags');
             <div class="hero-section__content">
                 <h1 class="hero-section__title"><?php echo wp_kses($hero_title, ['em' => [], 'br' => [], 'span' => ['class' => true]]); ?></h1>
                 <p class="hero-section__text"><?php echo esc_html($hero_text); ?></p>
-                <a href="<?php echo esc_url($hero_button_url); ?>" class="btn btn--hero btn--hero-v2" data-open-audit-form>
-                    <span class="btn__dot"></span>
+                <a href="<?php echo esc_url($hero_button_url); ?>" class="btn-updated btn-updated--primary" data-open-audit-form>
+                    <span class="btn-updated__dot" aria-hidden="true"></span>
                     <span><?php echo esc_html($hero_button_text); ?></span>
                 </a>
             </div>
@@ -188,8 +188,8 @@ if (!empty($service_pages)):
                     </div>
                     <h3 class="service-card-v2__title"><?php echo esc_html(get_the_title($pid)); ?></h3>
                     <p class="service-card-v2__text"><?php echo esc_html($short_desc); ?></p>
-                    <a href="<?php echo esc_url(get_permalink($pid)); ?>" class="service-card-v2__link">
-                        <span class="service-card-v2__link-dot"></span>
+                    <a href="<?php echo esc_url(get_permalink($pid)); ?>" class="btn-updated btn-updated--ghost service-card-v2__link">
+                        <span class="btn-updated__dot" aria-hidden="true"></span>
                         Read More
                     </a>
                 </article>
