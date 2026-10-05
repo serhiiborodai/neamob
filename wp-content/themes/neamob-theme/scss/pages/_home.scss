@@ -32,33 +32,7 @@
         margin-bottom: 39px;
     }
     .btn--hero {
-        display: flex;
-        color: #fff;
-        border-radius: 4px;
-        padding: 11px 50px 11px 72px;
-        position: relative;
-        background: #0094ff;
-        width: 197px;
-
-        &:hover {
-            opacity: 0.9;
-        }
-
-        .btn__dot {
-            display: none;
-        }
-
-        &:before {
-            content: '';
-            display: block;
-            position: absolute;
-            width: 7px;
-            height: 7px;
-            border-radius: 10px;
-            background: #fff;
-            top: 21px;
-            left: 51px;
-        }
+        width: fit-content;
     }
 }
 
@@ -202,29 +176,7 @@
         padding: 99px 0 0;
 
         .btn--hero {
-            display: flex;
-            color: #fff;
-            border-radius: 4px;
-            padding: 11px 10px 11px 50px;
-            position: relative;
-            background: #0094ff;
-            width: 197px;
-
-            &:before {
-                content: '';
-                display: block;
-                position: absolute;
-                width: 8px;
-                height: 8px;
-                border-radius: 10px;
-                background: #fff;
-                top: 20px;
-                left: 29px;
-            }
-
-            &:hover {
-                opacity: 0.9;
-            }
+            width: fit-content;
         }
     }
 

@@ -33,30 +33,10 @@
     }
 
     &__btn {
-        display: flex;
         color: #fff;
-        border-radius: 4px;
-        padding: 11px 50px 11px 72px;
-        position: relative;
-        background: #0094ff;
-        width: 197px;
-
-        &:hover {
-            color: #fff;
-            opacity: 0.9;
-        }
-
-        &:before {
-            content: '';
-            display: block;
-            position: absolute;
-            width: 7px;
-            height: 7px;
-            border-radius: 10px;
-            background: #fff;
-            top: 21px;
-            left: 51px;
-        }
+        // chrome from Btn-updated; keep right-align without the old 197px lock
+        width: fit-content;
+        margin-left: auto;
     }
 
     &__stats {

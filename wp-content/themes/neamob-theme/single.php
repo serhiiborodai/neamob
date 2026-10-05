@@ -110,7 +110,7 @@ if (is_array($faq_items) && !empty($faq_items)):
             <div class="faq-section__sidebar">
                 <h2 class="faq-section__title">FAQs</h2>
                 <p class="faq-section__text">Got more questions? Reach out to us. We're always here to help!</p>
-                <a href="/contact" class="faq-section__cta">Let's Chat</a>
+                <a href="/contact" class="faq-section__cta"><span class="btn__dot" aria-hidden="true"></span>Let's Chat</a>
             </div>
             <div class="faq-list">
                 <?php foreach ($faq_items as $i => $faq_item):

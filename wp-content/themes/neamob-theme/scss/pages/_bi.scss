@@ -52,27 +52,12 @@
         }
 
         &__btn {
-            display: flex;
             color: #fff;
-            border-radius: 4px;
-            padding: 11px 50px 11px 72px;
-            position: relative;
-            background: #0094ff;
-            width: 197px;
-
-            &:hover {
-                opacity: 0.9;
-            }
+            width: fit-content;
+            margin-left: auto;
 
             .btn-dot {
-                display: block;
-                position: absolute;
-                width: 7px;
-                height: 7px;
-                border-radius: 10px;
                 background: #fff;
-                top: 21px;
-                left: 51px;
             }
         }
     }

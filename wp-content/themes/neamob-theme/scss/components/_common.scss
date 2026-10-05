@@ -16,36 +16,11 @@
     display: block;
   }
 
-  .header-cta {
-    svg {
-      display: none;
+    .header-cta {
+        svg {
+            display: none;
+        }
     }
-
-    .btn--cta {
-      display: flex;
-
-      color: #fff;
-      border: 1px solid #fff;
-      border-radius: 4px;
-      padding: 10px 50px 11px 72px;
-      position: relative;
-      &:before {
-        content: '';
-        display: block;
-        position: absolute;
-        width: 7px;
-        height: 7px;
-        border-radius: 10px;
-        background: #0094ff;
-        top: 20px;
-        left: 51px;
-      }
-
-      &:hover {
-        color: #0094ff;
-      }
-    }
-  }
 }
 
 #page {
@@ -555,7 +530,7 @@ body.page-simple .site-main {
 
   .hero-section .btn--hero,
   .service-hero__btn {
-    margin-left: calc(100% - 197px);
+    margin-left: auto;
   }
 }
 

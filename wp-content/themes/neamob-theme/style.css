@@ -583,28 +583,6 @@ body.has-header-v2 {
 #masthead .header-cta svg {
   display: none;
 }
-#masthead .header-cta .btn--cta {
-  display: flex;
-  color: #fff;
-  border: 1px solid #fff;
-  border-radius: 4px;
-  padding: 10px 50px 11px 72px;
-  position: relative;
-}
-#masthead .header-cta .btn--cta:before {
-  content: "";
-  display: block;
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 10px;
-  background: #0094ff;
-  top: 20px;
-  left: 51px;
-}
-#masthead .header-cta .btn--cta:hover {
-  color: #0094ff;
-}
 
 #page {
   padding-top: 87px;
@@ -1038,7 +1016,7 @@ body.page-simple .site-main .page-content ul li:before {
   }
   .hero-section .btn--hero,
   .service-hero__btn {
-    margin-left: calc(100% - 197px);
+    margin-left: auto;
   }
 }
 .cf7-submit-wrap .cf7-status {
@@ -1292,6 +1270,1557 @@ body.page-simple .site-main .page-content ul li:before {
 .partner-card__image--playable:hover .partner-card__play-icon {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1.1);
+}
+
+body.has-header-v2 .btn--hero,
+body.has-header-v2 .btn--hero-v2,
+body.has-header-v2 .btn--cta,
+body.has-header-v2 .btn--cta-v2,
+body.has-header-v2 .btn--primary,
+body.has-header-v2 .faq-section__cta,
+body.has-header-v2 .faq-section__cta--v2,
+body.has-header-v2 .service-hero__btn,
+body.has-header-v2 .bi-hero__btn,
+body.has-header-v2 .single-post__cta-btn,
+body.has-header-v2 .cs-rehab__btn--primary,
+body.has-header-v2 .job-apply-form__submit,
+body.has-header-v2 .neamob-contact-form__submit,
+body.has-header-v2 .wp-block-button__link,
+body.has-header-v2 .portfolio-hero-v2__cta,
+body.has-header-v2 .portfolio-cta-v2__btn,
+.redesign-preview .btn--hero,
+.redesign-preview .btn--hero-v2,
+.redesign-preview .btn--cta,
+.redesign-preview .btn--cta-v2,
+.redesign-preview .btn--primary,
+.redesign-preview .faq-section__cta,
+.redesign-preview .faq-section__cta--v2,
+.redesign-preview .service-hero__btn,
+.redesign-preview .bi-hero__btn,
+.redesign-preview .single-post__cta-btn,
+.redesign-preview .cs-rehab__btn--primary,
+.redesign-preview .job-apply-form__submit,
+.redesign-preview .neamob-contact-form__submit,
+.redesign-preview .wp-block-button__link,
+.redesign-preview .portfolio-hero-v2__cta,
+.redesign-preview .portfolio-cta-v2__btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-button-gap);
+  outline: none;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-family: var(--font-family-body);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+  letter-spacing: var(--font-button-letter-spacing);
+  line-height: var(--font-button-line-height);
+}
+body.has-header-v2 .btn--hero::before, body.has-header-v2 .btn--hero::after,
+body.has-header-v2 .btn--hero-v2::before,
+body.has-header-v2 .btn--hero-v2::after,
+body.has-header-v2 .btn--cta::before,
+body.has-header-v2 .btn--cta::after,
+body.has-header-v2 .btn--cta-v2::before,
+body.has-header-v2 .btn--cta-v2::after,
+body.has-header-v2 .btn--primary::before,
+body.has-header-v2 .btn--primary::after,
+body.has-header-v2 .faq-section__cta::before,
+body.has-header-v2 .faq-section__cta::after,
+body.has-header-v2 .faq-section__cta--v2::before,
+body.has-header-v2 .faq-section__cta--v2::after,
+body.has-header-v2 .service-hero__btn::before,
+body.has-header-v2 .service-hero__btn::after,
+body.has-header-v2 .bi-hero__btn::before,
+body.has-header-v2 .bi-hero__btn::after,
+body.has-header-v2 .single-post__cta-btn::before,
+body.has-header-v2 .single-post__cta-btn::after,
+body.has-header-v2 .cs-rehab__btn--primary::before,
+body.has-header-v2 .cs-rehab__btn--primary::after,
+body.has-header-v2 .job-apply-form__submit::before,
+body.has-header-v2 .job-apply-form__submit::after,
+body.has-header-v2 .neamob-contact-form__submit::before,
+body.has-header-v2 .neamob-contact-form__submit::after,
+body.has-header-v2 .wp-block-button__link::before,
+body.has-header-v2 .wp-block-button__link::after,
+body.has-header-v2 .portfolio-hero-v2__cta::before,
+body.has-header-v2 .portfolio-hero-v2__cta::after,
+body.has-header-v2 .portfolio-cta-v2__btn::before,
+body.has-header-v2 .portfolio-cta-v2__btn::after,
+.redesign-preview .btn--hero::before,
+.redesign-preview .btn--hero::after,
+.redesign-preview .btn--hero-v2::before,
+.redesign-preview .btn--hero-v2::after,
+.redesign-preview .btn--cta::before,
+.redesign-preview .btn--cta::after,
+.redesign-preview .btn--cta-v2::before,
+.redesign-preview .btn--cta-v2::after,
+.redesign-preview .btn--primary::before,
+.redesign-preview .btn--primary::after,
+.redesign-preview .faq-section__cta::before,
+.redesign-preview .faq-section__cta::after,
+.redesign-preview .faq-section__cta--v2::before,
+.redesign-preview .faq-section__cta--v2::after,
+.redesign-preview .service-hero__btn::before,
+.redesign-preview .service-hero__btn::after,
+.redesign-preview .bi-hero__btn::before,
+.redesign-preview .bi-hero__btn::after,
+.redesign-preview .single-post__cta-btn::before,
+.redesign-preview .single-post__cta-btn::after,
+.redesign-preview .cs-rehab__btn--primary::before,
+.redesign-preview .cs-rehab__btn--primary::after,
+.redesign-preview .job-apply-form__submit::before,
+.redesign-preview .job-apply-form__submit::after,
+.redesign-preview .neamob-contact-form__submit::before,
+.redesign-preview .neamob-contact-form__submit::after,
+.redesign-preview .wp-block-button__link::before,
+.redesign-preview .wp-block-button__link::after,
+.redesign-preview .portfolio-hero-v2__cta::before,
+.redesign-preview .portfolio-hero-v2__cta::after,
+.redesign-preview .portfolio-cta-v2__btn::before,
+.redesign-preview .portfolio-cta-v2__btn::after {
+  content: none;
+  display: none;
+}
+body.has-header-v2 .btn--hero:hover,
+body.has-header-v2 .btn--hero-v2:hover,
+body.has-header-v2 .btn--cta:hover,
+body.has-header-v2 .btn--cta-v2:hover,
+body.has-header-v2 .btn--primary:hover,
+body.has-header-v2 .faq-section__cta:hover,
+body.has-header-v2 .faq-section__cta--v2:hover,
+body.has-header-v2 .service-hero__btn:hover,
+body.has-header-v2 .bi-hero__btn:hover,
+body.has-header-v2 .single-post__cta-btn:hover,
+body.has-header-v2 .cs-rehab__btn--primary:hover,
+body.has-header-v2 .job-apply-form__submit:hover,
+body.has-header-v2 .neamob-contact-form__submit:hover,
+body.has-header-v2 .wp-block-button__link:hover,
+body.has-header-v2 .portfolio-hero-v2__cta:hover,
+body.has-header-v2 .portfolio-cta-v2__btn:hover,
+.redesign-preview .btn--hero:hover,
+.redesign-preview .btn--hero-v2:hover,
+.redesign-preview .btn--cta:hover,
+.redesign-preview .btn--cta-v2:hover,
+.redesign-preview .btn--primary:hover,
+.redesign-preview .faq-section__cta:hover,
+.redesign-preview .faq-section__cta--v2:hover,
+.redesign-preview .service-hero__btn:hover,
+.redesign-preview .bi-hero__btn:hover,
+.redesign-preview .single-post__cta-btn:hover,
+.redesign-preview .cs-rehab__btn--primary:hover,
+.redesign-preview .job-apply-form__submit:hover,
+.redesign-preview .neamob-contact-form__submit:hover,
+.redesign-preview .wp-block-button__link:hover,
+.redesign-preview .portfolio-hero-v2__cta:hover,
+.redesign-preview .portfolio-cta-v2__btn:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+body.has-header-v2 .btn--hero .btn__dot,
+body.has-header-v2 .btn--hero .btn-dot,
+body.has-header-v2 .btn--hero .single-post__cta-dot,
+body.has-header-v2 .btn--hero .cs-rehab__btn-dot,
+body.has-header-v2 .btn--hero .job-apply-form__submit-dot,
+body.has-header-v2 .btn--hero .case-card-v2__link-dot,
+body.has-header-v2 .btn--hero .partner-card-v2__cta-dot,
+body.has-header-v2 .btn--hero .case-studies-section__link-dot,
+body.has-header-v2 .btn--hero .blog-section__link-dot,
+body.has-header-v2 .btn--hero-v2 .btn__dot,
+body.has-header-v2 .btn--hero-v2 .btn-dot,
+body.has-header-v2 .btn--hero-v2 .single-post__cta-dot,
+body.has-header-v2 .btn--hero-v2 .cs-rehab__btn-dot,
+body.has-header-v2 .btn--hero-v2 .job-apply-form__submit-dot,
+body.has-header-v2 .btn--hero-v2 .case-card-v2__link-dot,
+body.has-header-v2 .btn--hero-v2 .partner-card-v2__cta-dot,
+body.has-header-v2 .btn--hero-v2 .case-studies-section__link-dot,
+body.has-header-v2 .btn--hero-v2 .blog-section__link-dot,
+body.has-header-v2 .btn--cta .btn__dot,
+body.has-header-v2 .btn--cta .btn-dot,
+body.has-header-v2 .btn--cta .single-post__cta-dot,
+body.has-header-v2 .btn--cta .cs-rehab__btn-dot,
+body.has-header-v2 .btn--cta .job-apply-form__submit-dot,
+body.has-header-v2 .btn--cta .case-card-v2__link-dot,
+body.has-header-v2 .btn--cta .partner-card-v2__cta-dot,
+body.has-header-v2 .btn--cta .case-studies-section__link-dot,
+body.has-header-v2 .btn--cta .blog-section__link-dot,
+body.has-header-v2 .btn--cta-v2 .btn__dot,
+body.has-header-v2 .btn--cta-v2 .btn-dot,
+body.has-header-v2 .btn--cta-v2 .single-post__cta-dot,
+body.has-header-v2 .btn--cta-v2 .cs-rehab__btn-dot,
+body.has-header-v2 .btn--cta-v2 .job-apply-form__submit-dot,
+body.has-header-v2 .btn--cta-v2 .case-card-v2__link-dot,
+body.has-header-v2 .btn--cta-v2 .partner-card-v2__cta-dot,
+body.has-header-v2 .btn--cta-v2 .case-studies-section__link-dot,
+body.has-header-v2 .btn--cta-v2 .blog-section__link-dot,
+body.has-header-v2 .btn--primary .btn__dot,
+body.has-header-v2 .btn--primary .btn-dot,
+body.has-header-v2 .btn--primary .single-post__cta-dot,
+body.has-header-v2 .btn--primary .cs-rehab__btn-dot,
+body.has-header-v2 .btn--primary .job-apply-form__submit-dot,
+body.has-header-v2 .btn--primary .case-card-v2__link-dot,
+body.has-header-v2 .btn--primary .partner-card-v2__cta-dot,
+body.has-header-v2 .btn--primary .case-studies-section__link-dot,
+body.has-header-v2 .btn--primary .blog-section__link-dot,
+body.has-header-v2 .faq-section__cta .btn__dot,
+body.has-header-v2 .faq-section__cta .btn-dot,
+body.has-header-v2 .faq-section__cta .single-post__cta-dot,
+body.has-header-v2 .faq-section__cta .cs-rehab__btn-dot,
+body.has-header-v2 .faq-section__cta .job-apply-form__submit-dot,
+body.has-header-v2 .faq-section__cta .case-card-v2__link-dot,
+body.has-header-v2 .faq-section__cta .partner-card-v2__cta-dot,
+body.has-header-v2 .faq-section__cta .case-studies-section__link-dot,
+body.has-header-v2 .faq-section__cta .blog-section__link-dot,
+body.has-header-v2 .faq-section__cta--v2 .btn__dot,
+body.has-header-v2 .faq-section__cta--v2 .btn-dot,
+body.has-header-v2 .faq-section__cta--v2 .single-post__cta-dot,
+body.has-header-v2 .faq-section__cta--v2 .cs-rehab__btn-dot,
+body.has-header-v2 .faq-section__cta--v2 .job-apply-form__submit-dot,
+body.has-header-v2 .faq-section__cta--v2 .case-card-v2__link-dot,
+body.has-header-v2 .faq-section__cta--v2 .partner-card-v2__cta-dot,
+body.has-header-v2 .faq-section__cta--v2 .case-studies-section__link-dot,
+body.has-header-v2 .faq-section__cta--v2 .blog-section__link-dot,
+body.has-header-v2 .service-hero__btn .btn__dot,
+body.has-header-v2 .service-hero__btn .btn-dot,
+body.has-header-v2 .service-hero__btn .single-post__cta-dot,
+body.has-header-v2 .service-hero__btn .cs-rehab__btn-dot,
+body.has-header-v2 .service-hero__btn .job-apply-form__submit-dot,
+body.has-header-v2 .service-hero__btn .case-card-v2__link-dot,
+body.has-header-v2 .service-hero__btn .partner-card-v2__cta-dot,
+body.has-header-v2 .service-hero__btn .case-studies-section__link-dot,
+body.has-header-v2 .service-hero__btn .blog-section__link-dot,
+body.has-header-v2 .bi-hero__btn .btn__dot,
+body.has-header-v2 .bi-hero__btn .btn-dot,
+body.has-header-v2 .bi-hero__btn .single-post__cta-dot,
+body.has-header-v2 .bi-hero__btn .cs-rehab__btn-dot,
+body.has-header-v2 .bi-hero__btn .job-apply-form__submit-dot,
+body.has-header-v2 .bi-hero__btn .case-card-v2__link-dot,
+body.has-header-v2 .bi-hero__btn .partner-card-v2__cta-dot,
+body.has-header-v2 .bi-hero__btn .case-studies-section__link-dot,
+body.has-header-v2 .bi-hero__btn .blog-section__link-dot,
+body.has-header-v2 .single-post__cta-btn .btn__dot,
+body.has-header-v2 .single-post__cta-btn .btn-dot,
+body.has-header-v2 .single-post__cta-btn .single-post__cta-dot,
+body.has-header-v2 .single-post__cta-btn .cs-rehab__btn-dot,
+body.has-header-v2 .single-post__cta-btn .job-apply-form__submit-dot,
+body.has-header-v2 .single-post__cta-btn .case-card-v2__link-dot,
+body.has-header-v2 .single-post__cta-btn .partner-card-v2__cta-dot,
+body.has-header-v2 .single-post__cta-btn .case-studies-section__link-dot,
+body.has-header-v2 .single-post__cta-btn .blog-section__link-dot,
+body.has-header-v2 .cs-rehab__btn--primary .btn__dot,
+body.has-header-v2 .cs-rehab__btn--primary .btn-dot,
+body.has-header-v2 .cs-rehab__btn--primary .single-post__cta-dot,
+body.has-header-v2 .cs-rehab__btn--primary .cs-rehab__btn-dot,
+body.has-header-v2 .cs-rehab__btn--primary .job-apply-form__submit-dot,
+body.has-header-v2 .cs-rehab__btn--primary .case-card-v2__link-dot,
+body.has-header-v2 .cs-rehab__btn--primary .partner-card-v2__cta-dot,
+body.has-header-v2 .cs-rehab__btn--primary .case-studies-section__link-dot,
+body.has-header-v2 .cs-rehab__btn--primary .blog-section__link-dot,
+body.has-header-v2 .job-apply-form__submit .btn__dot,
+body.has-header-v2 .job-apply-form__submit .btn-dot,
+body.has-header-v2 .job-apply-form__submit .single-post__cta-dot,
+body.has-header-v2 .job-apply-form__submit .cs-rehab__btn-dot,
+body.has-header-v2 .job-apply-form__submit .job-apply-form__submit-dot,
+body.has-header-v2 .job-apply-form__submit .case-card-v2__link-dot,
+body.has-header-v2 .job-apply-form__submit .partner-card-v2__cta-dot,
+body.has-header-v2 .job-apply-form__submit .case-studies-section__link-dot,
+body.has-header-v2 .job-apply-form__submit .blog-section__link-dot,
+body.has-header-v2 .neamob-contact-form__submit .btn__dot,
+body.has-header-v2 .neamob-contact-form__submit .btn-dot,
+body.has-header-v2 .neamob-contact-form__submit .single-post__cta-dot,
+body.has-header-v2 .neamob-contact-form__submit .cs-rehab__btn-dot,
+body.has-header-v2 .neamob-contact-form__submit .job-apply-form__submit-dot,
+body.has-header-v2 .neamob-contact-form__submit .case-card-v2__link-dot,
+body.has-header-v2 .neamob-contact-form__submit .partner-card-v2__cta-dot,
+body.has-header-v2 .neamob-contact-form__submit .case-studies-section__link-dot,
+body.has-header-v2 .neamob-contact-form__submit .blog-section__link-dot,
+body.has-header-v2 .wp-block-button__link .btn__dot,
+body.has-header-v2 .wp-block-button__link .btn-dot,
+body.has-header-v2 .wp-block-button__link .single-post__cta-dot,
+body.has-header-v2 .wp-block-button__link .cs-rehab__btn-dot,
+body.has-header-v2 .wp-block-button__link .job-apply-form__submit-dot,
+body.has-header-v2 .wp-block-button__link .case-card-v2__link-dot,
+body.has-header-v2 .wp-block-button__link .partner-card-v2__cta-dot,
+body.has-header-v2 .wp-block-button__link .case-studies-section__link-dot,
+body.has-header-v2 .wp-block-button__link .blog-section__link-dot,
+body.has-header-v2 .portfolio-hero-v2__cta .btn__dot,
+body.has-header-v2 .portfolio-hero-v2__cta .btn-dot,
+body.has-header-v2 .portfolio-hero-v2__cta .single-post__cta-dot,
+body.has-header-v2 .portfolio-hero-v2__cta .cs-rehab__btn-dot,
+body.has-header-v2 .portfolio-hero-v2__cta .job-apply-form__submit-dot,
+body.has-header-v2 .portfolio-hero-v2__cta .case-card-v2__link-dot,
+body.has-header-v2 .portfolio-hero-v2__cta .partner-card-v2__cta-dot,
+body.has-header-v2 .portfolio-hero-v2__cta .case-studies-section__link-dot,
+body.has-header-v2 .portfolio-hero-v2__cta .blog-section__link-dot,
+body.has-header-v2 .portfolio-cta-v2__btn .btn__dot,
+body.has-header-v2 .portfolio-cta-v2__btn .btn-dot,
+body.has-header-v2 .portfolio-cta-v2__btn .single-post__cta-dot,
+body.has-header-v2 .portfolio-cta-v2__btn .cs-rehab__btn-dot,
+body.has-header-v2 .portfolio-cta-v2__btn .job-apply-form__submit-dot,
+body.has-header-v2 .portfolio-cta-v2__btn .case-card-v2__link-dot,
+body.has-header-v2 .portfolio-cta-v2__btn .partner-card-v2__cta-dot,
+body.has-header-v2 .portfolio-cta-v2__btn .case-studies-section__link-dot,
+body.has-header-v2 .portfolio-cta-v2__btn .blog-section__link-dot,
+.redesign-preview .btn--hero .btn__dot,
+.redesign-preview .btn--hero .btn-dot,
+.redesign-preview .btn--hero .single-post__cta-dot,
+.redesign-preview .btn--hero .cs-rehab__btn-dot,
+.redesign-preview .btn--hero .job-apply-form__submit-dot,
+.redesign-preview .btn--hero .case-card-v2__link-dot,
+.redesign-preview .btn--hero .partner-card-v2__cta-dot,
+.redesign-preview .btn--hero .case-studies-section__link-dot,
+.redesign-preview .btn--hero .blog-section__link-dot,
+.redesign-preview .btn--hero-v2 .btn__dot,
+.redesign-preview .btn--hero-v2 .btn-dot,
+.redesign-preview .btn--hero-v2 .single-post__cta-dot,
+.redesign-preview .btn--hero-v2 .cs-rehab__btn-dot,
+.redesign-preview .btn--hero-v2 .job-apply-form__submit-dot,
+.redesign-preview .btn--hero-v2 .case-card-v2__link-dot,
+.redesign-preview .btn--hero-v2 .partner-card-v2__cta-dot,
+.redesign-preview .btn--hero-v2 .case-studies-section__link-dot,
+.redesign-preview .btn--hero-v2 .blog-section__link-dot,
+.redesign-preview .btn--cta .btn__dot,
+.redesign-preview .btn--cta .btn-dot,
+.redesign-preview .btn--cta .single-post__cta-dot,
+.redesign-preview .btn--cta .cs-rehab__btn-dot,
+.redesign-preview .btn--cta .job-apply-form__submit-dot,
+.redesign-preview .btn--cta .case-card-v2__link-dot,
+.redesign-preview .btn--cta .partner-card-v2__cta-dot,
+.redesign-preview .btn--cta .case-studies-section__link-dot,
+.redesign-preview .btn--cta .blog-section__link-dot,
+.redesign-preview .btn--cta-v2 .btn__dot,
+.redesign-preview .btn--cta-v2 .btn-dot,
+.redesign-preview .btn--cta-v2 .single-post__cta-dot,
+.redesign-preview .btn--cta-v2 .cs-rehab__btn-dot,
+.redesign-preview .btn--cta-v2 .job-apply-form__submit-dot,
+.redesign-preview .btn--cta-v2 .case-card-v2__link-dot,
+.redesign-preview .btn--cta-v2 .partner-card-v2__cta-dot,
+.redesign-preview .btn--cta-v2 .case-studies-section__link-dot,
+.redesign-preview .btn--cta-v2 .blog-section__link-dot,
+.redesign-preview .btn--primary .btn__dot,
+.redesign-preview .btn--primary .btn-dot,
+.redesign-preview .btn--primary .single-post__cta-dot,
+.redesign-preview .btn--primary .cs-rehab__btn-dot,
+.redesign-preview .btn--primary .job-apply-form__submit-dot,
+.redesign-preview .btn--primary .case-card-v2__link-dot,
+.redesign-preview .btn--primary .partner-card-v2__cta-dot,
+.redesign-preview .btn--primary .case-studies-section__link-dot,
+.redesign-preview .btn--primary .blog-section__link-dot,
+.redesign-preview .faq-section__cta .btn__dot,
+.redesign-preview .faq-section__cta .btn-dot,
+.redesign-preview .faq-section__cta .single-post__cta-dot,
+.redesign-preview .faq-section__cta .cs-rehab__btn-dot,
+.redesign-preview .faq-section__cta .job-apply-form__submit-dot,
+.redesign-preview .faq-section__cta .case-card-v2__link-dot,
+.redesign-preview .faq-section__cta .partner-card-v2__cta-dot,
+.redesign-preview .faq-section__cta .case-studies-section__link-dot,
+.redesign-preview .faq-section__cta .blog-section__link-dot,
+.redesign-preview .faq-section__cta--v2 .btn__dot,
+.redesign-preview .faq-section__cta--v2 .btn-dot,
+.redesign-preview .faq-section__cta--v2 .single-post__cta-dot,
+.redesign-preview .faq-section__cta--v2 .cs-rehab__btn-dot,
+.redesign-preview .faq-section__cta--v2 .job-apply-form__submit-dot,
+.redesign-preview .faq-section__cta--v2 .case-card-v2__link-dot,
+.redesign-preview .faq-section__cta--v2 .partner-card-v2__cta-dot,
+.redesign-preview .faq-section__cta--v2 .case-studies-section__link-dot,
+.redesign-preview .faq-section__cta--v2 .blog-section__link-dot,
+.redesign-preview .service-hero__btn .btn__dot,
+.redesign-preview .service-hero__btn .btn-dot,
+.redesign-preview .service-hero__btn .single-post__cta-dot,
+.redesign-preview .service-hero__btn .cs-rehab__btn-dot,
+.redesign-preview .service-hero__btn .job-apply-form__submit-dot,
+.redesign-preview .service-hero__btn .case-card-v2__link-dot,
+.redesign-preview .service-hero__btn .partner-card-v2__cta-dot,
+.redesign-preview .service-hero__btn .case-studies-section__link-dot,
+.redesign-preview .service-hero__btn .blog-section__link-dot,
+.redesign-preview .bi-hero__btn .btn__dot,
+.redesign-preview .bi-hero__btn .btn-dot,
+.redesign-preview .bi-hero__btn .single-post__cta-dot,
+.redesign-preview .bi-hero__btn .cs-rehab__btn-dot,
+.redesign-preview .bi-hero__btn .job-apply-form__submit-dot,
+.redesign-preview .bi-hero__btn .case-card-v2__link-dot,
+.redesign-preview .bi-hero__btn .partner-card-v2__cta-dot,
+.redesign-preview .bi-hero__btn .case-studies-section__link-dot,
+.redesign-preview .bi-hero__btn .blog-section__link-dot,
+.redesign-preview .single-post__cta-btn .btn__dot,
+.redesign-preview .single-post__cta-btn .btn-dot,
+.redesign-preview .single-post__cta-btn .single-post__cta-dot,
+.redesign-preview .single-post__cta-btn .cs-rehab__btn-dot,
+.redesign-preview .single-post__cta-btn .job-apply-form__submit-dot,
+.redesign-preview .single-post__cta-btn .case-card-v2__link-dot,
+.redesign-preview .single-post__cta-btn .partner-card-v2__cta-dot,
+.redesign-preview .single-post__cta-btn .case-studies-section__link-dot,
+.redesign-preview .single-post__cta-btn .blog-section__link-dot,
+.redesign-preview .cs-rehab__btn--primary .btn__dot,
+.redesign-preview .cs-rehab__btn--primary .btn-dot,
+.redesign-preview .cs-rehab__btn--primary .single-post__cta-dot,
+.redesign-preview .cs-rehab__btn--primary .cs-rehab__btn-dot,
+.redesign-preview .cs-rehab__btn--primary .job-apply-form__submit-dot,
+.redesign-preview .cs-rehab__btn--primary .case-card-v2__link-dot,
+.redesign-preview .cs-rehab__btn--primary .partner-card-v2__cta-dot,
+.redesign-preview .cs-rehab__btn--primary .case-studies-section__link-dot,
+.redesign-preview .cs-rehab__btn--primary .blog-section__link-dot,
+.redesign-preview .job-apply-form__submit .btn__dot,
+.redesign-preview .job-apply-form__submit .btn-dot,
+.redesign-preview .job-apply-form__submit .single-post__cta-dot,
+.redesign-preview .job-apply-form__submit .cs-rehab__btn-dot,
+.redesign-preview .job-apply-form__submit .job-apply-form__submit-dot,
+.redesign-preview .job-apply-form__submit .case-card-v2__link-dot,
+.redesign-preview .job-apply-form__submit .partner-card-v2__cta-dot,
+.redesign-preview .job-apply-form__submit .case-studies-section__link-dot,
+.redesign-preview .job-apply-form__submit .blog-section__link-dot,
+.redesign-preview .neamob-contact-form__submit .btn__dot,
+.redesign-preview .neamob-contact-form__submit .btn-dot,
+.redesign-preview .neamob-contact-form__submit .single-post__cta-dot,
+.redesign-preview .neamob-contact-form__submit .cs-rehab__btn-dot,
+.redesign-preview .neamob-contact-form__submit .job-apply-form__submit-dot,
+.redesign-preview .neamob-contact-form__submit .case-card-v2__link-dot,
+.redesign-preview .neamob-contact-form__submit .partner-card-v2__cta-dot,
+.redesign-preview .neamob-contact-form__submit .case-studies-section__link-dot,
+.redesign-preview .neamob-contact-form__submit .blog-section__link-dot,
+.redesign-preview .wp-block-button__link .btn__dot,
+.redesign-preview .wp-block-button__link .btn-dot,
+.redesign-preview .wp-block-button__link .single-post__cta-dot,
+.redesign-preview .wp-block-button__link .cs-rehab__btn-dot,
+.redesign-preview .wp-block-button__link .job-apply-form__submit-dot,
+.redesign-preview .wp-block-button__link .case-card-v2__link-dot,
+.redesign-preview .wp-block-button__link .partner-card-v2__cta-dot,
+.redesign-preview .wp-block-button__link .case-studies-section__link-dot,
+.redesign-preview .wp-block-button__link .blog-section__link-dot,
+.redesign-preview .portfolio-hero-v2__cta .btn__dot,
+.redesign-preview .portfolio-hero-v2__cta .btn-dot,
+.redesign-preview .portfolio-hero-v2__cta .single-post__cta-dot,
+.redesign-preview .portfolio-hero-v2__cta .cs-rehab__btn-dot,
+.redesign-preview .portfolio-hero-v2__cta .job-apply-form__submit-dot,
+.redesign-preview .portfolio-hero-v2__cta .case-card-v2__link-dot,
+.redesign-preview .portfolio-hero-v2__cta .partner-card-v2__cta-dot,
+.redesign-preview .portfolio-hero-v2__cta .case-studies-section__link-dot,
+.redesign-preview .portfolio-hero-v2__cta .blog-section__link-dot,
+.redesign-preview .portfolio-cta-v2__btn .btn__dot,
+.redesign-preview .portfolio-cta-v2__btn .btn-dot,
+.redesign-preview .portfolio-cta-v2__btn .single-post__cta-dot,
+.redesign-preview .portfolio-cta-v2__btn .cs-rehab__btn-dot,
+.redesign-preview .portfolio-cta-v2__btn .job-apply-form__submit-dot,
+.redesign-preview .portfolio-cta-v2__btn .case-card-v2__link-dot,
+.redesign-preview .portfolio-cta-v2__btn .partner-card-v2__cta-dot,
+.redesign-preview .portfolio-cta-v2__btn .case-studies-section__link-dot,
+.redesign-preview .portfolio-cta-v2__btn .blog-section__link-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-navy-neutral-0);
+  flex-shrink: 0;
+  position: static;
+  margin: 0;
+  top: auto;
+  left: auto;
+}
+body.has-header-v2 .btn--hero,
+body.has-header-v2 .btn--hero-v2,
+body.has-header-v2 .btn--cta,
+body.has-header-v2 .btn--cta-v2,
+body.has-header-v2 .btn--primary,
+body.has-header-v2 .faq-section__cta,
+body.has-header-v2 .faq-section__cta--v2,
+body.has-header-v2 .service-hero__btn,
+body.has-header-v2 .bi-hero__btn,
+body.has-header-v2 .single-post__cta-btn,
+body.has-header-v2 .cs-rehab__btn--primary,
+body.has-header-v2 .job-apply-form__submit,
+body.has-header-v2 .neamob-contact-form__submit,
+body.has-header-v2 .wp-block-button__link,
+body.has-header-v2 .portfolio-hero-v2__cta,
+body.has-header-v2 .portfolio-cta-v2__btn,
+.redesign-preview .btn--hero,
+.redesign-preview .btn--hero-v2,
+.redesign-preview .btn--cta,
+.redesign-preview .btn--cta-v2,
+.redesign-preview .btn--primary,
+.redesign-preview .faq-section__cta,
+.redesign-preview .faq-section__cta--v2,
+.redesign-preview .service-hero__btn,
+.redesign-preview .bi-hero__btn,
+.redesign-preview .single-post__cta-btn,
+.redesign-preview .cs-rehab__btn--primary,
+.redesign-preview .job-apply-form__submit,
+.redesign-preview .neamob-contact-form__submit,
+.redesign-preview .wp-block-button__link,
+.redesign-preview .portfolio-hero-v2__cta,
+.redesign-preview .portfolio-cta-v2__btn {
+  height: var(--size-button-height);
+  min-height: var(--size-button-height);
+  padding: var(--size-button-padding-y) var(--size-button-padding-x);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+}
+body.has-header-v2 .btn--hero:hover, body.has-header-v2 .btn--hero:focus-visible, body.has-header-v2 .btn--hero:active,
+body.has-header-v2 .btn--hero-v2:hover,
+body.has-header-v2 .btn--hero-v2:focus-visible,
+body.has-header-v2 .btn--hero-v2:active,
+body.has-header-v2 .btn--cta:hover,
+body.has-header-v2 .btn--cta:focus-visible,
+body.has-header-v2 .btn--cta:active,
+body.has-header-v2 .btn--cta-v2:hover,
+body.has-header-v2 .btn--cta-v2:focus-visible,
+body.has-header-v2 .btn--cta-v2:active,
+body.has-header-v2 .btn--primary:hover,
+body.has-header-v2 .btn--primary:focus-visible,
+body.has-header-v2 .btn--primary:active,
+body.has-header-v2 .faq-section__cta:hover,
+body.has-header-v2 .faq-section__cta:focus-visible,
+body.has-header-v2 .faq-section__cta:active,
+body.has-header-v2 .faq-section__cta--v2:hover,
+body.has-header-v2 .faq-section__cta--v2:focus-visible,
+body.has-header-v2 .faq-section__cta--v2:active,
+body.has-header-v2 .service-hero__btn:hover,
+body.has-header-v2 .service-hero__btn:focus-visible,
+body.has-header-v2 .service-hero__btn:active,
+body.has-header-v2 .bi-hero__btn:hover,
+body.has-header-v2 .bi-hero__btn:focus-visible,
+body.has-header-v2 .bi-hero__btn:active,
+body.has-header-v2 .single-post__cta-btn:hover,
+body.has-header-v2 .single-post__cta-btn:focus-visible,
+body.has-header-v2 .single-post__cta-btn:active,
+body.has-header-v2 .cs-rehab__btn--primary:hover,
+body.has-header-v2 .cs-rehab__btn--primary:focus-visible,
+body.has-header-v2 .cs-rehab__btn--primary:active,
+body.has-header-v2 .job-apply-form__submit:hover,
+body.has-header-v2 .job-apply-form__submit:focus-visible,
+body.has-header-v2 .job-apply-form__submit:active,
+body.has-header-v2 .neamob-contact-form__submit:hover,
+body.has-header-v2 .neamob-contact-form__submit:focus-visible,
+body.has-header-v2 .neamob-contact-form__submit:active,
+body.has-header-v2 .wp-block-button__link:hover,
+body.has-header-v2 .wp-block-button__link:focus-visible,
+body.has-header-v2 .wp-block-button__link:active,
+body.has-header-v2 .portfolio-hero-v2__cta:hover,
+body.has-header-v2 .portfolio-hero-v2__cta:focus-visible,
+body.has-header-v2 .portfolio-hero-v2__cta:active,
+body.has-header-v2 .portfolio-cta-v2__btn:hover,
+body.has-header-v2 .portfolio-cta-v2__btn:focus-visible,
+body.has-header-v2 .portfolio-cta-v2__btn:active,
+.redesign-preview .btn--hero:hover,
+.redesign-preview .btn--hero:focus-visible,
+.redesign-preview .btn--hero:active,
+.redesign-preview .btn--hero-v2:hover,
+.redesign-preview .btn--hero-v2:focus-visible,
+.redesign-preview .btn--hero-v2:active,
+.redesign-preview .btn--cta:hover,
+.redesign-preview .btn--cta:focus-visible,
+.redesign-preview .btn--cta:active,
+.redesign-preview .btn--cta-v2:hover,
+.redesign-preview .btn--cta-v2:focus-visible,
+.redesign-preview .btn--cta-v2:active,
+.redesign-preview .btn--primary:hover,
+.redesign-preview .btn--primary:focus-visible,
+.redesign-preview .btn--primary:active,
+.redesign-preview .faq-section__cta:hover,
+.redesign-preview .faq-section__cta:focus-visible,
+.redesign-preview .faq-section__cta:active,
+.redesign-preview .faq-section__cta--v2:hover,
+.redesign-preview .faq-section__cta--v2:focus-visible,
+.redesign-preview .faq-section__cta--v2:active,
+.redesign-preview .service-hero__btn:hover,
+.redesign-preview .service-hero__btn:focus-visible,
+.redesign-preview .service-hero__btn:active,
+.redesign-preview .bi-hero__btn:hover,
+.redesign-preview .bi-hero__btn:focus-visible,
+.redesign-preview .bi-hero__btn:active,
+.redesign-preview .single-post__cta-btn:hover,
+.redesign-preview .single-post__cta-btn:focus-visible,
+.redesign-preview .single-post__cta-btn:active,
+.redesign-preview .cs-rehab__btn--primary:hover,
+.redesign-preview .cs-rehab__btn--primary:focus-visible,
+.redesign-preview .cs-rehab__btn--primary:active,
+.redesign-preview .job-apply-form__submit:hover,
+.redesign-preview .job-apply-form__submit:focus-visible,
+.redesign-preview .job-apply-form__submit:active,
+.redesign-preview .neamob-contact-form__submit:hover,
+.redesign-preview .neamob-contact-form__submit:focus-visible,
+.redesign-preview .neamob-contact-form__submit:active,
+.redesign-preview .wp-block-button__link:hover,
+.redesign-preview .wp-block-button__link:focus-visible,
+.redesign-preview .wp-block-button__link:active,
+.redesign-preview .portfolio-hero-v2__cta:hover,
+.redesign-preview .portfolio-hero-v2__cta:focus-visible,
+.redesign-preview .portfolio-hero-v2__cta:active,
+.redesign-preview .portfolio-cta-v2__btn:hover,
+.redesign-preview .portfolio-cta-v2__btn:focus-visible,
+.redesign-preview .portfolio-cta-v2__btn:active {
+  background: var(--color-button-primary-bg-hover-click);
+  color: var(--color-button-primary-text);
+}
+body.has-header-v2 .hero-section .btn--hero,
+body.has-header-v2 .service-hero__btn,
+body.has-header-v2 .bi-hero__btn,
+.redesign-preview .hero-section .btn--hero,
+.redesign-preview .service-hero__btn,
+.redesign-preview .bi-hero__btn {
+  width: fit-content;
+}
+body.has-header-v2 .btn--secondary,
+body.has-header-v2 .cs-rehab__btn--outline,
+body.has-header-v2 .blog-section__link--v2,
+body.has-header-v2 .case-studies-section__link--v2,
+.redesign-preview .btn--secondary,
+.redesign-preview .cs-rehab__btn--outline,
+.redesign-preview .blog-section__link--v2,
+.redesign-preview .case-studies-section__link--v2 {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-button-gap);
+  outline: none;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-family: var(--font-family-body);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+  letter-spacing: var(--font-button-letter-spacing);
+  line-height: var(--font-button-line-height);
+}
+body.has-header-v2 .btn--secondary::before, body.has-header-v2 .btn--secondary::after,
+body.has-header-v2 .cs-rehab__btn--outline::before,
+body.has-header-v2 .cs-rehab__btn--outline::after,
+body.has-header-v2 .blog-section__link--v2::before,
+body.has-header-v2 .blog-section__link--v2::after,
+body.has-header-v2 .case-studies-section__link--v2::before,
+body.has-header-v2 .case-studies-section__link--v2::after,
+.redesign-preview .btn--secondary::before,
+.redesign-preview .btn--secondary::after,
+.redesign-preview .cs-rehab__btn--outline::before,
+.redesign-preview .cs-rehab__btn--outline::after,
+.redesign-preview .blog-section__link--v2::before,
+.redesign-preview .blog-section__link--v2::after,
+.redesign-preview .case-studies-section__link--v2::before,
+.redesign-preview .case-studies-section__link--v2::after {
+  content: none;
+  display: none;
+}
+body.has-header-v2 .btn--secondary:hover,
+body.has-header-v2 .cs-rehab__btn--outline:hover,
+body.has-header-v2 .blog-section__link--v2:hover,
+body.has-header-v2 .case-studies-section__link--v2:hover,
+.redesign-preview .btn--secondary:hover,
+.redesign-preview .cs-rehab__btn--outline:hover,
+.redesign-preview .blog-section__link--v2:hover,
+.redesign-preview .case-studies-section__link--v2:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+body.has-header-v2 .btn--secondary .btn__dot,
+body.has-header-v2 .btn--secondary .btn-dot,
+body.has-header-v2 .btn--secondary .single-post__cta-dot,
+body.has-header-v2 .btn--secondary .cs-rehab__btn-dot,
+body.has-header-v2 .btn--secondary .job-apply-form__submit-dot,
+body.has-header-v2 .btn--secondary .case-card-v2__link-dot,
+body.has-header-v2 .btn--secondary .partner-card-v2__cta-dot,
+body.has-header-v2 .btn--secondary .case-studies-section__link-dot,
+body.has-header-v2 .btn--secondary .blog-section__link-dot,
+body.has-header-v2 .cs-rehab__btn--outline .btn__dot,
+body.has-header-v2 .cs-rehab__btn--outline .btn-dot,
+body.has-header-v2 .cs-rehab__btn--outline .single-post__cta-dot,
+body.has-header-v2 .cs-rehab__btn--outline .cs-rehab__btn-dot,
+body.has-header-v2 .cs-rehab__btn--outline .job-apply-form__submit-dot,
+body.has-header-v2 .cs-rehab__btn--outline .case-card-v2__link-dot,
+body.has-header-v2 .cs-rehab__btn--outline .partner-card-v2__cta-dot,
+body.has-header-v2 .cs-rehab__btn--outline .case-studies-section__link-dot,
+body.has-header-v2 .cs-rehab__btn--outline .blog-section__link-dot,
+body.has-header-v2 .blog-section__link--v2 .btn__dot,
+body.has-header-v2 .blog-section__link--v2 .btn-dot,
+body.has-header-v2 .blog-section__link--v2 .single-post__cta-dot,
+body.has-header-v2 .blog-section__link--v2 .cs-rehab__btn-dot,
+body.has-header-v2 .blog-section__link--v2 .job-apply-form__submit-dot,
+body.has-header-v2 .blog-section__link--v2 .case-card-v2__link-dot,
+body.has-header-v2 .blog-section__link--v2 .partner-card-v2__cta-dot,
+body.has-header-v2 .blog-section__link--v2 .case-studies-section__link-dot,
+body.has-header-v2 .blog-section__link--v2 .blog-section__link-dot,
+body.has-header-v2 .case-studies-section__link--v2 .btn__dot,
+body.has-header-v2 .case-studies-section__link--v2 .btn-dot,
+body.has-header-v2 .case-studies-section__link--v2 .single-post__cta-dot,
+body.has-header-v2 .case-studies-section__link--v2 .cs-rehab__btn-dot,
+body.has-header-v2 .case-studies-section__link--v2 .job-apply-form__submit-dot,
+body.has-header-v2 .case-studies-section__link--v2 .case-card-v2__link-dot,
+body.has-header-v2 .case-studies-section__link--v2 .partner-card-v2__cta-dot,
+body.has-header-v2 .case-studies-section__link--v2 .case-studies-section__link-dot,
+body.has-header-v2 .case-studies-section__link--v2 .blog-section__link-dot,
+.redesign-preview .btn--secondary .btn__dot,
+.redesign-preview .btn--secondary .btn-dot,
+.redesign-preview .btn--secondary .single-post__cta-dot,
+.redesign-preview .btn--secondary .cs-rehab__btn-dot,
+.redesign-preview .btn--secondary .job-apply-form__submit-dot,
+.redesign-preview .btn--secondary .case-card-v2__link-dot,
+.redesign-preview .btn--secondary .partner-card-v2__cta-dot,
+.redesign-preview .btn--secondary .case-studies-section__link-dot,
+.redesign-preview .btn--secondary .blog-section__link-dot,
+.redesign-preview .cs-rehab__btn--outline .btn__dot,
+.redesign-preview .cs-rehab__btn--outline .btn-dot,
+.redesign-preview .cs-rehab__btn--outline .single-post__cta-dot,
+.redesign-preview .cs-rehab__btn--outline .cs-rehab__btn-dot,
+.redesign-preview .cs-rehab__btn--outline .job-apply-form__submit-dot,
+.redesign-preview .cs-rehab__btn--outline .case-card-v2__link-dot,
+.redesign-preview .cs-rehab__btn--outline .partner-card-v2__cta-dot,
+.redesign-preview .cs-rehab__btn--outline .case-studies-section__link-dot,
+.redesign-preview .cs-rehab__btn--outline .blog-section__link-dot,
+.redesign-preview .blog-section__link--v2 .btn__dot,
+.redesign-preview .blog-section__link--v2 .btn-dot,
+.redesign-preview .blog-section__link--v2 .single-post__cta-dot,
+.redesign-preview .blog-section__link--v2 .cs-rehab__btn-dot,
+.redesign-preview .blog-section__link--v2 .job-apply-form__submit-dot,
+.redesign-preview .blog-section__link--v2 .case-card-v2__link-dot,
+.redesign-preview .blog-section__link--v2 .partner-card-v2__cta-dot,
+.redesign-preview .blog-section__link--v2 .case-studies-section__link-dot,
+.redesign-preview .blog-section__link--v2 .blog-section__link-dot,
+.redesign-preview .case-studies-section__link--v2 .btn__dot,
+.redesign-preview .case-studies-section__link--v2 .btn-dot,
+.redesign-preview .case-studies-section__link--v2 .single-post__cta-dot,
+.redesign-preview .case-studies-section__link--v2 .cs-rehab__btn-dot,
+.redesign-preview .case-studies-section__link--v2 .job-apply-form__submit-dot,
+.redesign-preview .case-studies-section__link--v2 .case-card-v2__link-dot,
+.redesign-preview .case-studies-section__link--v2 .partner-card-v2__cta-dot,
+.redesign-preview .case-studies-section__link--v2 .case-studies-section__link-dot,
+.redesign-preview .case-studies-section__link--v2 .blog-section__link-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-brand-blue-50);
+  flex-shrink: 0;
+  position: static;
+  margin: 0;
+  top: auto;
+  left: auto;
+}
+body.has-header-v2 .btn--secondary,
+body.has-header-v2 .cs-rehab__btn--outline,
+body.has-header-v2 .blog-section__link--v2,
+body.has-header-v2 .case-studies-section__link--v2,
+.redesign-preview .btn--secondary,
+.redesign-preview .cs-rehab__btn--outline,
+.redesign-preview .blog-section__link--v2,
+.redesign-preview .case-studies-section__link--v2 {
+  height: var(--size-button-height);
+  min-height: var(--size-button-height);
+  padding: var(--size-button-padding-y) var(--size-button-padding-x);
+  border: 1px solid var(--color-button-secondary-stroke);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--color-button-secondary-text);
+}
+body.has-header-v2 .btn--secondary:hover, body.has-header-v2 .btn--secondary:focus-visible, body.has-header-v2 .btn--secondary:active,
+body.has-header-v2 .cs-rehab__btn--outline:hover,
+body.has-header-v2 .cs-rehab__btn--outline:focus-visible,
+body.has-header-v2 .cs-rehab__btn--outline:active,
+body.has-header-v2 .blog-section__link--v2:hover,
+body.has-header-v2 .blog-section__link--v2:focus-visible,
+body.has-header-v2 .blog-section__link--v2:active,
+body.has-header-v2 .case-studies-section__link--v2:hover,
+body.has-header-v2 .case-studies-section__link--v2:focus-visible,
+body.has-header-v2 .case-studies-section__link--v2:active,
+.redesign-preview .btn--secondary:hover,
+.redesign-preview .btn--secondary:focus-visible,
+.redesign-preview .btn--secondary:active,
+.redesign-preview .cs-rehab__btn--outline:hover,
+.redesign-preview .cs-rehab__btn--outline:focus-visible,
+.redesign-preview .cs-rehab__btn--outline:active,
+.redesign-preview .blog-section__link--v2:hover,
+.redesign-preview .blog-section__link--v2:focus-visible,
+.redesign-preview .blog-section__link--v2:active,
+.redesign-preview .case-studies-section__link--v2:hover,
+.redesign-preview .case-studies-section__link--v2:focus-visible,
+.redesign-preview .case-studies-section__link--v2:active {
+  border-color: var(--color-button-secondary-hover-stroke);
+  color: var(--color-button-secondary-hover-text);
+  background: transparent;
+}
+body.has-header-v2 .cs-rehab__btn--outline,
+.redesign-preview .cs-rehab__btn--outline {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-button-gap);
+  outline: none;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-family: var(--font-family-body);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+  letter-spacing: var(--font-button-letter-spacing);
+  line-height: var(--font-button-line-height);
+}
+body.has-header-v2 .cs-rehab__btn--outline::before, body.has-header-v2 .cs-rehab__btn--outline::after,
+.redesign-preview .cs-rehab__btn--outline::before,
+.redesign-preview .cs-rehab__btn--outline::after {
+  content: none;
+  display: none;
+}
+body.has-header-v2 .cs-rehab__btn--outline:hover,
+.redesign-preview .cs-rehab__btn--outline:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+body.has-header-v2 .cs-rehab__btn--outline .btn__dot,
+body.has-header-v2 .cs-rehab__btn--outline .btn-dot,
+body.has-header-v2 .cs-rehab__btn--outline .single-post__cta-dot,
+body.has-header-v2 .cs-rehab__btn--outline .cs-rehab__btn-dot,
+body.has-header-v2 .cs-rehab__btn--outline .job-apply-form__submit-dot,
+body.has-header-v2 .cs-rehab__btn--outline .case-card-v2__link-dot,
+body.has-header-v2 .cs-rehab__btn--outline .partner-card-v2__cta-dot,
+body.has-header-v2 .cs-rehab__btn--outline .case-studies-section__link-dot,
+body.has-header-v2 .cs-rehab__btn--outline .blog-section__link-dot,
+.redesign-preview .cs-rehab__btn--outline .btn__dot,
+.redesign-preview .cs-rehab__btn--outline .btn-dot,
+.redesign-preview .cs-rehab__btn--outline .single-post__cta-dot,
+.redesign-preview .cs-rehab__btn--outline .cs-rehab__btn-dot,
+.redesign-preview .cs-rehab__btn--outline .job-apply-form__submit-dot,
+.redesign-preview .cs-rehab__btn--outline .case-card-v2__link-dot,
+.redesign-preview .cs-rehab__btn--outline .partner-card-v2__cta-dot,
+.redesign-preview .cs-rehab__btn--outline .case-studies-section__link-dot,
+.redesign-preview .cs-rehab__btn--outline .blog-section__link-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-brand-blue-50);
+  flex-shrink: 0;
+  position: static;
+  margin: 0;
+  top: auto;
+  left: auto;
+}
+body.has-header-v2 .cs-rehab__btn--outline,
+.redesign-preview .cs-rehab__btn--outline {
+  height: var(--size-button-height);
+  min-height: var(--size-button-height);
+  padding: var(--size-button-padding-y) var(--size-button-padding-x);
+  border: 1px solid var(--color-button-secondary-stroke);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--color-button-secondary-text);
+}
+body.has-header-v2 .cs-rehab__btn--outline:hover, body.has-header-v2 .cs-rehab__btn--outline:focus-visible, body.has-header-v2 .cs-rehab__btn--outline:active,
+.redesign-preview .cs-rehab__btn--outline:hover,
+.redesign-preview .cs-rehab__btn--outline:focus-visible,
+.redesign-preview .cs-rehab__btn--outline:active {
+  border-color: var(--color-button-secondary-hover-stroke);
+  color: var(--color-button-secondary-hover-text);
+  background: transparent;
+}
+body.has-header-v2 .cs-rehab__btn--outline,
+.redesign-preview .cs-rehab__btn--outline {
+  color: var(--color-button-secondary-text-inverse);
+}
+body.has-header-v2 .cs-rehab__btn--outline:hover, body.has-header-v2 .cs-rehab__btn--outline:focus-visible, body.has-header-v2 .cs-rehab__btn--outline:active,
+.redesign-preview .cs-rehab__btn--outline:hover,
+.redesign-preview .cs-rehab__btn--outline:focus-visible,
+.redesign-preview .cs-rehab__btn--outline:active {
+  color: var(--color-button-secondary-hover-text);
+  border-color: var(--color-button-secondary-hover-stroke);
+}
+body.has-header-v2 .case-card-v2__link,
+body.has-header-v2 .case-card__link,
+body.has-header-v2 .partner-card-v2__cta,
+body.has-header-v2 .partner-card__cta,
+body.has-header-v2 .service-card-v2__link,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2),
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2),
+.redesign-preview .case-card-v2__link,
+.redesign-preview .case-card__link,
+.redesign-preview .partner-card-v2__cta,
+.redesign-preview .partner-card__cta,
+.redesign-preview .service-card-v2__link,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2),
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-button-gap);
+  outline: none;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-family: var(--font-family-body);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+  letter-spacing: var(--font-button-letter-spacing);
+  line-height: var(--font-button-line-height);
+}
+body.has-header-v2 .case-card-v2__link::before, body.has-header-v2 .case-card-v2__link::after,
+body.has-header-v2 .case-card__link::before,
+body.has-header-v2 .case-card__link::after,
+body.has-header-v2 .partner-card-v2__cta::before,
+body.has-header-v2 .partner-card-v2__cta::after,
+body.has-header-v2 .partner-card__cta::before,
+body.has-header-v2 .partner-card__cta::after,
+body.has-header-v2 .service-card-v2__link::before,
+body.has-header-v2 .service-card-v2__link::after,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2)::before,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2)::after,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2)::before,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2)::after,
+.redesign-preview .case-card-v2__link::before,
+.redesign-preview .case-card-v2__link::after,
+.redesign-preview .case-card__link::before,
+.redesign-preview .case-card__link::after,
+.redesign-preview .partner-card-v2__cta::before,
+.redesign-preview .partner-card-v2__cta::after,
+.redesign-preview .partner-card__cta::before,
+.redesign-preview .partner-card__cta::after,
+.redesign-preview .service-card-v2__link::before,
+.redesign-preview .service-card-v2__link::after,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2)::before,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2)::after,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2)::before,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2)::after {
+  content: none;
+  display: none;
+}
+body.has-header-v2 .case-card-v2__link:hover,
+body.has-header-v2 .case-card__link:hover,
+body.has-header-v2 .partner-card-v2__cta:hover,
+body.has-header-v2 .partner-card__cta:hover,
+body.has-header-v2 .service-card-v2__link:hover,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2):hover,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2):hover,
+.redesign-preview .case-card-v2__link:hover,
+.redesign-preview .case-card__link:hover,
+.redesign-preview .partner-card-v2__cta:hover,
+.redesign-preview .partner-card__cta:hover,
+.redesign-preview .service-card-v2__link:hover,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2):hover,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2):hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+body.has-header-v2 .case-card-v2__link .btn__dot,
+body.has-header-v2 .case-card-v2__link .btn-dot,
+body.has-header-v2 .case-card-v2__link .single-post__cta-dot,
+body.has-header-v2 .case-card-v2__link .cs-rehab__btn-dot,
+body.has-header-v2 .case-card-v2__link .job-apply-form__submit-dot,
+body.has-header-v2 .case-card-v2__link .case-card-v2__link-dot,
+body.has-header-v2 .case-card-v2__link .partner-card-v2__cta-dot,
+body.has-header-v2 .case-card-v2__link .case-studies-section__link-dot,
+body.has-header-v2 .case-card-v2__link .blog-section__link-dot,
+body.has-header-v2 .case-card__link .btn__dot,
+body.has-header-v2 .case-card__link .btn-dot,
+body.has-header-v2 .case-card__link .single-post__cta-dot,
+body.has-header-v2 .case-card__link .cs-rehab__btn-dot,
+body.has-header-v2 .case-card__link .job-apply-form__submit-dot,
+body.has-header-v2 .case-card__link .case-card-v2__link-dot,
+body.has-header-v2 .case-card__link .partner-card-v2__cta-dot,
+body.has-header-v2 .case-card__link .case-studies-section__link-dot,
+body.has-header-v2 .case-card__link .blog-section__link-dot,
+body.has-header-v2 .partner-card-v2__cta .btn__dot,
+body.has-header-v2 .partner-card-v2__cta .btn-dot,
+body.has-header-v2 .partner-card-v2__cta .single-post__cta-dot,
+body.has-header-v2 .partner-card-v2__cta .cs-rehab__btn-dot,
+body.has-header-v2 .partner-card-v2__cta .job-apply-form__submit-dot,
+body.has-header-v2 .partner-card-v2__cta .case-card-v2__link-dot,
+body.has-header-v2 .partner-card-v2__cta .partner-card-v2__cta-dot,
+body.has-header-v2 .partner-card-v2__cta .case-studies-section__link-dot,
+body.has-header-v2 .partner-card-v2__cta .blog-section__link-dot,
+body.has-header-v2 .partner-card__cta .btn__dot,
+body.has-header-v2 .partner-card__cta .btn-dot,
+body.has-header-v2 .partner-card__cta .single-post__cta-dot,
+body.has-header-v2 .partner-card__cta .cs-rehab__btn-dot,
+body.has-header-v2 .partner-card__cta .job-apply-form__submit-dot,
+body.has-header-v2 .partner-card__cta .case-card-v2__link-dot,
+body.has-header-v2 .partner-card__cta .partner-card-v2__cta-dot,
+body.has-header-v2 .partner-card__cta .case-studies-section__link-dot,
+body.has-header-v2 .partner-card__cta .blog-section__link-dot,
+body.has-header-v2 .service-card-v2__link .btn__dot,
+body.has-header-v2 .service-card-v2__link .btn-dot,
+body.has-header-v2 .service-card-v2__link .single-post__cta-dot,
+body.has-header-v2 .service-card-v2__link .cs-rehab__btn-dot,
+body.has-header-v2 .service-card-v2__link .job-apply-form__submit-dot,
+body.has-header-v2 .service-card-v2__link .case-card-v2__link-dot,
+body.has-header-v2 .service-card-v2__link .partner-card-v2__cta-dot,
+body.has-header-v2 .service-card-v2__link .case-studies-section__link-dot,
+body.has-header-v2 .service-card-v2__link .blog-section__link-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .btn__dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .btn-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .single-post__cta-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .cs-rehab__btn-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .job-apply-form__submit-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .case-card-v2__link-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .partner-card-v2__cta-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .case-studies-section__link-dot,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2) .blog-section__link-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .btn__dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .btn-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .single-post__cta-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .cs-rehab__btn-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .job-apply-form__submit-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .case-card-v2__link-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .partner-card-v2__cta-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .case-studies-section__link-dot,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2) .blog-section__link-dot,
+.redesign-preview .case-card-v2__link .btn__dot,
+.redesign-preview .case-card-v2__link .btn-dot,
+.redesign-preview .case-card-v2__link .single-post__cta-dot,
+.redesign-preview .case-card-v2__link .cs-rehab__btn-dot,
+.redesign-preview .case-card-v2__link .job-apply-form__submit-dot,
+.redesign-preview .case-card-v2__link .case-card-v2__link-dot,
+.redesign-preview .case-card-v2__link .partner-card-v2__cta-dot,
+.redesign-preview .case-card-v2__link .case-studies-section__link-dot,
+.redesign-preview .case-card-v2__link .blog-section__link-dot,
+.redesign-preview .case-card__link .btn__dot,
+.redesign-preview .case-card__link .btn-dot,
+.redesign-preview .case-card__link .single-post__cta-dot,
+.redesign-preview .case-card__link .cs-rehab__btn-dot,
+.redesign-preview .case-card__link .job-apply-form__submit-dot,
+.redesign-preview .case-card__link .case-card-v2__link-dot,
+.redesign-preview .case-card__link .partner-card-v2__cta-dot,
+.redesign-preview .case-card__link .case-studies-section__link-dot,
+.redesign-preview .case-card__link .blog-section__link-dot,
+.redesign-preview .partner-card-v2__cta .btn__dot,
+.redesign-preview .partner-card-v2__cta .btn-dot,
+.redesign-preview .partner-card-v2__cta .single-post__cta-dot,
+.redesign-preview .partner-card-v2__cta .cs-rehab__btn-dot,
+.redesign-preview .partner-card-v2__cta .job-apply-form__submit-dot,
+.redesign-preview .partner-card-v2__cta .case-card-v2__link-dot,
+.redesign-preview .partner-card-v2__cta .partner-card-v2__cta-dot,
+.redesign-preview .partner-card-v2__cta .case-studies-section__link-dot,
+.redesign-preview .partner-card-v2__cta .blog-section__link-dot,
+.redesign-preview .partner-card__cta .btn__dot,
+.redesign-preview .partner-card__cta .btn-dot,
+.redesign-preview .partner-card__cta .single-post__cta-dot,
+.redesign-preview .partner-card__cta .cs-rehab__btn-dot,
+.redesign-preview .partner-card__cta .job-apply-form__submit-dot,
+.redesign-preview .partner-card__cta .case-card-v2__link-dot,
+.redesign-preview .partner-card__cta .partner-card-v2__cta-dot,
+.redesign-preview .partner-card__cta .case-studies-section__link-dot,
+.redesign-preview .partner-card__cta .blog-section__link-dot,
+.redesign-preview .service-card-v2__link .btn__dot,
+.redesign-preview .service-card-v2__link .btn-dot,
+.redesign-preview .service-card-v2__link .single-post__cta-dot,
+.redesign-preview .service-card-v2__link .cs-rehab__btn-dot,
+.redesign-preview .service-card-v2__link .job-apply-form__submit-dot,
+.redesign-preview .service-card-v2__link .case-card-v2__link-dot,
+.redesign-preview .service-card-v2__link .partner-card-v2__cta-dot,
+.redesign-preview .service-card-v2__link .case-studies-section__link-dot,
+.redesign-preview .service-card-v2__link .blog-section__link-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .btn__dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .btn-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .single-post__cta-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .cs-rehab__btn-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .job-apply-form__submit-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .case-card-v2__link-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .partner-card-v2__cta-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .case-studies-section__link-dot,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2) .blog-section__link-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .btn__dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .btn-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .single-post__cta-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .cs-rehab__btn-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .job-apply-form__submit-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .case-card-v2__link-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .partner-card-v2__cta-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .case-studies-section__link-dot,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .blog-section__link-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-brand-blue-50);
+  flex-shrink: 0;
+  position: static;
+  margin: 0;
+  top: auto;
+  left: auto;
+}
+body.has-header-v2 .case-card-v2__link,
+body.has-header-v2 .case-card__link,
+body.has-header-v2 .partner-card-v2__cta,
+body.has-header-v2 .partner-card__cta,
+body.has-header-v2 .service-card-v2__link,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2),
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2),
+.redesign-preview .case-card-v2__link,
+.redesign-preview .case-card__link,
+.redesign-preview .partner-card-v2__cta,
+.redesign-preview .partner-card__cta,
+.redesign-preview .service-card-v2__link,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2),
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) {
+  height: auto;
+  min-height: 28px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-button-ghost-text);
+}
+body.has-header-v2 .case-card-v2__link:hover, body.has-header-v2 .case-card-v2__link:focus-visible, body.has-header-v2 .case-card-v2__link:active,
+body.has-header-v2 .case-card__link:hover,
+body.has-header-v2 .case-card__link:focus-visible,
+body.has-header-v2 .case-card__link:active,
+body.has-header-v2 .partner-card-v2__cta:hover,
+body.has-header-v2 .partner-card-v2__cta:focus-visible,
+body.has-header-v2 .partner-card-v2__cta:active,
+body.has-header-v2 .partner-card__cta:hover,
+body.has-header-v2 .partner-card__cta:focus-visible,
+body.has-header-v2 .partner-card__cta:active,
+body.has-header-v2 .service-card-v2__link:hover,
+body.has-header-v2 .service-card-v2__link:focus-visible,
+body.has-header-v2 .service-card-v2__link:active,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2):hover,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2):focus-visible,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2):active,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2):hover,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2):focus-visible,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2):active,
+.redesign-preview .case-card-v2__link:hover,
+.redesign-preview .case-card-v2__link:focus-visible,
+.redesign-preview .case-card-v2__link:active,
+.redesign-preview .case-card__link:hover,
+.redesign-preview .case-card__link:focus-visible,
+.redesign-preview .case-card__link:active,
+.redesign-preview .partner-card-v2__cta:hover,
+.redesign-preview .partner-card-v2__cta:focus-visible,
+.redesign-preview .partner-card-v2__cta:active,
+.redesign-preview .partner-card__cta:hover,
+.redesign-preview .partner-card__cta:focus-visible,
+.redesign-preview .partner-card__cta:active,
+.redesign-preview .service-card-v2__link:hover,
+.redesign-preview .service-card-v2__link:focus-visible,
+.redesign-preview .service-card-v2__link:active,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2):hover,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2):focus-visible,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2):active,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2):hover,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2):focus-visible,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2):active {
+  background: transparent;
+  color: var(--color-button-ghost-text-hover-click);
+}
+body.has-header-v2 .partner-card-v2__cta,
+body.has-header-v2 .partner-card__cta,
+.redesign-preview .partner-card-v2__cta,
+.redesign-preview .partner-card__cta {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-button-gap);
+  outline: none;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-family: var(--font-family-body);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+  letter-spacing: var(--font-button-letter-spacing);
+  line-height: var(--font-button-line-height);
+}
+body.has-header-v2 .partner-card-v2__cta::before, body.has-header-v2 .partner-card-v2__cta::after,
+body.has-header-v2 .partner-card__cta::before,
+body.has-header-v2 .partner-card__cta::after,
+.redesign-preview .partner-card-v2__cta::before,
+.redesign-preview .partner-card-v2__cta::after,
+.redesign-preview .partner-card__cta::before,
+.redesign-preview .partner-card__cta::after {
+  content: none;
+  display: none;
+}
+body.has-header-v2 .partner-card-v2__cta:hover,
+body.has-header-v2 .partner-card__cta:hover,
+.redesign-preview .partner-card-v2__cta:hover,
+.redesign-preview .partner-card__cta:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+body.has-header-v2 .partner-card-v2__cta .btn__dot,
+body.has-header-v2 .partner-card-v2__cta .btn-dot,
+body.has-header-v2 .partner-card-v2__cta .single-post__cta-dot,
+body.has-header-v2 .partner-card-v2__cta .cs-rehab__btn-dot,
+body.has-header-v2 .partner-card-v2__cta .job-apply-form__submit-dot,
+body.has-header-v2 .partner-card-v2__cta .case-card-v2__link-dot,
+body.has-header-v2 .partner-card-v2__cta .partner-card-v2__cta-dot,
+body.has-header-v2 .partner-card-v2__cta .case-studies-section__link-dot,
+body.has-header-v2 .partner-card-v2__cta .blog-section__link-dot,
+body.has-header-v2 .partner-card__cta .btn__dot,
+body.has-header-v2 .partner-card__cta .btn-dot,
+body.has-header-v2 .partner-card__cta .single-post__cta-dot,
+body.has-header-v2 .partner-card__cta .cs-rehab__btn-dot,
+body.has-header-v2 .partner-card__cta .job-apply-form__submit-dot,
+body.has-header-v2 .partner-card__cta .case-card-v2__link-dot,
+body.has-header-v2 .partner-card__cta .partner-card-v2__cta-dot,
+body.has-header-v2 .partner-card__cta .case-studies-section__link-dot,
+body.has-header-v2 .partner-card__cta .blog-section__link-dot,
+.redesign-preview .partner-card-v2__cta .btn__dot,
+.redesign-preview .partner-card-v2__cta .btn-dot,
+.redesign-preview .partner-card-v2__cta .single-post__cta-dot,
+.redesign-preview .partner-card-v2__cta .cs-rehab__btn-dot,
+.redesign-preview .partner-card-v2__cta .job-apply-form__submit-dot,
+.redesign-preview .partner-card-v2__cta .case-card-v2__link-dot,
+.redesign-preview .partner-card-v2__cta .partner-card-v2__cta-dot,
+.redesign-preview .partner-card-v2__cta .case-studies-section__link-dot,
+.redesign-preview .partner-card-v2__cta .blog-section__link-dot,
+.redesign-preview .partner-card__cta .btn__dot,
+.redesign-preview .partner-card__cta .btn-dot,
+.redesign-preview .partner-card__cta .single-post__cta-dot,
+.redesign-preview .partner-card__cta .cs-rehab__btn-dot,
+.redesign-preview .partner-card__cta .job-apply-form__submit-dot,
+.redesign-preview .partner-card__cta .case-card-v2__link-dot,
+.redesign-preview .partner-card__cta .partner-card-v2__cta-dot,
+.redesign-preview .partner-card__cta .case-studies-section__link-dot,
+.redesign-preview .partner-card__cta .blog-section__link-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-brand-blue-50);
+  flex-shrink: 0;
+  position: static;
+  margin: 0;
+  top: auto;
+  left: auto;
+}
+body.has-header-v2 .partner-card-v2__cta,
+body.has-header-v2 .partner-card__cta,
+.redesign-preview .partner-card-v2__cta,
+.redesign-preview .partner-card__cta {
+  height: auto;
+  min-height: 28px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-button-ghost-text);
+}
+body.has-header-v2 .partner-card-v2__cta:hover, body.has-header-v2 .partner-card-v2__cta:focus-visible, body.has-header-v2 .partner-card-v2__cta:active,
+body.has-header-v2 .partner-card__cta:hover,
+body.has-header-v2 .partner-card__cta:focus-visible,
+body.has-header-v2 .partner-card__cta:active,
+.redesign-preview .partner-card-v2__cta:hover,
+.redesign-preview .partner-card-v2__cta:focus-visible,
+.redesign-preview .partner-card-v2__cta:active,
+.redesign-preview .partner-card__cta:hover,
+.redesign-preview .partner-card__cta:focus-visible,
+.redesign-preview .partner-card__cta:active {
+  background: transparent;
+  color: var(--color-button-ghost-text-hover-click);
+}
+body.has-header-v2 .partner-card-v2__cta,
+body.has-header-v2 .partner-card__cta,
+.redesign-preview .partner-card-v2__cta,
+.redesign-preview .partner-card__cta {
+  color: var(--color-button-ghost-text-inverse);
+}
+body.has-header-v2 .single-post__case-cta-link,
+.redesign-preview .single-post__case-cta-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-button-gap);
+  outline: none;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-family: var(--font-family-body);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+  letter-spacing: var(--font-button-letter-spacing);
+  line-height: var(--font-button-line-height);
+}
+body.has-header-v2 .single-post__case-cta-link::before, body.has-header-v2 .single-post__case-cta-link::after,
+.redesign-preview .single-post__case-cta-link::before,
+.redesign-preview .single-post__case-cta-link::after {
+  content: none;
+  display: none;
+}
+body.has-header-v2 .single-post__case-cta-link:hover,
+.redesign-preview .single-post__case-cta-link:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+body.has-header-v2 .single-post__case-cta-link,
+.redesign-preview .single-post__case-cta-link {
+  gap: 0;
+  height: auto;
+  min-height: 28px;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-button-tertiary-stroke);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-button-tertiary-text);
+}
+body.has-header-v2 .single-post__case-cta-link:hover, body.has-header-v2 .single-post__case-cta-link:focus-visible, body.has-header-v2 .single-post__case-cta-link:active,
+.redesign-preview .single-post__case-cta-link:hover,
+.redesign-preview .single-post__case-cta-link:focus-visible,
+.redesign-preview .single-post__case-cta-link:active {
+  background: transparent;
+  color: var(--color-button-tertiary-hover-text);
+  border-bottom-color: var(--color-button-tertiary-hover-stroke);
+}
+body.has-header-v2 input.wpcf7-submit,
+body.has-header-v2 input[type=submit].wpcf7-submit,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit,
+.redesign-preview input.wpcf7-submit,
+.redesign-preview input[type=submit].wpcf7-submit,
+.redesign-preview .cta-short-form__submit .wpcf7-submit,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-button-gap);
+  outline: none;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-family: var(--font-family-body);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+  letter-spacing: var(--font-button-letter-spacing);
+  line-height: var(--font-button-line-height);
+}
+body.has-header-v2 input.wpcf7-submit::before, body.has-header-v2 input.wpcf7-submit::after,
+body.has-header-v2 input[type=submit].wpcf7-submit::before,
+body.has-header-v2 input[type=submit].wpcf7-submit::after,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit::before,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit::after,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit::before,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit::after,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit::before,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit::after,
+.redesign-preview input.wpcf7-submit::before,
+.redesign-preview input.wpcf7-submit::after,
+.redesign-preview input[type=submit].wpcf7-submit::before,
+.redesign-preview input[type=submit].wpcf7-submit::after,
+.redesign-preview .cta-short-form__submit .wpcf7-submit::before,
+.redesign-preview .cta-short-form__submit .wpcf7-submit::after,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit::before,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit::after,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit::before,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit::after {
+  content: none;
+  display: none;
+}
+body.has-header-v2 input.wpcf7-submit:hover,
+body.has-header-v2 input[type=submit].wpcf7-submit:hover,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit:hover,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit:hover,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:hover,
+.redesign-preview input.wpcf7-submit:hover,
+.redesign-preview input[type=submit].wpcf7-submit:hover,
+.redesign-preview .cta-short-form__submit .wpcf7-submit:hover,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit:hover,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+body.has-header-v2 input.wpcf7-submit,
+body.has-header-v2 input[type=submit].wpcf7-submit,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit,
+.redesign-preview input.wpcf7-submit,
+.redesign-preview input[type=submit].wpcf7-submit,
+.redesign-preview .cta-short-form__submit .wpcf7-submit,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit {
+  height: var(--size-button-height);
+  min-height: var(--size-button-height);
+  padding: var(--size-button-padding-y) var(--size-button-padding-x) var(--size-button-padding-y) 36px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  color: var(--color-button-primary-text);
+  background-color: var(--color-button-primary-bg);
+  background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 4px, transparent 4.5px);
+  background-repeat: no-repeat;
+  background-position: 18px 50%;
+  background-size: 8px 8px;
+  appearance: none;
+}
+body.has-header-v2 input.wpcf7-submit:hover, body.has-header-v2 input.wpcf7-submit:focus-visible, body.has-header-v2 input.wpcf7-submit:active,
+body.has-header-v2 input[type=submit].wpcf7-submit:hover,
+body.has-header-v2 input[type=submit].wpcf7-submit:focus-visible,
+body.has-header-v2 input[type=submit].wpcf7-submit:active,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit:hover,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit:focus-visible,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit:active,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit:hover,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit:focus-visible,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit:active,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:hover,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:focus-visible,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:active,
+.redesign-preview input.wpcf7-submit:hover,
+.redesign-preview input.wpcf7-submit:focus-visible,
+.redesign-preview input.wpcf7-submit:active,
+.redesign-preview input[type=submit].wpcf7-submit:hover,
+.redesign-preview input[type=submit].wpcf7-submit:focus-visible,
+.redesign-preview input[type=submit].wpcf7-submit:active,
+.redesign-preview .cta-short-form__submit .wpcf7-submit:hover,
+.redesign-preview .cta-short-form__submit .wpcf7-submit:focus-visible,
+.redesign-preview .cta-short-form__submit .wpcf7-submit:active,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit:hover,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit:focus-visible,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit:active,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit:hover,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit:focus-visible,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit:active {
+  background-color: var(--color-button-primary-bg-hover-click);
+  color: var(--color-button-primary-text);
+}
+
+#masthead.site-header--v2 .header-cta .btn--cta,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2,
+#masthead.site-header--v2 .services-mega__cta,
+#masthead.site-header--v2 .nav-mega__cta {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-button-gap);
+  outline: none;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-family: var(--font-family-body);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+  letter-spacing: var(--font-button-letter-spacing);
+  line-height: var(--font-button-line-height);
+}
+#masthead.site-header--v2 .header-cta .btn--cta::before, #masthead.site-header--v2 .header-cta .btn--cta::after,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2::before,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2::after,
+#masthead.site-header--v2 .services-mega__cta::before,
+#masthead.site-header--v2 .services-mega__cta::after,
+#masthead.site-header--v2 .nav-mega__cta::before,
+#masthead.site-header--v2 .nav-mega__cta::after {
+  content: none;
+  display: none;
+}
+#masthead.site-header--v2 .header-cta .btn--cta:hover,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:hover,
+#masthead.site-header--v2 .services-mega__cta:hover,
+#masthead.site-header--v2 .nav-mega__cta:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+#masthead.site-header--v2 .header-cta .btn--cta .btn__dot,
+#masthead.site-header--v2 .header-cta .btn--cta .btn-dot,
+#masthead.site-header--v2 .header-cta .btn--cta .single-post__cta-dot,
+#masthead.site-header--v2 .header-cta .btn--cta .cs-rehab__btn-dot,
+#masthead.site-header--v2 .header-cta .btn--cta .job-apply-form__submit-dot,
+#masthead.site-header--v2 .header-cta .btn--cta .case-card-v2__link-dot,
+#masthead.site-header--v2 .header-cta .btn--cta .partner-card-v2__cta-dot,
+#masthead.site-header--v2 .header-cta .btn--cta .case-studies-section__link-dot,
+#masthead.site-header--v2 .header-cta .btn--cta .blog-section__link-dot,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .btn__dot,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .btn-dot,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .single-post__cta-dot,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .cs-rehab__btn-dot,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .job-apply-form__submit-dot,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .case-card-v2__link-dot,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .partner-card-v2__cta-dot,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .case-studies-section__link-dot,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .blog-section__link-dot,
+#masthead.site-header--v2 .services-mega__cta .btn__dot,
+#masthead.site-header--v2 .services-mega__cta .btn-dot,
+#masthead.site-header--v2 .services-mega__cta .single-post__cta-dot,
+#masthead.site-header--v2 .services-mega__cta .cs-rehab__btn-dot,
+#masthead.site-header--v2 .services-mega__cta .job-apply-form__submit-dot,
+#masthead.site-header--v2 .services-mega__cta .case-card-v2__link-dot,
+#masthead.site-header--v2 .services-mega__cta .partner-card-v2__cta-dot,
+#masthead.site-header--v2 .services-mega__cta .case-studies-section__link-dot,
+#masthead.site-header--v2 .services-mega__cta .blog-section__link-dot,
+#masthead.site-header--v2 .nav-mega__cta .btn__dot,
+#masthead.site-header--v2 .nav-mega__cta .btn-dot,
+#masthead.site-header--v2 .nav-mega__cta .single-post__cta-dot,
+#masthead.site-header--v2 .nav-mega__cta .cs-rehab__btn-dot,
+#masthead.site-header--v2 .nav-mega__cta .job-apply-form__submit-dot,
+#masthead.site-header--v2 .nav-mega__cta .case-card-v2__link-dot,
+#masthead.site-header--v2 .nav-mega__cta .partner-card-v2__cta-dot,
+#masthead.site-header--v2 .nav-mega__cta .case-studies-section__link-dot,
+#masthead.site-header--v2 .nav-mega__cta .blog-section__link-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-navy-neutral-0);
+  flex-shrink: 0;
+  position: static;
+  margin: 0;
+  top: auto;
+  left: auto;
+}
+#masthead.site-header--v2 .header-cta .btn--cta,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2,
+#masthead.site-header--v2 .services-mega__cta,
+#masthead.site-header--v2 .nav-mega__cta {
+  height: var(--size-button-height);
+  min-height: var(--size-button-height);
+  padding: var(--size-button-padding-y) var(--size-button-padding-x);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+}
+#masthead.site-header--v2 .header-cta .btn--cta:hover, #masthead.site-header--v2 .header-cta .btn--cta:focus-visible, #masthead.site-header--v2 .header-cta .btn--cta:active,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:hover,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:focus-visible,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:active,
+#masthead.site-header--v2 .services-mega__cta:hover,
+#masthead.site-header--v2 .services-mega__cta:focus-visible,
+#masthead.site-header--v2 .services-mega__cta:active,
+#masthead.site-header--v2 .nav-mega__cta:hover,
+#masthead.site-header--v2 .nav-mega__cta:focus-visible,
+#masthead.site-header--v2 .nav-mega__cta:active {
+  background: var(--color-button-primary-bg-hover-click);
+  color: var(--color-button-primary-text);
 }
 
 .logo-slider {
@@ -1737,30 +3266,7 @@ body.page-simple .site-main .page-content ul li:before {
   margin-bottom: 39px;
 }
 .hero-section .btn--hero {
-  display: flex;
-  color: #fff;
-  border-radius: 4px;
-  padding: 11px 50px 11px 72px;
-  position: relative;
-  background: #0094ff;
-  width: 197px;
-}
-.hero-section .btn--hero:hover {
-  opacity: 0.9;
-}
-.hero-section .btn--hero .btn__dot {
-  display: none;
-}
-.hero-section .btn--hero:before {
-  content: "";
-  display: block;
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 10px;
-  background: #fff;
-  top: 21px;
-  left: 51px;
+  width: fit-content;
 }
 
 .services-section {
@@ -1880,27 +3386,7 @@ body.page-simple .site-main .page-content ul li:before {
   padding: 99px 0 0;
 }
 .value-section__content .btn--hero {
-  display: flex;
-  color: #fff;
-  border-radius: 4px;
-  padding: 11px 10px 11px 50px;
-  position: relative;
-  background: #0094ff;
-  width: 197px;
-}
-.value-section__content .btn--hero:before {
-  content: "";
-  display: block;
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 10px;
-  background: #fff;
-  top: 20px;
-  left: 29px;
-}
-.value-section__content .btn--hero:hover {
-  opacity: 0.9;
+  width: fit-content;
 }
 .value-section__title {
   font-weight: 500;
@@ -3389,52 +4875,23 @@ body.has-header-v2 #masthead.site-header--v2 .container {
 .redesign-preview .btn--cta.btn--cta-v2,
 body.has-header-v2 .btn--cta,
 body.has-header-v2 .btn--cta.btn--cta-v2 {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--size-button-gap);
-  height: var(--size-button-height);
-  min-height: var(--size-button-height);
-  width: auto;
-  min-width: 0;
-  max-width: none;
-  margin: 0;
-  padding: var(--size-button-padding-y) var(--size-button-padding-x);
-  border: 0;
   outline: none;
   box-shadow: none;
-  border-radius: var(--radius-lg);
-  background: var(--color-button-primary-bg);
-  color: var(--color-button-primary-text);
+  transform: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   font-family: var(--font-family-body);
-  font-size: var(--font-size-s);
-  font-weight: var(--font-weight-s);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
   letter-spacing: var(--font-button-letter-spacing);
   line-height: var(--font-button-line-height);
-  text-decoration: none;
-  box-sizing: border-box;
-  transition: background 0.2s ease;
-}
-.redesign-preview .btn--cta .btn__dot,
-.redesign-preview .btn--cta.btn--cta-v2 .btn__dot,
-body.has-header-v2 .btn--cta .btn__dot,
-body.has-header-v2 .btn--cta.btn--cta-v2 .btn__dot {
-  display: block;
-  width: var(--space-xs);
-  height: var(--space-xs);
-  border-radius: var(--radius-full);
-  background: var(--color-button-primary-text);
-  flex-shrink: 0;
-  position: static;
-  margin: 0 var(--space-2xs) 0 0;
-}
-.redesign-preview .btn--cta:hover,
-.redesign-preview .btn--cta.btn--cta-v2:hover,
-body.has-header-v2 .btn--cta:hover,
-body.has-header-v2 .btn--cta.btn--cta-v2:hover {
-  background: var(--color-button-primary-bg-hover-click);
-  opacity: 1;
-  color: var(--color-button-primary-text);
 }
 .redesign-preview .btn--cta::before, .redesign-preview .btn--cta::after,
 .redesign-preview .btn--cta.btn--cta-v2::before,
@@ -3443,14 +4900,88 @@ body.has-header-v2 .btn--cta::before,
 body.has-header-v2 .btn--cta::after,
 body.has-header-v2 .btn--cta.btn--cta-v2::before,
 body.has-header-v2 .btn--cta.btn--cta-v2::after {
-  display: none;
   content: none;
-}
-.redesign-preview .btn--cta svg,
-.redesign-preview .btn--cta.btn--cta-v2 svg,
-body.has-header-v2 .btn--cta svg,
-body.has-header-v2 .btn--cta.btn--cta-v2 svg {
   display: none;
+}
+.redesign-preview .btn--cta:hover,
+.redesign-preview .btn--cta.btn--cta-v2:hover,
+body.has-header-v2 .btn--cta:hover,
+body.has-header-v2 .btn--cta.btn--cta-v2:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+.redesign-preview .btn--cta .btn__dot,
+.redesign-preview .btn--cta .btn-dot,
+.redesign-preview .btn--cta .single-post__cta-dot,
+.redesign-preview .btn--cta .cs-rehab__btn-dot,
+.redesign-preview .btn--cta .job-apply-form__submit-dot,
+.redesign-preview .btn--cta .case-card-v2__link-dot,
+.redesign-preview .btn--cta .partner-card-v2__cta-dot,
+.redesign-preview .btn--cta .case-studies-section__link-dot,
+.redesign-preview .btn--cta .blog-section__link-dot,
+.redesign-preview .btn--cta.btn--cta-v2 .btn__dot,
+.redesign-preview .btn--cta.btn--cta-v2 .btn-dot,
+.redesign-preview .btn--cta.btn--cta-v2 .single-post__cta-dot,
+.redesign-preview .btn--cta.btn--cta-v2 .cs-rehab__btn-dot,
+.redesign-preview .btn--cta.btn--cta-v2 .job-apply-form__submit-dot,
+.redesign-preview .btn--cta.btn--cta-v2 .case-card-v2__link-dot,
+.redesign-preview .btn--cta.btn--cta-v2 .partner-card-v2__cta-dot,
+.redesign-preview .btn--cta.btn--cta-v2 .case-studies-section__link-dot,
+.redesign-preview .btn--cta.btn--cta-v2 .blog-section__link-dot,
+body.has-header-v2 .btn--cta .btn__dot,
+body.has-header-v2 .btn--cta .btn-dot,
+body.has-header-v2 .btn--cta .single-post__cta-dot,
+body.has-header-v2 .btn--cta .cs-rehab__btn-dot,
+body.has-header-v2 .btn--cta .job-apply-form__submit-dot,
+body.has-header-v2 .btn--cta .case-card-v2__link-dot,
+body.has-header-v2 .btn--cta .partner-card-v2__cta-dot,
+body.has-header-v2 .btn--cta .case-studies-section__link-dot,
+body.has-header-v2 .btn--cta .blog-section__link-dot,
+body.has-header-v2 .btn--cta.btn--cta-v2 .btn__dot,
+body.has-header-v2 .btn--cta.btn--cta-v2 .btn-dot,
+body.has-header-v2 .btn--cta.btn--cta-v2 .single-post__cta-dot,
+body.has-header-v2 .btn--cta.btn--cta-v2 .cs-rehab__btn-dot,
+body.has-header-v2 .btn--cta.btn--cta-v2 .job-apply-form__submit-dot,
+body.has-header-v2 .btn--cta.btn--cta-v2 .case-card-v2__link-dot,
+body.has-header-v2 .btn--cta.btn--cta-v2 .partner-card-v2__cta-dot,
+body.has-header-v2 .btn--cta.btn--cta-v2 .case-studies-section__link-dot,
+body.has-header-v2 .btn--cta.btn--cta-v2 .blog-section__link-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-navy-neutral-0);
+  flex-shrink: 0;
+  position: static;
+  margin: 0;
+  top: auto;
+  left: auto;
+}
+.redesign-preview .btn--cta,
+.redesign-preview .btn--cta.btn--cta-v2,
+body.has-header-v2 .btn--cta,
+body.has-header-v2 .btn--cta.btn--cta-v2 {
+  height: var(--size-button-height);
+  min-height: var(--size-button-height);
+  padding: var(--size-button-padding-y) var(--size-button-padding-x);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+}
+.redesign-preview .btn--cta:hover, .redesign-preview .btn--cta:focus-visible, .redesign-preview .btn--cta:active,
+.redesign-preview .btn--cta.btn--cta-v2:hover,
+.redesign-preview .btn--cta.btn--cta-v2:focus-visible,
+.redesign-preview .btn--cta.btn--cta-v2:active,
+body.has-header-v2 .btn--cta:hover,
+body.has-header-v2 .btn--cta:focus-visible,
+body.has-header-v2 .btn--cta:active,
+body.has-header-v2 .btn--cta.btn--cta-v2:hover,
+body.has-header-v2 .btn--cta.btn--cta-v2:focus-visible,
+body.has-header-v2 .btn--cta.btn--cta-v2:active {
+  background: var(--color-button-primary-bg-hover-click);
+  color: var(--color-button-primary-text);
 }
 .redesign-preview .btn--cta,
 .redesign-preview .btn--cta.btn--cta-v2,
@@ -3471,56 +5002,23 @@ body.has-header-v2 .btn--cta.btn--cta-v2:hover {
 body.has-header-v2 .btn--hero.btn--hero-v2,
 body.has-header-v2 .btn--hero-v2,
 body.has-header-v2 .faq-section__cta--v2 {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--size-button-gap);
-  height: var(--size-button-height);
-  min-height: var(--size-button-height);
-  width: auto;
-  min-width: 0;
-  max-width: none;
-  margin: 0;
-  padding: var(--size-button-padding-y) var(--size-button-padding-x);
-  border: 0;
   outline: none;
   box-shadow: none;
-  border-radius: var(--radius-lg);
-  background: var(--color-button-primary-bg);
-  color: var(--color-button-primary-text);
+  transform: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   font-family: var(--font-family-body);
-  font-size: var(--font-size-s);
-  font-weight: var(--font-weight-s);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
   letter-spacing: var(--font-button-letter-spacing);
   line-height: var(--font-button-line-height);
-  text-decoration: none;
-  box-sizing: border-box;
-  transition: background 0.2s ease;
-}
-.redesign-preview .btn--hero.btn--hero-v2 .btn__dot,
-.redesign-preview .btn--hero-v2 .btn__dot,
-.redesign-preview .faq-section__cta--v2 .btn__dot,
-body.has-header-v2 .btn--hero.btn--hero-v2 .btn__dot,
-body.has-header-v2 .btn--hero-v2 .btn__dot,
-body.has-header-v2 .faq-section__cta--v2 .btn__dot {
-  display: block;
-  width: var(--space-xs);
-  height: var(--space-xs);
-  border-radius: var(--radius-full);
-  background: var(--color-button-primary-text);
-  flex-shrink: 0;
-  position: static;
-  margin: 0 var(--space-2xs) 0 0;
-}
-.redesign-preview .btn--hero.btn--hero-v2:hover,
-.redesign-preview .btn--hero-v2:hover,
-.redesign-preview .faq-section__cta--v2:hover,
-body.has-header-v2 .btn--hero.btn--hero-v2:hover,
-body.has-header-v2 .btn--hero-v2:hover,
-body.has-header-v2 .faq-section__cta--v2:hover {
-  background: var(--color-button-primary-bg-hover-click);
-  opacity: 1;
-  color: var(--color-button-primary-text);
 }
 .redesign-preview .btn--hero.btn--hero-v2::before, .redesign-preview .btn--hero.btn--hero-v2::after,
 .redesign-preview .btn--hero-v2::before,
@@ -3533,16 +5031,116 @@ body.has-header-v2 .btn--hero-v2::before,
 body.has-header-v2 .btn--hero-v2::after,
 body.has-header-v2 .faq-section__cta--v2::before,
 body.has-header-v2 .faq-section__cta--v2::after {
-  display: none;
   content: none;
-}
-.redesign-preview .btn--hero.btn--hero-v2 svg,
-.redesign-preview .btn--hero-v2 svg,
-.redesign-preview .faq-section__cta--v2 svg,
-body.has-header-v2 .btn--hero.btn--hero-v2 svg,
-body.has-header-v2 .btn--hero-v2 svg,
-body.has-header-v2 .faq-section__cta--v2 svg {
   display: none;
+}
+.redesign-preview .btn--hero.btn--hero-v2:hover,
+.redesign-preview .btn--hero-v2:hover,
+.redesign-preview .faq-section__cta--v2:hover,
+body.has-header-v2 .btn--hero.btn--hero-v2:hover,
+body.has-header-v2 .btn--hero-v2:hover,
+body.has-header-v2 .faq-section__cta--v2:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+.redesign-preview .btn--hero.btn--hero-v2 .btn__dot,
+.redesign-preview .btn--hero.btn--hero-v2 .btn-dot,
+.redesign-preview .btn--hero.btn--hero-v2 .single-post__cta-dot,
+.redesign-preview .btn--hero.btn--hero-v2 .cs-rehab__btn-dot,
+.redesign-preview .btn--hero.btn--hero-v2 .job-apply-form__submit-dot,
+.redesign-preview .btn--hero.btn--hero-v2 .case-card-v2__link-dot,
+.redesign-preview .btn--hero.btn--hero-v2 .partner-card-v2__cta-dot,
+.redesign-preview .btn--hero.btn--hero-v2 .case-studies-section__link-dot,
+.redesign-preview .btn--hero.btn--hero-v2 .blog-section__link-dot,
+.redesign-preview .btn--hero-v2 .btn__dot,
+.redesign-preview .btn--hero-v2 .btn-dot,
+.redesign-preview .btn--hero-v2 .single-post__cta-dot,
+.redesign-preview .btn--hero-v2 .cs-rehab__btn-dot,
+.redesign-preview .btn--hero-v2 .job-apply-form__submit-dot,
+.redesign-preview .btn--hero-v2 .case-card-v2__link-dot,
+.redesign-preview .btn--hero-v2 .partner-card-v2__cta-dot,
+.redesign-preview .btn--hero-v2 .case-studies-section__link-dot,
+.redesign-preview .btn--hero-v2 .blog-section__link-dot,
+.redesign-preview .faq-section__cta--v2 .btn__dot,
+.redesign-preview .faq-section__cta--v2 .btn-dot,
+.redesign-preview .faq-section__cta--v2 .single-post__cta-dot,
+.redesign-preview .faq-section__cta--v2 .cs-rehab__btn-dot,
+.redesign-preview .faq-section__cta--v2 .job-apply-form__submit-dot,
+.redesign-preview .faq-section__cta--v2 .case-card-v2__link-dot,
+.redesign-preview .faq-section__cta--v2 .partner-card-v2__cta-dot,
+.redesign-preview .faq-section__cta--v2 .case-studies-section__link-dot,
+.redesign-preview .faq-section__cta--v2 .blog-section__link-dot,
+body.has-header-v2 .btn--hero.btn--hero-v2 .btn__dot,
+body.has-header-v2 .btn--hero.btn--hero-v2 .btn-dot,
+body.has-header-v2 .btn--hero.btn--hero-v2 .single-post__cta-dot,
+body.has-header-v2 .btn--hero.btn--hero-v2 .cs-rehab__btn-dot,
+body.has-header-v2 .btn--hero.btn--hero-v2 .job-apply-form__submit-dot,
+body.has-header-v2 .btn--hero.btn--hero-v2 .case-card-v2__link-dot,
+body.has-header-v2 .btn--hero.btn--hero-v2 .partner-card-v2__cta-dot,
+body.has-header-v2 .btn--hero.btn--hero-v2 .case-studies-section__link-dot,
+body.has-header-v2 .btn--hero.btn--hero-v2 .blog-section__link-dot,
+body.has-header-v2 .btn--hero-v2 .btn__dot,
+body.has-header-v2 .btn--hero-v2 .btn-dot,
+body.has-header-v2 .btn--hero-v2 .single-post__cta-dot,
+body.has-header-v2 .btn--hero-v2 .cs-rehab__btn-dot,
+body.has-header-v2 .btn--hero-v2 .job-apply-form__submit-dot,
+body.has-header-v2 .btn--hero-v2 .case-card-v2__link-dot,
+body.has-header-v2 .btn--hero-v2 .partner-card-v2__cta-dot,
+body.has-header-v2 .btn--hero-v2 .case-studies-section__link-dot,
+body.has-header-v2 .btn--hero-v2 .blog-section__link-dot,
+body.has-header-v2 .faq-section__cta--v2 .btn__dot,
+body.has-header-v2 .faq-section__cta--v2 .btn-dot,
+body.has-header-v2 .faq-section__cta--v2 .single-post__cta-dot,
+body.has-header-v2 .faq-section__cta--v2 .cs-rehab__btn-dot,
+body.has-header-v2 .faq-section__cta--v2 .job-apply-form__submit-dot,
+body.has-header-v2 .faq-section__cta--v2 .case-card-v2__link-dot,
+body.has-header-v2 .faq-section__cta--v2 .partner-card-v2__cta-dot,
+body.has-header-v2 .faq-section__cta--v2 .case-studies-section__link-dot,
+body.has-header-v2 .faq-section__cta--v2 .blog-section__link-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-navy-neutral-0);
+  flex-shrink: 0;
+  position: static;
+  margin: 0;
+  top: auto;
+  left: auto;
+}
+.redesign-preview .btn--hero.btn--hero-v2,
+.redesign-preview .btn--hero-v2,
+.redesign-preview .faq-section__cta--v2,
+body.has-header-v2 .btn--hero.btn--hero-v2,
+body.has-header-v2 .btn--hero-v2,
+body.has-header-v2 .faq-section__cta--v2 {
+  height: var(--size-button-height);
+  min-height: var(--size-button-height);
+  padding: var(--size-button-padding-y) var(--size-button-padding-x);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+}
+.redesign-preview .btn--hero.btn--hero-v2:hover, .redesign-preview .btn--hero.btn--hero-v2:focus-visible, .redesign-preview .btn--hero.btn--hero-v2:active,
+.redesign-preview .btn--hero-v2:hover,
+.redesign-preview .btn--hero-v2:focus-visible,
+.redesign-preview .btn--hero-v2:active,
+.redesign-preview .faq-section__cta--v2:hover,
+.redesign-preview .faq-section__cta--v2:focus-visible,
+.redesign-preview .faq-section__cta--v2:active,
+body.has-header-v2 .btn--hero.btn--hero-v2:hover,
+body.has-header-v2 .btn--hero.btn--hero-v2:focus-visible,
+body.has-header-v2 .btn--hero.btn--hero-v2:active,
+body.has-header-v2 .btn--hero-v2:hover,
+body.has-header-v2 .btn--hero-v2:focus-visible,
+body.has-header-v2 .btn--hero-v2:active,
+body.has-header-v2 .faq-section__cta--v2:hover,
+body.has-header-v2 .faq-section__cta--v2:focus-visible,
+body.has-header-v2 .faq-section__cta--v2:active {
+  background: var(--color-button-primary-bg-hover-click);
+  color: var(--color-button-primary-text);
 }
 .redesign-preview .btn--hero.btn--hero-v2,
 .redesign-preview .btn--hero-v2,
@@ -4026,52 +5624,23 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
   .redesign-preview #masthead.site-header--v2 .nav-mega__cta,
   body.has-header-v2 #masthead.site-header--v2 .services-mega__cta,
   body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--size-button-gap);
-    height: var(--size-button-height);
-    min-height: var(--size-button-height);
-    width: auto;
-    min-width: 0;
-    max-width: none;
-    margin: 0;
-    padding: var(--size-button-padding-y) var(--size-button-padding-x);
-    border: 0;
     outline: none;
     box-shadow: none;
-    border-radius: var(--radius-lg);
-    background: var(--color-button-primary-bg);
-    color: var(--color-button-primary-text);
+    transform: none;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     font-family: var(--font-family-body);
-    font-size: var(--font-size-s);
-    font-weight: var(--font-weight-s);
+    font-size: var(--font-button-size);
+    font-weight: var(--font-button-weight);
     letter-spacing: var(--font-button-letter-spacing);
     line-height: var(--font-button-line-height);
-    text-decoration: none;
-    box-sizing: border-box;
-    transition: background 0.2s ease;
-  }
-  .redesign-preview #masthead.site-header--v2 .services-mega__cta .btn__dot,
-  .redesign-preview #masthead.site-header--v2 .nav-mega__cta .btn__dot,
-  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta .btn__dot,
-  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta .btn__dot {
-    display: block;
-    width: var(--space-xs);
-    height: var(--space-xs);
-    border-radius: var(--radius-full);
-    background: var(--color-button-primary-text);
-    flex-shrink: 0;
-    position: static;
-    margin: 0 var(--space-2xs) 0 0;
-  }
-  .redesign-preview #masthead.site-header--v2 .services-mega__cta:hover,
-  .redesign-preview #masthead.site-header--v2 .nav-mega__cta:hover,
-  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta:hover,
-  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta:hover {
-    background: var(--color-button-primary-bg-hover-click);
-    opacity: 1;
-    color: var(--color-button-primary-text);
   }
   .redesign-preview #masthead.site-header--v2 .services-mega__cta::before, .redesign-preview #masthead.site-header--v2 .services-mega__cta::after,
   .redesign-preview #masthead.site-header--v2 .nav-mega__cta::before,
@@ -4080,65 +5649,110 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
   body.has-header-v2 #masthead.site-header--v2 .services-mega__cta::after,
   body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta::before,
   body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta::after {
-    display: none;
     content: none;
-  }
-  .redesign-preview #masthead.site-header--v2 .services-mega__cta svg,
-  .redesign-preview #masthead.site-header--v2 .nav-mega__cta svg,
-  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta svg,
-  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta svg {
     display: none;
+  }
+  .redesign-preview #masthead.site-header--v2 .services-mega__cta:hover,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta:hover,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta:hover,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta:hover {
+    transform: none;
+    box-shadow: none;
+    opacity: 1;
+  }
+  .redesign-preview #masthead.site-header--v2 .services-mega__cta .btn__dot,
+  .redesign-preview #masthead.site-header--v2 .services-mega__cta .btn-dot,
+  .redesign-preview #masthead.site-header--v2 .services-mega__cta .single-post__cta-dot,
+  .redesign-preview #masthead.site-header--v2 .services-mega__cta .cs-rehab__btn-dot,
+  .redesign-preview #masthead.site-header--v2 .services-mega__cta .job-apply-form__submit-dot,
+  .redesign-preview #masthead.site-header--v2 .services-mega__cta .case-card-v2__link-dot,
+  .redesign-preview #masthead.site-header--v2 .services-mega__cta .partner-card-v2__cta-dot,
+  .redesign-preview #masthead.site-header--v2 .services-mega__cta .case-studies-section__link-dot,
+  .redesign-preview #masthead.site-header--v2 .services-mega__cta .blog-section__link-dot,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta .btn__dot,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta .btn-dot,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta .single-post__cta-dot,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta .cs-rehab__btn-dot,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta .job-apply-form__submit-dot,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta .case-card-v2__link-dot,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta .partner-card-v2__cta-dot,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta .case-studies-section__link-dot,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta .blog-section__link-dot,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta .btn__dot,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta .btn-dot,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta .single-post__cta-dot,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta .cs-rehab__btn-dot,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta .job-apply-form__submit-dot,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta .case-card-v2__link-dot,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta .partner-card-v2__cta-dot,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta .case-studies-section__link-dot,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta .blog-section__link-dot,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta .btn__dot,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta .btn-dot,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta .single-post__cta-dot,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta .cs-rehab__btn-dot,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta .job-apply-form__submit-dot,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta .case-card-v2__link-dot,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta .partner-card-v2__cta-dot,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta .case-studies-section__link-dot,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta .blog-section__link-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-navy-neutral-0);
+    flex-shrink: 0;
+    position: static;
+    margin: 0;
+    top: auto;
+    left: auto;
+  }
+  .redesign-preview #masthead.site-header--v2 .services-mega__cta,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta {
+    height: var(--size-button-height);
+    min-height: var(--size-button-height);
+    padding: var(--size-button-padding-y) var(--size-button-padding-x);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-button-primary-bg);
+    color: var(--color-button-primary-text);
+  }
+  .redesign-preview #masthead.site-header--v2 .services-mega__cta:hover, .redesign-preview #masthead.site-header--v2 .services-mega__cta:focus-visible, .redesign-preview #masthead.site-header--v2 .services-mega__cta:active,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta:hover,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta:focus-visible,
+  .redesign-preview #masthead.site-header--v2 .nav-mega__cta:active,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta:hover,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta:focus-visible,
+  body.has-header-v2 #masthead.site-header--v2 .services-mega__cta:active,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta:hover,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta:focus-visible,
+  body.has-header-v2 #masthead.site-header--v2 .nav-mega__cta:active {
+    background: var(--color-button-primary-bg-hover-click);
+    color: var(--color-button-primary-text);
   }
   .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta,
   .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2,
   body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta,
   body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--size-button-gap);
-    height: var(--size-button-height);
-    min-height: var(--size-button-height);
-    width: auto;
-    min-width: 0;
-    max-width: none;
-    margin: 0;
-    padding: var(--size-button-padding-y) var(--size-button-padding-x);
-    border: 0;
     outline: none;
     box-shadow: none;
-    border-radius: var(--radius-lg);
-    background: var(--color-button-primary-bg);
-    color: var(--color-button-primary-text);
+    transform: none;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     font-family: var(--font-family-body);
-    font-size: var(--font-size-s);
-    font-weight: var(--font-weight-s);
+    font-size: var(--font-button-size);
+    font-weight: var(--font-button-weight);
     letter-spacing: var(--font-button-letter-spacing);
     line-height: var(--font-button-line-height);
-    text-decoration: none;
-    box-sizing: border-box;
-    transition: background 0.2s ease;
-  }
-  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta .btn__dot,
-  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .btn__dot,
-  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta .btn__dot,
-  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .btn__dot {
-    display: block;
-    width: var(--space-xs);
-    height: var(--space-xs);
-    border-radius: var(--radius-full);
-    background: var(--color-button-primary-text);
-    flex-shrink: 0;
-    position: static;
-    margin: 0 var(--space-2xs) 0 0;
-  }
-  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta:hover,
-  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:hover,
-  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta:hover,
-  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:hover {
-    background: var(--color-button-primary-bg-hover-click);
-    opacity: 1;
-    color: var(--color-button-primary-text);
   }
   .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta::before, .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta::after,
   .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2::before,
@@ -4147,14 +5761,88 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
   body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta::after,
   body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2::before,
   body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2::after {
-    display: none;
     content: none;
-  }
-  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta svg,
-  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 svg,
-  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta svg,
-  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 svg {
     display: none;
+  }
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta:hover,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:hover,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta:hover,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:hover {
+    transform: none;
+    box-shadow: none;
+    opacity: 1;
+  }
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta .btn__dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta .btn-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta .single-post__cta-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta .cs-rehab__btn-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta .job-apply-form__submit-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta .case-card-v2__link-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta .partner-card-v2__cta-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta .case-studies-section__link-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta .blog-section__link-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .btn__dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .btn-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .single-post__cta-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .cs-rehab__btn-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .job-apply-form__submit-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .case-card-v2__link-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .partner-card-v2__cta-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .case-studies-section__link-dot,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .blog-section__link-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta .btn__dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta .btn-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta .single-post__cta-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta .cs-rehab__btn-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta .job-apply-form__submit-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta .case-card-v2__link-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta .partner-card-v2__cta-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta .case-studies-section__link-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta .blog-section__link-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .btn__dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .btn-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .single-post__cta-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .cs-rehab__btn-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .job-apply-form__submit-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .case-card-v2__link-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .partner-card-v2__cta-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .case-studies-section__link-dot,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 .blog-section__link-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-navy-neutral-0);
+    flex-shrink: 0;
+    position: static;
+    margin: 0;
+    top: auto;
+    left: auto;
+  }
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2 {
+    height: var(--size-button-height);
+    min-height: var(--size-button-height);
+    padding: var(--size-button-padding-y) var(--size-button-padding-x);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-button-primary-bg);
+    color: var(--color-button-primary-text);
+  }
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta:hover, .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta:focus-visible, .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta:active,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:hover,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:focus-visible,
+  .redesign-preview #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:active,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta:hover,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta:focus-visible,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta:active,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:hover,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:focus-visible,
+  body.has-header-v2 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:active {
+    background: var(--color-button-primary-bg-hover-click);
+    color: var(--color-button-primary-text);
   }
 }
 @media (max-width: 1199px) {
@@ -6989,58 +8677,81 @@ body.has-header-v2 .faq-section--v2 .faq-section__text {
 }
 .redesign-preview .faq-section--v2 .faq-section__cta--v2,
 body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--size-button-gap);
-  height: var(--size-button-height);
-  min-height: var(--size-button-height);
-  width: auto;
-  min-width: 0;
-  max-width: none;
-  margin: 0;
-  padding: var(--size-button-padding-y) var(--size-button-padding-x);
-  border: 0;
   outline: none;
   box-shadow: none;
-  border-radius: var(--radius-lg);
-  background: var(--color-button-primary-bg);
-  color: var(--color-button-primary-text);
+  transform: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   font-family: var(--font-family-body);
-  font-size: var(--font-size-s);
-  font-weight: var(--font-weight-s);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
   letter-spacing: var(--font-button-letter-spacing);
   line-height: var(--font-button-line-height);
-  text-decoration: none;
-  box-sizing: border-box;
-  transition: background 0.2s ease;
-}
-.redesign-preview .faq-section--v2 .faq-section__cta--v2 .btn__dot,
-body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 .btn__dot {
-  display: block;
-  width: var(--space-xs);
-  height: var(--space-xs);
-  border-radius: var(--radius-full);
-  background: var(--color-button-primary-text);
-  flex-shrink: 0;
-  position: static;
-  margin: 0 var(--space-2xs) 0 0;
-}
-.redesign-preview .faq-section--v2 .faq-section__cta--v2:hover,
-body.has-header-v2 .faq-section--v2 .faq-section__cta--v2:hover {
-  background: var(--color-button-primary-bg-hover-click);
-  opacity: 1;
-  color: var(--color-button-primary-text);
 }
 .redesign-preview .faq-section--v2 .faq-section__cta--v2::before, .redesign-preview .faq-section--v2 .faq-section__cta--v2::after,
 body.has-header-v2 .faq-section--v2 .faq-section__cta--v2::before,
 body.has-header-v2 .faq-section--v2 .faq-section__cta--v2::after {
-  display: none;
   content: none;
-}
-.redesign-preview .faq-section--v2 .faq-section__cta--v2 svg,
-body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 svg {
   display: none;
+}
+.redesign-preview .faq-section--v2 .faq-section__cta--v2:hover,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+.redesign-preview .faq-section--v2 .faq-section__cta--v2 .btn__dot,
+.redesign-preview .faq-section--v2 .faq-section__cta--v2 .btn-dot,
+.redesign-preview .faq-section--v2 .faq-section__cta--v2 .single-post__cta-dot,
+.redesign-preview .faq-section--v2 .faq-section__cta--v2 .cs-rehab__btn-dot,
+.redesign-preview .faq-section--v2 .faq-section__cta--v2 .job-apply-form__submit-dot,
+.redesign-preview .faq-section--v2 .faq-section__cta--v2 .case-card-v2__link-dot,
+.redesign-preview .faq-section--v2 .faq-section__cta--v2 .partner-card-v2__cta-dot,
+.redesign-preview .faq-section--v2 .faq-section__cta--v2 .case-studies-section__link-dot,
+.redesign-preview .faq-section--v2 .faq-section__cta--v2 .blog-section__link-dot,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 .btn__dot,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 .btn-dot,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 .single-post__cta-dot,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 .cs-rehab__btn-dot,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 .job-apply-form__submit-dot,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 .case-card-v2__link-dot,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 .partner-card-v2__cta-dot,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 .case-studies-section__link-dot,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 .blog-section__link-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-navy-neutral-0);
+  flex-shrink: 0;
+  position: static;
+  margin: 0;
+  top: auto;
+  left: auto;
+}
+.redesign-preview .faq-section--v2 .faq-section__cta--v2,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 {
+  height: var(--size-button-height);
+  min-height: var(--size-button-height);
+  padding: var(--size-button-padding-y) var(--size-button-padding-x);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+}
+.redesign-preview .faq-section--v2 .faq-section__cta--v2:hover, .redesign-preview .faq-section--v2 .faq-section__cta--v2:focus-visible, .redesign-preview .faq-section--v2 .faq-section__cta--v2:active,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2:hover,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2:focus-visible,
+body.has-header-v2 .faq-section--v2 .faq-section__cta--v2:active {
+  background: var(--color-button-primary-bg-hover-click);
+  color: var(--color-button-primary-text);
 }
 .redesign-preview .faq-section--v2 .faq-section__cta--v2,
 body.has-header-v2 .faq-section--v2 .faq-section__cta--v2 {
@@ -9378,32 +11089,6 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .redesign-preview #page .faq-section:not(.faq-section--v2) .faq-section__cta {
   position: relative;
-  display: flex;
-  align-items: center;
-  background: #0094ff;
-  color: #fff;
-  border: 0;
-  padding: 10px 9px 8px 44px;
-  width: 209px;
-  border-radius: 10px;
-  font-weight: 500;
-  box-sizing: border-box;
-}
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-section__cta:hover {
-  background: #0078cc;
-  color: #fff;
-  border-color: transparent;
-}
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-section__cta::before {
-  content: "";
-  display: block;
-  position: absolute;
-  background: #fff;
-  left: 28px;
-  width: 8px;
-  height: 8px;
-  top: 18px;
-  border-radius: 50%;
 }
 .redesign-preview #page .faq-section:not(.faq-section--v2) .faq-list {
   width: 760px;
@@ -9645,28 +11330,9 @@ body.has-header-v2 .grecaptcha-badge {
   margin-bottom: 39px;
 }
 .service-hero__btn {
-  display: flex;
   color: #fff;
-  border-radius: 4px;
-  padding: 11px 50px 11px 72px;
-  position: relative;
-  background: #0094ff;
-  width: 197px;
-}
-.service-hero__btn:hover {
-  color: #fff;
-  opacity: 0.9;
-}
-.service-hero__btn:before {
-  content: "";
-  display: block;
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 10px;
-  background: #fff;
-  top: 21px;
-  left: 51px;
+  width: fit-content;
+  margin-left: auto;
 }
 .service-hero__stats {
   position: relative;
@@ -10711,26 +12377,12 @@ body.has-header-v2 .grecaptcha-badge {
   height: auto;
 }
 .bi-page .bi-hero__btn {
-  display: flex;
   color: #fff;
-  border-radius: 4px;
-  padding: 11px 50px 11px 72px;
-  position: relative;
-  background: #0094ff;
-  width: 197px;
-}
-.bi-page .bi-hero__btn:hover {
-  opacity: 0.9;
+  width: fit-content;
+  margin-left: auto;
 }
 .bi-page .bi-hero__btn .btn-dot {
-  display: block;
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 10px;
   background: #fff;
-  top: 21px;
-  left: 51px;
 }
 .bi-page .mockup-card--insights {
   border: 1px solid #112a40;

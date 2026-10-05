@@ -1,0 +1,267 @@
+// ==========================================================================
+// Btn-updated — Figma node 6367:17925 (entire variant set, one pull)
+// Primary / Secondary / Ghost / Tertiary. Do not restyle tabs, play, nav arrows.
+// ==========================================================================
+
+@mixin btn-updated-type {
+    font-family: var(--font-family-body);
+    font-size: var(--font-button-size);
+    font-weight: var(--font-button-weight);
+    letter-spacing: var(--font-button-letter-spacing);
+    line-height: var(--font-button-line-height);
+}
+
+@mixin btn-updated-reset {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--size-button-gap);
+    outline: none;
+    box-shadow: none;
+    transform: none;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    @include btn-updated-type;
+
+    &::before,
+    &::after {
+        content: none;
+        display: none;
+    }
+
+    &:hover {
+        transform: none;
+        box-shadow: none;
+        opacity: 1;
+    }
+}
+
+@mixin btn-updated-dot($fill) {
+    .btn__dot,
+    .btn-dot,
+    .single-post__cta-dot,
+    .cs-rehab__btn-dot,
+    .job-apply-form__submit-dot,
+    .case-card-v2__link-dot,
+    .partner-card-v2__cta-dot,
+    .case-studies-section__link-dot,
+    .blog-section__link-dot {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: $fill;
+        flex-shrink: 0;
+        position: static;
+        margin: 0;
+        top: auto;
+        left: auto;
+    }
+}
+
+// State=Default,Role=Primary — 44h, r12, pad 24/12, gap 4, #0094ff, white type + white 8px dot
+// Hover+click: #007bdb
+@mixin btn-updated-primary {
+    @include btn-updated-reset;
+    @include btn-updated-dot(var(--color-navy-neutral-0));
+    height: var(--size-button-height);
+    min-height: var(--size-button-height);
+    padding: var(--size-button-padding-y) var(--size-button-padding-x);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-button-primary-bg);
+    color: var(--color-button-primary-text);
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+        background: var(--color-button-primary-bg-hover-click);
+        color: var(--color-button-primary-text);
+    }
+}
+
+// <input type=submit> cannot host a child dot — paint it with background
+@mixin btn-updated-primary-input {
+    @include btn-updated-reset;
+    height: var(--size-button-height);
+    min-height: var(--size-button-height);
+    padding: var(--size-button-padding-y) var(--size-button-padding-x) var(--size-button-padding-y) 36px;
+    border: 0;
+    border-radius: var(--radius-lg);
+    color: var(--color-button-primary-text);
+    background-color: var(--color-button-primary-bg);
+    background-image: radial-gradient(circle closest-side, var(--color-navy-neutral-0) 0 4px, transparent 4.5px);
+    background-repeat: no-repeat;
+    background-position: 18px 50%;
+    background-size: 8px 8px;
+    appearance: none;
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+        background-color: var(--color-button-primary-bg-hover-click);
+        color: var(--color-button-primary-text);
+    }
+}
+
+// State=Default,Role=Secondary — stroke #bcc5d3, text #061526, blue 8px dot
+// Inverse: white text. Hover: stroke+text #007bdb
+@mixin btn-updated-secondary {
+    @include btn-updated-reset;
+    @include btn-updated-dot(var(--color-brand-blue-50));
+    height: var(--size-button-height);
+    min-height: var(--size-button-height);
+    padding: var(--size-button-padding-y) var(--size-button-padding-x);
+    border: 1px solid var(--color-button-secondary-stroke);
+    border-radius: var(--radius-lg);
+    background: transparent;
+    color: var(--color-button-secondary-text);
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+        border-color: var(--color-button-secondary-hover-stroke);
+        color: var(--color-button-secondary-hover-text);
+        background: transparent;
+    }
+}
+
+@mixin btn-updated-secondary-inverse {
+    @include btn-updated-secondary;
+    color: var(--color-button-secondary-text-inverse);
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+        color: var(--color-button-secondary-hover-text);
+        border-color: var(--color-button-secondary-hover-stroke);
+    }
+}
+
+// Ghost — no box, pad-y 4, gap 4, text #061526, blue 8px dot. Hover text #007bdb
+@mixin btn-updated-ghost {
+    @include btn-updated-reset;
+    @include btn-updated-dot(var(--color-brand-blue-50));
+    height: auto;
+    min-height: 28px;
+    padding: 4px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-button-ghost-text);
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+        background: transparent;
+        color: var(--color-button-ghost-text-hover-click);
+    }
+}
+
+@mixin btn-updated-ghost-inverse {
+    @include btn-updated-ghost;
+    color: var(--color-button-ghost-text-inverse);
+}
+
+// Tertiary — text + 1px underline stroke, no dot
+@mixin btn-updated-tertiary {
+    @include btn-updated-reset;
+    gap: 0;
+    height: auto;
+    min-height: 28px;
+    padding: 4px 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-button-tertiary-stroke);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-button-tertiary-text);
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+        background: transparent;
+        color: var(--color-button-tertiary-hover-text);
+        border-bottom-color: var(--color-button-tertiary-hover-stroke);
+    }
+}
+
+// --------------------------------------------------------------------------
+// Apply to real CTAs only. Layout wrappers (margin/position) stay in page SCSS.
+// --------------------------------------------------------------------------
+body.has-header-v2,
+.redesign-preview {
+    .btn--hero,
+    .btn--hero-v2,
+    .btn--cta,
+    .btn--cta-v2,
+    .btn--primary,
+    .faq-section__cta,
+    .faq-section__cta--v2,
+    .service-hero__btn,
+    .bi-hero__btn,
+    .single-post__cta-btn,
+    .cs-rehab__btn--primary,
+    .job-apply-form__submit,
+    .neamob-contact-form__submit,
+    .wp-block-button__link,
+    .portfolio-hero-v2__cta,
+    .portfolio-cta-v2__btn {
+        @include btn-updated-primary;
+    }
+
+    .hero-section .btn--hero,
+    .service-hero__btn,
+    .bi-hero__btn {
+        width: fit-content;
+    }
+
+    .btn--secondary,
+    .cs-rehab__btn--outline,
+    .blog-section__link--v2,
+    .case-studies-section__link--v2 {
+        @include btn-updated-secondary;
+    }
+
+    .cs-rehab__btn--outline {
+        @include btn-updated-secondary-inverse;
+    }
+
+    .case-card-v2__link,
+    .case-card__link,
+    .partner-card-v2__cta,
+    .partner-card__cta,
+    .service-card-v2__link,
+    .blog-section__link:not(.blog-section__link--v2),
+    .case-studies-section__link:not(.case-studies-section__link--v2) {
+        @include btn-updated-ghost;
+    }
+
+    .partner-card-v2__cta,
+    .partner-card__cta {
+        @include btn-updated-ghost-inverse;
+    }
+
+    .single-post__case-cta-link {
+        @include btn-updated-tertiary;
+    }
+
+    input.wpcf7-submit,
+    input[type='submit'].wpcf7-submit,
+    .cta-short-form__submit .wpcf7-submit,
+    .contact-form-section--v2 .wpcf7-submit,
+    .job-apply-card .wpcf7-form input.wpcf7-submit {
+        @include btn-updated-primary-input;
+    }
+}
+
+#masthead.site-header--v2 {
+    .header-cta .btn--cta,
+    .header-cta .btn--cta.btn--cta-v2,
+    .services-mega__cta,
+    .nav-mega__cta {
+        @include btn-updated-primary;
+    }
+}

@@ -678,34 +678,6 @@
 
   .faq-section__cta {
     position: relative;
-    display: flex;
-    align-items: center;
-    background: #0094ff;
-    color: #fff;
-    border: 0;
-    padding: 10px 9px 8px 44px;
-    width: 209px;
-    border-radius: 10px;
-    font-weight: 500;
-    box-sizing: border-box;
-
-    &:hover {
-      background: #0078cc;
-      color: #fff;
-      border-color: transparent;
-    }
-
-    &::before {
-      content: '';
-      display: block;
-      position: absolute;
-      background: #fff;
-      left: 28px;
-      width: 8px;
-      height: 8px;
-      top: 18px;
-      border-radius: 50%;
-    }
   }
 
   .faq-list {

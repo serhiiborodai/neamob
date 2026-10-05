@@ -105,58 +105,7 @@ body.has-header-v2 {
     // Figma Btn-updated Primary: 209×44, r=12, pad 24/12, gap 4, Poppins Medium 16
     // Mixin (not placeholder) so it can be used inside media queries.
     @mixin v2-primary-cta {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--size-button-gap);
-        height: var(--size-button-height);
-        min-height: var(--size-button-height);
-        width: auto;
-        min-width: 0;
-        max-width: none;
-        margin: 0;
-        padding: var(--size-button-padding-y) var(--size-button-padding-x);
-        border: 0;
-        outline: none;
-        box-shadow: none;
-        border-radius: var(--radius-lg);
-        background: var(--color-button-primary-bg);
-        color: var(--color-button-primary-text);
-        font-family: var(--font-family-body);
-        font-size: var(--font-size-s);
-        font-weight: var(--font-weight-s);
-        letter-spacing: var(--font-button-letter-spacing);
-        line-height: var(--font-button-line-height);
-        text-decoration: none;
-        box-sizing: border-box;
-        transition: background 0.2s ease;
-
-        .btn__dot {
-            display: block;
-            width: var(--space-xs);
-            height: var(--space-xs);
-            border-radius: var(--radius-full);
-            background: var(--color-button-primary-text);
-            flex-shrink: 0;
-            position: static;
-            margin: 0 var(--space-2xs) 0 0;
-        }
-
-        &:hover {
-            background: var(--color-button-primary-bg-hover-click);
-            opacity: 1;
-            color: var(--color-button-primary-text);
-        }
-
-        &::before,
-        &::after {
-            display: none;
-            content: none;
-        }
-
-        svg {
-            display: none;
-        }
+        @include btn-updated-primary;
     }
 
     .btn--cta,
