@@ -4923,18 +4923,18 @@ body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit {
   background-size: var(--space-xs) var(--space-xs);
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
-.redesign-preview .cta-short-section .cta-short-form__submit input[type=submit]:hover,
+.redesign-preview .cta-short-section .cta-short-form__submit input[type=submit]:hover, .redesign-preview .cta-short-section .cta-short-form__submit input[type=submit]:focus-visible, .redesign-preview .cta-short-section .cta-short-form__submit input[type=submit]:active,
 .redesign-preview .cta-short-section .cta-short-form__submit .wpcf7-submit:hover,
-body.has-header-v2 .cta-short-section .cta-short-form__submit input[type=submit]:hover,
-body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit:hover {
-  background-color: var(--color-brand-blue-60);
-}
-.redesign-preview .cta-short-section .cta-short-form__submit input[type=submit]:active,
+.redesign-preview .cta-short-section .cta-short-form__submit .wpcf7-submit:focus-visible,
 .redesign-preview .cta-short-section .cta-short-form__submit .wpcf7-submit:active,
+body.has-header-v2 .cta-short-section .cta-short-form__submit input[type=submit]:hover,
+body.has-header-v2 .cta-short-section .cta-short-form__submit input[type=submit]:focus-visible,
 body.has-header-v2 .cta-short-section .cta-short-form__submit input[type=submit]:active,
+body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit:hover,
+body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit:focus-visible,
 body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit:active {
-  background-color: var(--color-brand-blue-70);
-  transform: translateY(var(--space-px));
+  background-color: #007bdb;
+  transform: none;
 }
 .redesign-preview .cta-short-section .cta-short-form__submit input[type=submit]::before, .redesign-preview .cta-short-section .cta-short-form__submit input[type=submit]::after,
 .redesign-preview .cta-short-section .cta-short-form__submit .wpcf7-submit::before,
@@ -11637,9 +11637,8 @@ body.has-header-v2 .grecaptcha-badge {
   content: none !important;
   display: none !important;
 }
-.btn-updated:hover {
-  transform: none;
-  box-shadow: none;
+.btn-updated:hover, .btn-updated:focus-visible, .btn-updated:active, .btn-updated.is-active, .btn-updated[data-state=hover-click], .btn-updated[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 .btn-updated svg {
@@ -11671,9 +11670,8 @@ body.has-header-v2 .grecaptcha-badge {
   content: none !important;
   display: none !important;
 }
-.btn-updated--primary:hover {
-  transform: none;
-  box-shadow: none;
+.btn-updated--primary:hover, .btn-updated--primary:focus-visible, .btn-updated--primary:active, .btn-updated--primary.is-active, .btn-updated--primary[data-state=hover-click], .btn-updated--primary[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 .btn-updated--primary svg {
@@ -11786,7 +11784,7 @@ body.has-header-v2 .grecaptcha-badge {
   background: #0094ff;
   color: #ffffff;
 }
-.btn-updated--primary:hover, .btn-updated--primary:focus-visible, .btn-updated--primary:active {
+.btn-updated--primary:hover, .btn-updated--primary:focus-visible, .btn-updated--primary:active, .btn-updated--primary.is-active, .btn-updated--primary[data-state=hover-click], .btn-updated--primary[aria-pressed=true] {
   background: #007bdb;
   color: #ffffff;
   box-shadow: none;
@@ -11822,9 +11820,8 @@ body.has-header-v2 .grecaptcha-badge {
   content: none !important;
   display: none !important;
 }
-.btn-updated--secondary:hover {
-  transform: none;
-  box-shadow: none;
+.btn-updated--secondary:hover, .btn-updated--secondary:focus-visible, .btn-updated--secondary:active, .btn-updated--secondary.is-active, .btn-updated--secondary[data-state=hover-click], .btn-updated--secondary[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 .btn-updated--secondary svg {
@@ -11938,10 +11935,10 @@ body.has-header-v2 .grecaptcha-badge {
   color: #061526;
   box-shadow: inset 0 0 0 1px #bcc5d3;
 }
-.btn-updated--secondary:hover, .btn-updated--secondary:focus-visible, .btn-updated--secondary:active {
+.btn-updated--secondary:hover, .btn-updated--secondary:focus-visible, .btn-updated--secondary:active, .btn-updated--secondary.is-active, .btn-updated--secondary[data-state=hover-click], .btn-updated--secondary[aria-pressed=true] {
   color: #007bdb;
   background: transparent;
-  box-shadow: inset 0 0 0 1px #007bdb;
+  box-shadow: inset 0 0 0 1px #007bdb !important;
 }
 .btn-updated--secondary:disabled, .btn-updated--secondary[aria-disabled=true] {
   opacity: 0.5;
@@ -11974,9 +11971,8 @@ body.has-header-v2 .grecaptcha-badge {
   content: none !important;
   display: none !important;
 }
-.btn-updated--secondary-inverse:hover {
-  transform: none;
-  box-shadow: none;
+.btn-updated--secondary-inverse:hover, .btn-updated--secondary-inverse:focus-visible, .btn-updated--secondary-inverse:active, .btn-updated--secondary-inverse.is-active, .btn-updated--secondary-inverse[data-state=hover-click], .btn-updated--secondary-inverse[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 .btn-updated--secondary-inverse svg {
@@ -12090,10 +12086,10 @@ body.has-header-v2 .grecaptcha-badge {
   color: #061526;
   box-shadow: inset 0 0 0 1px #bcc5d3;
 }
-.btn-updated--secondary-inverse:hover, .btn-updated--secondary-inverse:focus-visible, .btn-updated--secondary-inverse:active {
+.btn-updated--secondary-inverse:hover, .btn-updated--secondary-inverse:focus-visible, .btn-updated--secondary-inverse:active, .btn-updated--secondary-inverse.is-active, .btn-updated--secondary-inverse[data-state=hover-click], .btn-updated--secondary-inverse[aria-pressed=true] {
   color: #007bdb;
   background: transparent;
-  box-shadow: inset 0 0 0 1px #007bdb;
+  box-shadow: inset 0 0 0 1px #007bdb !important;
 }
 .btn-updated--secondary-inverse:disabled, .btn-updated--secondary-inverse[aria-disabled=true] {
   opacity: 0.5;
@@ -12103,9 +12099,9 @@ body.has-header-v2 .grecaptcha-badge {
 .btn-updated--secondary-inverse {
   color: #ffffff;
 }
-.btn-updated--secondary-inverse:hover, .btn-updated--secondary-inverse:focus-visible, .btn-updated--secondary-inverse:active {
+.btn-updated--secondary-inverse:hover, .btn-updated--secondary-inverse:focus-visible, .btn-updated--secondary-inverse:active, .btn-updated--secondary-inverse.is-active, .btn-updated--secondary-inverse[data-state=hover-click], .btn-updated--secondary-inverse[aria-pressed=true] {
   color: #007bdb;
-  box-shadow: inset 0 0 0 1px #007bdb;
+  box-shadow: inset 0 0 0 1px #007bdb !important;
 }
 
 .btn-updated--ghost {
@@ -12133,9 +12129,8 @@ body.has-header-v2 .grecaptcha-badge {
   content: none !important;
   display: none !important;
 }
-.btn-updated--ghost:hover {
-  transform: none;
-  box-shadow: none;
+.btn-updated--ghost:hover, .btn-updated--ghost:focus-visible, .btn-updated--ghost:active, .btn-updated--ghost.is-active, .btn-updated--ghost[data-state=hover-click], .btn-updated--ghost[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 .btn-updated--ghost svg {
@@ -12253,7 +12248,7 @@ body.has-header-v2 .grecaptcha-badge {
 .btn-updated--ghost .service-card-v2__link-dot {
   top: 1px;
 }
-.btn-updated--ghost:hover, .btn-updated--ghost:focus-visible, .btn-updated--ghost:active {
+.btn-updated--ghost:hover, .btn-updated--ghost:focus-visible, .btn-updated--ghost:active, .btn-updated--ghost.is-active, .btn-updated--ghost[data-state=hover-click], .btn-updated--ghost[aria-pressed=true] {
   background: transparent;
   color: #007bdb;
   box-shadow: none;
@@ -12284,9 +12279,8 @@ body.has-header-v2 .grecaptcha-badge {
   content: none !important;
   display: none !important;
 }
-.btn-updated--ghost-inverse:hover {
-  transform: none;
-  box-shadow: none;
+.btn-updated--ghost-inverse:hover, .btn-updated--ghost-inverse:focus-visible, .btn-updated--ghost-inverse:active, .btn-updated--ghost-inverse.is-active, .btn-updated--ghost-inverse[data-state=hover-click], .btn-updated--ghost-inverse[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 .btn-updated--ghost-inverse svg {
@@ -12404,7 +12398,7 @@ body.has-header-v2 .grecaptcha-badge {
 .btn-updated--ghost-inverse .service-card-v2__link-dot {
   top: 1px;
 }
-.btn-updated--ghost-inverse:hover, .btn-updated--ghost-inverse:focus-visible, .btn-updated--ghost-inverse:active {
+.btn-updated--ghost-inverse:hover, .btn-updated--ghost-inverse:focus-visible, .btn-updated--ghost-inverse:active, .btn-updated--ghost-inverse.is-active, .btn-updated--ghost-inverse[data-state=hover-click], .btn-updated--ghost-inverse[aria-pressed=true] {
   background: transparent;
   color: #007bdb;
   box-shadow: none;
@@ -12438,9 +12432,8 @@ body.has-header-v2 .grecaptcha-badge {
   content: none !important;
   display: none !important;
 }
-.btn-updated--tertiary:hover {
-  transform: none;
-  box-shadow: none;
+.btn-updated--tertiary:hover, .btn-updated--tertiary:focus-visible, .btn-updated--tertiary:active, .btn-updated--tertiary.is-active, .btn-updated--tertiary[data-state=hover-click], .btn-updated--tertiary[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 .btn-updated--tertiary svg {
@@ -12458,10 +12451,10 @@ body.has-header-v2 .grecaptcha-badge {
   color: #061526;
   box-shadow: inset 0 -1px 0 0 #061526;
 }
-.btn-updated--tertiary:hover, .btn-updated--tertiary:focus-visible, .btn-updated--tertiary:active {
+.btn-updated--tertiary:hover, .btn-updated--tertiary:focus-visible, .btn-updated--tertiary:active, .btn-updated--tertiary.is-active, .btn-updated--tertiary[data-state=hover-click], .btn-updated--tertiary[aria-pressed=true] {
   background: transparent;
   color: #007bdb;
-  box-shadow: inset 0 -1px 0 0 #007bdb;
+  box-shadow: inset 0 -1px 0 0 #007bdb !important;
 }
 
 .btn-updated__dot {
@@ -12592,40 +12585,194 @@ body.has-header-v2 .portfolio-cta-v2__btn::after,
   content: none !important;
   display: none !important;
 }
-body.has-header-v2 .btn--hero:hover,
+body.has-header-v2 .btn--hero:hover, body.has-header-v2 .btn--hero:focus-visible, body.has-header-v2 .btn--hero:active, body.has-header-v2 .btn--hero.is-active, body.has-header-v2 .btn--hero[data-state=hover-click], body.has-header-v2 .btn--hero[aria-pressed=true],
 body.has-header-v2 .btn--hero-v2:hover,
+body.has-header-v2 .btn--hero-v2:focus-visible,
+body.has-header-v2 .btn--hero-v2:active,
+body.has-header-v2 .btn--hero-v2.is-active,
+body.has-header-v2 .btn--hero-v2[data-state=hover-click],
+body.has-header-v2 .btn--hero-v2[aria-pressed=true],
 body.has-header-v2 .btn--cta:hover,
+body.has-header-v2 .btn--cta:focus-visible,
+body.has-header-v2 .btn--cta:active,
+body.has-header-v2 .btn--cta.is-active,
+body.has-header-v2 .btn--cta[data-state=hover-click],
+body.has-header-v2 .btn--cta[aria-pressed=true],
 body.has-header-v2 .btn--cta-v2:hover,
+body.has-header-v2 .btn--cta-v2:focus-visible,
+body.has-header-v2 .btn--cta-v2:active,
+body.has-header-v2 .btn--cta-v2.is-active,
+body.has-header-v2 .btn--cta-v2[data-state=hover-click],
+body.has-header-v2 .btn--cta-v2[aria-pressed=true],
 body.has-header-v2 .btn--primary:hover,
+body.has-header-v2 .btn--primary:focus-visible,
+body.has-header-v2 .btn--primary:active,
+body.has-header-v2 .btn--primary.is-active,
+body.has-header-v2 .btn--primary[data-state=hover-click],
+body.has-header-v2 .btn--primary[aria-pressed=true],
 body.has-header-v2 .faq-section__cta:hover,
+body.has-header-v2 .faq-section__cta:focus-visible,
+body.has-header-v2 .faq-section__cta:active,
+body.has-header-v2 .faq-section__cta.is-active,
+body.has-header-v2 .faq-section__cta[data-state=hover-click],
+body.has-header-v2 .faq-section__cta[aria-pressed=true],
 body.has-header-v2 .faq-section__cta--v2:hover,
+body.has-header-v2 .faq-section__cta--v2:focus-visible,
+body.has-header-v2 .faq-section__cta--v2:active,
+body.has-header-v2 .faq-section__cta--v2.is-active,
+body.has-header-v2 .faq-section__cta--v2[data-state=hover-click],
+body.has-header-v2 .faq-section__cta--v2[aria-pressed=true],
 body.has-header-v2 .service-hero__btn:hover,
+body.has-header-v2 .service-hero__btn:focus-visible,
+body.has-header-v2 .service-hero__btn:active,
+body.has-header-v2 .service-hero__btn.is-active,
+body.has-header-v2 .service-hero__btn[data-state=hover-click],
+body.has-header-v2 .service-hero__btn[aria-pressed=true],
 body.has-header-v2 .bi-hero__btn:hover,
+body.has-header-v2 .bi-hero__btn:focus-visible,
+body.has-header-v2 .bi-hero__btn:active,
+body.has-header-v2 .bi-hero__btn.is-active,
+body.has-header-v2 .bi-hero__btn[data-state=hover-click],
+body.has-header-v2 .bi-hero__btn[aria-pressed=true],
 body.has-header-v2 .single-post__cta-btn:hover,
+body.has-header-v2 .single-post__cta-btn:focus-visible,
+body.has-header-v2 .single-post__cta-btn:active,
+body.has-header-v2 .single-post__cta-btn.is-active,
+body.has-header-v2 .single-post__cta-btn[data-state=hover-click],
+body.has-header-v2 .single-post__cta-btn[aria-pressed=true],
 body.has-header-v2 .cs-rehab__btn--primary:hover,
+body.has-header-v2 .cs-rehab__btn--primary:focus-visible,
+body.has-header-v2 .cs-rehab__btn--primary:active,
+body.has-header-v2 .cs-rehab__btn--primary.is-active,
+body.has-header-v2 .cs-rehab__btn--primary[data-state=hover-click],
+body.has-header-v2 .cs-rehab__btn--primary[aria-pressed=true],
 body.has-header-v2 .job-apply-form__submit:hover,
+body.has-header-v2 .job-apply-form__submit:focus-visible,
+body.has-header-v2 .job-apply-form__submit:active,
+body.has-header-v2 .job-apply-form__submit.is-active,
+body.has-header-v2 .job-apply-form__submit[data-state=hover-click],
+body.has-header-v2 .job-apply-form__submit[aria-pressed=true],
 body.has-header-v2 .neamob-contact-form__submit:hover,
+body.has-header-v2 .neamob-contact-form__submit:focus-visible,
+body.has-header-v2 .neamob-contact-form__submit:active,
+body.has-header-v2 .neamob-contact-form__submit.is-active,
+body.has-header-v2 .neamob-contact-form__submit[data-state=hover-click],
+body.has-header-v2 .neamob-contact-form__submit[aria-pressed=true],
 body.has-header-v2 .wp-block-button__link:hover,
+body.has-header-v2 .wp-block-button__link:focus-visible,
+body.has-header-v2 .wp-block-button__link:active,
+body.has-header-v2 .wp-block-button__link.is-active,
+body.has-header-v2 .wp-block-button__link[data-state=hover-click],
+body.has-header-v2 .wp-block-button__link[aria-pressed=true],
 body.has-header-v2 .portfolio-hero-v2__cta:hover,
+body.has-header-v2 .portfolio-hero-v2__cta:focus-visible,
+body.has-header-v2 .portfolio-hero-v2__cta:active,
+body.has-header-v2 .portfolio-hero-v2__cta.is-active,
+body.has-header-v2 .portfolio-hero-v2__cta[data-state=hover-click],
+body.has-header-v2 .portfolio-hero-v2__cta[aria-pressed=true],
 body.has-header-v2 .portfolio-cta-v2__btn:hover,
+body.has-header-v2 .portfolio-cta-v2__btn:focus-visible,
+body.has-header-v2 .portfolio-cta-v2__btn:active,
+body.has-header-v2 .portfolio-cta-v2__btn.is-active,
+body.has-header-v2 .portfolio-cta-v2__btn[data-state=hover-click],
+body.has-header-v2 .portfolio-cta-v2__btn[aria-pressed=true],
 .redesign-preview .btn--hero:hover,
+.redesign-preview .btn--hero:focus-visible,
+.redesign-preview .btn--hero:active,
+.redesign-preview .btn--hero.is-active,
+.redesign-preview .btn--hero[data-state=hover-click],
+.redesign-preview .btn--hero[aria-pressed=true],
 .redesign-preview .btn--hero-v2:hover,
+.redesign-preview .btn--hero-v2:focus-visible,
+.redesign-preview .btn--hero-v2:active,
+.redesign-preview .btn--hero-v2.is-active,
+.redesign-preview .btn--hero-v2[data-state=hover-click],
+.redesign-preview .btn--hero-v2[aria-pressed=true],
 .redesign-preview .btn--cta:hover,
+.redesign-preview .btn--cta:focus-visible,
+.redesign-preview .btn--cta:active,
+.redesign-preview .btn--cta.is-active,
+.redesign-preview .btn--cta[data-state=hover-click],
+.redesign-preview .btn--cta[aria-pressed=true],
 .redesign-preview .btn--cta-v2:hover,
+.redesign-preview .btn--cta-v2:focus-visible,
+.redesign-preview .btn--cta-v2:active,
+.redesign-preview .btn--cta-v2.is-active,
+.redesign-preview .btn--cta-v2[data-state=hover-click],
+.redesign-preview .btn--cta-v2[aria-pressed=true],
 .redesign-preview .btn--primary:hover,
+.redesign-preview .btn--primary:focus-visible,
+.redesign-preview .btn--primary:active,
+.redesign-preview .btn--primary.is-active,
+.redesign-preview .btn--primary[data-state=hover-click],
+.redesign-preview .btn--primary[aria-pressed=true],
 .redesign-preview .faq-section__cta:hover,
+.redesign-preview .faq-section__cta:focus-visible,
+.redesign-preview .faq-section__cta:active,
+.redesign-preview .faq-section__cta.is-active,
+.redesign-preview .faq-section__cta[data-state=hover-click],
+.redesign-preview .faq-section__cta[aria-pressed=true],
 .redesign-preview .faq-section__cta--v2:hover,
+.redesign-preview .faq-section__cta--v2:focus-visible,
+.redesign-preview .faq-section__cta--v2:active,
+.redesign-preview .faq-section__cta--v2.is-active,
+.redesign-preview .faq-section__cta--v2[data-state=hover-click],
+.redesign-preview .faq-section__cta--v2[aria-pressed=true],
 .redesign-preview .service-hero__btn:hover,
+.redesign-preview .service-hero__btn:focus-visible,
+.redesign-preview .service-hero__btn:active,
+.redesign-preview .service-hero__btn.is-active,
+.redesign-preview .service-hero__btn[data-state=hover-click],
+.redesign-preview .service-hero__btn[aria-pressed=true],
 .redesign-preview .bi-hero__btn:hover,
+.redesign-preview .bi-hero__btn:focus-visible,
+.redesign-preview .bi-hero__btn:active,
+.redesign-preview .bi-hero__btn.is-active,
+.redesign-preview .bi-hero__btn[data-state=hover-click],
+.redesign-preview .bi-hero__btn[aria-pressed=true],
 .redesign-preview .single-post__cta-btn:hover,
+.redesign-preview .single-post__cta-btn:focus-visible,
+.redesign-preview .single-post__cta-btn:active,
+.redesign-preview .single-post__cta-btn.is-active,
+.redesign-preview .single-post__cta-btn[data-state=hover-click],
+.redesign-preview .single-post__cta-btn[aria-pressed=true],
 .redesign-preview .cs-rehab__btn--primary:hover,
+.redesign-preview .cs-rehab__btn--primary:focus-visible,
+.redesign-preview .cs-rehab__btn--primary:active,
+.redesign-preview .cs-rehab__btn--primary.is-active,
+.redesign-preview .cs-rehab__btn--primary[data-state=hover-click],
+.redesign-preview .cs-rehab__btn--primary[aria-pressed=true],
 .redesign-preview .job-apply-form__submit:hover,
+.redesign-preview .job-apply-form__submit:focus-visible,
+.redesign-preview .job-apply-form__submit:active,
+.redesign-preview .job-apply-form__submit.is-active,
+.redesign-preview .job-apply-form__submit[data-state=hover-click],
+.redesign-preview .job-apply-form__submit[aria-pressed=true],
 .redesign-preview .neamob-contact-form__submit:hover,
+.redesign-preview .neamob-contact-form__submit:focus-visible,
+.redesign-preview .neamob-contact-form__submit:active,
+.redesign-preview .neamob-contact-form__submit.is-active,
+.redesign-preview .neamob-contact-form__submit[data-state=hover-click],
+.redesign-preview .neamob-contact-form__submit[aria-pressed=true],
 .redesign-preview .wp-block-button__link:hover,
+.redesign-preview .wp-block-button__link:focus-visible,
+.redesign-preview .wp-block-button__link:active,
+.redesign-preview .wp-block-button__link.is-active,
+.redesign-preview .wp-block-button__link[data-state=hover-click],
+.redesign-preview .wp-block-button__link[aria-pressed=true],
 .redesign-preview .portfolio-hero-v2__cta:hover,
-.redesign-preview .portfolio-cta-v2__btn:hover {
-  transform: none;
-  box-shadow: none;
+.redesign-preview .portfolio-hero-v2__cta:focus-visible,
+.redesign-preview .portfolio-hero-v2__cta:active,
+.redesign-preview .portfolio-hero-v2__cta.is-active,
+.redesign-preview .portfolio-hero-v2__cta[data-state=hover-click],
+.redesign-preview .portfolio-hero-v2__cta[aria-pressed=true],
+.redesign-preview .portfolio-cta-v2__btn:hover,
+.redesign-preview .portfolio-cta-v2__btn:focus-visible,
+.redesign-preview .portfolio-cta-v2__btn:active,
+.redesign-preview .portfolio-cta-v2__btn.is-active,
+.redesign-preview .portfolio-cta-v2__btn[data-state=hover-click],
+.redesign-preview .portfolio-cta-v2__btn[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 body.has-header-v2 .btn--hero svg,
@@ -14722,100 +14869,193 @@ body.has-header-v2 .portfolio-cta-v2__btn,
   background: #0094ff;
   color: #ffffff;
 }
-body.has-header-v2 .btn--hero:hover, body.has-header-v2 .btn--hero:focus-visible, body.has-header-v2 .btn--hero:active,
+body.has-header-v2 .btn--hero:hover, body.has-header-v2 .btn--hero:focus-visible, body.has-header-v2 .btn--hero:active, body.has-header-v2 .btn--hero.is-active, body.has-header-v2 .btn--hero[data-state=hover-click], body.has-header-v2 .btn--hero[aria-pressed=true],
 body.has-header-v2 .btn--hero-v2:hover,
 body.has-header-v2 .btn--hero-v2:focus-visible,
 body.has-header-v2 .btn--hero-v2:active,
+body.has-header-v2 .btn--hero-v2.is-active,
+body.has-header-v2 .btn--hero-v2[data-state=hover-click],
+body.has-header-v2 .btn--hero-v2[aria-pressed=true],
 body.has-header-v2 .btn--cta:hover,
 body.has-header-v2 .btn--cta:focus-visible,
 body.has-header-v2 .btn--cta:active,
+body.has-header-v2 .btn--cta.is-active,
+body.has-header-v2 .btn--cta[data-state=hover-click],
+body.has-header-v2 .btn--cta[aria-pressed=true],
 body.has-header-v2 .btn--cta-v2:hover,
 body.has-header-v2 .btn--cta-v2:focus-visible,
 body.has-header-v2 .btn--cta-v2:active,
+body.has-header-v2 .btn--cta-v2.is-active,
+body.has-header-v2 .btn--cta-v2[data-state=hover-click],
+body.has-header-v2 .btn--cta-v2[aria-pressed=true],
 body.has-header-v2 .btn--primary:hover,
 body.has-header-v2 .btn--primary:focus-visible,
 body.has-header-v2 .btn--primary:active,
+body.has-header-v2 .btn--primary.is-active,
+body.has-header-v2 .btn--primary[data-state=hover-click],
+body.has-header-v2 .btn--primary[aria-pressed=true],
 body.has-header-v2 .faq-section__cta:hover,
 body.has-header-v2 .faq-section__cta:focus-visible,
 body.has-header-v2 .faq-section__cta:active,
+body.has-header-v2 .faq-section__cta.is-active,
+body.has-header-v2 .faq-section__cta[data-state=hover-click],
+body.has-header-v2 .faq-section__cta[aria-pressed=true],
 body.has-header-v2 .faq-section__cta--v2:hover,
 body.has-header-v2 .faq-section__cta--v2:focus-visible,
 body.has-header-v2 .faq-section__cta--v2:active,
+body.has-header-v2 .faq-section__cta--v2.is-active,
+body.has-header-v2 .faq-section__cta--v2[data-state=hover-click],
+body.has-header-v2 .faq-section__cta--v2[aria-pressed=true],
 body.has-header-v2 .service-hero__btn:hover,
 body.has-header-v2 .service-hero__btn:focus-visible,
 body.has-header-v2 .service-hero__btn:active,
+body.has-header-v2 .service-hero__btn.is-active,
+body.has-header-v2 .service-hero__btn[data-state=hover-click],
+body.has-header-v2 .service-hero__btn[aria-pressed=true],
 body.has-header-v2 .bi-hero__btn:hover,
 body.has-header-v2 .bi-hero__btn:focus-visible,
 body.has-header-v2 .bi-hero__btn:active,
+body.has-header-v2 .bi-hero__btn.is-active,
+body.has-header-v2 .bi-hero__btn[data-state=hover-click],
+body.has-header-v2 .bi-hero__btn[aria-pressed=true],
 body.has-header-v2 .single-post__cta-btn:hover,
 body.has-header-v2 .single-post__cta-btn:focus-visible,
 body.has-header-v2 .single-post__cta-btn:active,
+body.has-header-v2 .single-post__cta-btn.is-active,
+body.has-header-v2 .single-post__cta-btn[data-state=hover-click],
+body.has-header-v2 .single-post__cta-btn[aria-pressed=true],
 body.has-header-v2 .cs-rehab__btn--primary:hover,
 body.has-header-v2 .cs-rehab__btn--primary:focus-visible,
 body.has-header-v2 .cs-rehab__btn--primary:active,
+body.has-header-v2 .cs-rehab__btn--primary.is-active,
+body.has-header-v2 .cs-rehab__btn--primary[data-state=hover-click],
+body.has-header-v2 .cs-rehab__btn--primary[aria-pressed=true],
 body.has-header-v2 .job-apply-form__submit:hover,
 body.has-header-v2 .job-apply-form__submit:focus-visible,
 body.has-header-v2 .job-apply-form__submit:active,
+body.has-header-v2 .job-apply-form__submit.is-active,
+body.has-header-v2 .job-apply-form__submit[data-state=hover-click],
+body.has-header-v2 .job-apply-form__submit[aria-pressed=true],
 body.has-header-v2 .neamob-contact-form__submit:hover,
 body.has-header-v2 .neamob-contact-form__submit:focus-visible,
 body.has-header-v2 .neamob-contact-form__submit:active,
+body.has-header-v2 .neamob-contact-form__submit.is-active,
+body.has-header-v2 .neamob-contact-form__submit[data-state=hover-click],
+body.has-header-v2 .neamob-contact-form__submit[aria-pressed=true],
 body.has-header-v2 .wp-block-button__link:hover,
 body.has-header-v2 .wp-block-button__link:focus-visible,
 body.has-header-v2 .wp-block-button__link:active,
+body.has-header-v2 .wp-block-button__link.is-active,
+body.has-header-v2 .wp-block-button__link[data-state=hover-click],
+body.has-header-v2 .wp-block-button__link[aria-pressed=true],
 body.has-header-v2 .portfolio-hero-v2__cta:hover,
 body.has-header-v2 .portfolio-hero-v2__cta:focus-visible,
 body.has-header-v2 .portfolio-hero-v2__cta:active,
+body.has-header-v2 .portfolio-hero-v2__cta.is-active,
+body.has-header-v2 .portfolio-hero-v2__cta[data-state=hover-click],
+body.has-header-v2 .portfolio-hero-v2__cta[aria-pressed=true],
 body.has-header-v2 .portfolio-cta-v2__btn:hover,
 body.has-header-v2 .portfolio-cta-v2__btn:focus-visible,
 body.has-header-v2 .portfolio-cta-v2__btn:active,
+body.has-header-v2 .portfolio-cta-v2__btn.is-active,
+body.has-header-v2 .portfolio-cta-v2__btn[data-state=hover-click],
+body.has-header-v2 .portfolio-cta-v2__btn[aria-pressed=true],
 .redesign-preview .btn--hero:hover,
 .redesign-preview .btn--hero:focus-visible,
 .redesign-preview .btn--hero:active,
+.redesign-preview .btn--hero.is-active,
+.redesign-preview .btn--hero[data-state=hover-click],
+.redesign-preview .btn--hero[aria-pressed=true],
 .redesign-preview .btn--hero-v2:hover,
 .redesign-preview .btn--hero-v2:focus-visible,
 .redesign-preview .btn--hero-v2:active,
+.redesign-preview .btn--hero-v2.is-active,
+.redesign-preview .btn--hero-v2[data-state=hover-click],
+.redesign-preview .btn--hero-v2[aria-pressed=true],
 .redesign-preview .btn--cta:hover,
 .redesign-preview .btn--cta:focus-visible,
 .redesign-preview .btn--cta:active,
+.redesign-preview .btn--cta.is-active,
+.redesign-preview .btn--cta[data-state=hover-click],
+.redesign-preview .btn--cta[aria-pressed=true],
 .redesign-preview .btn--cta-v2:hover,
 .redesign-preview .btn--cta-v2:focus-visible,
 .redesign-preview .btn--cta-v2:active,
+.redesign-preview .btn--cta-v2.is-active,
+.redesign-preview .btn--cta-v2[data-state=hover-click],
+.redesign-preview .btn--cta-v2[aria-pressed=true],
 .redesign-preview .btn--primary:hover,
 .redesign-preview .btn--primary:focus-visible,
 .redesign-preview .btn--primary:active,
+.redesign-preview .btn--primary.is-active,
+.redesign-preview .btn--primary[data-state=hover-click],
+.redesign-preview .btn--primary[aria-pressed=true],
 .redesign-preview .faq-section__cta:hover,
 .redesign-preview .faq-section__cta:focus-visible,
 .redesign-preview .faq-section__cta:active,
+.redesign-preview .faq-section__cta.is-active,
+.redesign-preview .faq-section__cta[data-state=hover-click],
+.redesign-preview .faq-section__cta[aria-pressed=true],
 .redesign-preview .faq-section__cta--v2:hover,
 .redesign-preview .faq-section__cta--v2:focus-visible,
 .redesign-preview .faq-section__cta--v2:active,
+.redesign-preview .faq-section__cta--v2.is-active,
+.redesign-preview .faq-section__cta--v2[data-state=hover-click],
+.redesign-preview .faq-section__cta--v2[aria-pressed=true],
 .redesign-preview .service-hero__btn:hover,
 .redesign-preview .service-hero__btn:focus-visible,
 .redesign-preview .service-hero__btn:active,
+.redesign-preview .service-hero__btn.is-active,
+.redesign-preview .service-hero__btn[data-state=hover-click],
+.redesign-preview .service-hero__btn[aria-pressed=true],
 .redesign-preview .bi-hero__btn:hover,
 .redesign-preview .bi-hero__btn:focus-visible,
 .redesign-preview .bi-hero__btn:active,
+.redesign-preview .bi-hero__btn.is-active,
+.redesign-preview .bi-hero__btn[data-state=hover-click],
+.redesign-preview .bi-hero__btn[aria-pressed=true],
 .redesign-preview .single-post__cta-btn:hover,
 .redesign-preview .single-post__cta-btn:focus-visible,
 .redesign-preview .single-post__cta-btn:active,
+.redesign-preview .single-post__cta-btn.is-active,
+.redesign-preview .single-post__cta-btn[data-state=hover-click],
+.redesign-preview .single-post__cta-btn[aria-pressed=true],
 .redesign-preview .cs-rehab__btn--primary:hover,
 .redesign-preview .cs-rehab__btn--primary:focus-visible,
 .redesign-preview .cs-rehab__btn--primary:active,
+.redesign-preview .cs-rehab__btn--primary.is-active,
+.redesign-preview .cs-rehab__btn--primary[data-state=hover-click],
+.redesign-preview .cs-rehab__btn--primary[aria-pressed=true],
 .redesign-preview .job-apply-form__submit:hover,
 .redesign-preview .job-apply-form__submit:focus-visible,
 .redesign-preview .job-apply-form__submit:active,
+.redesign-preview .job-apply-form__submit.is-active,
+.redesign-preview .job-apply-form__submit[data-state=hover-click],
+.redesign-preview .job-apply-form__submit[aria-pressed=true],
 .redesign-preview .neamob-contact-form__submit:hover,
 .redesign-preview .neamob-contact-form__submit:focus-visible,
 .redesign-preview .neamob-contact-form__submit:active,
+.redesign-preview .neamob-contact-form__submit.is-active,
+.redesign-preview .neamob-contact-form__submit[data-state=hover-click],
+.redesign-preview .neamob-contact-form__submit[aria-pressed=true],
 .redesign-preview .wp-block-button__link:hover,
 .redesign-preview .wp-block-button__link:focus-visible,
 .redesign-preview .wp-block-button__link:active,
+.redesign-preview .wp-block-button__link.is-active,
+.redesign-preview .wp-block-button__link[data-state=hover-click],
+.redesign-preview .wp-block-button__link[aria-pressed=true],
 .redesign-preview .portfolio-hero-v2__cta:hover,
 .redesign-preview .portfolio-hero-v2__cta:focus-visible,
 .redesign-preview .portfolio-hero-v2__cta:active,
+.redesign-preview .portfolio-hero-v2__cta.is-active,
+.redesign-preview .portfolio-hero-v2__cta[data-state=hover-click],
+.redesign-preview .portfolio-hero-v2__cta[aria-pressed=true],
 .redesign-preview .portfolio-cta-v2__btn:hover,
 .redesign-preview .portfolio-cta-v2__btn:focus-visible,
-.redesign-preview .portfolio-cta-v2__btn:active {
+.redesign-preview .portfolio-cta-v2__btn:active,
+.redesign-preview .portfolio-cta-v2__btn.is-active,
+.redesign-preview .portfolio-cta-v2__btn[data-state=hover-click],
+.redesign-preview .portfolio-cta-v2__btn[aria-pressed=true] {
   background: #007bdb;
   color: #ffffff;
   box-shadow: none;
@@ -15003,14 +15243,38 @@ body.has-header-v2 .case-studies-section__link--v2::after,
   content: none !important;
   display: none !important;
 }
-body.has-header-v2 .btn--secondary:hover,
+body.has-header-v2 .btn--secondary:hover, body.has-header-v2 .btn--secondary:focus-visible, body.has-header-v2 .btn--secondary:active, body.has-header-v2 .btn--secondary.is-active, body.has-header-v2 .btn--secondary[data-state=hover-click], body.has-header-v2 .btn--secondary[aria-pressed=true],
 body.has-header-v2 .blog-section__link--v2:hover,
+body.has-header-v2 .blog-section__link--v2:focus-visible,
+body.has-header-v2 .blog-section__link--v2:active,
+body.has-header-v2 .blog-section__link--v2.is-active,
+body.has-header-v2 .blog-section__link--v2[data-state=hover-click],
+body.has-header-v2 .blog-section__link--v2[aria-pressed=true],
 body.has-header-v2 .case-studies-section__link--v2:hover,
+body.has-header-v2 .case-studies-section__link--v2:focus-visible,
+body.has-header-v2 .case-studies-section__link--v2:active,
+body.has-header-v2 .case-studies-section__link--v2.is-active,
+body.has-header-v2 .case-studies-section__link--v2[data-state=hover-click],
+body.has-header-v2 .case-studies-section__link--v2[aria-pressed=true],
 .redesign-preview .btn--secondary:hover,
+.redesign-preview .btn--secondary:focus-visible,
+.redesign-preview .btn--secondary:active,
+.redesign-preview .btn--secondary.is-active,
+.redesign-preview .btn--secondary[data-state=hover-click],
+.redesign-preview .btn--secondary[aria-pressed=true],
 .redesign-preview .blog-section__link--v2:hover,
-.redesign-preview .case-studies-section__link--v2:hover {
-  transform: none;
-  box-shadow: none;
+.redesign-preview .blog-section__link--v2:focus-visible,
+.redesign-preview .blog-section__link--v2:active,
+.redesign-preview .blog-section__link--v2.is-active,
+.redesign-preview .blog-section__link--v2[data-state=hover-click],
+.redesign-preview .blog-section__link--v2[aria-pressed=true],
+.redesign-preview .case-studies-section__link--v2:hover,
+.redesign-preview .case-studies-section__link--v2:focus-visible,
+.redesign-preview .case-studies-section__link--v2:active,
+.redesign-preview .case-studies-section__link--v2.is-active,
+.redesign-preview .case-studies-section__link--v2[data-state=hover-click],
+.redesign-preview .case-studies-section__link--v2[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 body.has-header-v2 .btn--secondary svg,
@@ -15444,25 +15708,40 @@ body.has-header-v2 .case-studies-section__link--v2,
   color: #061526;
   box-shadow: inset 0 0 0 1px #bcc5d3;
 }
-body.has-header-v2 .btn--secondary:hover, body.has-header-v2 .btn--secondary:focus-visible, body.has-header-v2 .btn--secondary:active,
+body.has-header-v2 .btn--secondary:hover, body.has-header-v2 .btn--secondary:focus-visible, body.has-header-v2 .btn--secondary:active, body.has-header-v2 .btn--secondary.is-active, body.has-header-v2 .btn--secondary[data-state=hover-click], body.has-header-v2 .btn--secondary[aria-pressed=true],
 body.has-header-v2 .blog-section__link--v2:hover,
 body.has-header-v2 .blog-section__link--v2:focus-visible,
 body.has-header-v2 .blog-section__link--v2:active,
+body.has-header-v2 .blog-section__link--v2.is-active,
+body.has-header-v2 .blog-section__link--v2[data-state=hover-click],
+body.has-header-v2 .blog-section__link--v2[aria-pressed=true],
 body.has-header-v2 .case-studies-section__link--v2:hover,
 body.has-header-v2 .case-studies-section__link--v2:focus-visible,
 body.has-header-v2 .case-studies-section__link--v2:active,
+body.has-header-v2 .case-studies-section__link--v2.is-active,
+body.has-header-v2 .case-studies-section__link--v2[data-state=hover-click],
+body.has-header-v2 .case-studies-section__link--v2[aria-pressed=true],
 .redesign-preview .btn--secondary:hover,
 .redesign-preview .btn--secondary:focus-visible,
 .redesign-preview .btn--secondary:active,
+.redesign-preview .btn--secondary.is-active,
+.redesign-preview .btn--secondary[data-state=hover-click],
+.redesign-preview .btn--secondary[aria-pressed=true],
 .redesign-preview .blog-section__link--v2:hover,
 .redesign-preview .blog-section__link--v2:focus-visible,
 .redesign-preview .blog-section__link--v2:active,
+.redesign-preview .blog-section__link--v2.is-active,
+.redesign-preview .blog-section__link--v2[data-state=hover-click],
+.redesign-preview .blog-section__link--v2[aria-pressed=true],
 .redesign-preview .case-studies-section__link--v2:hover,
 .redesign-preview .case-studies-section__link--v2:focus-visible,
-.redesign-preview .case-studies-section__link--v2:active {
+.redesign-preview .case-studies-section__link--v2:active,
+.redesign-preview .case-studies-section__link--v2.is-active,
+.redesign-preview .case-studies-section__link--v2[data-state=hover-click],
+.redesign-preview .case-studies-section__link--v2[aria-pressed=true] {
   color: #007bdb;
   background: transparent;
-  box-shadow: inset 0 0 0 1px #007bdb;
+  box-shadow: inset 0 0 0 1px #007bdb !important;
 }
 body.has-header-v2 .btn--secondary:disabled, body.has-header-v2 .btn--secondary[aria-disabled=true],
 body.has-header-v2 .blog-section__link--v2:disabled,
@@ -15507,10 +15786,14 @@ body.has-header-v2 .cs-rehab__btn--outline::before, body.has-header-v2 .cs-rehab
   content: none !important;
   display: none !important;
 }
-body.has-header-v2 .cs-rehab__btn--outline:hover,
-.redesign-preview .cs-rehab__btn--outline:hover {
-  transform: none;
-  box-shadow: none;
+body.has-header-v2 .cs-rehab__btn--outline:hover, body.has-header-v2 .cs-rehab__btn--outline:focus-visible, body.has-header-v2 .cs-rehab__btn--outline:active, body.has-header-v2 .cs-rehab__btn--outline.is-active, body.has-header-v2 .cs-rehab__btn--outline[data-state=hover-click], body.has-header-v2 .cs-rehab__btn--outline[aria-pressed=true],
+.redesign-preview .cs-rehab__btn--outline:hover,
+.redesign-preview .cs-rehab__btn--outline:focus-visible,
+.redesign-preview .cs-rehab__btn--outline:active,
+.redesign-preview .cs-rehab__btn--outline.is-active,
+.redesign-preview .cs-rehab__btn--outline[data-state=hover-click],
+.redesign-preview .cs-rehab__btn--outline[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 body.has-header-v2 .cs-rehab__btn--outline svg,
@@ -15688,13 +15971,16 @@ body.has-header-v2 .cs-rehab__btn--outline,
   color: #061526;
   box-shadow: inset 0 0 0 1px #bcc5d3;
 }
-body.has-header-v2 .cs-rehab__btn--outline:hover, body.has-header-v2 .cs-rehab__btn--outline:focus-visible, body.has-header-v2 .cs-rehab__btn--outline:active,
+body.has-header-v2 .cs-rehab__btn--outline:hover, body.has-header-v2 .cs-rehab__btn--outline:focus-visible, body.has-header-v2 .cs-rehab__btn--outline:active, body.has-header-v2 .cs-rehab__btn--outline.is-active, body.has-header-v2 .cs-rehab__btn--outline[data-state=hover-click], body.has-header-v2 .cs-rehab__btn--outline[aria-pressed=true],
 .redesign-preview .cs-rehab__btn--outline:hover,
 .redesign-preview .cs-rehab__btn--outline:focus-visible,
-.redesign-preview .cs-rehab__btn--outline:active {
+.redesign-preview .cs-rehab__btn--outline:active,
+.redesign-preview .cs-rehab__btn--outline.is-active,
+.redesign-preview .cs-rehab__btn--outline[data-state=hover-click],
+.redesign-preview .cs-rehab__btn--outline[aria-pressed=true] {
   color: #007bdb;
   background: transparent;
-  box-shadow: inset 0 0 0 1px #007bdb;
+  box-shadow: inset 0 0 0 1px #007bdb !important;
 }
 body.has-header-v2 .cs-rehab__btn--outline:disabled, body.has-header-v2 .cs-rehab__btn--outline[aria-disabled=true],
 .redesign-preview .cs-rehab__btn--outline:disabled,
@@ -15707,12 +15993,15 @@ body.has-header-v2 .cs-rehab__btn--outline,
 .redesign-preview .cs-rehab__btn--outline {
   color: #ffffff;
 }
-body.has-header-v2 .cs-rehab__btn--outline:hover, body.has-header-v2 .cs-rehab__btn--outline:focus-visible, body.has-header-v2 .cs-rehab__btn--outline:active,
+body.has-header-v2 .cs-rehab__btn--outline:hover, body.has-header-v2 .cs-rehab__btn--outline:focus-visible, body.has-header-v2 .cs-rehab__btn--outline:active, body.has-header-v2 .cs-rehab__btn--outline.is-active, body.has-header-v2 .cs-rehab__btn--outline[data-state=hover-click], body.has-header-v2 .cs-rehab__btn--outline[aria-pressed=true],
 .redesign-preview .cs-rehab__btn--outline:hover,
 .redesign-preview .cs-rehab__btn--outline:focus-visible,
-.redesign-preview .cs-rehab__btn--outline:active {
+.redesign-preview .cs-rehab__btn--outline:active,
+.redesign-preview .cs-rehab__btn--outline.is-active,
+.redesign-preview .cs-rehab__btn--outline[data-state=hover-click],
+.redesign-preview .cs-rehab__btn--outline[aria-pressed=true] {
   color: #007bdb;
-  box-shadow: inset 0 0 0 1px #007bdb;
+  box-shadow: inset 0 0 0 1px #007bdb !important;
 }
 body.has-header-v2 .case-card-v2__link,
 body.has-header-v2 .case-card__link,
@@ -15778,22 +16067,86 @@ body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--
   content: none !important;
   display: none !important;
 }
-body.has-header-v2 .case-card-v2__link:hover,
+body.has-header-v2 .case-card-v2__link:hover, body.has-header-v2 .case-card-v2__link:focus-visible, body.has-header-v2 .case-card-v2__link:active, body.has-header-v2 .case-card-v2__link.is-active, body.has-header-v2 .case-card-v2__link[data-state=hover-click], body.has-header-v2 .case-card-v2__link[aria-pressed=true],
 body.has-header-v2 .case-card__link:hover,
+body.has-header-v2 .case-card__link:focus-visible,
+body.has-header-v2 .case-card__link:active,
+body.has-header-v2 .case-card__link.is-active,
+body.has-header-v2 .case-card__link[data-state=hover-click],
+body.has-header-v2 .case-card__link[aria-pressed=true],
 body.has-header-v2 .partner-card-v2__cta:hover,
+body.has-header-v2 .partner-card-v2__cta:focus-visible,
+body.has-header-v2 .partner-card-v2__cta:active,
+body.has-header-v2 .partner-card-v2__cta.is-active,
+body.has-header-v2 .partner-card-v2__cta[data-state=hover-click],
+body.has-header-v2 .partner-card-v2__cta[aria-pressed=true],
 body.has-header-v2 .partner-card__cta:hover,
+body.has-header-v2 .partner-card__cta:focus-visible,
+body.has-header-v2 .partner-card__cta:active,
+body.has-header-v2 .partner-card__cta.is-active,
+body.has-header-v2 .partner-card__cta[data-state=hover-click],
+body.has-header-v2 .partner-card__cta[aria-pressed=true],
 body.has-header-v2 .service-card-v2__link:hover,
+body.has-header-v2 .service-card-v2__link:focus-visible,
+body.has-header-v2 .service-card-v2__link:active,
+body.has-header-v2 .service-card-v2__link.is-active,
+body.has-header-v2 .service-card-v2__link[data-state=hover-click],
+body.has-header-v2 .service-card-v2__link[aria-pressed=true],
 body.has-header-v2 .blog-section__link:not(.blog-section__link--v2):hover,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2):focus-visible,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2):active,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2).is-active,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2)[data-state=hover-click],
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2)[aria-pressed=true],
 body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2):hover,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2):focus-visible,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2):active,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2).is-active,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2)[data-state=hover-click],
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2)[aria-pressed=true],
 .redesign-preview .case-card-v2__link:hover,
+.redesign-preview .case-card-v2__link:focus-visible,
+.redesign-preview .case-card-v2__link:active,
+.redesign-preview .case-card-v2__link.is-active,
+.redesign-preview .case-card-v2__link[data-state=hover-click],
+.redesign-preview .case-card-v2__link[aria-pressed=true],
 .redesign-preview .case-card__link:hover,
+.redesign-preview .case-card__link:focus-visible,
+.redesign-preview .case-card__link:active,
+.redesign-preview .case-card__link.is-active,
+.redesign-preview .case-card__link[data-state=hover-click],
+.redesign-preview .case-card__link[aria-pressed=true],
 .redesign-preview .partner-card-v2__cta:hover,
+.redesign-preview .partner-card-v2__cta:focus-visible,
+.redesign-preview .partner-card-v2__cta:active,
+.redesign-preview .partner-card-v2__cta.is-active,
+.redesign-preview .partner-card-v2__cta[data-state=hover-click],
+.redesign-preview .partner-card-v2__cta[aria-pressed=true],
 .redesign-preview .partner-card__cta:hover,
+.redesign-preview .partner-card__cta:focus-visible,
+.redesign-preview .partner-card__cta:active,
+.redesign-preview .partner-card__cta.is-active,
+.redesign-preview .partner-card__cta[data-state=hover-click],
+.redesign-preview .partner-card__cta[aria-pressed=true],
 .redesign-preview .service-card-v2__link:hover,
+.redesign-preview .service-card-v2__link:focus-visible,
+.redesign-preview .service-card-v2__link:active,
+.redesign-preview .service-card-v2__link.is-active,
+.redesign-preview .service-card-v2__link[data-state=hover-click],
+.redesign-preview .service-card-v2__link[aria-pressed=true],
 .redesign-preview .blog-section__link:not(.blog-section__link--v2):hover,
-.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2):hover {
-  transform: none;
-  box-shadow: none;
+.redesign-preview .blog-section__link:not(.blog-section__link--v2):focus-visible,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2):active,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2).is-active,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2)[data-state=hover-click],
+.redesign-preview .blog-section__link:not(.blog-section__link--v2)[aria-pressed=true],
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2):hover,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2):focus-visible,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2):active,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2).is-active,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2)[data-state=hover-click],
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2)[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 body.has-header-v2 .case-card-v2__link svg,
@@ -16808,46 +17161,85 @@ body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--
 .redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2) .service-card-v2__link-dot {
   top: 1px;
 }
-body.has-header-v2 .case-card-v2__link:hover, body.has-header-v2 .case-card-v2__link:focus-visible, body.has-header-v2 .case-card-v2__link:active,
+body.has-header-v2 .case-card-v2__link:hover, body.has-header-v2 .case-card-v2__link:focus-visible, body.has-header-v2 .case-card-v2__link:active, body.has-header-v2 .case-card-v2__link.is-active, body.has-header-v2 .case-card-v2__link[data-state=hover-click], body.has-header-v2 .case-card-v2__link[aria-pressed=true],
 body.has-header-v2 .case-card__link:hover,
 body.has-header-v2 .case-card__link:focus-visible,
 body.has-header-v2 .case-card__link:active,
+body.has-header-v2 .case-card__link.is-active,
+body.has-header-v2 .case-card__link[data-state=hover-click],
+body.has-header-v2 .case-card__link[aria-pressed=true],
 body.has-header-v2 .partner-card-v2__cta:hover,
 body.has-header-v2 .partner-card-v2__cta:focus-visible,
 body.has-header-v2 .partner-card-v2__cta:active,
+body.has-header-v2 .partner-card-v2__cta.is-active,
+body.has-header-v2 .partner-card-v2__cta[data-state=hover-click],
+body.has-header-v2 .partner-card-v2__cta[aria-pressed=true],
 body.has-header-v2 .partner-card__cta:hover,
 body.has-header-v2 .partner-card__cta:focus-visible,
 body.has-header-v2 .partner-card__cta:active,
+body.has-header-v2 .partner-card__cta.is-active,
+body.has-header-v2 .partner-card__cta[data-state=hover-click],
+body.has-header-v2 .partner-card__cta[aria-pressed=true],
 body.has-header-v2 .service-card-v2__link:hover,
 body.has-header-v2 .service-card-v2__link:focus-visible,
 body.has-header-v2 .service-card-v2__link:active,
+body.has-header-v2 .service-card-v2__link.is-active,
+body.has-header-v2 .service-card-v2__link[data-state=hover-click],
+body.has-header-v2 .service-card-v2__link[aria-pressed=true],
 body.has-header-v2 .blog-section__link:not(.blog-section__link--v2):hover,
 body.has-header-v2 .blog-section__link:not(.blog-section__link--v2):focus-visible,
 body.has-header-v2 .blog-section__link:not(.blog-section__link--v2):active,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2).is-active,
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2)[data-state=hover-click],
+body.has-header-v2 .blog-section__link:not(.blog-section__link--v2)[aria-pressed=true],
 body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2):hover,
 body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2):focus-visible,
 body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2):active,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2).is-active,
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2)[data-state=hover-click],
+body.has-header-v2 .case-studies-section__link:not(.case-studies-section__link--v2)[aria-pressed=true],
 .redesign-preview .case-card-v2__link:hover,
 .redesign-preview .case-card-v2__link:focus-visible,
 .redesign-preview .case-card-v2__link:active,
+.redesign-preview .case-card-v2__link.is-active,
+.redesign-preview .case-card-v2__link[data-state=hover-click],
+.redesign-preview .case-card-v2__link[aria-pressed=true],
 .redesign-preview .case-card__link:hover,
 .redesign-preview .case-card__link:focus-visible,
 .redesign-preview .case-card__link:active,
+.redesign-preview .case-card__link.is-active,
+.redesign-preview .case-card__link[data-state=hover-click],
+.redesign-preview .case-card__link[aria-pressed=true],
 .redesign-preview .partner-card-v2__cta:hover,
 .redesign-preview .partner-card-v2__cta:focus-visible,
 .redesign-preview .partner-card-v2__cta:active,
+.redesign-preview .partner-card-v2__cta.is-active,
+.redesign-preview .partner-card-v2__cta[data-state=hover-click],
+.redesign-preview .partner-card-v2__cta[aria-pressed=true],
 .redesign-preview .partner-card__cta:hover,
 .redesign-preview .partner-card__cta:focus-visible,
 .redesign-preview .partner-card__cta:active,
+.redesign-preview .partner-card__cta.is-active,
+.redesign-preview .partner-card__cta[data-state=hover-click],
+.redesign-preview .partner-card__cta[aria-pressed=true],
 .redesign-preview .service-card-v2__link:hover,
 .redesign-preview .service-card-v2__link:focus-visible,
 .redesign-preview .service-card-v2__link:active,
+.redesign-preview .service-card-v2__link.is-active,
+.redesign-preview .service-card-v2__link[data-state=hover-click],
+.redesign-preview .service-card-v2__link[aria-pressed=true],
 .redesign-preview .blog-section__link:not(.blog-section__link--v2):hover,
 .redesign-preview .blog-section__link:not(.blog-section__link--v2):focus-visible,
 .redesign-preview .blog-section__link:not(.blog-section__link--v2):active,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2).is-active,
+.redesign-preview .blog-section__link:not(.blog-section__link--v2)[data-state=hover-click],
+.redesign-preview .blog-section__link:not(.blog-section__link--v2)[aria-pressed=true],
 .redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2):hover,
 .redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2):focus-visible,
-.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2):active {
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2):active,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2).is-active,
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2)[data-state=hover-click],
+.redesign-preview .case-studies-section__link:not(.case-studies-section__link--v2)[aria-pressed=true] {
   background: transparent;
   color: #007bdb;
   box-shadow: none;
@@ -16886,12 +17278,26 @@ body.has-header-v2 .partner-card__cta::after,
   content: none !important;
   display: none !important;
 }
-body.has-header-v2 .partner-card-v2__cta:hover,
+body.has-header-v2 .partner-card-v2__cta:hover, body.has-header-v2 .partner-card-v2__cta:focus-visible, body.has-header-v2 .partner-card-v2__cta:active, body.has-header-v2 .partner-card-v2__cta.is-active, body.has-header-v2 .partner-card-v2__cta[data-state=hover-click], body.has-header-v2 .partner-card-v2__cta[aria-pressed=true],
 body.has-header-v2 .partner-card__cta:hover,
+body.has-header-v2 .partner-card__cta:focus-visible,
+body.has-header-v2 .partner-card__cta:active,
+body.has-header-v2 .partner-card__cta.is-active,
+body.has-header-v2 .partner-card__cta[data-state=hover-click],
+body.has-header-v2 .partner-card__cta[aria-pressed=true],
 .redesign-preview .partner-card-v2__cta:hover,
-.redesign-preview .partner-card__cta:hover {
-  transform: none;
-  box-shadow: none;
+.redesign-preview .partner-card-v2__cta:focus-visible,
+.redesign-preview .partner-card-v2__cta:active,
+.redesign-preview .partner-card-v2__cta.is-active,
+.redesign-preview .partner-card-v2__cta[data-state=hover-click],
+.redesign-preview .partner-card-v2__cta[aria-pressed=true],
+.redesign-preview .partner-card__cta:hover,
+.redesign-preview .partner-card__cta:focus-visible,
+.redesign-preview .partner-card__cta:active,
+.redesign-preview .partner-card__cta.is-active,
+.redesign-preview .partner-card__cta[data-state=hover-click],
+.redesign-preview .partner-card__cta[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 body.has-header-v2 .partner-card-v2__cta svg,
@@ -17216,16 +17622,25 @@ body.has-header-v2 .partner-card__cta .service-card-v2__link-dot,
 .redesign-preview .partner-card__cta .service-card-v2__link-dot {
   top: 1px;
 }
-body.has-header-v2 .partner-card-v2__cta:hover, body.has-header-v2 .partner-card-v2__cta:focus-visible, body.has-header-v2 .partner-card-v2__cta:active,
+body.has-header-v2 .partner-card-v2__cta:hover, body.has-header-v2 .partner-card-v2__cta:focus-visible, body.has-header-v2 .partner-card-v2__cta:active, body.has-header-v2 .partner-card-v2__cta.is-active, body.has-header-v2 .partner-card-v2__cta[data-state=hover-click], body.has-header-v2 .partner-card-v2__cta[aria-pressed=true],
 body.has-header-v2 .partner-card__cta:hover,
 body.has-header-v2 .partner-card__cta:focus-visible,
 body.has-header-v2 .partner-card__cta:active,
+body.has-header-v2 .partner-card__cta.is-active,
+body.has-header-v2 .partner-card__cta[data-state=hover-click],
+body.has-header-v2 .partner-card__cta[aria-pressed=true],
 .redesign-preview .partner-card-v2__cta:hover,
 .redesign-preview .partner-card-v2__cta:focus-visible,
 .redesign-preview .partner-card-v2__cta:active,
+.redesign-preview .partner-card-v2__cta.is-active,
+.redesign-preview .partner-card-v2__cta[data-state=hover-click],
+.redesign-preview .partner-card-v2__cta[aria-pressed=true],
 .redesign-preview .partner-card__cta:hover,
 .redesign-preview .partner-card__cta:focus-visible,
-.redesign-preview .partner-card__cta:active {
+.redesign-preview .partner-card__cta:active,
+.redesign-preview .partner-card__cta.is-active,
+.redesign-preview .partner-card__cta[data-state=hover-click],
+.redesign-preview .partner-card__cta[aria-pressed=true] {
   background: transparent;
   color: #007bdb;
   box-shadow: none;
@@ -17264,10 +17679,14 @@ body.has-header-v2 .single-post__case-cta-link::before, body.has-header-v2 .sing
   content: none !important;
   display: none !important;
 }
-body.has-header-v2 .single-post__case-cta-link:hover,
-.redesign-preview .single-post__case-cta-link:hover {
-  transform: none;
-  box-shadow: none;
+body.has-header-v2 .single-post__case-cta-link:hover, body.has-header-v2 .single-post__case-cta-link:focus-visible, body.has-header-v2 .single-post__case-cta-link:active, body.has-header-v2 .single-post__case-cta-link.is-active, body.has-header-v2 .single-post__case-cta-link[data-state=hover-click], body.has-header-v2 .single-post__case-cta-link[aria-pressed=true],
+.redesign-preview .single-post__case-cta-link:hover,
+.redesign-preview .single-post__case-cta-link:focus-visible,
+.redesign-preview .single-post__case-cta-link:active,
+.redesign-preview .single-post__case-cta-link.is-active,
+.redesign-preview .single-post__case-cta-link[data-state=hover-click],
+.redesign-preview .single-post__case-cta-link[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 body.has-header-v2 .single-post__case-cta-link svg,
@@ -17287,13 +17706,16 @@ body.has-header-v2 .single-post__case-cta-link,
   color: #061526;
   box-shadow: inset 0 -1px 0 0 #061526;
 }
-body.has-header-v2 .single-post__case-cta-link:hover, body.has-header-v2 .single-post__case-cta-link:focus-visible, body.has-header-v2 .single-post__case-cta-link:active,
+body.has-header-v2 .single-post__case-cta-link:hover, body.has-header-v2 .single-post__case-cta-link:focus-visible, body.has-header-v2 .single-post__case-cta-link:active, body.has-header-v2 .single-post__case-cta-link.is-active, body.has-header-v2 .single-post__case-cta-link[data-state=hover-click], body.has-header-v2 .single-post__case-cta-link[aria-pressed=true],
 .redesign-preview .single-post__case-cta-link:hover,
 .redesign-preview .single-post__case-cta-link:focus-visible,
-.redesign-preview .single-post__case-cta-link:active {
+.redesign-preview .single-post__case-cta-link:active,
+.redesign-preview .single-post__case-cta-link.is-active,
+.redesign-preview .single-post__case-cta-link[data-state=hover-click],
+.redesign-preview .single-post__case-cta-link[aria-pressed=true] {
   background: transparent;
   color: #007bdb;
-  box-shadow: inset 0 -1px 0 0 #007bdb;
+  box-shadow: inset 0 -1px 0 0 #007bdb !important;
 }
 body.has-header-v2 input.wpcf7-submit,
 body.has-header-v2 input[type=submit].wpcf7-submit,
@@ -17347,18 +17769,62 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit::after,
   content: none !important;
   display: none !important;
 }
-body.has-header-v2 input.wpcf7-submit:hover,
+body.has-header-v2 input.wpcf7-submit:hover, body.has-header-v2 input.wpcf7-submit:focus-visible, body.has-header-v2 input.wpcf7-submit:active, body.has-header-v2 input.wpcf7-submit.is-active, body.has-header-v2 input.wpcf7-submit[data-state=hover-click], body.has-header-v2 input.wpcf7-submit[aria-pressed=true],
 body.has-header-v2 input[type=submit].wpcf7-submit:hover,
+body.has-header-v2 input[type=submit].wpcf7-submit:focus-visible,
+body.has-header-v2 input[type=submit].wpcf7-submit:active,
+body.has-header-v2 input[type=submit].wpcf7-submit.is-active,
+body.has-header-v2 input[type=submit].wpcf7-submit[data-state=hover-click],
+body.has-header-v2 input[type=submit].wpcf7-submit[aria-pressed=true],
 body.has-header-v2 .cta-short-form__submit .wpcf7-submit:hover,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit:focus-visible,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit:active,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit.is-active,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit[data-state=hover-click],
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit[aria-pressed=true],
 body.has-header-v2 .contact-form-section--v2 .wpcf7-submit:hover,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit:focus-visible,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit:active,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit.is-active,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit[data-state=hover-click],
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit[aria-pressed=true],
 body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:hover,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:focus-visible,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:active,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit.is-active,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit[data-state=hover-click],
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit[aria-pressed=true],
 .redesign-preview input.wpcf7-submit:hover,
+.redesign-preview input.wpcf7-submit:focus-visible,
+.redesign-preview input.wpcf7-submit:active,
+.redesign-preview input.wpcf7-submit.is-active,
+.redesign-preview input.wpcf7-submit[data-state=hover-click],
+.redesign-preview input.wpcf7-submit[aria-pressed=true],
 .redesign-preview input[type=submit].wpcf7-submit:hover,
+.redesign-preview input[type=submit].wpcf7-submit:focus-visible,
+.redesign-preview input[type=submit].wpcf7-submit:active,
+.redesign-preview input[type=submit].wpcf7-submit.is-active,
+.redesign-preview input[type=submit].wpcf7-submit[data-state=hover-click],
+.redesign-preview input[type=submit].wpcf7-submit[aria-pressed=true],
 .redesign-preview .cta-short-form__submit .wpcf7-submit:hover,
+.redesign-preview .cta-short-form__submit .wpcf7-submit:focus-visible,
+.redesign-preview .cta-short-form__submit .wpcf7-submit:active,
+.redesign-preview .cta-short-form__submit .wpcf7-submit.is-active,
+.redesign-preview .cta-short-form__submit .wpcf7-submit[data-state=hover-click],
+.redesign-preview .cta-short-form__submit .wpcf7-submit[aria-pressed=true],
 .redesign-preview .contact-form-section--v2 .wpcf7-submit:hover,
-.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit:hover {
-  transform: none;
-  box-shadow: none;
+.redesign-preview .contact-form-section--v2 .wpcf7-submit:focus-visible,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit:active,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit.is-active,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit[data-state=hover-click],
+.redesign-preview .contact-form-section--v2 .wpcf7-submit[aria-pressed=true],
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit:hover,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit:focus-visible,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit:active,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit.is-active,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit[data-state=hover-click],
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 body.has-header-v2 input.wpcf7-submit svg,
@@ -17397,36 +17863,64 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit,
   background-size: 8px 8px;
   appearance: none;
 }
-body.has-header-v2 input.wpcf7-submit:hover, body.has-header-v2 input.wpcf7-submit:focus-visible, body.has-header-v2 input.wpcf7-submit:active,
+body.has-header-v2 input.wpcf7-submit:hover, body.has-header-v2 input.wpcf7-submit:focus-visible, body.has-header-v2 input.wpcf7-submit:active, body.has-header-v2 input.wpcf7-submit.is-active, body.has-header-v2 input.wpcf7-submit[data-state=hover-click], body.has-header-v2 input.wpcf7-submit[aria-pressed=true],
 body.has-header-v2 input[type=submit].wpcf7-submit:hover,
 body.has-header-v2 input[type=submit].wpcf7-submit:focus-visible,
 body.has-header-v2 input[type=submit].wpcf7-submit:active,
+body.has-header-v2 input[type=submit].wpcf7-submit.is-active,
+body.has-header-v2 input[type=submit].wpcf7-submit[data-state=hover-click],
+body.has-header-v2 input[type=submit].wpcf7-submit[aria-pressed=true],
 body.has-header-v2 .cta-short-form__submit .wpcf7-submit:hover,
 body.has-header-v2 .cta-short-form__submit .wpcf7-submit:focus-visible,
 body.has-header-v2 .cta-short-form__submit .wpcf7-submit:active,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit.is-active,
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit[data-state=hover-click],
+body.has-header-v2 .cta-short-form__submit .wpcf7-submit[aria-pressed=true],
 body.has-header-v2 .contact-form-section--v2 .wpcf7-submit:hover,
 body.has-header-v2 .contact-form-section--v2 .wpcf7-submit:focus-visible,
 body.has-header-v2 .contact-form-section--v2 .wpcf7-submit:active,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit.is-active,
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit[data-state=hover-click],
+body.has-header-v2 .contact-form-section--v2 .wpcf7-submit[aria-pressed=true],
 body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:hover,
 body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:focus-visible,
 body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:active,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit.is-active,
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit[data-state=hover-click],
+body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit[aria-pressed=true],
 .redesign-preview input.wpcf7-submit:hover,
 .redesign-preview input.wpcf7-submit:focus-visible,
 .redesign-preview input.wpcf7-submit:active,
+.redesign-preview input.wpcf7-submit.is-active,
+.redesign-preview input.wpcf7-submit[data-state=hover-click],
+.redesign-preview input.wpcf7-submit[aria-pressed=true],
 .redesign-preview input[type=submit].wpcf7-submit:hover,
 .redesign-preview input[type=submit].wpcf7-submit:focus-visible,
 .redesign-preview input[type=submit].wpcf7-submit:active,
+.redesign-preview input[type=submit].wpcf7-submit.is-active,
+.redesign-preview input[type=submit].wpcf7-submit[data-state=hover-click],
+.redesign-preview input[type=submit].wpcf7-submit[aria-pressed=true],
 .redesign-preview .cta-short-form__submit .wpcf7-submit:hover,
 .redesign-preview .cta-short-form__submit .wpcf7-submit:focus-visible,
 .redesign-preview .cta-short-form__submit .wpcf7-submit:active,
+.redesign-preview .cta-short-form__submit .wpcf7-submit.is-active,
+.redesign-preview .cta-short-form__submit .wpcf7-submit[data-state=hover-click],
+.redesign-preview .cta-short-form__submit .wpcf7-submit[aria-pressed=true],
 .redesign-preview .contact-form-section--v2 .wpcf7-submit:hover,
 .redesign-preview .contact-form-section--v2 .wpcf7-submit:focus-visible,
 .redesign-preview .contact-form-section--v2 .wpcf7-submit:active,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit.is-active,
+.redesign-preview .contact-form-section--v2 .wpcf7-submit[data-state=hover-click],
+.redesign-preview .contact-form-section--v2 .wpcf7-submit[aria-pressed=true],
 .redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit:hover,
 .redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit:focus-visible,
-.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit:active {
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit:active,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit.is-active,
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit[data-state=hover-click],
+.redesign-preview .job-apply-card .wpcf7-form input.wpcf7-submit[aria-pressed=true] {
   background-color: #007bdb;
   color: #ffffff;
+  transform: none !important;
 }
 body.has-header-v2 input.wpcf7-submit:disabled,
 body.has-header-v2 input[type=submit].wpcf7-submit:disabled,
@@ -17479,13 +17973,32 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:disabled,
   content: none !important;
   display: none !important;
 }
-#masthead.site-header--v2 .header-cta .btn--cta:hover,
+#masthead.site-header--v2 .header-cta .btn--cta:hover, #masthead.site-header--v2 .header-cta .btn--cta:focus-visible, #masthead.site-header--v2 .header-cta .btn--cta:active, #masthead.site-header--v2 .header-cta .btn--cta.is-active, #masthead.site-header--v2 .header-cta .btn--cta[data-state=hover-click], #masthead.site-header--v2 .header-cta .btn--cta[aria-pressed=true],
 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:hover,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:focus-visible,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:active,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2.is-active,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2[data-state=hover-click],
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2[aria-pressed=true],
 #masthead.site-header--v2 .header-cta .btn-updated--primary:hover,
+#masthead.site-header--v2 .header-cta .btn-updated--primary:focus-visible,
+#masthead.site-header--v2 .header-cta .btn-updated--primary:active,
+#masthead.site-header--v2 .header-cta .btn-updated--primary.is-active,
+#masthead.site-header--v2 .header-cta .btn-updated--primary[data-state=hover-click],
+#masthead.site-header--v2 .header-cta .btn-updated--primary[aria-pressed=true],
 #masthead.site-header--v2 .services-mega__cta:hover,
-#masthead.site-header--v2 .nav-mega__cta:hover {
-  transform: none;
-  box-shadow: none;
+#masthead.site-header--v2 .services-mega__cta:focus-visible,
+#masthead.site-header--v2 .services-mega__cta:active,
+#masthead.site-header--v2 .services-mega__cta.is-active,
+#masthead.site-header--v2 .services-mega__cta[data-state=hover-click],
+#masthead.site-header--v2 .services-mega__cta[aria-pressed=true],
+#masthead.site-header--v2 .nav-mega__cta:hover,
+#masthead.site-header--v2 .nav-mega__cta:focus-visible,
+#masthead.site-header--v2 .nav-mega__cta:active,
+#masthead.site-header--v2 .nav-mega__cta.is-active,
+#masthead.site-header--v2 .nav-mega__cta[data-state=hover-click],
+#masthead.site-header--v2 .nav-mega__cta[aria-pressed=true] {
+  transform: none !important;
   opacity: 1;
 }
 #masthead.site-header--v2 .header-cta .btn--cta svg,
@@ -17854,19 +18367,31 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:disabled,
   background: #0094ff;
   color: #ffffff;
 }
-#masthead.site-header--v2 .header-cta .btn--cta:hover, #masthead.site-header--v2 .header-cta .btn--cta:focus-visible, #masthead.site-header--v2 .header-cta .btn--cta:active,
+#masthead.site-header--v2 .header-cta .btn--cta:hover, #masthead.site-header--v2 .header-cta .btn--cta:focus-visible, #masthead.site-header--v2 .header-cta .btn--cta:active, #masthead.site-header--v2 .header-cta .btn--cta.is-active, #masthead.site-header--v2 .header-cta .btn--cta[data-state=hover-click], #masthead.site-header--v2 .header-cta .btn--cta[aria-pressed=true],
 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:hover,
 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:focus-visible,
 #masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2:active,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2.is-active,
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2[data-state=hover-click],
+#masthead.site-header--v2 .header-cta .btn--cta.btn--cta-v2[aria-pressed=true],
 #masthead.site-header--v2 .header-cta .btn-updated--primary:hover,
 #masthead.site-header--v2 .header-cta .btn-updated--primary:focus-visible,
 #masthead.site-header--v2 .header-cta .btn-updated--primary:active,
+#masthead.site-header--v2 .header-cta .btn-updated--primary.is-active,
+#masthead.site-header--v2 .header-cta .btn-updated--primary[data-state=hover-click],
+#masthead.site-header--v2 .header-cta .btn-updated--primary[aria-pressed=true],
 #masthead.site-header--v2 .services-mega__cta:hover,
 #masthead.site-header--v2 .services-mega__cta:focus-visible,
 #masthead.site-header--v2 .services-mega__cta:active,
+#masthead.site-header--v2 .services-mega__cta.is-active,
+#masthead.site-header--v2 .services-mega__cta[data-state=hover-click],
+#masthead.site-header--v2 .services-mega__cta[aria-pressed=true],
 #masthead.site-header--v2 .nav-mega__cta:hover,
 #masthead.site-header--v2 .nav-mega__cta:focus-visible,
-#masthead.site-header--v2 .nav-mega__cta:active {
+#masthead.site-header--v2 .nav-mega__cta:active,
+#masthead.site-header--v2 .nav-mega__cta.is-active,
+#masthead.site-header--v2 .nav-mega__cta[data-state=hover-click],
+#masthead.site-header--v2 .nav-mega__cta[aria-pressed=true] {
   background: #007bdb;
   color: #ffffff;
   box-shadow: none;
@@ -17883,6 +18408,30 @@ body.has-header-v2 .job-apply-card .wpcf7-form input.wpcf7-submit:disabled,
   opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
+}
+
+body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit:hover, body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit:focus-visible, body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit:active, body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit.is-active, body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit[data-state=hover-click], body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit[aria-pressed=true],
+body.has-header-v2 .cta-short-form__submit input[type=submit]:hover,
+body.has-header-v2 .cta-short-form__submit input[type=submit]:focus-visible,
+body.has-header-v2 .cta-short-form__submit input[type=submit]:active,
+body.has-header-v2 .cta-short-form__submit input[type=submit].is-active,
+body.has-header-v2 .cta-short-form__submit input[type=submit][data-state=hover-click],
+body.has-header-v2 .cta-short-form__submit input[type=submit][aria-pressed=true],
+.redesign-preview .cta-short-section .cta-short-form__submit .wpcf7-submit:hover,
+.redesign-preview .cta-short-section .cta-short-form__submit .wpcf7-submit:focus-visible,
+.redesign-preview .cta-short-section .cta-short-form__submit .wpcf7-submit:active,
+.redesign-preview .cta-short-section .cta-short-form__submit .wpcf7-submit.is-active,
+.redesign-preview .cta-short-section .cta-short-form__submit .wpcf7-submit[data-state=hover-click],
+.redesign-preview .cta-short-section .cta-short-form__submit .wpcf7-submit[aria-pressed=true],
+.redesign-preview .cta-short-form__submit input[type=submit]:hover,
+.redesign-preview .cta-short-form__submit input[type=submit]:focus-visible,
+.redesign-preview .cta-short-form__submit input[type=submit]:active,
+.redesign-preview .cta-short-form__submit input[type=submit].is-active,
+.redesign-preview .cta-short-form__submit input[type=submit][data-state=hover-click],
+.redesign-preview .cta-short-form__submit input[type=submit][aria-pressed=true] {
+  background-color: #007bdb !important;
+  color: #ffffff !important;
+  transform: none !important;
 }
 
 /*# sourceMappingURL=style.css.map */

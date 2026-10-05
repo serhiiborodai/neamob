@@ -3,19 +3,24 @@
 //
 // Measured from file (do NOT route through --space-* — those shrink on mobile):
 //
-// Primary / Secondary (Default + Hover + Inverse Secondary):
+// States (Figma property State): Default | Hover+click (=Active) | Inverse
+// Hover+click is the 2nd Primary in the set (darker #007bdb) and the Active
+// chip in Ghost / Secondary / Tertiary rows — :hover, :active, :focus-visible,
+// and .is-active / [data-state="hover-click"] must all match it. No translateY.
+//
+// Primary / Secondary (Default + Hover+click + Inverse Secondary):
 //   height 44 | pad 24/12 | gap 4 | radius 12 | Poppins 16/20/500 ls 0.2
 //   icon slot 16×16, visible Point 8×8 centered → visual dot→text = 8px
-//   Primary fill #0094ff → hover #007bdb | text/dot white
-//   Secondary stroke INSIDE 1px #bcc5d3 → hover #007bdb | text #061526 | dot #0094ff
+//   Primary fill #0094ff → Hover+click #007bdb | text/dot white
+//   Secondary stroke INSIDE 1px #bcc5d3 → Hover+click #007bdb text+stroke | dot stays #0094ff
 //
-// Ghost (Default + Inverse + Hover):
+// Ghost (Default + Inverse + Hover+click):
 //   height 28 | pad-y 4 | pad-x 0 | gap 4 | same type + 16×16 icon slot
-//   text #061526 (inverse #fff) → hover #007bdb | dot #0094ff
+//   text #061526 (inverse #fff) → Hover+click #007bdb | dot stays #0094ff
 //
-// Tertiary (Default + Inverse + Hover):
+// Tertiary (Default + Inverse + Hover+click):
 //   height 28 | pad-y 4 | pad-x 0 | underline INSIDE 1px bottom only | no icon
-//   text+underline #061526 (inverse #fff) → hover #007bdb
+//   text+underline #061526 (inverse #fff) → Hover+click #007bdb
 //
 // Public API:
 //   .btn-updated
@@ -76,14 +81,31 @@ $btn-u-white: #ffffff;
         display: none !important;
     }
 
-    &:hover {
-        transform: none;
-        box-shadow: none;
+    // Kill legacy translateY / lift on interactive states — Figma has none
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-active,
+    &[data-state='hover-click'],
+    &[aria-pressed='true'] {
+        transform: none !important;
         opacity: 1;
     }
 
     svg {
         display: none !important;
+    }
+}
+
+// Shared Hover+click (= Active) selectors — keep in sync with Figma State
+@mixin btn-updated-interactive {
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-active,
+    &[data-state='hover-click'],
+    &[aria-pressed='true'] {
+        @content;
     }
 }
 
@@ -165,9 +187,7 @@ $btn-u-white: #ffffff;
     background: $btn-u-primary;
     color: $btn-u-white;
 
-    &:hover,
-    &:focus-visible,
-    &:active {
+    @include btn-updated-interactive {
         background: $btn-u-primary-hover;
         color: $btn-u-white;
         box-shadow: none;
@@ -205,11 +225,10 @@ $btn-u-white: #ffffff;
     background-size: 8px 8px;
     appearance: none;
 
-    &:hover,
-    &:focus-visible,
-    &:active {
+    @include btn-updated-interactive {
         background-color: $btn-u-primary-hover;
         color: $btn-u-white;
+        transform: none !important;
     }
 
     &:disabled {
@@ -236,12 +255,11 @@ $btn-u-white: #ffffff;
     color: $btn-u-text;
     box-shadow: inset 0 0 0 1px $btn-u-secondary-stroke;
 
-    &:hover,
-    &:focus-visible,
-    &:active {
+    @include btn-updated-interactive {
         color: $btn-u-primary-hover;
         background: transparent;
-        box-shadow: inset 0 0 0 1px $btn-u-primary-hover;
+        // Hover+click: stroke #007bdb — must win over reset (no box-shadow:none on hover)
+        box-shadow: inset 0 0 0 1px $btn-u-primary-hover !important;
     }
 
     &:disabled,
@@ -256,11 +274,9 @@ $btn-u-white: #ffffff;
     @include btn-updated-secondary;
     color: $btn-u-white;
 
-    &:hover,
-    &:focus-visible,
-    &:active {
+    @include btn-updated-interactive {
         color: $btn-u-primary-hover;
-        box-shadow: inset 0 0 0 1px $btn-u-primary-hover;
+        box-shadow: inset 0 0 0 1px $btn-u-primary-hover !important;
     }
 }
 
@@ -291,9 +307,7 @@ $btn-u-white: #ffffff;
         top: 1px;
     }
 
-    &:hover,
-    &:focus-visible,
-    &:active {
+    @include btn-updated-interactive {
         background: transparent;
         color: $btn-u-primary-hover;
         box-shadow: none;
@@ -319,12 +333,10 @@ $btn-u-white: #ffffff;
     color: $btn-u-text;
     box-shadow: inset 0 -1px 0 0 $btn-u-text;
 
-    &:hover,
-    &:focus-visible,
-    &:active {
+    @include btn-updated-interactive {
         background: transparent;
         color: $btn-u-primary-hover;
-        box-shadow: inset 0 -1px 0 0 $btn-u-primary-hover;
+        box-shadow: inset 0 -1px 0 0 $btn-u-primary-hover !important;
     }
 }
 
@@ -454,5 +466,17 @@ body.has-header-v2,
     .services-mega__cta,
     .nav-mega__cta {
         @include btn-updated-primary;
+    }
+}
+
+// Beat page-level :active translateY / brand-blue-70 on CF7 submits (Hover+click)
+body.has-header-v2 .cta-short-section .cta-short-form__submit .wpcf7-submit,
+body.has-header-v2 .cta-short-form__submit input[type='submit'],
+.redesign-preview .cta-short-section .cta-short-form__submit .wpcf7-submit,
+.redesign-preview .cta-short-form__submit input[type='submit'] {
+    @include btn-updated-interactive {
+        background-color: $btn-u-primary-hover !important;
+        color: $btn-u-white !important;
+        transform: none !important;
     }
 }

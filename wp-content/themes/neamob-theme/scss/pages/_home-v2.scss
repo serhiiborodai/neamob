@@ -1499,13 +1499,12 @@ body.has-header-v2 {
                 background-size: var(--space-xs) var(--space-xs);
                 transition: background-color 0.2s ease, transform 0.15s ease;
 
-                &:hover {
-                    background-color: var(--color-brand-blue-60);
-                }
-
+                // Hover+click / Active — Figma Btn-updated (#007bdb), no translateY
+                &:hover,
+                &:focus-visible,
                 &:active {
-                    background-color: var(--color-brand-blue-70);
-                    transform: translateY(var(--space-px));
+                    background-color: #007bdb;
+                    transform: none;
                 }
 
                 &::before,
