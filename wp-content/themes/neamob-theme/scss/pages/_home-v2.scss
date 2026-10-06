@@ -3163,13 +3163,12 @@ body.has-header-v2 {
             overflow: hidden;
             color: var(--color-navy-neutral-0);
 
-            // Figma chevron — down closed / up open (not rotated long-arrow)
             svg {
                 display: block;
-                width: 12px;
-                height: 12px;
+                width: var(--space-22);
+                height: var(--space-22);
                 flex-shrink: 0;
-                transform: none;
+                transform: rotate(-45deg);
                 transition: transform 0.3s ease;
             }
         }
@@ -3180,7 +3179,7 @@ body.has-header-v2 {
             }
 
             .faq-item__icon--v2 svg {
-                transform: rotate(180deg);
+                transform: rotate(45deg);
             }
         }
 
