@@ -8814,53 +8814,6 @@ body.has-header-v2 .grecaptcha-badge {
   margin: 0 4px 0 0;
 }
 
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-section__sidebar {
-  width: 390px;
-}
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-section__title {
-  font-weight: 500;
-  font-size: 40px;
-  color: #061526;
-}
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-section__text {
-  padding-top: 4px;
-  margin-bottom: 33px;
-  font-weight: 400;
-  color: #47536a;
-}
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-section__cta {
-  position: relative;
-}
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-list {
-  width: 760px;
-  padding: 7px 0 0;
-}
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-item {
-  padding: 19px 19px 18px;
-  border-radius: 10px;
-}
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-item__question {
-  font-size: 22px;
-  font-weight: 500;
-}
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-item__icon {
-  border-radius: 6px;
-  height: 34px;
-  width: 34px;
-  right: 20px;
-  top: 19px;
-}
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-item__body {
-  font-size: 14px;
-  line-height: 1.6;
-}
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-item.is-active .faq-item__header {
-  margin-bottom: 14px;
-}
-.redesign-preview #page .faq-section:not(.faq-section--v2) .faq-item.is-active .faq-item__icon svg {
-  transform: rotate(90deg);
-}
-
 @media screen and (max-width: 1199px) {
   .blog-hero .container {
     width: auto;
@@ -9037,18 +8990,6 @@ body.has-header-v2 .grecaptcha-badge {
   .redesign-preview #page .single-post__cta-text {
     font-size: 20px;
     max-width: none;
-  }
-  .redesign-preview #page .faq-section:not(.faq-section--v2) .faq-section__sidebar {
-    width: auto;
-  }
-  .redesign-preview #page .faq-section:not(.faq-section--v2) .faq-list {
-    width: auto;
-  }
-  .redesign-preview #page .faq-section:not(.faq-section--v2) .faq-item {
-    padding: 20px 19px 17px;
-  }
-  .redesign-preview #page .faq-section:not(.faq-section--v2) .faq-item__icon {
-    top: 20px;
   }
 }
 @media screen and (max-width: 639px) {

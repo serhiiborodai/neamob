@@ -105,24 +105,29 @@ $next_post = get_next_post();
 $faq_items = get_post_meta(get_the_ID(), '_neamob_faq', true);
 if (is_array($faq_items) && !empty($faq_items)):
 ?>
-<section class="faq-section">
+<section class="faq-section faq-section--v2">
     <div class="container">
         <div class="faq-section__grid">
             <div class="faq-section__sidebar">
                 <h2 class="faq-section__title">FAQs</h2>
                 <p class="faq-section__text">Got more questions? Reach out to us. We're always here to help!</p>
-                <a href="#audit-form" class="btn-updated btn-updated--primary faq-section__cta" data-open-audit-form><span class="btn-updated__dot" aria-hidden="true"></span><span class="btn-updated__label">Book a Free Audit</span></a>
+                <a href="#audit-form" class="btn-updated btn-updated--primary faq-section__cta faq-section__cta--v2" data-open-audit-form>
+                    <span class="btn-updated__dot" aria-hidden="true"></span>
+                    <span class="btn-updated__label">Book a Free Audit</span>
+                </a>
             </div>
-            <div class="faq-list">
-                <?php foreach ($faq_items as $i => $faq_item):
+            <div class="faq-list faq-list--v2">
+                <?php
+                $first = true;
+                foreach ($faq_items as $faq_item):
                     if (empty($faq_item['q'])) continue;
                 ?>
-                <div class="faq-item<?php echo $i === 1 ? ' is-active' : ''; ?>">
+                <div class="faq-item faq-item--v2<?php echo $first ? ' is-active' : ''; ?>">
                     <div class="faq-item__header">
                         <h3 class="faq-item__question"><?php echo esc_html($faq_item['q']); ?></h3>
-                        <div class="faq-item__icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                        </div>
+                        <span class="faq-item__icon faq-item__icon--v2" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </span>
                     </div>
                     <div class="faq-item__body">
                         <div class="faq-item__answer">
@@ -130,7 +135,10 @@ if (is_array($faq_items) && !empty($faq_items)):
                         </div>
                     </div>
                 </div>
-                <?php endforeach; ?>
+                <?php
+                    $first = false;
+                endforeach;
+                ?>
             </div>
         </div>
     </div>

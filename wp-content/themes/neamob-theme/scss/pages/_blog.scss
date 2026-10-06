@@ -692,67 +692,8 @@
   }
 }
 
-// FAQ on redesign blog post (section sits outside .single-post)
-.redesign-preview #page .faq-section:not(.faq-section--v2) {
-  .faq-section__sidebar {
-    width: 390px;
-  }
-
-  .faq-section__title {
-    font-weight: 500;
-    font-size: 40px;
-    color: #061526;
-  }
-
-  .faq-section__text {
-    padding-top: 4px;
-    margin-bottom: 33px;
-    font-weight: 400;
-    color: #47536a;
-  }
-
-  .faq-section__cta {
-    position: relative;
-  }
-
-  .faq-list {
-    width: 760px;
-    padding: 7px 0 0;
-  }
-
-  .faq-item {
-    padding: 19px 19px 18px;
-    border-radius: 10px;
-  }
-
-  .faq-item__question {
-    font-size: 22px;
-    font-weight: 500;
-  }
-
-  .faq-item__icon {
-    border-radius: 6px;
-    height: 34px;
-    width: 34px;
-    right: 20px;
-    top: 19px;
-  }
-
-  .faq-item__body {
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  .faq-item.is-active {
-    .faq-item__header {
-      margin-bottom: 14px;
-    }
-
-    .faq-item__icon svg {
-      transform: rotate(90deg);
-    }
-  }
-}
+// FAQ on redesign blog posts uses faq-section--v2 (same as Homepage).
+// Do not reintroduce :not(.faq-section--v2) overrides — they drifted larger than HP.
 
 @media screen and (max-width: 1199px) {
   .blog-hero {
@@ -981,24 +922,6 @@
     &__cta-text {
       font-size: 20px;
       max-width: none;
-    }
-  }
-
-  .redesign-preview #page .faq-section:not(.faq-section--v2) {
-    .faq-section__sidebar {
-      width: auto;
-    }
-
-    .faq-list {
-      width: auto;
-    }
-
-    .faq-item {
-      padding: 20px 19px 17px;
-    }
-
-    .faq-item__icon {
-      top: 20px;
     }
   }
 }
