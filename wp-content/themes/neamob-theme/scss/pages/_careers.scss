@@ -45,42 +45,11 @@
     }
 
     &__category {
+      @include article-category-badge-base;
       background: #eef1f5;
       color: #6c7a90;
-      text-transform: uppercase;
-      border-radius: 4px;
-      padding: 6px 8px 5px;
-      font-size: 12px;
-      display: inline-block;
-      line-height: 1;
-      letter-spacing: 0.7px;
       margin-bottom: 17px;
-
-      // Soft badges — Design / Campaign / BI / Strategy / Info
-      &--purple {
-        background: #f2eeff;
-        color: #8a6aff;
-      }
-
-      &--blue {
-        background: #ebf5ff;
-        color: #0094ff;
-      }
-
-      &--green {
-        background: #e0faea;
-        color: #00c853;
-      }
-
-      &--orange {
-        background: #fff3e8;
-        color: #ff7a00;
-      }
-
-      &--grey {
-        background: #eef1f5;
-        color: #6c7a90;
-      }
+      @include article-category-badge-colors;
     }
 
     &__title {
@@ -118,25 +87,9 @@
 
     &__apply {
       position: absolute;
-      display: inline-block;
-      padding: 0px 0 0 27px;
-      color: #000a18;
-      font-weight: 500;
-      white-space: nowrap;
       right: 0;
       top: 70px;
-
-      &:before {
-        content: '';
-        display: block;
-        position: absolute;
-        width: 8px;
-        height: 8px;
-        border-radius: 10px;
-        background: #0094ff;
-        top: 8px;
-        left: 4px;
-      }
+      // chrome from .btn-updated--ghost
     }
   }
 }
@@ -233,43 +186,12 @@
 
   .single-job-category {
     position: absolute;
-    background: #eef1f5;
-    color: #6c7a90;
-    text-transform: uppercase;
-    border-radius: 4px;
-    padding: 6px 8px 5px;
-    font-size: 12px;
-    display: inline-block;
-    line-height: 1;
-    letter-spacing: 0.7px;
     top: 60px;
     right: 0;
-    white-space: nowrap;
-
-    &--purple {
-      background: #f2eeff;
-      color: #8a6aff;
-    }
-
-    &--blue {
-      background: #ebf5ff;
-      color: #0094ff;
-    }
-
-    &--green {
-      background: #e0faea;
-      color: #00c853;
-    }
-
-    &--orange {
-      background: #fff3e8;
-      color: #ff7a00;
-    }
-
-    &--grey {
-      background: #eef1f5;
-      color: #6c7a90;
-    }
+    @include article-category-badge-base;
+    background: #eef1f5;
+    color: #6c7a90;
+    @include article-category-badge-colors;
   }
 
   .job-apply-card {
@@ -332,12 +254,7 @@
       }
 
       input.wpcf7-submit {
-        color: #fff;
-        border: 1px solid #fff;
-        border-radius: 4px;
-        padding: 10px 50px 10px;
-        position: relative;
-        background: transparent;
+        // chrome from .btn-updated--primary-input — layout only
         margin-top: 38px;
         display: block;
       }
@@ -499,6 +416,5 @@
 
   .job-apply-card .wpcf7-form input.wpcf7-submit {
     margin-top: 24px;
-    padding: 10px 71px 10px;
   }
 }

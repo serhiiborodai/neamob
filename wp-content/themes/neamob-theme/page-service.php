@@ -70,9 +70,9 @@ $apart_image = get_field('service_apart_image');
                     <?php if ($hero_subtitle): ?>
                         <p class="service-hero__subtitle"><?php echo esc_html($hero_subtitle); ?></p>
                     <?php endif; ?>
-                    <a href="<?php echo esc_url($hero_button_link); ?>" class="service-hero__btn">
-                        <span class="btn-dot"></span>
-                        <?php echo esc_html($hero_button_text); ?>
+                    <a href="<?php echo esc_url($hero_button_link); ?>" class="btn-updated btn-updated--primary service-hero__btn">
+                        <span class="btn-updated__dot" aria-hidden="true"></span>
+                        <span class="btn-updated__label"><?php echo esc_html($hero_button_text); ?></span>
                     </a>
                 </div>
                 

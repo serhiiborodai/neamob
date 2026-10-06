@@ -893,7 +893,8 @@
             cursor: pointer;
         }
 
-        &__icon {
+        // Legacy FAQ only — v2 uses .faq-item__icon--v2 (home-v2 / single-v2)
+        &:not(.faq-item--v2) .faq-item__icon {
             position: absolute;
             right: 19px;
             top: 19px;
@@ -925,7 +926,7 @@
                 display: block;
             }
 
-            .faq-item__icon svg {
+            &:not(.faq-item--v2) .faq-item__icon svg {
                 transform: rotate(45deg);
             }
         }

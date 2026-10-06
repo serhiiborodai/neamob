@@ -63,6 +63,8 @@ Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-com
 
 // Figma Btn-updated 6367:17925 — must load after page SCSS so pad/gap/radius win
 @import 'components/btn-updated';
+// Figma updated_badge — after page SCSS, no !important
+@import 'components/badges-updated';
 
 // @import 'blocks/custom-blocks';
 // @import 'blocks/patterns';

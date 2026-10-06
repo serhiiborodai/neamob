@@ -234,7 +234,8 @@
 }
 
 // Article category badges — Figma soft bg + accent text (site-wide)
-// Design purple / CM green / BI blue / Strategy orange
+// Design #F2EEFF/#8A6AFF | Campaign #E0FAEA/#00C853 | BI #EBF5FF/#0094FF
+// Strategy #FFF3E8/#FF7A00 | Info #EEF1F5/#6C7A90
 @mixin article-category-badge-colors {
   &--blue {
     background: #ebf5ff;
@@ -257,8 +258,25 @@
   }
 
   &--grey {
-    background: rgba(107, 125, 148, 0.12);
-    color: #6b7d94;
+    background: #eef1f5;
+    color: #6c7a90;
   }
+}
+
+// Figma updated_badge — height 23, pad 4/8, radius sm
+@mixin article-category-badge-base {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 23px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm, 4px);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 

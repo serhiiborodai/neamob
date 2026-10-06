@@ -52,14 +52,9 @@
   }
 
   &__category {
-    background: rgba(107, 125, 148, 0.12);
-    border-radius: 4px;
-    color: #6b7d94;
-    text-transform: uppercase;
-    font-size: 11px;
-    padding: 4px 8px 0;
-    height: 23px;
-
+    @include article-category-badge-base;
+    background: #eef1f5;
+    color: #6c7a90;
     @include article-category-badge-colors;
   }
 
@@ -88,24 +83,9 @@
   }
 
   &__link {
-    display: inline-block;
+    // chrome from .btn-updated--ghost — keep absolute placement only
     position: absolute;
-    padding: 0px 0 0 27px;
-    color: #000a18;
-    font-weight: 500;
     bottom: 0;
-
-    &:before {
-      content: '';
-      display: block;
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 10px;
-      background: #0094ff;
-      top: 8px;
-      left: 4px;
-    }
   }
 }
 

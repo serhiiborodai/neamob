@@ -1,0 +1,23 @@
+// ==========================================================================
+// Updated badges — Figma updated_badge (load AFTER page SCSS, no !important)
+// ==========================================================================
+
+.blog-card__category,
+.blog-card--v2 .blog-card__category,
+.blog-latest__category,
+.single-post__category,
+#page .single-post__category,
+.job-card__category,
+.jobs-section .job-card__category,
+.single-job-category,
+.single-job-grid .single-job-category {
+    @include article-category-badge-base;
+    background: #eef1f5;
+    color: #6c7a90;
+
+    &:hover {
+        opacity: 0.92;
+    }
+
+    @include article-category-badge-colors;
+}

@@ -68,9 +68,9 @@ if ($case_studies->have_posts()) {
                     <p class="case-featured__excerpt"><?php echo wp_kses_post($excerpt); ?></p>
                 <?php endif; ?>
                 
-                <a href="<?php echo esc_url($link_url); ?>" class="case-featured__link"<?php echo $custom_url ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
-                    <span class="link-dot"></span>
-                    Learn More
+                <a href="<?php echo esc_url($link_url); ?>" class="btn-updated btn-updated--ghost case-featured__link"<?php echo $custom_url ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+                    <span class="btn-updated__dot" aria-hidden="true"></span>
+                    <span class="btn-updated__label">Learn More</span>
                 </a>
             </div>
         </article>

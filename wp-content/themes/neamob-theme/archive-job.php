@@ -66,9 +66,9 @@ $jobs = neamob_get_jobs(10, $paged);
                                     <?php echo esc_html($applications); ?>
                                     applied
                                 </span>
-                                <a href="<?php the_permalink(); ?>" class="job-card__apply">
-                                    <span class="job-card__apply-dot"></span>
-                                    Apply Now
+                                <a href="<?php the_permalink(); ?>" class="btn-updated btn-updated--ghost job-card__apply">
+                                    <span class="btn-updated__dot" aria-hidden="true"></span>
+                                    <span class="btn-updated__label">Apply Now</span>
                                 </a>
                             </div>
                         </article>

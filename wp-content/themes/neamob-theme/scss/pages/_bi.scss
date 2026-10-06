@@ -52,13 +52,9 @@
         }
 
         &__btn {
-            color: #fff;
+            // chrome from .btn-updated--primary — layout only
             width: fit-content;
             margin-left: auto;
-
-            .btn-dot {
-                background: #fff;
-            }
         }
     }
 

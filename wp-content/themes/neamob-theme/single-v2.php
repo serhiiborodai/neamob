@@ -126,7 +126,7 @@ if (is_array($faq_items) && !empty($faq_items)):
                     <div class="faq-item__header">
                         <h3 class="faq-item__question"><?php echo esc_html($faq_item['q']); ?></h3>
                         <span class="faq-item__icon faq-item__icon--v2" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </span>
                     </div>
                     <div class="faq-item__body">

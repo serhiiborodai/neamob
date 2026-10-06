@@ -125,9 +125,9 @@ shuffle($portfolio_items);
                         $link_url = $link['url'];
                         $link_href = (strpos($link_url, 'http') === 0) ? $link_url : home_url($link_url);
                     ?>
-                        <a href="<?php echo esc_url($link_href); ?>" class="portfolio-block__link" <?php echo !empty($link['target']) ? 'target="' . esc_attr($link['target']) . '"' : ''; ?>>
-                            <span class="link-dot"></span>
-                            <?php echo esc_html($link['title'] ?: 'Learn More'); ?>
+                        <a href="<?php echo esc_url($link_href); ?>" class="btn-updated btn-updated--ghost portfolio-block__link" <?php echo !empty($link['target']) ? 'target="' . esc_attr($link['target']) . '"' : ''; ?>>
+                            <span class="btn-updated__dot" aria-hidden="true"></span>
+                            <span class="btn-updated__label"><?php echo esc_html($link['title'] ?: 'Learn More'); ?></span>
                         </a>
                     <?php endif; ?>
                 </div>

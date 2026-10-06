@@ -517,44 +517,9 @@ body.has-header-v2 {
 }
 
 // ------------------------------------------------------------------
-// Category labels — Design / CM / BI / Strategy / Info
-// Soft bg + accent text — home, blog, single, careers, job pages
+// Category labels — colors live in mixin + pages (no !important).
+// Shared badge chrome loaded last via components/_badges-updated.scss
 // Design #F2EEFF/#8A6AFF | CM #E0FAEA/#00C853 | BI #EBF5FF/#0094FF
 // Strategy #FFF3E8/#FF7A00 | Info #EEF1F5/#6C7A90
 // ------------------------------------------------------------------
-.blog-card__category,
-.blog-card--v2 .blog-card__category,
-.blog-latest__category,
-.single-post__category,
-#page .single-post__category,
-.job-card__category,
-.single-job-category {
-    &:hover {
-        opacity: 0.92;
-    }
 
-    &--blue {
-        background: #ebf5ff !important;
-        color: #0094ff !important;
-    }
-
-    &--green {
-        background: #e0faea !important;
-        color: #00c853 !important;
-    }
-
-    &--purple {
-        background: #f2eeff !important;
-        color: #8a6aff !important;
-    }
-
-    &--orange {
-        background: #fff3e8 !important;
-        color: #ff7a00 !important;
-    }
-
-    &--grey {
-        background: #eef1f5 !important;
-        color: #6c7a90 !important;
-    }
-}

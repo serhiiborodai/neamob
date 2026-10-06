@@ -86,9 +86,9 @@ $blog_categories = get_terms([
                     <div class="blog-latest__excerpt">
                         <?php echo wp_trim_words(get_the_excerpt(), 50); ?>
                     </div>
-                    <a href="<?php the_permalink(); ?>" class="blog-latest__link">
-                        <span class="blog-latest__link-dot"></span>
-                        Learn More
+                    <a href="<?php the_permalink(); ?>" class="btn-updated btn-updated--ghost blog-latest__link">
+                        <span class="btn-updated__dot" aria-hidden="true"></span>
+                        <span class="btn-updated__label">Learn More</span>
                     </a>
                 </div>
             </article>

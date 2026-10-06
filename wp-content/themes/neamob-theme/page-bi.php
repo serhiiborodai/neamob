@@ -33,9 +33,9 @@ $apart_image = get_field('bi_apart_image');
                     <?php if ($hero_text): ?>
                         <p class="bi-hero__text"><?php echo wp_kses_post($hero_text); ?></p>
                     <?php endif; ?>
-                    <a href="<?php echo esc_url($hero_button_link); ?>" class="bi-hero__btn">
-                        <span class="btn-dot"></span>
-                        <?php echo esc_html($hero_button_text); ?>
+                    <a href="<?php echo esc_url($hero_button_link); ?>" class="btn-updated btn-updated--primary bi-hero__btn">
+                        <span class="btn-updated__dot" aria-hidden="true"></span>
+                        <span class="btn-updated__label"><?php echo esc_html($hero_button_text); ?></span>
                     </a>
                 </div>
                 
