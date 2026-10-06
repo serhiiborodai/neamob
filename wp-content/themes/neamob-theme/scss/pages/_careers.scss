@@ -45,8 +45,8 @@
     }
 
     &__category {
-      background: #eee;
-      color: #fff;
+      background: #eef1f5;
+      color: #6c7a90;
       text-transform: uppercase;
       border-radius: 4px;
       padding: 6px 8px 5px;
@@ -56,24 +56,30 @@
       letter-spacing: 0.7px;
       margin-bottom: 17px;
 
+      // Soft badges — Design / Campaign / BI / Strategy / Info
       &--purple {
-        background: #8a6aff;
+        background: #f2eeff;
+        color: #8a6aff;
       }
 
       &--blue {
-        background: #0094ff;
+        background: #ebf5ff;
+        color: #0094ff;
       }
 
       &--green {
-        background: #00c853;
+        background: #e0faea;
+        color: #00c853;
       }
 
       &--orange {
-        background: #ff7a00;
+        background: #fff3e8;
+        color: #ff7a00;
       }
 
       &--grey {
-        background: #9e9e9e;
+        background: #eef1f5;
+        color: #6c7a90;
       }
     }
 
@@ -227,8 +233,8 @@
 
   .single-job-category {
     position: absolute;
-    background: #eee;
-    color: #fff;
+    background: #eef1f5;
+    color: #6c7a90;
     text-transform: uppercase;
     border-radius: 4px;
     padding: 6px 8px 5px;
@@ -241,23 +247,28 @@
     white-space: nowrap;
 
     &--purple {
-      background: #8a6aff;
+      background: #f2eeff;
+      color: #8a6aff;
     }
 
     &--blue {
-      background: #0094ff;
+      background: #ebf5ff;
+      color: #0094ff;
     }
 
     &--green {
-      background: #00c853;
+      background: #e0faea;
+      color: #00c853;
     }
 
     &--orange {
-      background: #ff7a00;
+      background: #fff3e8;
+      color: #ff7a00;
     }
 
     &--grey {
-      background: #9e9e9e;
+      background: #eef1f5;
+      color: #6c7a90;
     }
   }
 

@@ -517,15 +517,18 @@ body.has-header-v2 {
 }
 
 // ------------------------------------------------------------------
-// Category labels — Design / CM / BI / Strategy (site-wide: home, blog, single)
-// Soft bg + accent text — Full website Desktop + Mobile
-// Design #F2EEFF/#8A6AFF | CM #E0FAEA/#00C853 | BI #EBF5FF/#0094FF | Strategy #FFF3E8/#FF7A00
+// Category labels — Design / CM / BI / Strategy / Info
+// Soft bg + accent text — home, blog, single, careers, job pages
+// Design #F2EEFF/#8A6AFF | CM #E0FAEA/#00C853 | BI #EBF5FF/#0094FF
+// Strategy #FFF3E8/#FF7A00 | Info #EEF1F5/#6C7A90
 // ------------------------------------------------------------------
 .blog-card__category,
 .blog-card--v2 .blog-card__category,
 .blog-latest__category,
 .single-post__category,
-#page .single-post__category {
+#page .single-post__category,
+.job-card__category,
+.single-job-category {
     &:hover {
         opacity: 0.92;
     }
@@ -551,7 +554,7 @@ body.has-header-v2 {
     }
 
     &--grey {
-        background: rgba(107, 125, 148, 0.12) !important;
-        color: #6b7d94 !important;
+        background: #eef1f5 !important;
+        color: #6c7a90 !important;
     }
 }

@@ -84,7 +84,7 @@ f.parentNode.insertBefore(j, f);
                             <?php if ($header_v2): ?>
                                 <ul id="primary-menu" class="nav-menu nav-menu--v2">
                                     <li class="menu-item-has-children menu-item--services">
-                                        <a href="<?php echo esc_url(home_url('/services/')); ?>">Services</a>
+                                        <a href="#" class="nav-menu__trigger" aria-haspopup="true" aria-expanded="false">Services</a>
                                         <?php
                                         $mega_services = [
                                             [

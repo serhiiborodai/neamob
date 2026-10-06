@@ -1280,17 +1280,25 @@
                 if (isDesktop() && !item.contains(e.relatedTarget)) scheduleClose();
             });
 
-            // Mobile / tablet accordion
+            // Parent triggers (Services etc.) — never navigate to empty parent pages.
+            // Mobile/tablet: accordion toggle. Desktop: hover opens mega; click stays put.
             trigger.addEventListener('click', function (e) {
-                if (isDesktop()) return;
+                var href = (trigger.getAttribute('href') || '').trim();
+                var isPlaceholder = href === '#' || href === '' || /\/services\/?$/i.test(href);
+                if (isDesktop()) {
+                    if (isPlaceholder) e.preventDefault();
+                    return;
+                }
                 e.preventDefault();
                 e.stopPropagation();
                 var willOpen = !item.classList.contains('is-mega-open');
                 closeAll(willOpen ? item : null);
                 if (willOpen) {
                     item.classList.add('is-mega-open');
+                    trigger.setAttribute('aria-expanded', 'true');
                 } else {
                     item.classList.remove('is-mega-open');
+                    trigger.setAttribute('aria-expanded', 'false');
                 }
             });
         });

@@ -532,14 +532,18 @@ body.has-header-v2 h6 {
 .blog-card--v2 .blog-card__category:hover,
 .blog-latest__category:hover,
 .single-post__category:hover,
-#page .single-post__category:hover {
+#page .single-post__category:hover,
+.job-card__category:hover,
+.single-job-category:hover {
   opacity: 0.92;
 }
 .blog-card__category--blue,
 .blog-card--v2 .blog-card__category--blue,
 .blog-latest__category--blue,
 .single-post__category--blue,
-#page .single-post__category--blue {
+#page .single-post__category--blue,
+.job-card__category--blue,
+.single-job-category--blue {
   background: #ebf5ff !important;
   color: #0094ff !important;
 }
@@ -547,7 +551,9 @@ body.has-header-v2 h6 {
 .blog-card--v2 .blog-card__category--green,
 .blog-latest__category--green,
 .single-post__category--green,
-#page .single-post__category--green {
+#page .single-post__category--green,
+.job-card__category--green,
+.single-job-category--green {
   background: #e0faea !important;
   color: #00c853 !important;
 }
@@ -555,7 +561,9 @@ body.has-header-v2 h6 {
 .blog-card--v2 .blog-card__category--purple,
 .blog-latest__category--purple,
 .single-post__category--purple,
-#page .single-post__category--purple {
+#page .single-post__category--purple,
+.job-card__category--purple,
+.single-job-category--purple {
   background: #f2eeff !important;
   color: #8a6aff !important;
 }
@@ -563,7 +571,9 @@ body.has-header-v2 h6 {
 .blog-card--v2 .blog-card__category--orange,
 .blog-latest__category--orange,
 .single-post__category--orange,
-#page .single-post__category--orange {
+#page .single-post__category--orange,
+.job-card__category--orange,
+.single-job-category--orange {
   background: #fff3e8 !important;
   color: #ff7a00 !important;
 }
@@ -571,9 +581,11 @@ body.has-header-v2 h6 {
 .blog-card--v2 .blog-card__category--grey,
 .blog-latest__category--grey,
 .single-post__category--grey,
-#page .single-post__category--grey {
-  background: rgba(107, 125, 148, 0.12) !important;
-  color: #6b7d94 !important;
+#page .single-post__category--grey,
+.job-card__category--grey,
+.single-job-category--grey {
+  background: #eef1f5 !important;
+  color: #6c7a90 !important;
 }
 
 #masthead {
@@ -7375,8 +7387,8 @@ body.has-header-v2 .grecaptcha-badge {
   padding-top: 0;
 }
 .jobs-section .job-card__category {
-  background: #eee;
-  color: #fff;
+  background: #eef1f5;
+  color: #6c7a90;
   text-transform: uppercase;
   border-radius: 4px;
   padding: 6px 8px 5px;
@@ -7387,19 +7399,24 @@ body.has-header-v2 .grecaptcha-badge {
   margin-bottom: 17px;
 }
 .jobs-section .job-card__category--purple {
-  background: #8a6aff;
+  background: #f2eeff;
+  color: #8a6aff;
 }
 .jobs-section .job-card__category--blue {
-  background: #0094ff;
+  background: #ebf5ff;
+  color: #0094ff;
 }
 .jobs-section .job-card__category--green {
-  background: #00c853;
+  background: #e0faea;
+  color: #00c853;
 }
 .jobs-section .job-card__category--orange {
-  background: #ff7a00;
+  background: #fff3e8;
+  color: #ff7a00;
 }
 .jobs-section .job-card__category--grey {
-  background: #9e9e9e;
+  background: #eef1f5;
+  color: #6c7a90;
 }
 .jobs-section .job-card__title {
   margin-bottom: 2px;
@@ -7529,8 +7546,8 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .single-job-grid .single-job-category {
   position: absolute;
-  background: #eee;
-  color: #fff;
+  background: #eef1f5;
+  color: #6c7a90;
   text-transform: uppercase;
   border-radius: 4px;
   padding: 6px 8px 5px;
@@ -7543,19 +7560,24 @@ body.has-header-v2 .grecaptcha-badge {
   white-space: nowrap;
 }
 .single-job-grid .single-job-category--purple {
-  background: #8a6aff;
+  background: #f2eeff;
+  color: #8a6aff;
 }
 .single-job-grid .single-job-category--blue {
-  background: #0094ff;
+  background: #ebf5ff;
+  color: #0094ff;
 }
 .single-job-grid .single-job-category--green {
-  background: #00c853;
+  background: #e0faea;
+  color: #00c853;
 }
 .single-job-grid .single-job-category--orange {
-  background: #ff7a00;
+  background: #fff3e8;
+  color: #ff7a00;
 }
 .single-job-grid .single-job-category--grey {
-  background: #9e9e9e;
+  background: #eef1f5;
+  color: #6c7a90;
 }
 .single-job-grid .job-apply-card {
   clear: both;
