@@ -41,14 +41,7 @@
             gap: 10px;
             margin-bottom: 31px;
 
-            .case-tag {
-                border: 1px solid;
-                border-radius: 4px;
-                font-size: 12px;
-                line-height: 1;
-                padding: 5px 8px 4px;
-                letter-spacing: 0.6px;
-            }
+            // .case-tag chrome — Info badge in _badges-updated.scss
         }
 
         &__title {
@@ -112,16 +105,7 @@
             &__tags {
                 display: flex;
                 gap: 10px;
-
-                .case-tag {
-                    border: 1px solid;
-                    border-radius: 4px;
-                    font-size: 12px;
-                    line-height: 1;
-                    padding: 5px 8px 4px;
-                    letter-spacing: 0.6px;
-                    display: block;
-                }
+                // .case-tag chrome — Info badge in _badges-updated.scss
             }
 
             &__image-link {
@@ -166,15 +150,7 @@
     &__tags {
         display: flex;
         gap: 10px;
-
-        .case-tag {
-            border: 1px solid;
-            border-radius: 4px;
-            font-size: 12px;
-            line-height: 1;
-            padding: 5px 8px 4px;
-            letter-spacing: 0.6px;
-        }
+        // .case-tag chrome — Info badge in _badges-updated.scss
     }
 
     &__section {
@@ -251,13 +227,8 @@
         gap: 10px;
         flex-wrap: wrap;
 
+        // .case-service-tag chrome — Info badge in _badges-updated.scss
         .case-service-tag {
-            border: 1px solid;
-            border-radius: 4px;
-            font-size: 12px;
-            line-height: 1;
-            padding: 5px 8px 4px;
-            letter-spacing: 0.6px;
             white-space: nowrap;
         }
     }

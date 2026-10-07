@@ -23,3 +23,17 @@
 
     @include article-category-badge-colors;
 }
+
+// Case Studies tags — always Figma Info (#EEF1F5 / #6C7A90)
+.case-tag,
+.case-tag--small,
+.case-service-tag,
+.case-featured__tags .case-tag,
+.case-card__tags .case-tag,
+.single-case__tags .case-tag,
+.single-case .case-service-tag {
+    @include article-category-badge-base;
+    border: 0;
+    background: #eef1f5;
+    color: #6c7a90;
+}

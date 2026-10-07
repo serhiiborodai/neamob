@@ -10364,14 +10364,6 @@ body.has-header-v2 .grecaptcha-badge {
   gap: 10px;
   margin-bottom: 31px;
 }
-.case-studies-archive .case-featured__tags .case-tag {
-  border: 1px solid;
-  border-radius: 4px;
-  font-size: 12px;
-  line-height: 1;
-  padding: 5px 8px 4px;
-  letter-spacing: 0.6px;
-}
 .case-studies-archive .case-featured__title {
   line-height: 1.35;
   font-size: 36px;
@@ -10423,15 +10415,6 @@ body.has-header-v2 .grecaptcha-badge {
   display: flex;
   gap: 10px;
 }
-.case-studies-archive .case-grid .case-card__tags .case-tag {
-  border: 1px solid;
-  border-radius: 4px;
-  font-size: 12px;
-  line-height: 1;
-  padding: 5px 8px 4px;
-  letter-spacing: 0.6px;
-  display: block;
-}
 .case-studies-archive .case-grid .case-card__image-link {
   display: block;
   max-height: 200px;
@@ -10466,14 +10449,6 @@ body.has-header-v2 .grecaptcha-badge {
 .single-case__tags {
   display: flex;
   gap: 10px;
-}
-.single-case__tags .case-tag {
-  border: 1px solid;
-  border-radius: 4px;
-  font-size: 12px;
-  line-height: 1;
-  padding: 5px 8px 4px;
-  letter-spacing: 0.6px;
 }
 .single-case__section {
   padding-bottom: 62px;
@@ -10538,12 +10513,6 @@ body.has-header-v2 .grecaptcha-badge {
   flex-wrap: wrap;
 }
 .single-case .case-services .case-service-tag {
-  border: 1px solid;
-  border-radius: 4px;
-  font-size: 12px;
-  line-height: 1;
-  padding: 5px 8px 4px;
-  letter-spacing: 0.6px;
   white-space: nowrap;
 }
 .single-case__nav {
@@ -11700,6 +11669,31 @@ body.has-header-v2 .grecaptcha-badge {
 .single-job-grid .single-job-category--grey,
 .team-card__dept--grey,
 .about-team .team-card__dept--grey {
+  background: #eef1f5;
+  color: #6c7a90;
+}
+
+.case-tag,
+.case-tag--small,
+.case-service-tag,
+.case-featured__tags .case-tag,
+.case-card__tags .case-tag,
+.single-case__tags .case-tag,
+.single-case .case-service-tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 23px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm, 4px);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 0;
   background: #eef1f5;
   color: #6c7a90;
 }
