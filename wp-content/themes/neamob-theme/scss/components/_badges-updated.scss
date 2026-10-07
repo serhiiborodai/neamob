@@ -10,7 +10,9 @@
 .job-card__category,
 .jobs-section .job-card__category,
 .single-job-category,
-.single-job-grid .single-job-category {
+.single-job-grid .single-job-category,
+.team-card__dept,
+.about-team .team-card__dept {
     @include article-category-badge-base;
     background: #eef1f5;
     color: #6c7a90;

@@ -7949,33 +7949,43 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .about-team .team-card__dept {
   position: absolute;
-  background: #eee;
-  color: #fff;
-  text-transform: uppercase;
-  border-radius: 4px;
-  padding: 6px 8px 5px;
-  font-size: 12px;
-  display: inline-block;
-  line-height: 1;
-  letter-spacing: 0.7px;
   bottom: -43px;
   left: 0;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 23px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm, 4px);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
   white-space: nowrap;
+  background: #eef1f5;
+  color: #6c7a90;
 }
 .about-team .team-card__dept--blue {
-  background: #0094ff;
+  background: #ebf5ff;
+  color: #0094ff;
 }
 .about-team .team-card__dept--green {
-  background: #00c853;
+  background: #e0faea;
+  color: #00c853;
 }
 .about-team .team-card__dept--purple {
-  background: #8a6aff;
+  background: #f2eeff;
+  color: #8a6aff;
 }
 .about-team .team-card__dept--orange {
-  background: #ff7a00;
+  background: #fff3e8;
+  color: #ff7a00;
 }
 .about-team .team-card__dept--grey {
-  background: #9e9e9e;
+  background: #eef1f5;
+  color: #6c7a90;
 }
 .about-team .team-card__dept--none {
   opacity: 0;
@@ -11591,7 +11601,9 @@ body.has-header-v2 .grecaptcha-badge {
 .job-card__category,
 .jobs-section .job-card__category,
 .single-job-category,
-.single-job-grid .single-job-category {
+.single-job-grid .single-job-category,
+.team-card__dept,
+.about-team .team-card__dept {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -11616,7 +11628,9 @@ body.has-header-v2 .grecaptcha-badge {
 .job-card__category:hover,
 .jobs-section .job-card__category:hover,
 .single-job-category:hover,
-.single-job-grid .single-job-category:hover {
+.single-job-grid .single-job-category:hover,
+.team-card__dept:hover,
+.about-team .team-card__dept:hover {
   opacity: 0.92;
 }
 .blog-card__category--blue,
@@ -11627,7 +11641,9 @@ body.has-header-v2 .grecaptcha-badge {
 .job-card__category--blue,
 .jobs-section .job-card__category--blue,
 .single-job-category--blue,
-.single-job-grid .single-job-category--blue {
+.single-job-grid .single-job-category--blue,
+.team-card__dept--blue,
+.about-team .team-card__dept--blue {
   background: #ebf5ff;
   color: #0094ff;
 }
@@ -11639,7 +11655,9 @@ body.has-header-v2 .grecaptcha-badge {
 .job-card__category--green,
 .jobs-section .job-card__category--green,
 .single-job-category--green,
-.single-job-grid .single-job-category--green {
+.single-job-grid .single-job-category--green,
+.team-card__dept--green,
+.about-team .team-card__dept--green {
   background: #e0faea;
   color: #00c853;
 }
@@ -11651,7 +11669,9 @@ body.has-header-v2 .grecaptcha-badge {
 .job-card__category--purple,
 .jobs-section .job-card__category--purple,
 .single-job-category--purple,
-.single-job-grid .single-job-category--purple {
+.single-job-grid .single-job-category--purple,
+.team-card__dept--purple,
+.about-team .team-card__dept--purple {
   background: #f2eeff;
   color: #8a6aff;
 }
@@ -11663,7 +11683,9 @@ body.has-header-v2 .grecaptcha-badge {
 .job-card__category--orange,
 .jobs-section .job-card__category--orange,
 .single-job-category--orange,
-.single-job-grid .single-job-category--orange {
+.single-job-grid .single-job-category--orange,
+.team-card__dept--orange,
+.about-team .team-card__dept--orange {
   background: #fff3e8;
   color: #ff7a00;
 }
@@ -11675,7 +11697,9 @@ body.has-header-v2 .grecaptcha-badge {
 .job-card__category--grey,
 .jobs-section .job-card__category--grey,
 .single-job-category--grey,
-.single-job-grid .single-job-category--grey {
+.single-job-grid .single-job-category--grey,
+.team-card__dept--grey,
+.about-team .team-card__dept--grey {
   background: #eef1f5;
   color: #6c7a90;
 }
