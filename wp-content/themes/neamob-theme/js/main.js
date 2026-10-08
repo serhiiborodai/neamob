@@ -1280,8 +1280,9 @@
                 if (isDesktop() && !item.contains(e.relatedTarget)) scheduleClose();
             });
 
-            // Parent triggers (Services etc.) — never navigate to empty parent pages.
-            // Mobile/tablet: accordion toggle. Desktop: hover opens mega; click stays put.
+            // Mobile/tablet accordion: 1st click opens; 2nd click on real URL navigates
+            // (About → /about-us/, Work → /portfolio/). Services stays # — toggle only.
+            // Desktop: hover opens mega; click on placeholder prevented.
             trigger.addEventListener('click', function (e) {
                 var href = (trigger.getAttribute('href') || '').trim();
                 var isPlaceholder = href === '#' || href === '' || /\/services\/?$/i.test(href);
@@ -1289,11 +1290,16 @@
                     if (isPlaceholder) e.preventDefault();
                     return;
                 }
+                var isOpen = item.classList.contains('is-mega-open');
+                // Second tap on About/Work with a real href → follow the link
+                if (isOpen && !isPlaceholder) {
+                    trigger.setAttribute('aria-expanded', 'false');
+                    return;
+                }
                 e.preventDefault();
                 e.stopPropagation();
-                var willOpen = !item.classList.contains('is-mega-open');
-                closeAll(willOpen ? item : null);
-                if (willOpen) {
+                closeAll(isOpen ? null : item);
+                if (!isOpen) {
                     item.classList.add('is-mega-open');
                     trigger.setAttribute('aria-expanded', 'true');
                 } else {

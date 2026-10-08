@@ -6931,11 +6931,13 @@ body.has-header-v2 .site-footer--v2 .footer-legal .separator {
     display: flex;
     flex-wrap: wrap;
     grid-template-columns: none;
+    width: 320px;
+    margin: 0 auto;
   }
   .redesign-preview .site-footer--v2 .footer-grid--v2 > .footer-column:nth-child(n),
   body.has-header-v2 .site-footer--v2 .footer-grid--v2 > .footer-column:nth-child(n) {
-    width: auto;
-    flex: 1 1 40%;
+    width: 100%;
+    flex: 1 1 100%;
   }
 }
 .redesign-preview .audit-form-overlay,
