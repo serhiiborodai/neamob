@@ -263,6 +263,30 @@
             font-weight: 600;
             color: #000a18;
         }
+
+        .case-figure,
+        figure {
+            margin: 8px 0 20px;
+        }
+
+        .case-figure img,
+        figure img,
+        > img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #d8e3eb;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .case-figure figcaption,
+        figure figcaption {
+            margin-top: 8px;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #495b75;
+        }
     }
 
     &__image {

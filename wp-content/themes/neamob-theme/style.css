@@ -10552,6 +10552,27 @@ body.has-header-v2 .grecaptcha-badge {
   font-weight: 600;
   color: #000a18;
 }
+.single-case__text .case-figure,
+.single-case__text figure {
+  margin: 8px 0 20px;
+}
+.single-case__text .case-figure img,
+.single-case__text figure img,
+.single-case__text > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d8e3eb;
+  border-radius: 8px;
+  background: #fff;
+}
+.single-case__text .case-figure figcaption,
+.single-case__text figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #495b75;
+}
 .single-case__image {
   flex: 0 0 580px;
   position: relative;
