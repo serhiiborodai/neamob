@@ -251,7 +251,7 @@ endif;
 <!-- Case Studies Section -->
 <?php
 $case_studies = neamob_get_case_studies([
-    'posts_per_page' => 2,
+    'posts_per_page' => 3,
     'orderby' => 'date',
     'order' => 'DESC',
     'meta_query' => [

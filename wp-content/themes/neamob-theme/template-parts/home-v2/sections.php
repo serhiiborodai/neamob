@@ -83,7 +83,7 @@ $stats_card_url = add_query_arg('v', '2', get_template_directory_uri() . '/asset
 <!-- Case Studies (Redesign) -->
 <?php
 $case_studies = neamob_get_case_studies([
-    'posts_per_page' => -1,
+    'posts_per_page' => 3,
     'orderby' => 'date',
     'order' => 'DESC',
     'meta_query' => [
