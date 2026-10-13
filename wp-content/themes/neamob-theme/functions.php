@@ -51,6 +51,75 @@ function neamob_case_study_is_homepage_only_shell(int $post_id): bool
 }
 
 /**
+ * Ordered list of case studies as on the Case Studies archive (date DESC, no homepage shells).
+ *
+ * @return int[] Post IDs newest-first.
+ */
+function neamob_get_case_study_nav_ids(): array
+{
+    static $ids = null;
+    if ($ids !== null) {
+        return $ids;
+    }
+
+    $query = new WP_Query([
+        'post_type' => 'case_study',
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+        'orderby' => 'date',
+        'order' => 'DESC',
+        'fields' => 'ids',
+        'no_found_rows' => true,
+        'update_post_meta_cache' => false,
+        'update_post_term_cache' => false,
+    ]);
+
+    $ids = [];
+    foreach ($query->posts as $post_id) {
+        $post_id = (int) $post_id;
+        if (!neamob_case_study_is_homepage_only_shell($post_id)) {
+            $ids[] = $post_id;
+        }
+    }
+
+    return $ids;
+}
+
+/**
+ * Previous / next case study matching archive order, with loop.
+ * Previous = earlier in list (or last when at first). Next = later in list (or first when at last).
+ *
+ * @return array{prev: ?WP_Post, next: ?WP_Post}
+ */
+function neamob_get_case_study_adjacent(int $post_id): array
+{
+    $ids = neamob_get_case_study_nav_ids();
+    $count = count($ids);
+    $empty = ['prev' => null, 'next' => null];
+
+    if ($count === 0) {
+        return $empty;
+    }
+
+    $index = array_search($post_id, $ids, true);
+    if ($index === false) {
+        return $empty;
+    }
+
+    if ($count === 1) {
+        return $empty;
+    }
+
+    $prev_id = $ids[($index - 1 + $count) % $count];
+    $next_id = $ids[($index + 1) % $count];
+
+    return [
+        'prev' => get_post($prev_id),
+        'next' => get_post($next_id),
+    ];
+}
+
+/**
  * Return 404 for homepage-only case shells (no individual page).
  * Full case studies that also appear on the homepage stay accessible.
  */

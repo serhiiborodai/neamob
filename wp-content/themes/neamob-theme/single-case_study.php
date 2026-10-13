@@ -109,23 +109,11 @@ if (empty($challenge) && empty($solution) && empty($results)) {
                 </section>
                 <?php endif; ?>
 
-                <!-- Navigation -->
+                <!-- Navigation: same order as Case Studies archive, with loop -->
                 <?php
-                $prev_post = get_previous_post();
-                while ($prev_post && function_exists('neamob_case_study_is_homepage_only_shell') && neamob_case_study_is_homepage_only_shell((int) $prev_post->ID)) {
-                    $GLOBALS['post'] = $prev_post;
-                    setup_postdata($prev_post);
-                    $prev_post = get_previous_post();
-                }
-                wp_reset_postdata();
-
-                $next_post = get_next_post();
-                while ($next_post && function_exists('neamob_case_study_is_homepage_only_shell') && neamob_case_study_is_homepage_only_shell((int) $next_post->ID)) {
-                    $GLOBALS['post'] = $next_post;
-                    setup_postdata($next_post);
-                    $next_post = get_next_post();
-                }
-                wp_reset_postdata();
+                $adjacent = neamob_get_case_study_adjacent((int) get_the_ID());
+                $prev_post = $adjacent['prev'];
+                $next_post = $adjacent['next'];
                 ?>
                 <nav class="single-case__nav">
                     <a href="<?php echo get_post_type_archive_link('case_study'); ?>" class="case-nav-back">
