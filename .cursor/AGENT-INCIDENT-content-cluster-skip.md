@@ -66,3 +66,8 @@ When the task is to add/migrate content from a provided source (PDF, doc, Figma 
 ## One-line lesson for creators / evals
 
 **Content import ≠ content summary.** Completeness against the source document is part of “done,” not an optional polish step. Agents that pass surface checks while dropping whole sections are failing the task.
+
+## User follow-up (same day)
+
+User: they should not have to verify even that text was copied.  
+Enforced in `.cursor/rules/verify-before-done.mdc` (content-transfer checklist) and this rule set: the agent owns verbatim/section coverage checks; asking the user to “check the page” after a content import is a process failure.
