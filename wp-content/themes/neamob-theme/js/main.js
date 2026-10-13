@@ -559,30 +559,133 @@
      * Testimonials v2 — tab list + content panels (redesign homepage)
      */
     function initTestimonialsV2() {
+        var AUTO_MS = 8000;
+        var RESUME_MS = 40000;
+        var desktopMq = window.matchMedia('(min-width: 641px)');
+
         document.querySelectorAll('.testimonials-v2').forEach(function (section) {
             var tabs = section.querySelectorAll('.testimonials-v2__tab');
             var slides = section.querySelectorAll('.testimonials-v2__slide');
+            var track = section.querySelector('[data-home-v2-testimonials-track]');
+            var quoteArea = section.querySelector('.testimonials-v2__content');
+            var pagination = section.querySelector('[data-home-v2-testimonials-pagination]');
             if (!tabs.length || !slides.length) return;
+
+            var total = slides.length;
+            var current = 0;
+            var autoTimer = null;
+            var resumeTimer = null;
+            var userPaused = false;
+            var hovered = false;
+
+            function getSwiper() {
+                return track && track.swiper && !track.swiper.destroyed ? track.swiper : null;
+            }
+
+            function setActive(index) {
+                current = ((index % total) + total) % total;
+                tabs.forEach(function (tab) {
+                    var on = tab.getAttribute('data-index') === String(current);
+                    tab.classList.toggle('is-active', on);
+                    tab.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+                slides.forEach(function (slide) {
+                    slide.classList.toggle(
+                        'is-active',
+                        slide.getAttribute('data-index') === String(current)
+                    );
+                });
+                var sw = getSwiper();
+                if (sw && sw.realIndex !== current) {
+                    sw.slideTo(current);
+                }
+            }
+
+            function stopAuto() {
+                if (autoTimer) {
+                    clearInterval(autoTimer);
+                    autoTimer = null;
+                }
+            }
+
+            function startAuto() {
+                stopAuto();
+                if (total < 2) return;
+                autoTimer = setInterval(function () {
+                    if (userPaused || hovered) return;
+                    setActive(current + 1);
+                }, AUTO_MS);
+            }
+
+            function pauseForUser() {
+                userPaused = true;
+                stopAuto();
+                if (resumeTimer) clearTimeout(resumeTimer);
+                resumeTimer = setTimeout(function () {
+                    userPaused = false;
+                    resumeTimer = null;
+                    startAuto();
+                }, RESUME_MS);
+            }
 
             tabs.forEach(function (tab) {
                 tab.addEventListener('click', function () {
                     if (section.classList.contains('is-mobile-swiper')) return;
-                    var index = tab.getAttribute('data-index');
-                    tabs.forEach(function (t) {
-                        t.classList.remove('is-active');
-                        t.setAttribute('aria-selected', 'false');
-                    });
-                    slides.forEach(function (s) {
-                        s.classList.remove('is-active');
-                    });
-                    tab.classList.add('is-active');
-                    tab.setAttribute('aria-selected', 'true');
-                    var activeSlide = section.querySelector('.testimonials-v2__slide[data-index="' + index + '"]');
-                    if (activeSlide) {
-                        activeSlide.classList.add('is-active');
-                    }
+                    var index = parseInt(tab.getAttribute('data-index'), 10);
+                    if (isNaN(index)) return;
+                    setActive(index);
+                    pauseForUser();
                 });
             });
+
+            // Desktop: pause while hovering the quote so it doesn’t switch mid-read
+            if (quoteArea) {
+                quoteArea.addEventListener('mouseenter', function () {
+                    if (!desktopMq.matches) return;
+                    hovered = true;
+                });
+                quoteArea.addEventListener('mouseleave', function () {
+                    if (!desktopMq.matches) return;
+                    hovered = false;
+                    // Fresh 8s window after leaving (unless user-paused)
+                    if (!userPaused) startAuto();
+                });
+            }
+
+            // Mobile: tap/swipe / pagination → pause 40s
+            if (track) {
+                track.addEventListener('touchstart', function () {
+                    pauseForUser();
+                }, { passive: true });
+            }
+            if (pagination) {
+                pagination.addEventListener('click', function () {
+                    pauseForUser();
+                });
+            }
+
+            // Sync index when Swiper changes (mobile carousel)
+            section.__testimonialsV2 = {
+                syncFromSwiper: function (index) {
+                    if (typeof index !== 'number' || index === current) return;
+                    current = index;
+                    tabs.forEach(function (tab) {
+                        var on = tab.getAttribute('data-index') === String(current);
+                        tab.classList.toggle('is-active', on);
+                        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+                    });
+                    slides.forEach(function (slide) {
+                        slide.classList.toggle(
+                            'is-active',
+                            slide.getAttribute('data-index') === String(current)
+                        );
+                    });
+                },
+                pauseForUser: pauseForUser,
+                setActive: setActive,
+            };
+
+            startAuto();
         });
     }
 
@@ -756,10 +859,16 @@
                     on: {
                         slideChange: function () {
                             setTabActive(this.realIndex);
+                            if (section.__testimonialsV2) {
+                                section.__testimonialsV2.syncFromSwiper(this.realIndex);
+                            }
                         },
                         // Toggle class so CSS can show next/prev only while dragging
                         sliderFirstMove: function () {
                             track.classList.add('swiper-moving');
+                            if (section.__testimonialsV2) {
+                                section.__testimonialsV2.pauseForUser();
+                            }
                         },
                         touchEnd: function () {
                             var self = this;
