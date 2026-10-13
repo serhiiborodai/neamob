@@ -5221,6 +5221,13 @@ body.has-header-v2 .case-card-v2__logo img {
   object-fit: contain;
   display: block;
 }
+.redesign-preview .case-card-v2__logo--empty,
+body.has-header-v2 .case-card-v2__logo--empty {
+  width: 120px;
+  height: var(--space-28);
+  background: #fff;
+  border-radius: 2px;
+}
 .redesign-preview .case-card-v2__name,
 body.has-header-v2 .case-card-v2__name {
   font-family: var(--font-family-title);

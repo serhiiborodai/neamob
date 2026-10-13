@@ -84,8 +84,8 @@ $stats_card_url = add_query_arg('v', '2', get_template_directory_uri() . '/asset
 <?php
 $case_studies = neamob_get_case_studies([
     'posts_per_page' => -1,
-    'orderby' => 'menu_order',
-    'order' => 'ASC',
+    'orderby' => 'date',
+    'order' => 'DESC',
     'meta_query' => [
         [
             'key' => 'show_on_homepage',
@@ -138,8 +138,8 @@ if ($case_studies->have_posts()):
                                         <span class="case-card-v2__logo">
                                             <img src="<?php echo esc_url($client_logo); ?>" alt="<?php echo esc_attr($client_name ?: ''); ?>">
                                         </span>
-                                    <?php elseif ($client_name): ?>
-                                        <span class="case-card-v2__logo case-card-v2__logo--text"><?php echo esc_html($client_name); ?></span>
+                                    <?php else: ?>
+                                        <span class="case-card-v2__logo case-card-v2__logo--empty" aria-hidden="true"></span>
                                     <?php endif; ?>
                                 </div>
                                 <?php if ($badge_value && $badge_text): ?>

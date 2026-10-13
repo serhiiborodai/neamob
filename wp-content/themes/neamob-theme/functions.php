@@ -884,13 +884,11 @@ function neamob_case_studies_shortcode($atts)
             ?>
             <article class="case-card">
                 <div class="case-card__header">
-                    <div
-                        class="case-card__logo">
+                    <div class="case-card__logo">
                         <?php if ($client_logo): ?>
-                            <img
-                            src="<?php echo esc_url($client_logo); ?>" alt="<?php echo esc_attr($client_name); ?>">
-                        <?php elseif ($client_name): ?>
-                            <span><?php echo esc_html($client_name); ?></span>
+                            <img src="<?php echo esc_url($client_logo); ?>" alt="<?php echo esc_attr($client_name); ?>">
+                        <?php else: ?>
+                            <span class="case-card__logo-empty" aria-hidden="true"></span>
                         <?php endif; ?>
                     </div>
                     <?php if ($badge_value && $badge_text): ?>

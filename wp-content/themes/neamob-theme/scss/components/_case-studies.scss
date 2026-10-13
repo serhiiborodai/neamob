@@ -131,6 +131,14 @@
   }
 }
 
+.case-card__logo-empty {
+  display: block;
+  width: 120px;
+  height: 28px;
+  background: #fff;
+  border-radius: 2px;
+}
+
 .case-card__badge {
   display: inline-flex;
   align-items: center;
