@@ -209,6 +209,60 @@
         p {
             margin-bottom: 15px;
         }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000a18;
+            margin: 24px 0 12px;
+        }
+
+        ul,
+        ol {
+            list-style: disc;
+            margin: 0 0 16px;
+            padding-left: 1.25em;
+        }
+
+        ol {
+            list-style: decimal;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        ul ul,
+        ol ul {
+            list-style: circle;
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+
+        strong {
+            color: #000a18;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0 20px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            border: 1px solid #d8e3eb;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f3f6fa;
+            font-weight: 600;
+            color: #000a18;
+        }
     }
 
     &__image {
