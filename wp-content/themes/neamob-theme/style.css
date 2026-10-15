@@ -4413,6 +4413,10 @@ body.has-header-v2 .logo-wall__item--kydeco img {
 body.has-header-v2 .logo-wall__item--recapp {
   height: auto;
 }
+.redesign-preview .logo-wall__item--recapp img,
+body.has-header-v2 .logo-wall__item--recapp img {
+  height: auto;
+}
 @media (max-width: 900px) {
   .redesign-preview .logo-wall,
   body.has-header-v2 .logo-wall {
