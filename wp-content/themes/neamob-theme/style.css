@@ -5262,7 +5262,7 @@ body.has-header-v2 .case-card-v2__text {
   margin: 0;
   flex: 1;
   display: -webkit-box;
-  -webkit-line-clamp: 5;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -5314,7 +5314,7 @@ body.has-header-v2 .case-card-v2--soon .case-card-v2__logo img {
   .redesign-preview .case-card-v2__body,
   body.has-header-v2 .case-card-v2__body {
     position: static;
-    padding: 0 0 var(--space-md);
+    padding: 0 10px 10px;
   }
   .redesign-preview .case-card-v2__header,
   body.has-header-v2 .case-card-v2__header {

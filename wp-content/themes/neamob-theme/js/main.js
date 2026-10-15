@@ -559,7 +559,7 @@
      * Testimonials v2 — tab list + content panels (redesign homepage)
      */
     function initTestimonialsV2() {
-        var AUTO_MS = 8000;
+        var AUTO_MS = 3000;
         var RESUME_MS = 40000;
         var desktopMq = window.matchMedia('(min-width: 641px)');
 
