@@ -4409,6 +4409,10 @@ body.has-header-v2 .logo-wall__item img {
 body.has-header-v2 .logo-wall__item--kydeco img {
   height: calc(var(--size-button-height) * 0.72);
 }
+.redesign-preview .logo-wall__item--recapp,
+body.has-header-v2 .logo-wall__item--recapp {
+  height: auto;
+}
 @media (max-width: 900px) {
   .redesign-preview .logo-wall,
   body.has-header-v2 .logo-wall {

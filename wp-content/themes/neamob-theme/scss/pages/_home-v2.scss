@@ -1079,6 +1079,10 @@ body.has-header-v2 {
             &--kydeco img {
                 height: calc(var(--size-button-height) * 0.72);
             }
+
+            &--recapp {
+                height: auto;
+            }
         }
 
         @media (max-width: 900px) {
