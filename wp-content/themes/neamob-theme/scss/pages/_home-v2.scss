@@ -859,6 +859,13 @@ body.has-header-v2 {
             color: var(--color-navy-neutral-20);
         }
 
+        .hero-section__actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
         .hero-section__stats {
             display: flex;
             flex-wrap: wrap;

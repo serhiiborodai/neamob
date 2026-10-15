@@ -528,9 +528,16 @@ body.page-simple .site-main {
     justify-content: flex-end;
   }
 
-  .hero-section .btn--hero,
-  .service-hero__btn {
+  .hero-section .btn--hero {
     margin-left: auto;
+  }
+
+  .service-hero__actions {
+    margin-left: auto;
+  }
+
+  .service-hero__btn {
+    margin-left: 0;
   }
 }
 

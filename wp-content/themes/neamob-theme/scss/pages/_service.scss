@@ -32,11 +32,20 @@
         margin-bottom: 39px;
     }
 
-    &__btn {
-        color: #fff;
-        // chrome from Btn-updated; keep right-align without the old 197px lock
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-lg);
         width: fit-content;
         margin-left: auto;
+    }
+
+    &__btn {
+        color: #fff;
+        // chrome from Btn-updated
+        width: fit-content;
+        margin-left: 0;
     }
 
     &__stats {

@@ -978,9 +978,14 @@ body.page-simple .site-main .page-content ul li:before {
     display: flex;
     justify-content: flex-end;
   }
-  .hero-section .btn--hero,
-  .service-hero__btn {
+  .hero-section .btn--hero {
     margin-left: auto;
+  }
+  .service-hero__actions {
+    margin-left: auto;
+  }
+  .service-hero__btn {
+    margin-left: 0;
   }
 }
 .cf7-submit-wrap .cf7-status {
@@ -4191,6 +4196,13 @@ body.has-header-v2 .hero-section--v2 .hero-section__text {
   line-height: var(--font-subtitle-l-line-height);
   margin: 0 0 33px;
   color: var(--color-navy-neutral-20);
+}
+.redesign-preview .hero-section--v2 .hero-section__actions,
+body.has-header-v2 .hero-section--v2 .hero-section__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
 }
 .redesign-preview .hero-section--v2 .hero-section__stats,
 body.has-header-v2 .hero-section--v2 .hero-section__stats {
@@ -9002,10 +9014,18 @@ body.has-header-v2 .grecaptcha-badge {
   font-weight: 400;
   margin-bottom: 39px;
 }
+.service-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
+  width: fit-content;
+  margin-left: auto;
+}
 .service-hero__btn {
   color: #fff;
   width: fit-content;
-  margin-left: auto;
+  margin-left: 0;
 }
 .service-hero__stats {
   position: relative;

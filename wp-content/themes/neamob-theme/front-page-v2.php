@@ -88,10 +88,15 @@ $value_tags = get_field('value_tags');
             <div class="hero-section__content">
                 <h1 class="hero-section__title"><?php echo wp_kses($hero_title, ['em' => [], 'br' => [], 'span' => ['class' => true]]); ?></h1>
                 <p class="hero-section__text"><?php echo esc_html($hero_text); ?></p>
-                <a href="<?php echo esc_url($hero_button_url); ?>" class="btn-updated btn-updated--primary" data-open-audit-form>
-                    <span class="btn-updated__dot" aria-hidden="true"></span>
-                    <span class="btn-updated__label"><?php echo esc_html($hero_button_text); ?></span>
-                </a>
+                <div class="hero-section__actions">
+                    <a href="<?php echo esc_url($hero_button_url); ?>" class="btn-updated btn-updated--primary" data-open-audit-form>
+                        <span class="btn-updated__dot" aria-hidden="true"></span>
+                        <span class="btn-updated__label"><?php echo esc_html($hero_button_text); ?></span>
+                    </a>
+                    <a href="<?php echo esc_url(home_url('/portfolio/')); ?>" class="btn-updated btn-updated--tertiary-inverse">
+                        <span class="btn-updated__label">See our portfolio</span>
+                    </a>
+                </div>
             </div>
             <?php if (!empty($hero_stats)): ?>
             <div class="hero-section__stats">
