@@ -5188,6 +5188,7 @@ body.has-header-v2 .case-card-v2__body {
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-height: 0;
   background: var(--color-navy-neutral-0);
 }
 .redesign-preview .case-card-v2__header,
@@ -5259,19 +5260,21 @@ body.has-header-v2 .case-card-v2__text {
   font-size: var(--font-size-xs);
   line-height: 1.55;
   color: #475368;
-  margin: 0;
-  flex: 1;
+  margin: 0 0 var(--space-md);
+  flex: 1 1 auto;
+  min-height: 0;
   display: -webkit-box;
   -webkit-line-clamp: 4;
+  line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 .redesign-preview .case-card-v2__link,
 body.has-header-v2 .case-card-v2__link {
-  position: absolute;
-  bottom: var(--space-lg);
-  left: var(--space-23);
-  margin-top: 0;
+  position: static;
+  margin-top: auto;
+  align-self: flex-start;
+  flex-shrink: 0;
 }
 .redesign-preview .case-card-v2__soon,
 body.has-header-v2 .case-card-v2__soon {
@@ -5323,14 +5326,13 @@ body.has-header-v2 .case-card-v2--soon .case-card-v2__logo img {
   }
   .redesign-preview .case-card-v2__text,
   body.has-header-v2 .case-card-v2__text {
-    padding: 0 var(--space-10);
-    margin-bottom: 60px;
+    padding: 0;
+    margin-bottom: var(--space-md);
   }
   .redesign-preview .case-card-v2__link,
   body.has-header-v2 .case-card-v2__link {
     position: static;
-    bottom: auto;
-    left: auto;
+    margin-top: auto;
   }
 }
 .redesign-preview .testimonials-v2,
