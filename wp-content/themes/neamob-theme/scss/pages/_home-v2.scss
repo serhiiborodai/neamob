@@ -1872,7 +1872,6 @@ body.has-header-v2 {
             display: flex;
             flex-direction: column;
             flex: 1;
-            min-height: 0;
             background: var(--color-navy-neutral-0);
         }
 
@@ -1944,23 +1943,24 @@ body.has-header-v2 {
             font-size: var(--font-size-xs);
             line-height: 1.55;
             color: #475368;
-            margin: 0 0 var(--space-md);
-            flex: 1 1 auto;
-            min-height: 0;
+            margin: 0;
+            flex: 1;
+            // Feedback: limit description to 4 lines with ellipsis so Read More stays aligned.
             display: -webkit-box;
+            -webkit-box-orient: vertical;
             -webkit-line-clamp: 4;
             line-clamp: 4;
-            -webkit-box-orient: vertical;
             overflow: hidden;
+            text-overflow: ellipsis;
+            max-height: calc(1.55em * 4);
         }
 
         // Layout only — chrome from .btn-updated--ghost (Figma 6367:17925)
-        // Keep in document flow (not absolute) so long descriptions cannot overlap Read More.
         &__link {
-            position: static;
-            margin-top: auto;
-            align-self: flex-start;
-            flex-shrink: 0;
+            position: absolute;
+            bottom: var(--space-lg);
+            left: var(--space-23);
+            margin-top: 0;
         }
 
         &__soon {
@@ -2011,13 +2011,14 @@ body.has-header-v2 {
             }
 
             &__text {
-                padding: 0;
-                margin-bottom: var(--space-md);
+                padding: 0 var(--space-10);
+                margin-bottom: 60px;
             }
 
             &__link {
                 position: static;
-                margin-top: auto;
+                bottom: auto;
+                left: auto;
             }
         }
     }
