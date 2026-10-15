@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) {
 // Include ACF fields registration
 require_once get_template_directory() . '/inc/acf-fields.php';
 require_once get_template_directory() . '/inc/gallery-metabox.php';
+require_once get_template_directory() . '/inc/portfolio-gallery-cms.php';
 require_once get_template_directory() . '/inc/faq-metabox.php';
 require_once get_template_directory() . '/inc/google-sheets.php';
 require_once get_template_directory() . '/inc/redesign-preview.php';

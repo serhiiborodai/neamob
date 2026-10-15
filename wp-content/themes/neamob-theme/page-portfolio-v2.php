@@ -16,35 +16,16 @@ $hero_cta_text = 'Book a Free Audit';
 $theme_uri = get_template_directory_uri();
 $assets_dir = get_template_directory() . '/assets/images/portfolio-redesign';
 $assets_url = $theme_uri . '/assets/images/portfolio-redesign';
-$data_file = $assets_dir . '/gallery-data.json';
 
-$portfolio_items = [];
-if (is_readable($data_file)) {
-    $decoded = json_decode((string) file_get_contents($data_file), true);
-    if (is_array($decoded)) {
-        foreach ($decoded as $row) {
-            if (empty($row['file'])) {
-                continue;
-            }
-            $path = $assets_dir . '/' . $row['file'];
-            if (!is_file($path)) {
-                continue;
-            }
-            $ext = strtolower(pathinfo($row['file'], PATHINFO_EXTENSION));
-            $is_video = in_array($ext, ['mp4', 'mov', 'webm'], true);
-            $industry = isset($row['industry']) ? (string) $row['industry'] : '';
-            $portfolio_items[] = [
-                'url'      => $assets_url . '/' . $row['file'],
-                'client'   => isset($row['client']) ? (string) $row['client'] : '',
-                'title'    => isset($row['title']) ? (string) $row['title'] : '',
-                'industry' => $industry,
-                'category' => sanitize_title($industry),
-                'media'    => isset($row['category']) ? (string) $row['category'] : 'static',
-                'is_video' => $is_video,
-            ];
-        }
-    }
+// CMS (Media Library + page meta) first; gallery-data.json only if meta empty.
+$portfolio_page_id = (int) get_queried_object_id();
+if (!$portfolio_page_id) {
+    $portfolio_page = get_page_by_path('portfolio');
+    $portfolio_page_id = $portfolio_page ? (int) $portfolio_page->ID : 0;
 }
+$portfolio_items = function_exists('neamob_get_portfolio_gallery_v2_items')
+    ? neamob_get_portfolio_gallery_v2_items($portfolio_page_id)
+    : [];
 
 $portfolio_categories = ['All', 'DTC & E-com', 'Health & Wellness', 'Apps & Tech'];
 

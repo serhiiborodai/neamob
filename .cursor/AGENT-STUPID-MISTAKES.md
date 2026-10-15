@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-10-15 — portfolio-gallery не из админки (проёбанный приоритет)
+
+**Задача (первоочередная):** слайдер `.portfolio-gallery` на `/portfolio/` должен редактироваться из WP admin (добавление / правка / порядок).
+
+**Что было:** редизайн `page-portfolio-v2.php` читал только `assets/images/portfolio-redesign/gallery-data.json`. Метабоксы Static/Video/UGC существовали, но пустые и не подключены к v2.
+
+**Фикс:** `inc/portfolio-gallery-cms.php` — meta `_neamob_portfolio_gallery_v2`, metabox на странице Portfolio, импорт JSON → Media Library (`wp neamob portfolio-gallery import`), фронт с fallback на JSON если meta пустая. `gallery-data.json` не трогать — страховка.
+
+---
+
 ## 2026-10-15 — service hero CTA уехали вправо
 
 **Задача:** рядом с Let's Chat добавить See our portfolio (как на главной, tertiary-inverse).
