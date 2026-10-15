@@ -18,6 +18,7 @@
 | **Страницы сервисов** (Growth Strategy, Data Analytics…) | Контент → Страницы → выбери страницу | У каждой страницы — ACF: Hero, Overview, What we do, What sets us apart |
 | **Case Studies, Jobs, Team, FAQ** | Соответствующие пункты меню | Case Studies, Jobs, Team Members, FAQs |
 | **Блог** | Записи | Записи → Добавить / Все записи |
+| **Portfolio gallery** (слайдер картинок/видео) | Страница Portfolio → блок **Portfolio Gallery (slider)** | Контент → Страницы → Portfolio. Add media / drag reorder / client+title+industry. `gallery-data.json` — только fallback, не править руками. |
 
 ### ⚠️ Проблема: Services — два источника
 
