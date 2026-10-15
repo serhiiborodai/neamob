@@ -1,0 +1,14 @@
+---
+description: Не тащить legacy margin-left:auto / «как было» если референс — другой layout
+alwaysApply: true
+---
+
+# Не угадывать layout из legacy
+
+Когда добавляешь вторую кнопку / группу CTA рядом с существующей и есть референс (скрин главной, Figma):
+
+1. **Копируй выравнивание с референса**, не с legacy single-button.
+2. Запрещено переносить `margin-left: auto` / `margin-left:auto` на новую обёртку «чтобы сохранить как было», если на референсе кнопки слева под текстом.
+3. До ответа «готово» — измерить позицию: left edge CTA-группы ≈ left edge title/subtitle (±8px). Не полагаться на «HTML есть в curl».
+
+См. лог: `.cursor/AGENT-STUPID-MISTAKES.md`

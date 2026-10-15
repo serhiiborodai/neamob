@@ -38,7 +38,8 @@
         align-items: center;
         gap: var(--space-lg);
         width: fit-content;
-        margin-left: auto;
+        // left under title/subtitle — same as home hero; never margin-left:auto
+        margin-left: 0;
     }
 
     &__btn {

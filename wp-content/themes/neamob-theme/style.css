@@ -981,9 +981,7 @@ body.page-simple .site-main .page-content ul li:before {
   .hero-section .btn--hero {
     margin-left: auto;
   }
-  .service-hero__actions {
-    margin-left: auto;
-  }
+  .service-hero__actions,
   .service-hero__btn {
     margin-left: 0;
   }
@@ -9020,7 +9018,7 @@ body.has-header-v2 .grecaptcha-badge {
   align-items: center;
   gap: var(--space-lg);
   width: fit-content;
-  margin-left: auto;
+  margin-left: 0;
 }
 .service-hero__btn {
   color: #fff;
