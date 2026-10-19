@@ -35,7 +35,7 @@ $social_li = neamob_get_theme_option('footer_social_linkedin', 'https://linkedin
                 </div>
 
                 <div class="footer-column">
-                    <h4 class="footer-column__title">Work</h4>
+                    <h4 class="footer-column__title">Our Work</h4>
                     <ul class="footer-column__links">
                         <li><a href="<?php echo esc_url(home_url('/case-studies/')); ?>">Case Studies</a></li>
                         <li><a href="<?php echo esc_url(home_url('/portfolio/')); ?>">Portfolio</a></li>
