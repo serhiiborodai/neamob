@@ -145,7 +145,7 @@ f.parentNode.insertBefore(j, f);
                                     </li>
                                     <li><a href="<?php echo esc_url(home_url('/business-intelligence/')); ?>">Business Intelligence</a></li>
                                     <li class="menu-item-has-children menu-item--work">
-                                        <a href="<?php echo esc_url(home_url('/portfolio/')); ?>">Work</a>
+                                        <a href="<?php echo esc_url(home_url('/portfolio/')); ?>">Our Work</a>
                                         <?php
                                         $theme_uri = get_template_directory_uri();
                                         $mega_work = [
@@ -165,7 +165,7 @@ f.parentNode.insertBefore(j, f);
                                             ],
                                         ];
                                         ?>
-                                        <div class="nav-mega nav-mega--work work-mega" role="menu" aria-label="Work">
+                                        <div class="nav-mega nav-mega--work work-mega" role="menu" aria-label="Our Work">
                                             <div class="nav-mega__grid nav-mega__grid--stack work-mega__grid">
                                                 <?php foreach ($mega_work as $item): ?>
                                                     <a class="nav-mega__item" href="<?php echo esc_url($item['href']); ?>" role="menuitem">
