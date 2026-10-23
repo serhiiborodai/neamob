@@ -22,4 +22,4 @@ Disallow: */feed
 Disallow: /*?*
 Disallow: /tag
 
-Sitemap: https://www.neamob.com/sitemap.xml
+Sitemap: https://www.neamob.com/sitemap_index.xml
