@@ -12,6 +12,7 @@ Disallow: /wp-admin
 Disallow: /wp-includes
 Disallow: /wp-content/plugins
 Disallow: /wp-content/cache
+Allow: /wp-content/themes/neamob-theme/assets/icons/
 Disallow: /wp-content/themes
 Disallow: /trackback
 Disallow: */trackback

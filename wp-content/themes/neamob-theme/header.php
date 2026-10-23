@@ -30,12 +30,15 @@ f.parentNode.insertBefore(j, f);
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
         <link rel="preconnect" href="https://unpkg.com" crossorigin>
         <link rel="profile" href="https://gmpg.org/xfn/11">
-        <link rel="icon" type="image/png" sizes="32x32" href="<?php echo esc_url(get_template_directory_uri() . '/assets/icons/favicon-32x32.png'); ?>">
-        <link rel="icon" type="image/png" sizes="16x16" href="<?php echo esc_url(get_template_directory_uri() . '/assets/icons/favicon-16x16.png'); ?>">
-        <link rel="shortcut icon" href="<?php echo esc_url(get_template_directory_uri() . '/assets/icons/favicon.ico'); ?>">
-        <link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url(get_template_directory_uri() . '/assets/icons/apple-touch-icon.png'); ?>">
-        <link
-        rel="manifest" href="<?php echo esc_url(get_template_directory_uri() . '/assets/icons/site.webmanifest'); ?>">
+        <?php
+        // Root URLs: robots.txt Disallow:/wp-content/themes blocks theme favicons from Google.
+        // Google Search needs a crawlable square icon, ideally ≥48px (multiples of 48).
+        ?>
+        <link rel="icon" href="<?php echo esc_url(home_url('/favicon.ico')); ?>" sizes="any">
+        <link rel="icon" type="image/png" sizes="48x48" href="<?php echo esc_url(home_url('/favicon-48x48.png')); ?>">
+        <link rel="icon" type="image/png" sizes="192x192" href="<?php echo esc_url(home_url('/favicon-192x192.png')); ?>">
+        <link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url(home_url('/apple-touch-icon.png')); ?>">
+        <link rel="manifest" href="<?php echo esc_url(get_template_directory_uri() . '/assets/icons/site.webmanifest'); ?>">
     <?php wp_head(); ?>
     </head>
 
