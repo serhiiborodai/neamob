@@ -1,25 +1,25 @@
 User-agent: *
-Allow: */uploads
-Allow: /*/*.js
-Allow: /*/*.css
-Allow: /wp-*.png
-Allow: /wp-*.jpg
-Allow: /wp-*.jpeg
-Allow: /wp-*.gif
+Allow: /
+
+# Admin
+Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
-Disallow: /cgi-bin
-Disallow: /wp-admin
-Disallow: /wp-includes
-Disallow: /wp-content/plugins
+
+# Caches / plugin PHP (assets still needed for render — do not blanket-block themes/includes)
 Disallow: /wp-content/cache
-Allow: /wp-content/themes/neamob-theme/assets/icons/
-Disallow: /wp-content/themes
+Disallow: /wp-content/plugins
+
+# Allow CSS/JS/fonts so Google can render the real layout (GSC screenshot)
+Allow: /wp-includes/
+Allow: /wp-content/themes/
+
+# Junk crawl paths
+Disallow: /cgi-bin
 Disallow: /trackback
 Disallow: */trackback
 Disallow: */*/trackback
-Disallow: */*/feed/*/
 Disallow: */feed
-Disallow: /*?*
+Disallow: */*/feed/*/
 Disallow: /tag
 
 Sitemap: https://www.neamob.com/sitemap_index.xml
