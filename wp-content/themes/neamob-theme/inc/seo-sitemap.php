@@ -266,8 +266,73 @@ function neamob_sitemap_invalidate_on_demand(): void
         return;
     }
     delete_option('neamob_sitemap_hygiene_v1');
+    delete_option('neamob_sitemap_hygiene_v2');
     neamob_sitemap_clear_file_cache();
     wp_safe_redirect(remove_query_arg('neamob_flush_sitemap'));
     exit;
 }
 add_action('admin_init', 'neamob_sitemap_invalidate_on_demand');
+
+/**
+ * Enable case_study in Rank Math sitemap; retire broken legacy case shells.
+ */
+function neamob_sitemap_hygiene_v2(): void
+{
+    if (get_option('neamob_sitemap_hygiene_v2') === '1') {
+        return;
+    }
+
+    $sitemap = get_option('rank-math-options-sitemap', []);
+    if (is_array($sitemap)) {
+        $sitemap['pt_case_study_sitemap'] = 'on';
+        update_option('rank-math-options-sitemap', $sitemap, false);
+    }
+
+    // Old shells that 404 / duplicate live cases (designer SEO notes 23 Oct).
+    $legacy_map = [
+        34 => 92, // sensibo → live Sensibo case
+        35 => 91, // canadian-centre-for-addictions → live CCFA case
+    ];
+
+    foreach ($legacy_map as $old_id => $new_id) {
+        $old = get_post((int) $old_id);
+        $new = get_post((int) $new_id);
+        if (!$old || !$new) {
+            continue;
+        }
+
+        update_post_meta((int) $old_id, 'rank_math_robots', ['noindex', 'nofollow']);
+        if ($old->post_status === 'publish') {
+            wp_update_post([
+                'ID'          => (int) $old_id,
+                'post_status' => 'draft',
+            ]);
+        }
+    }
+
+    update_option('neamob_sitemap_hygiene_v2', '1', false);
+    neamob_sitemap_clear_file_cache();
+}
+add_action('init', 'neamob_sitemap_hygiene_v2', 31);
+
+/**
+ * 301 legacy case-study shells to live URLs.
+ */
+function neamob_legacy_case_study_redirects(): void
+{
+    if (is_admin() || wp_doing_ajax() || wp_doing_cron()) {
+        return;
+    }
+
+    $map = [
+        '/case-study/sensibo/' => '/case-study/scaling-sensibos-smart-home-business-35-profit-growth-through-performance-marketing/',
+        '/case-study/canadian-centre-for-addictions/' => '/case-study/driving-qualified-leads-for-canadian-centre-for-addictions-through-strategic-digital-marketing/',
+    ];
+
+    $path = untrailingslashit(wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '') . '/';
+    if (isset($map[$path])) {
+        wp_safe_redirect(home_url($map[$path]), 301);
+        exit;
+    }
+}
+add_action('template_redirect', 'neamob_legacy_case_study_redirects', 1);

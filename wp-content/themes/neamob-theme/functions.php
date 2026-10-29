@@ -18,6 +18,7 @@ require_once get_template_directory() . '/inc/faq-metabox.php';
 require_once get_template_directory() . '/inc/google-sheets.php';
 require_once get_template_directory() . '/inc/redesign-preview.php';
 require_once get_template_directory() . '/inc/seo-sitemap.php';
+require_once get_template_directory() . '/inc/seo-services-schema.php';
 require_once get_template_directory() . '/inc/redesign-live.php';
 require_once get_template_directory() . '/inc/client-logos.php';
 require_once get_template_directory() . '/inc/comparison-table.php';

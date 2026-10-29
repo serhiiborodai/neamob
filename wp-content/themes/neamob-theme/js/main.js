@@ -61,7 +61,35 @@
         initHeaderMegaMenus();
         initPortfolioBlockVideos();
         initVideoOverlay();
+        initPresentationVideoAutoplay();
     });
+
+    /**
+     * Homepage presentation video: muted autoplay when scrolled into view.
+     */
+    function initPresentationVideoAutoplay() {
+        var video = document.querySelector('[data-autoplay-on-scroll]');
+        if (!video || typeof IntersectionObserver === 'undefined') return;
+
+        video.muted = true;
+        video.setAttribute('muted', '');
+        video.playsInline = true;
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    var playPromise = video.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(function () {});
+                    }
+                } else {
+                    video.pause();
+                }
+            });
+        }, { threshold: 0.35 });
+
+        observer.observe(video);
+    }
 
     function initLogoSliderClone() {
         var track = document.querySelector('.logo-slider__track');

@@ -165,45 +165,9 @@ if (!empty($client_logos)):
 </section>
 <?php endif; ?>
 
-<!-- Services Section (Redesign grid) -->
-<?php
-$service_pages = neamob_get_redesign_service_pages();
-if (!empty($service_pages)):
-?>
-<section class="services-section-v2">
-    <div class="container">
-        <div class="services-section-v2__layout">
-            <h2 class="services-section-v2__title"><?php echo esc_html($services_section_title); ?></h2>
-            <div class="services-section-v2__grid">
-                <?php foreach ($service_pages as $service_page):
-                    $pid = $service_page->ID;
-                    $slug = $service_page->post_name;
-                    $icon = neamob_get_service_card_icon($slug);
-                    $short_desc = get_field('service_short_description', $pid)
-                        ?: get_field('service_hero_subtitle', $pid)
-                        ?: get_the_excerpt($pid);
-                    if (empty($short_desc)) {
-                        $cnt = get_post_field('post_content', $pid);
-                        $short_desc = $cnt ? wp_trim_words(strip_tags($cnt), 35, '') : '';
-                    }
-                ?>
-                <article class="service-card-v2">
-                    <div class="service-card-v2__icon" style="--icon-bg: <?php echo esc_attr($icon['bg']); ?>">
-                        <img src="<?php echo esc_url($icon['url']); ?>" alt="" width="24" height="24" loading="lazy">
-                    </div>
-                    <h3 class="service-card-v2__title"><?php echo esc_html(get_the_title($pid)); ?></h3>
-                    <p class="service-card-v2__text"><?php echo esc_html($short_desc); ?></p>
-                    <a href="<?php echo esc_url(get_permalink($pid)); ?>" class="btn-updated btn-updated--ghost service-card-v2__link">
-                        <span class="btn-updated__dot" aria-hidden="true"></span>
-                        <span class="btn-updated__label">Read More</span>
-                    </a>
-                </article>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
+<?php get_template_part('template-parts/home-v2/presentation-video'); ?>
+
+<?php get_template_part('template-parts/home-v2/services-section'); ?>
 
 <!-- CTA Short Form (Redesign) — after Services, before BI -->
 <?php get_template_part('template-parts/cta-short-form'); ?>
