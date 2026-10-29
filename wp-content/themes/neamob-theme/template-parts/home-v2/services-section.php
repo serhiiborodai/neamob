@@ -10,6 +10,7 @@ if (!defined('ABSPATH')) {
 }
 
 $theme_uri = get_template_directory_uri();
+$arrow_src = $theme_uri . '/assets/icons/redesign/arrow-up-right.svg';
 
 $services = [
     [
@@ -85,19 +86,19 @@ $audit_href = '#audit-form';
 
 <section id="services" class="services-section-v2" aria-labelledby="services-title">
     <div class="container">
-        <div class="services-section-v2__intro">
-            <div class="services-section-v2__aside">
-                <h2 id="services-title" class="services-section-v2__label">Our services</h2>
-                <p class="services-section-v2__cta-text"><?php echo esc_html($cta_text); ?></p>
-                <a href="<?php echo esc_url($audit_href); ?>" class="btn-updated btn-updated--primary services-section-v2__cta" data-open-audit-form>
-                    <span class="btn-updated__dot" aria-hidden="true"></span>
-                    <span class="btn-updated__label">Book a Free Audit</span>
-                </a>
-            </div>
+        <div class="services-section-v2__top">
             <div class="services-section-v2__lead">
+                <h2 id="services-title" class="services-section-v2__label">Our services</h2>
                 <p class="services-section-v2__statement">NeaMob is a performance marketing agency. We bring strategy, paid media, creative, analytics and reporting together in one team.</p>
                 <p class="services-section-v2__sub">We provide weekly and monthly performance reports, while our team monitors your campaigns daily to identify opportunities and optimize results.</p>
             </div>
+            <aside class="services-section-v2__audit-cta services-section-v2__audit-cta--desktop">
+                <p class="services-section-v2__audit-cta-text"><?php echo esc_html($cta_text); ?></p>
+                <a href="<?php echo esc_url($audit_href); ?>" class="btn-updated btn-updated--primary" data-open-audit-form>
+                    <span class="btn-updated__dot" aria-hidden="true"></span>
+                    <span class="btn-updated__label">Book a Free Audit</span>
+                </a>
+            </aside>
         </div>
 
         <div class="services-section-v2__rows">
@@ -130,13 +131,13 @@ $audit_href = '#audit-form';
             <?php endforeach; ?>
         </div>
 
-        <div class="services-section-v2__mobile-cta">
-            <p class="services-section-v2__mobile-cta-text"><?php echo esc_html($cta_text); ?></p>
+        <aside class="services-section-v2__audit-cta services-section-v2__audit-cta--mobile">
+            <p class="services-section-v2__audit-cta-text"><?php echo esc_html($cta_text); ?></p>
             <a href="<?php echo esc_url($audit_href); ?>" class="btn-updated btn-updated--primary" data-open-audit-form>
                 <span class="btn-updated__dot" aria-hidden="true"></span>
                 <span class="btn-updated__label">Book a Free Audit</span>
             </a>
-        </div>
+        </aside>
 
         <div class="services-capabilities">
             <?php foreach ($capabilities as $heading => $items): ?>
@@ -148,12 +149,8 @@ $audit_href = '#audit-form';
                                 <li>
                                     <?php if (!empty($item['url'])): ?>
                                         <a class="services-capabilities__link" href="<?php echo esc_url($item['url']); ?>">
-                                            <?php echo esc_html($item['label']); ?>
-                                            <span class="services-capabilities__arrow" aria-hidden="true">
-                                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-                                                </svg>
-                                            </span>
+                                            <span><?php echo esc_html($item['label']); ?></span>
+                                            <img class="services-capabilities__arrow" src="<?php echo esc_url($arrow_src); ?>" alt="" width="14" height="14" loading="lazy">
                                         </a>
                                     <?php else: ?>
                                         <?php echo esc_html($item['label']); ?>
