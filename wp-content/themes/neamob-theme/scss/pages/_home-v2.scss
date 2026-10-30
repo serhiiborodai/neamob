@@ -1126,7 +1126,7 @@ body.has-header-v2 {
     // ------------------------------------------------------------------
     .home-presentation-video {
         padding: var(--space-4xl) 0 0;
-        background: var(--color-navy-neutral-0);
+        background: var(--color-navy-neutral-5); // #F9FAFB
 
         .container {
             @extend %v2-container;
@@ -1163,8 +1163,8 @@ body.has-header-v2 {
     // Our services v2 (list rows + capabilities)
     // ------------------------------------------------------------------
     .services-section-v2 {
-        padding: var(--space-4xl) 0;
-        background: var(--color-navy-neutral-0);
+        padding: 67px 0 var(--space-4xl);
+        background: var(--color-navy-neutral-5); // #F9FAFB
 
         .container {
             @extend %v2-container;
@@ -1184,14 +1184,15 @@ body.has-header-v2 {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 24px;
+            gap: 41px;
+            padding-top: 13px;
         }
 
         &__aside-cta {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 20px;
+            gap: 16px;
         }
 
         &__aside-text {
@@ -1200,7 +1201,7 @@ body.has-header-v2 {
             font-family: var(--font-family-body);
             font-size: var(--font-size-xs); // 14px
             font-weight: var(--font-weight-xs);
-            line-height: var(--font-line-height-m); // ~22–26
+            line-height: 1.55;
             color: var(--color-text-body-white-background); // #495B75
         }
 
@@ -1222,7 +1223,7 @@ body.has-header-v2 {
         }
 
         &__statement {
-            margin: 0 0 16px;
+            margin: 0 0 23px;
             font-family: var(--font-family-title);
             font-size: var(--font-size-2xl); // 28px
             font-weight: var(--font-weight-s); // 500
@@ -1231,7 +1232,7 @@ body.has-header-v2 {
         }
 
         &__sub {
-            margin: 0 0 40px;
+            margin: 0 0 34px;
             font-family: var(--font-family-body);
             font-size: var(--font-size-l); // 20px
             font-weight: var(--font-weight-xs);
@@ -1322,13 +1323,14 @@ body.has-header-v2 {
     .service-row-v2 {
         display: grid;
         grid-template-columns: 48px minmax(0, 1fr);
-        column-gap: 20px;
-        padding: 32px 0;
+        column-gap: 25px;
+        padding: 29px 0;
+        // Separators only between rows — not above first / below last
+        border-top: 0;
         border-bottom: 1px solid var(--color-border-subtle);
 
-        &:first-child {
-            border-top: 1px solid var(--color-border-subtle);
-            padding-top: 32px;
+        &:last-child {
+            border-bottom: 0;
         }
 
         &__icon {
@@ -1356,7 +1358,7 @@ body.has-header-v2 {
             align-items: flex-start;
             justify-content: space-between;
             gap: 16px;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
         &__title {
@@ -1376,11 +1378,11 @@ body.has-header-v2 {
             line-height: var(--font-captions-line-height);
             letter-spacing: var(--font-captions-letter-spacing);
             color: #66748a;
-            padding-top: 4px;
+            padding-top: 0;
         }
 
         &__text {
-            margin: 0 0 20px;
+            margin: 0 0 15px;
             max-width: 672px;
             font-family: var(--font-family-body);
             font-size: var(--font-size-xs); // 14
@@ -1392,16 +1394,13 @@ body.has-header-v2 {
         &__link {
             // btn-updated--ghost: Poppins 500 / 16 / #061526 + brand dot
             align-self: flex-start;
+            margin-left: -4px;
         }
 
         @media (max-width: 640px) {
             grid-template-columns: 42px minmax(0, 1fr);
             column-gap: 14px;
             padding: 24px 0;
-
-            &:first-child {
-                padding-top: 24px;
-            }
 
             &__icon {
                 width: 42px;
@@ -1416,6 +1415,10 @@ body.has-header-v2 {
             &__text {
                 margin-bottom: 16px;
             }
+
+            &__link {
+                margin-left: 0;
+            }
         }
     }
 
@@ -1423,14 +1426,14 @@ body.has-header-v2 {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 32px;
-        margin-top: var(--space-3xl);
+        margin-top: 33px;
         padding: 40px;
         border-radius: 20px;
         border: 1px solid #e6ebf2;
         background: var(--color-navy-neutral-0);
 
         &__heading {
-            margin: 0 0 var(--space-md);
+            margin: 0 0 18px;
             font-family: var(--font-family-body);
             font-size: 13px;
             font-weight: var(--font-weight-s);
