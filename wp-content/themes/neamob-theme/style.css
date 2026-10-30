@@ -4631,13 +4631,13 @@ body.has-header-v2 .services-section-v2__audit-cta-text {
   }
   .redesign-preview .services-section-v2__statement,
   body.has-header-v2 .services-section-v2__statement {
-    font-size: 22px;
+    font-size: var(--font-size-2xl);
     line-height: 1.36;
     margin-bottom: 16px;
   }
   .redesign-preview .services-section-v2__sub,
   body.has-header-v2 .services-section-v2__sub {
-    font-size: 18px;
+    font-size: var(--font-size-l);
     line-height: 1.54;
     margin-bottom: 32px;
   }

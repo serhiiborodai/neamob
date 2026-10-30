@@ -1307,13 +1307,15 @@ body.has-header-v2 {
             }
 
             &__statement {
-                font-size: 22px;
+                // Keep token: at ≤640 --font-size-2xl remaps to 22px (not --font-size-xl → 18px)
+                font-size: var(--font-size-2xl);
                 line-height: 1.36;
                 margin-bottom: 16px;
             }
 
             &__sub {
-                font-size: 18px;
+                // Keep token: at ≤640 --font-size-l remaps to 18px
+                font-size: var(--font-size-l);
                 line-height: 1.54;
                 margin-bottom: 32px;
             }
