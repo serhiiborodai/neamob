@@ -60,8 +60,6 @@ $stats_card_url = add_query_arg('v', '2', get_template_directory_uri() . '/asset
             </div>
         </div>
         <div class="value-reports value-reports--v2">
-            <p class="value-reports__label">Some of Our Reports</p>
-            <div class="value-reports__rule" aria-hidden="true"></div>
             <div class="value-reports__columns">
                 <?php foreach ($value_report_groups as $group):
                     $title = trim($group['group_title'] ?? '');

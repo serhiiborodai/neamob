@@ -61,34 +61,73 @@
         initHeaderMegaMenus();
         initPortfolioBlockVideos();
         initVideoOverlay();
-        initPresentationVideoAutoplay();
+        initPresentationVideo();
     });
 
     /**
-     * Homepage presentation video: muted autoplay when scrolled into view.
+     * Homepage presentation video: paused by default, click to play/pause with sound.
+     * Play button is visible only while paused / not playing.
      */
-    function initPresentationVideoAutoplay() {
-        var video = document.querySelector('[data-autoplay-on-scroll]');
-        if (!video || typeof IntersectionObserver === 'undefined') return;
+    function initPresentationVideo() {
+        var frame = document.querySelector('[data-presentation-video]');
+        if (!frame) return;
 
-        video.muted = true;
-        video.setAttribute('muted', '');
+        var video = frame.querySelector('.home-presentation-video__player');
+        var playBtn = frame.querySelector('.home-presentation-video__play');
+        if (!video) return;
+
         video.playsInline = true;
+        video.muted = false;
+        video.removeAttribute('muted');
+        video.pause();
 
-        var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    var playPromise = video.play();
-                    if (playPromise && typeof playPromise.catch === 'function') {
-                        playPromise.catch(function () {});
-                    }
+        function syncUi() {
+            var playing = !video.paused && !video.ended;
+            frame.classList.toggle('is-playing', playing);
+            frame.setAttribute('aria-label', playing ? 'Pause presentation video' : 'Play presentation video');
+            if (playBtn) {
+                if (playing) {
+                    playBtn.setAttribute('hidden', '');
                 } else {
-                    video.pause();
+                    playBtn.removeAttribute('hidden');
                 }
-            });
-        }, { threshold: 0.35 });
+            }
+        }
 
-        observer.observe(video);
+        function toggle() {
+            if (video.paused || video.ended) {
+                video.muted = false;
+                video.removeAttribute('muted');
+                var playPromise = video.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(function () {
+                        syncUi();
+                    });
+                }
+            } else {
+                video.pause();
+            }
+            syncUi();
+        }
+
+        frame.addEventListener('click', function (e) {
+            e.preventDefault();
+            toggle();
+        });
+
+        frame.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggle();
+            }
+        });
+
+        video.addEventListener('play', syncUi);
+        video.addEventListener('playing', syncUi);
+        video.addEventListener('pause', syncUi);
+        video.addEventListener('ended', syncUi);
+
+        syncUi();
     }
 
     function initLogoSliderClone() {

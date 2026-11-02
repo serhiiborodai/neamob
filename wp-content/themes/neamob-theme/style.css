@@ -4462,10 +4462,12 @@ body.has-header-v2 .home-presentation-video {
 }
 .redesign-preview .home-presentation-video__frame,
 body.has-header-v2 .home-presentation-video__frame {
+  position: relative;
   border-radius: var(--radius-2xl);
   overflow: hidden;
   background: var(--color-navy-neutral-10);
   aspect-ratio: 16/9;
+  cursor: pointer;
 }
 .redesign-preview .home-presentation-video__player,
 body.has-header-v2 .home-presentation-video__player {
@@ -4473,6 +4475,33 @@ body.has-header-v2 .home-presentation-video__player {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
+}
+.redesign-preview .home-presentation-video__play,
+body.has-header-v2 .home-presentation-video__play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: none;
+}
+.redesign-preview .home-presentation-video__play[hidden],
+body.has-header-v2 .home-presentation-video__play[hidden] {
+  display: none !important;
+}
+.redesign-preview .home-presentation-video__play img,
+body.has-header-v2 .home-presentation-video__play img {
+  width: 119px;
+  height: 80px;
+  display: block;
+  filter: drop-shadow(0 4px 16px rgba(6, 21, 38, 0.35));
 }
 @media (max-width: 640px) {
   .redesign-preview .home-presentation-video,
@@ -4486,6 +4515,11 @@ body.has-header-v2 .home-presentation-video__player {
   .redesign-preview .home-presentation-video__frame,
   body.has-header-v2 .home-presentation-video__frame {
     border-radius: var(--radius-xl);
+  }
+  .redesign-preview .home-presentation-video__play img,
+  body.has-header-v2 .home-presentation-video__play img {
+    width: 89px;
+    height: 60px;
   }
 }
 .redesign-preview .services-section-v2,

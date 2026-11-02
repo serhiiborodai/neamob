@@ -193,7 +193,6 @@ endif;
         </div>
         <?php if ($value_tags): ?>
             <div class="value-reports">
-                <p class="value-reports__label">Some of Our Reports</p>
                 <div class="value-reports__tags">
                     <?php foreach ($value_tags as $tag):
                         $style = $tag['tag_style'] ?? 'default';
@@ -216,7 +215,6 @@ endif;
         <?php else: ?>
             <!-- Default tags if none set -->
             <div class="value-reports">
-                <p class="value-reports__label">Some of Our Reports</p>
                 <div class="value-reports__tags">
                     <a class="report-tag">Forecasting</a>
                     <a class="report-tag">Profitability</a>

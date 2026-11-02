@@ -1133,10 +1133,12 @@ body.has-header-v2 {
         }
 
         &__frame {
+            position: relative;
             border-radius: var(--radius-2xl);
             overflow: hidden;
             background: var(--color-navy-neutral-10);
             aspect-ratio: 16 / 9;
+            cursor: pointer;
         }
 
         &__player {
@@ -1144,6 +1146,33 @@ body.has-header-v2 {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            pointer-events: none;
+        }
+
+        &__play {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            pointer-events: none; // whole frame handles click/keyboard
+
+            &[hidden] {
+                display: none !important;
+            }
+
+            img {
+                width: 119px;
+                height: 80px;
+                display: block;
+                filter: drop-shadow(0 4px 16px rgba(6, 21, 38, 0.35));
+            }
         }
 
         @media (max-width: 640px) {
@@ -1155,6 +1184,11 @@ body.has-header-v2 {
 
             &__frame {
                 border-radius: var(--radius-xl);
+            }
+
+            &__play img {
+                width: 89px;
+                height: 60px;
             }
         }
     }
