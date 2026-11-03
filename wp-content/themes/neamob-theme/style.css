@@ -5454,17 +5454,7 @@ body.has-header-v2 .value-section--v2 .value-reports__column-items {
   }
   .redesign-preview .value-section--v2 .value-stats-card--v2,
   body.has-header-v2 .value-section--v2 .value-stats-card--v2 {
-    position: static;
-    width: auto;
-    display: block;
-    transform: rotate(5deg);
-    top: auto;
-    left: auto;
-  }
-  .redesign-preview .value-section--v2 .value-stats-card--v2 img,
-  body.has-header-v2 .value-section--v2 .value-stats-card--v2 img {
-    width: 70%;
-    margin: 0 auto;
+    display: none;
   }
   .redesign-preview .value-section--v2 .value-laptop--v2,
   body.has-header-v2 .value-section--v2 .value-laptop--v2 {

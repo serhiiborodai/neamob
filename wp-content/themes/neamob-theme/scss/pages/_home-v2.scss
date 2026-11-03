@@ -2144,18 +2144,9 @@ body.has-header-v2 {
                 justify-content: flex-end;
             }
 
+            // Manager: hide blue +358% stats card under laptop on mobile — looks odd stacked
             .value-stats-card--v2 {
-                position: static;
-                width: auto;
-                display: block;
-                transform: rotate(5deg);
-                top: auto;
-                left: auto;
-
-                img {
-                    width: 70%;
-                    margin: 0 auto;
-                }
+                display: none;
             }
 
             .value-laptop--v2 {
