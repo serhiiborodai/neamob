@@ -19,14 +19,6 @@ $value_button_link = get_field('value_button_link', $front_page_id);
 $value_button_url = ($value_button_link && !empty($value_button_link['url'])) ? $value_button_link['url'] : '#audit-form';
 $value_stats_number = get_field('value_stats_number', $front_page_id) ?: '+358%';
 $value_stats_label = get_field('value_stats_label', $front_page_id) ?: 'Qualified Leads YoY';
-$value_report_groups = get_field('value_report_groups', $front_page_id);
-if (empty($value_report_groups) || !is_array($value_report_groups)) {
-    $value_report_groups = [
-        ['group_title' => 'Money', 'group_items' => 'Profitability · Cash Flow · Lifetime value · Cost per Acquisition'],
-        ['group_title' => 'Channels', 'group_items' => 'Amazon and Shopify · Offline/Organic Tracking'],
-        ['group_title' => 'Growth', 'group_items' => 'Forecasting · Funnel Analysis · Traffic Sources · Attribution'],
-    ];
-}
 
 $laptop_url = add_query_arg('v', '2', get_template_directory_uri() . '/assets/images/value-laptop.png');
 $stats_card_url = add_query_arg('v', '2', get_template_directory_uri() . '/assets/images/value-stats-card.png');
@@ -50,22 +42,6 @@ $stats_card_url = add_query_arg('v', '2', get_template_directory_uri() . '/asset
                 <div class="value-laptop value-laptop--v2">
                     <img src="<?php echo esc_url($laptop_url); ?>" alt="NeaMob Dashboard" loading="lazy">
                 </div>
-            </div>
-        </div>
-        <div class="value-reports value-reports--v2">
-            <div class="value-reports__columns">
-                <?php foreach ($value_report_groups as $group):
-                    $title = trim($group['group_title'] ?? '');
-                    $items = trim($group['group_items'] ?? '');
-                    if ($title === '' && $items === '') {
-                        continue;
-                    }
-                    ?>
-                <div class="value-reports__column">
-                    <?php if ($title): ?><h3 class="value-reports__column-title"><?php echo esc_html($title); ?></h3><?php endif; ?>
-                    <?php if ($items): ?><p class="value-reports__column-items"><?php echo esc_html($items); ?></p><?php endif; ?>
-                </div>
-                <?php endforeach; ?>
             </div>
         </div>
     </div>

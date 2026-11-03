@@ -48,14 +48,6 @@ $cta_short_text = get_field('cta_short_text') ?: 'Fill out the form and our team
 $faq_cta_text = get_field('faq_cta_text') ?: 'Book a Free Audit';
 $faq_cta_link = get_field('faq_cta_link');
 $faq_cta_url = ($faq_cta_link && !empty($faq_cta_link['url'])) ? $faq_cta_link['url'] : '#audit-form';
-$value_report_groups = get_field('value_report_groups');
-if (empty($value_report_groups) || !is_array($value_report_groups)) {
-    $value_report_groups = [
-        ['group_title' => 'Money', 'group_items' => 'Profitability · Cash Flow · Lifetime value · Cost per Acquisition'],
-        ['group_title' => 'Channels', 'group_items' => 'Amazon and Shopify · Offline/Organic Tracking'],
-        ['group_title' => 'Growth', 'group_items' => 'Forecasting · Funnel Analysis · Traffic Sources · Attribution'],
-    ];
-}
 $icon_base = get_template_directory_uri() . '/assets/icons/redesign/';
 $hero_bg_default = get_template_directory_uri() . '/assets/images/hp.webp';
 $hero_bg_mobile = get_template_directory_uri() . '/assets/images/hp-mobile.webp';

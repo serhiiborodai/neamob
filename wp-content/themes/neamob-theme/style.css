@@ -4490,7 +4490,6 @@ body.has-header-v2 .home-presentation-video__play {
   border: 0;
   background: transparent;
   cursor: pointer;
-  pointer-events: none;
 }
 .redesign-preview .home-presentation-video__play[hidden],
 body.has-header-v2 .home-presentation-video__play[hidden] {
@@ -4502,6 +4501,105 @@ body.has-header-v2 .home-presentation-video__play img {
   height: 80px;
   display: block;
   filter: drop-shadow(0 4px 16px rgba(6, 21, 38, 0.35));
+}
+.redesign-preview .home-presentation-video__controls,
+body.has-header-v2 .home-presentation-video__controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, rgba(6, 21, 38, 0) 0%, rgba(6, 21, 38, 0.72) 100%);
+  box-sizing: border-box;
+  cursor: default;
+}
+.redesign-preview .home-presentation-video__ctrl-btn,
+body.has-header-v2 .home-presentation-video__ctrl-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+}
+.redesign-preview .home-presentation-video__ctrl-btn:hover, .redesign-preview .home-presentation-video__ctrl-btn:focus-visible,
+body.has-header-v2 .home-presentation-video__ctrl-btn:hover,
+body.has-header-v2 .home-presentation-video__ctrl-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.24);
+  outline: none;
+}
+.redesign-preview .home-presentation-video__icon,
+body.has-header-v2 .home-presentation-video__icon {
+  display: block;
+}
+.redesign-preview .home-presentation-video__scrub,
+body.has-header-v2 .home-presentation-video__scrub {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.redesign-preview .home-presentation-video__progress,
+body.has-header-v2 .home-presentation-video__progress {
+  --progress: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  margin: 0;
+  border-radius: 999px;
+  background: linear-gradient(to right, #0094ff 0%, #0094ff var(--progress), rgba(255, 255, 255, 0.35) var(--progress), rgba(255, 255, 255, 0.35) 100%);
+  cursor: pointer;
+}
+.redesign-preview .home-presentation-video__progress::-webkit-slider-thumb,
+body.has-header-v2 .home-presentation-video__progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.redesign-preview .home-presentation-video__progress::-moz-range-thumb,
+body.has-header-v2 .home-presentation-video__progress::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.redesign-preview .home-presentation-video__progress::-moz-range-track,
+body.has-header-v2 .home-presentation-video__progress::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: transparent;
+}
+.redesign-preview .home-presentation-video__time,
+body.has-header-v2 .home-presentation-video__time {
+  flex: 0 0 auto;
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  min-width: 7.5em;
+  text-align: right;
 }
 @media (max-width: 640px) {
   .redesign-preview .home-presentation-video,
@@ -4520,6 +4618,21 @@ body.has-header-v2 .home-presentation-video__play img {
   body.has-header-v2 .home-presentation-video__play img {
     width: 89px;
     height: 60px;
+  }
+  .redesign-preview .home-presentation-video__controls,
+  body.has-header-v2 .home-presentation-video__controls {
+    gap: 8px;
+    padding: 10px 10px;
+  }
+  .redesign-preview .home-presentation-video__ctrl-btn,
+  body.has-header-v2 .home-presentation-video__ctrl-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .redesign-preview .home-presentation-video__time,
+  body.has-header-v2 .home-presentation-video__time {
+    font-size: 11px;
+    min-width: 6.75em;
   }
 }
 .redesign-preview .services-section-v2,

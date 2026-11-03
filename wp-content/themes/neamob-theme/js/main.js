@@ -65,69 +65,206 @@
     });
 
     /**
-     * Homepage presentation video: paused by default, click to play/pause with sound.
-     * Play button is visible only while paused / not playing.
+     * Homepage presentation video: pause by default + custom controls
+     * (center play, toolbar play/pause, scrubber with duration, mute).
      */
     function initPresentationVideo() {
         var frame = document.querySelector('[data-presentation-video]');
         if (!frame) return;
 
         var video = frame.querySelector('.home-presentation-video__player');
-        var playBtn = frame.querySelector('.home-presentation-video__play');
+        var playOverlay = frame.querySelector('[data-presentation-play]');
+        var toggleBtn = frame.querySelector('[data-presentation-toggle]');
+        var muteBtn = frame.querySelector('[data-presentation-mute]');
+        var progress = frame.querySelector('[data-presentation-progress]');
+        var timeEl = frame.querySelector('[data-presentation-time]');
+        var iconPlay = toggleBtn ? toggleBtn.querySelector('.home-presentation-video__icon--play') : null;
+        var iconPause = toggleBtn ? toggleBtn.querySelector('.home-presentation-video__icon--pause') : null;
+        var iconSound = muteBtn ? muteBtn.querySelector('.home-presentation-video__icon--sound') : null;
+        var iconMuted = muteBtn ? muteBtn.querySelector('.home-presentation-video__icon--muted') : null;
         if (!video) return;
+
+        var seeking = false;
+        var PROGRESS_MAX = 1000;
 
         video.playsInline = true;
         video.muted = false;
         video.removeAttribute('muted');
         video.pause();
 
-        function syncUi() {
+        function formatTime(seconds) {
+            if (!isFinite(seconds) || seconds < 0) return '0:00';
+            var total = Math.floor(seconds);
+            var m = Math.floor(total / 60);
+            var s = total % 60;
+            return m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        function duration() {
+            var d = video.duration;
+            return (isFinite(d) && d > 0) ? d : 0;
+        }
+
+        function syncProgress() {
+            var d = duration();
+            var t = video.currentTime || 0;
+            if (progress && !seeking) {
+                progress.value = d ? String(Math.round((t / d) * PROGRESS_MAX)) : '0';
+                progress.setAttribute('aria-valuemax', String(Math.round(d)));
+                progress.setAttribute('aria-valuenow', String(Math.round(t)));
+                progress.setAttribute('aria-valuetext', formatTime(t) + ' of ' + formatTime(d));
+            }
+            if (timeEl) {
+                timeEl.textContent = formatTime(t) + ' / ' + formatTime(d);
+            }
+            if (progress && d) {
+                var pct = (t / d) * 100;
+                progress.style.setProperty('--progress', pct + '%');
+            } else if (progress) {
+                progress.style.setProperty('--progress', '0%');
+            }
+        }
+
+        function syncMuteUi() {
+            var muted = !!video.muted || video.volume === 0;
+            if (muteBtn) {
+                muteBtn.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+                muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+            }
+            if (iconSound) iconSound.hidden = muted;
+            if (iconMuted) iconMuted.hidden = !muted;
+            frame.classList.toggle('is-muted', muted);
+        }
+
+        function syncPlayUi() {
             var playing = !video.paused && !video.ended;
             frame.classList.toggle('is-playing', playing);
-            frame.setAttribute('aria-label', playing ? 'Pause presentation video' : 'Play presentation video');
-            if (playBtn) {
+            if (playOverlay) {
                 if (playing) {
-                    playBtn.setAttribute('hidden', '');
+                    playOverlay.setAttribute('hidden', '');
                 } else {
-                    playBtn.removeAttribute('hidden');
+                    playOverlay.removeAttribute('hidden');
                 }
+                playOverlay.setAttribute('aria-label', playing ? 'Pause presentation video' : 'Play presentation video');
             }
+            if (toggleBtn) {
+                toggleBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+            }
+            if (iconPlay) iconPlay.hidden = playing;
+            if (iconPause) iconPause.hidden = !playing;
         }
 
-        function toggle() {
+        function play() {
+            video.muted = false;
+            video.removeAttribute('muted');
+            var playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(function () {
+                    syncPlayUi();
+                    syncMuteUi();
+                });
+            }
+            syncPlayUi();
+            syncMuteUi();
+        }
+
+        function pause() {
+            video.pause();
+            syncPlayUi();
+        }
+
+        function togglePlay() {
             if (video.paused || video.ended) {
-                video.muted = false;
-                video.removeAttribute('muted');
-                var playPromise = video.play();
-                if (playPromise && typeof playPromise.catch === 'function') {
-                    playPromise.catch(function () {
-                        syncUi();
-                    });
-                }
+                play();
             } else {
-                video.pause();
+                pause();
             }
-            syncUi();
         }
 
-        frame.addEventListener('click', function (e) {
-            e.preventDefault();
-            toggle();
-        });
+        function seekFromProgressValue(value) {
+            var d = duration();
+            if (!d) return;
+            var ratio = Math.min(PROGRESS_MAX, Math.max(0, Number(value) || 0)) / PROGRESS_MAX;
+            video.currentTime = ratio * d;
+            syncProgress();
+        }
 
-        frame.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
+        if (playOverlay) {
+            playOverlay.addEventListener('click', function (e) {
                 e.preventDefault();
-                toggle();
-            }
+                e.stopPropagation();
+                togglePlay();
+            });
+        }
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                togglePlay();
+            });
+        }
+
+        if (muteBtn) {
+            muteBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                video.muted = !video.muted;
+                if (!video.muted && video.volume === 0) {
+                    video.volume = 1;
+                }
+                syncMuteUi();
+            });
+        }
+
+        if (progress) {
+            progress.max = String(PROGRESS_MAX);
+
+            progress.addEventListener('pointerdown', function () {
+                seeking = true;
+            });
+            progress.addEventListener('pointerup', function () {
+                seeking = false;
+                seekFromProgressValue(progress.value);
+            });
+            progress.addEventListener('input', function () {
+                seeking = true;
+                var d = duration();
+                var ratio = (Number(progress.value) || 0) / PROGRESS_MAX;
+                progress.style.setProperty('--progress', (ratio * 100) + '%');
+                if (timeEl && d) {
+                    timeEl.textContent = formatTime(ratio * d) + ' / ' + formatTime(d);
+                }
+            });
+            progress.addEventListener('change', function () {
+                seeking = false;
+                seekFromProgressValue(progress.value);
+            });
+            // Prevent frame-level handlers from stealing scrub interaction
+            progress.addEventListener('click', function (e) {
+                e.stopPropagation();
+            });
+        }
+
+        // Click on the video surface (not controls) toggles play/pause
+        frame.addEventListener('click', function (e) {
+            if (e.target.closest('[data-presentation-controls]')) return;
+            if (e.target.closest('[data-presentation-play]')) return;
+            togglePlay();
         });
 
-        video.addEventListener('play', syncUi);
-        video.addEventListener('playing', syncUi);
-        video.addEventListener('pause', syncUi);
-        video.addEventListener('ended', syncUi);
+        video.addEventListener('timeupdate', syncProgress);
+        video.addEventListener('loadedmetadata', syncProgress);
+        video.addEventListener('durationchange', syncProgress);
+        video.addEventListener('play', syncPlayUi);
+        video.addEventListener('playing', syncPlayUi);
+        video.addEventListener('pause', syncPlayUi);
+        video.addEventListener('ended', syncPlayUi);
+        video.addEventListener('volumechange', syncMuteUi);
 
-        syncUi();
+        syncPlayUi();
+        syncMuteUi();
+        syncProgress();
     }
 
     function initLogoSliderClone() {
