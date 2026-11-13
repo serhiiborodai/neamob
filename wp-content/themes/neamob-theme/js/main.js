@@ -1529,7 +1529,7 @@
             return;
         }
 
-        var items = document.querySelectorAll('.menu-item--services, .menu-item--work, .menu-item--about');
+        var items = document.querySelectorAll('.menu-item--services, .menu-item--work, .menu-item--about, .menu-item--bi');
         if (!items.length) return;
 
         var closeDelay = 180;

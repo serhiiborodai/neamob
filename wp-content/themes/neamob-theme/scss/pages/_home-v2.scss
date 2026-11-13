@@ -189,7 +189,8 @@ body.has-header-v2 {
 
                 .menu-item--services,
                 .menu-item--work,
-                .menu-item--about {
+                .menu-item--about,
+                .menu-item--bi {
                     position: static;
 
                     .services-mega,
@@ -223,6 +224,11 @@ body.has-header-v2 {
                     }
                 }
 
+                .menu-item--bi .services-mega--bi {
+                    grid-template-columns: 1fr;
+                    width: min(520px, calc(100vw - var(--space-1xl)));
+                }
+
                 .menu-item--work .work-mega,
                 .menu-item--about .about-mega {
                     grid-template-columns: minmax(280px, 0.95fr) minmax(280px, 1fr);
@@ -231,7 +237,8 @@ body.has-header-v2 {
 
                 .menu-item--services,
                 .menu-item--work,
-                .menu-item--about {
+                .menu-item--about,
+                .menu-item--bi {
                     &:hover > a,
                     &:focus-within > a,
                     &.is-mega-open > a {

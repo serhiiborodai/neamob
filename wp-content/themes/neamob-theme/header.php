@@ -146,7 +146,33 @@ f.parentNode.insertBefore(j, f);
                                             </aside>
                                         </div>
                                     </li>
-                                    <li><a href="<?php echo esc_url(home_url('/business-intelligence/')); ?>">Business Intelligence</a></li>
+                                    <li class="menu-item-has-children menu-item--bi">
+                                        <a href="<?php echo esc_url(home_url('/business-intelligence/')); ?>" class="nav-menu__trigger" aria-haspopup="true" aria-expanded="false">Business Intelligence</a>
+                                        <?php
+                                        $bi_children = function_exists('neamob_get_all_bi_dashboard_pages')
+                                            ? neamob_get_all_bi_dashboard_pages()
+                                            : [];
+                                        if ($bi_children):
+                                        ?>
+                                        <div class="services-mega services-mega--bi" role="menu" aria-label="Business Intelligence">
+                                            <div class="services-mega__grid services-mega__grid--bi">
+                                                <a class="services-mega__item" href="<?php echo esc_url(home_url('/business-intelligence/')); ?>" role="menuitem">
+                                                    <span class="services-mega__head">
+                                                        <strong class="services-mega__title">Overview</strong>
+                                                    </span>
+                                                    <span class="services-mega__text">One BI infrastructure for every answer.</span>
+                                                </a>
+                                                <?php foreach ($bi_children as $bi_item): ?>
+                                                <a class="services-mega__item" href="<?php echo esc_url($bi_item['url']); ?>" role="menuitem">
+                                                    <span class="services-mega__head">
+                                                        <strong class="services-mega__title"><?php echo esc_html($bi_item['nav_title']); ?></strong>
+                                                    </span>
+                                                </a>
+                                                <?php endforeach; ?>
+                                            </div>
+                                        </div>
+                                        <?php endif; ?>
+                                    </li>
                                     <li class="menu-item-has-children menu-item--work">
                                         <a href="<?php echo esc_url(home_url('/portfolio/')); ?>">Our Work</a>
                                         <?php

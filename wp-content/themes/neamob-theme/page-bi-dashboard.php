@@ -1,0 +1,381 @@
+<?php
+/**
+ * Template Name: BI Dashboard Subpage
+ * Shared layout for E-commerce / Apps / Lead Generation dashboard pages.
+ *
+ * @package Neamob_Theme
+ */
+
+get_header();
+
+$content = function_exists( 'neamob_get_bi_dashboard_content' ) ? neamob_get_bi_dashboard_content() : null;
+if ( ! $content ) {
+	echo '<main class="bi-dash"><div class="container"><p>Content not found for this page.</p></div></main>';
+	get_footer();
+	return;
+}
+
+$theme_uri = get_template_directory_uri();
+$img_base  = $theme_uri . '/assets/images/bi-dashboards/';
+$icon_base = $theme_uri . '/assets/icons/bi-dashboards/';
+$bi_url    = home_url( '/business-intelligence/' );
+
+$hero  = $content['hero'] ?? array();
+$intro = $content['intro'] ?? array();
+$ov    = $content['overview'] ?? array();
+$prob  = $content['problem'] ?? array();
+$how   = $content['how'] ?? array();
+$attr  = $content['attribution'] ?? array();
+$rules = $content['data_rules'] ?? null;
+$funnel = $content['funnel'] ?? null;
+$tabs  = $content['tabs'] ?? array();
+$proof = $content['proof'] ?? array();
+$faq   = $content['faq'] ?? array();
+$close = $content['closing'] ?? array();
+?>
+
+<main class="bi-dash">
+	<section class="bi-dash-hero">
+		<div class="container">
+			<nav class="bi-dash-hero__crumbs" aria-label="Breadcrumb">
+				<a href="<?php echo esc_url( $bi_url ); ?>">Business Intelligence</a>
+				<span aria-hidden="true">/</span>
+				<span><?php echo esc_html( $content['breadcrumb'] ?? '' ); ?></span>
+			</nav>
+			<div class="bi-dash-hero__grid">
+				<div class="bi-dash-hero__copy">
+					<h1 class="bi-dash-hero__title">
+						<?php
+						if ( ! empty( $hero['h1_html'] ) ) {
+							echo wp_kses_post( $hero['h1_html'] );
+						} else {
+							echo esc_html( $hero['h1'] ?? '' );
+						}
+						?>
+					</h1>
+					<?php if ( ! empty( $hero['text'] ) ) : ?>
+						<p class="bi-dash-hero__text"><?php echo esc_html( $hero['text'] ); ?></p>
+					<?php endif; ?>
+					<div class="bi-dash-hero__cta">
+						<a href="#audit-form" class="btn-updated btn-updated--primary" data-open-audit-form>
+							<span class="btn-updated__dot" aria-hidden="true"></span>
+							<span class="btn-updated__label"><?php echo esc_html( $hero['primary_cta'] ?? 'Book a Free Audit' ); ?></span>
+						</a>
+						<?php if ( ! empty( $hero['secondary_cta'] ) ) : ?>
+							<a class="bi-dash-hero__link" href="<?php echo esc_url( $hero['secondary_href'] ?? '#how-it-works' ); ?>">
+								<?php echo esc_html( $hero['secondary_cta'] ); ?>
+							</a>
+						<?php endif; ?>
+					</div>
+				</div>
+				<?php if ( ! empty( $hero['hero_image'] ) ) : ?>
+					<div class="bi-dash-hero__visual">
+						<img
+							src="<?php echo esc_url( $img_base . $hero['hero_image'] ); ?>"
+							alt="<?php echo esc_attr( $hero['hero_image_alt'] ?? '' ); ?>"
+							width="700"
+							height="394"
+							loading="eager"
+							decoding="async"
+						>
+					</div>
+				<?php endif; ?>
+			</div>
+		</div>
+	</section>
+
+	<?php if ( $intro ) : ?>
+	<section class="bi-dash-intro">
+		<div class="container">
+			<?php if ( ! empty( $intro['chips'] ) ) : ?>
+				<ul class="bi-dash-intro__chips">
+					<?php foreach ( $intro['chips'] as $chip ) : ?>
+						<li><?php echo esc_html( $chip ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+			<?php if ( ! empty( $intro['text_html'] ) ) : ?>
+				<p class="bi-dash-intro__text"><?php echo wp_kses_post( $intro['text_html'] ); ?></p>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $ov ) : ?>
+	<section class="bi-dash-section bi-dash-overview">
+		<div class="container">
+			<?php if ( ! empty( $ov['eyebrow'] ) ) : ?>
+				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $ov['eyebrow'] ); ?></p>
+			<?php endif; ?>
+			<h2 class="bi-dash-section__title"><?php echo esc_html( $ov['h2'] ?? '' ); ?></h2>
+			<?php foreach ( ( $ov['paragraphs'] ?? array() ) as $p ) : ?>
+				<p class="bi-dash-section__lead"><?php echo esc_html( $p ); ?></p>
+			<?php endforeach; ?>
+			<?php if ( ! empty( $ov['items'] ) ) : ?>
+				<div class="bi-dash-cards bi-dash-cards--3">
+					<?php foreach ( $ov['items'] as $item ) : ?>
+						<article class="bi-dash-card">
+							<span class="bi-dash-card__num" aria-hidden="true"><?php echo esc_html( $item['num'] ?? '' ); ?></span>
+							<h3 class="bi-dash-card__title"><?php echo esc_html( $item['title'] ?? '' ); ?></h3>
+							<p class="bi-dash-card__text"><?php echo esc_html( $item['text'] ?? '' ); ?></p>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $prob ) : ?>
+	<section class="bi-dash-section bi-dash-problem">
+		<div class="container">
+			<?php if ( ! empty( $prob['eyebrow'] ) ) : ?>
+				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $prob['eyebrow'] ); ?></p>
+			<?php endif; ?>
+			<h2 class="bi-dash-section__title"><?php echo esc_html( $prob['h2'] ?? '' ); ?></h2>
+			<?php if ( ! empty( $prob['lead'] ) ) : ?>
+				<p class="bi-dash-section__lead"><?php echo esc_html( $prob['lead'] ); ?></p>
+			<?php endif; ?>
+			<?php if ( ! empty( $prob['items'] ) ) : ?>
+				<div class="bi-dash-cards bi-dash-cards--3">
+					<?php foreach ( $prob['items'] as $item ) : ?>
+						<article class="bi-dash-card bi-dash-card--problem">
+							<span class="bi-dash-card__num" aria-hidden="true"><?php echo esc_html( $item['num'] ?? '' ); ?></span>
+							<h3 class="bi-dash-card__title"><?php echo esc_html( $item['title'] ?? '' ); ?></h3>
+							<p class="bi-dash-card__text"><?php echo esc_html( $item['text'] ?? '' ); ?></p>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $how ) : ?>
+	<section class="bi-dash-section bi-dash-how" id="<?php echo esc_attr( $how['id'] ?? 'how-it-works' ); ?>">
+		<div class="container">
+			<?php if ( ! empty( $how['eyebrow'] ) ) : ?>
+				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $how['eyebrow'] ); ?></p>
+			<?php endif; ?>
+			<h2 class="bi-dash-section__title"><?php echo esc_html( $how['h2'] ?? '' ); ?></h2>
+			<?php if ( ! empty( $how['steps'] ) ) : ?>
+				<div class="bi-dash-how__steps">
+					<?php foreach ( $how['steps'] as $step ) : ?>
+						<article class="bi-dash-how__step">
+							<?php if ( ! empty( $step['image'] ) ) : ?>
+								<img
+									class="bi-dash-how__img"
+									src="<?php echo esc_url( $img_base . $step['image'] ); ?>"
+									alt=""
+									width="280"
+									height="280"
+									loading="lazy"
+								>
+							<?php endif; ?>
+							<span class="bi-dash-how__num"><?php echo esc_html( $step['num'] ?? '' ); ?></span>
+							<h3 class="bi-dash-how__title"><?php echo esc_html( $step['title'] ?? '' ); ?></h3>
+							<p class="bi-dash-how__text"><?php echo esc_html( $step['text'] ?? '' ); ?></p>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+			<?php if ( ! empty( $how['note_html'] ) ) : ?>
+				<p class="bi-dash-how__note"><?php echo wp_kses_post( $how['note_html'] ); ?></p>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $attr ) : ?>
+	<section class="bi-dash-section bi-dash-attr">
+		<div class="container">
+			<?php if ( ! empty( $attr['eyebrow'] ) ) : ?>
+				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $attr['eyebrow'] ); ?></p>
+			<?php endif; ?>
+			<h2 class="bi-dash-section__title"><?php echo esc_html( $attr['h2'] ?? '' ); ?></h2>
+			<?php if ( ! empty( $attr['lead'] ) ) : ?>
+				<p class="bi-dash-section__lead"><?php echo esc_html( $attr['lead'] ); ?></p>
+			<?php endif; ?>
+			<?php if ( ! empty( $attr['diagram'] ) ) : ?>
+				<figure class="bi-dash-attr__diagram">
+					<img src="<?php echo esc_url( $img_base . $attr['diagram'] ); ?>" alt="" width="900" height="508" loading="lazy">
+				</figure>
+			<?php endif; ?>
+			<?php if ( ! empty( $attr['rules'] ) ) : ?>
+				<div class="bi-dash-cards bi-dash-cards--2">
+					<?php foreach ( $attr['rules'] as $rule ) : ?>
+						<article class="bi-dash-card">
+							<?php if ( ! empty( $rule['tag'] ) ) : ?>
+								<span class="bi-dash-card__tag"><?php echo esc_html( $rule['tag'] ); ?></span>
+							<?php endif; ?>
+							<h3 class="bi-dash-card__title"><?php echo esc_html( $rule['title'] ?? '' ); ?></h3>
+							<p class="bi-dash-card__text"><?php echo esc_html( $rule['text'] ?? '' ); ?></p>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $rules ) : ?>
+	<section class="bi-dash-section bi-dash-rules">
+		<div class="container">
+			<?php if ( ! empty( $rules['eyebrow'] ) ) : ?>
+				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $rules['eyebrow'] ); ?></p>
+			<?php endif; ?>
+			<h2 class="bi-dash-section__title"><?php echo esc_html( $rules['h2'] ?? '' ); ?></h2>
+			<?php if ( ! empty( $rules['lead'] ) ) : ?>
+				<p class="bi-dash-section__lead"><?php echo esc_html( $rules['lead'] ); ?></p>
+			<?php endif; ?>
+			<?php if ( ! empty( $rules['rules'] ) ) : ?>
+				<div class="bi-dash-cards bi-dash-cards--2">
+					<?php foreach ( $rules['rules'] as $rule ) : ?>
+						<article class="bi-dash-card">
+							<h3 class="bi-dash-card__title"><?php echo esc_html( $rule['title'] ?? '' ); ?></h3>
+							<p class="bi-dash-card__text"><?php echo esc_html( $rule['text'] ?? '' ); ?></p>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $funnel ) : ?>
+	<section class="bi-dash-section bi-dash-funnel">
+		<div class="container">
+			<?php if ( ! empty( $funnel['eyebrow'] ) ) : ?>
+				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $funnel['eyebrow'] ); ?></p>
+			<?php endif; ?>
+			<h2 class="bi-dash-section__title"><?php echo esc_html( $funnel['h2'] ?? '' ); ?></h2>
+			<?php if ( ! empty( $funnel['lead'] ) ) : ?>
+				<p class="bi-dash-section__lead"><?php echo esc_html( $funnel['lead'] ); ?></p>
+			<?php endif; ?>
+			<?php if ( ! empty( $funnel['items'] ) ) : ?>
+				<div class="bi-dash-cards bi-dash-cards--3">
+					<?php foreach ( $funnel['items'] as $item ) : ?>
+						<article class="bi-dash-card">
+							<h3 class="bi-dash-card__title"><?php echo esc_html( $item['title'] ?? '' ); ?></h3>
+							<p class="bi-dash-card__text"><?php echo esc_html( $item['text'] ?? '' ); ?></p>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $tabs ) : ?>
+	<section class="bi-dash-section bi-dash-tabs">
+		<div class="container">
+			<?php if ( ! empty( $tabs['eyebrow'] ) ) : ?>
+				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $tabs['eyebrow'] ); ?></p>
+			<?php endif; ?>
+			<h2 class="bi-dash-section__title"><?php echo esc_html( $tabs['h2'] ?? '' ); ?></h2>
+			<?php if ( ! empty( $tabs['intro'] ) ) : ?>
+				<p class="bi-dash-section__lead"><?php echo esc_html( $tabs['intro'] ); ?></p>
+			<?php endif; ?>
+			<?php if ( ! empty( $tabs['items'] ) ) : ?>
+				<div class="bi-dash-tabs__grid">
+					<?php foreach ( $tabs['items'] as $tab ) : ?>
+						<article class="bi-dash-tab">
+							<?php if ( ! empty( $tab['icon'] ) ) : ?>
+								<img class="bi-dash-tab__icon" src="<?php echo esc_url( $icon_base . $tab['icon'] ); ?>" alt="" width="40" height="40" loading="lazy">
+							<?php endif; ?>
+							<h3 class="bi-dash-tab__title"><?php echo esc_html( $tab['title'] ?? '' ); ?></h3>
+							<p class="bi-dash-tab__text"><?php echo wp_kses_post( $tab['text'] ?? '' ); ?></p>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $proof ) : ?>
+	<section class="bi-dash-section bi-dash-proof">
+		<div class="container">
+			<div class="bi-dash-proof__grid">
+				<div class="bi-dash-proof__copy">
+					<?php if ( ! empty( $proof['eyebrow'] ) ) : ?>
+						<p class="bi-dash-section__eyebrow"><?php echo esc_html( $proof['eyebrow'] ); ?></p>
+					<?php endif; ?>
+					<h2 class="bi-dash-section__title"><?php echo esc_html( $proof['h2'] ?? '' ); ?></h2>
+					<?php if ( ! empty( $proof['body'] ) ) : ?>
+						<p class="bi-dash-section__lead"><?php echo esc_html( $proof['body'] ); ?></p>
+					<?php endif; ?>
+					<?php if ( ! empty( $proof['chips'] ) ) : ?>
+						<ul class="bi-dash-intro__chips">
+							<?php foreach ( $proof['chips'] as $chip ) : ?>
+								<li><?php echo esc_html( $chip ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+					<a href="#audit-form" class="btn-updated btn-updated--primary" data-open-audit-form>
+						<span class="btn-updated__dot" aria-hidden="true"></span>
+						<span class="btn-updated__label"><?php echo esc_html( $proof['cta'] ?? 'Book a Free Audit' ); ?></span>
+					</a>
+				</div>
+				<?php if ( ! empty( $proof['case'] ) ) : $case = $proof['case']; ?>
+					<aside class="bi-dash-case">
+						<?php if ( ! empty( $case['image'] ) ) : ?>
+							<img src="<?php echo esc_url( $img_base . $case['image'] ); ?>" alt="" width="320" height="320" loading="lazy">
+						<?php endif; ?>
+						<?php if ( ! empty( $case['eyebrow'] ) ) : ?>
+							<p class="bi-dash-case__eyebrow"><?php echo esc_html( $case['eyebrow'] ); ?></p>
+						<?php endif; ?>
+						<p class="bi-dash-case__stat"><?php echo esc_html( $case['stat'] ?? '' ); ?></p>
+						<p class="bi-dash-case__text"><?php echo esc_html( $case['text'] ?? '' ); ?></p>
+						<?php if ( ! empty( $case['link_url'] ) ) : ?>
+							<a class="bi-dash-case__link" href="<?php echo esc_url( home_url( $case['link_url'] ) ); ?>">
+								<?php echo esc_html( $case['link_label'] ?? 'Read the case study' ); ?>
+							</a>
+						<?php endif; ?>
+					</aside>
+				<?php endif; ?>
+			</div>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $faq && ! empty( $faq['items'] ) ) : ?>
+	<section class="bi-dash-section bi-dash-faq" id="faq">
+		<div class="container">
+			<h2 class="bi-dash-section__title"><?php echo esc_html( $faq['h2'] ?? 'FAQs' ); ?></h2>
+			<?php if ( ! empty( $faq['intro'] ) ) : ?>
+				<p class="bi-dash-section__lead"><?php echo esc_html( $faq['intro'] ); ?></p>
+			<?php endif; ?>
+			<div class="bi-dash-faq__list">
+				<?php foreach ( $faq['items'] as $i => $item ) : ?>
+					<details class="bi-dash-faq__item"<?php echo 0 === $i ? ' open' : ''; ?>>
+						<summary><?php echo esc_html( $item['q'] ?? '' ); ?></summary>
+						<p><?php echo esc_html( $item['a'] ?? '' ); ?></p>
+					</details>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $close ) : ?>
+	<section class="bi-dash-closing">
+		<div class="container">
+			<h2 class="bi-dash-closing__title"><?php echo esc_html( $close['h2'] ?? '' ); ?></h2>
+			<?php if ( ! empty( $close['text'] ) ) : ?>
+				<p class="bi-dash-closing__text"><?php echo esc_html( $close['text'] ); ?></p>
+			<?php endif; ?>
+			<a href="#audit-form" class="btn-updated btn-updated--primary" data-open-audit-form>
+				<span class="btn-updated__dot" aria-hidden="true"></span>
+				<span class="btn-updated__label"><?php echo esc_html( $close['cta'] ?? 'Book a Free Audit' ); ?></span>
+			</a>
+			<?php if ( ! empty( $close['note'] ) ) : ?>
+				<p class="bi-dash-closing__note"><?php echo esc_html( $close['note'] ); ?></p>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php endif; ?>
+</main>
+
+<?php
+get_footer();
