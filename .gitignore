@@ -47,3 +47,6 @@ wp-content/wflogs/
 
 # Generated WebP cache
 wp-content/webp-express/webp-images/
+
+# Local design sources (large .fig / PDFs — not for git)
+_design/
