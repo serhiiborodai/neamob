@@ -453,7 +453,12 @@ $close = $content['closing'] ?? array();
 			<div class="bi-dash-faq__list">
 				<?php foreach ( $faq['items'] as $i => $item ) : ?>
 					<details class="bi-dash-faq__item"<?php echo 0 === $i ? ' open' : ''; ?>>
-						<summary><?php echo esc_html( $item['q'] ?? '' ); ?></summary>
+						<summary>
+							<span class="bi-dash-faq__q"><?php echo esc_html( $item['q'] ?? '' ); ?></span>
+							<span class="bi-dash-faq__icon" aria-hidden="true">
+								<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+							</span>
+						</summary>
 						<p><?php echo esc_html( $item['a'] ?? '' ); ?></p>
 					</details>
 				<?php endforeach; ?>

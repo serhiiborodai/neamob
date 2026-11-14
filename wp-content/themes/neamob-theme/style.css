@@ -10916,7 +10916,7 @@ body.has-header-v2 .grecaptcha-badge {
   margin-bottom: 0;
 }
 .bi-dash-hero {
-  padding: 80px 0;
+  padding: 80px 0 71px;
   background: var(--bi-dash-navy);
   color: #fff;
   overflow: hidden;
@@ -10946,7 +10946,7 @@ body.has-header-v2 .grecaptcha-badge {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 40px;
+  gap: 0;
 }
 .bi-dash-hero__copy {
   width: 580px;
@@ -10954,10 +10954,10 @@ body.has-header-v2 .grecaptcha-badge {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 0;
 }
 .bi-dash-hero__title {
-  margin: 0;
+  margin: 0 0 9px;
   font-family: var(--font-family-title);
   font-size: var(--font-size-5xl);
   font-weight: 500;
@@ -10974,7 +10974,7 @@ body.has-header-v2 .grecaptcha-badge {
   letter-spacing: 0;
 }
 .bi-dash-hero__text {
-  margin: 0;
+  margin: 0 0 30px;
   font-family: var(--font-family-body);
   font-size: var(--font-size-l);
   font-weight: 400;
@@ -11008,6 +11008,7 @@ body.has-header-v2 .grecaptcha-badge {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-top: 23px;
 }
 .bi-dash-hero__visual img {
   width: 100%;
@@ -11146,9 +11147,9 @@ body.has-header-v2 .grecaptcha-badge {
   color: var(--bi-dash-navy);
 }
 .bi-dash-card__text {
-  margin: 0;
+  margin: -12px 0 0;
   font-family: var(--font-family-body);
-  font-size: var(--font-size-s);
+  font-size: 14px;
   font-weight: 400;
   line-height: 22px;
   color: var(--bi-dash-body);
@@ -11156,12 +11157,18 @@ body.has-header-v2 .grecaptcha-badge {
 .bi-dash-how {
   background: #fff;
 }
+.bi-dash-how .container {
+  width: min(1158px, 100% - 48px);
+}
+.bi-dash-how .bi-dash-section__intro {
+  margin-bottom: 41px;
+}
 .bi-dash-how__steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px;
   margin-top: 0;
-  padding-bottom: 32px;
+  padding-bottom: 20px;
   border-bottom: 1px solid #eef1f5;
 }
 .bi-dash-how__img {
@@ -11170,7 +11177,7 @@ body.has-header-v2 .grecaptcha-badge {
   aspect-ratio: 1;
   object-fit: cover;
   height: auto;
-  margin: 0 0 20px;
+  margin: 0 0 21px;
   display: block;
   border-radius: 12px;
   background: #f9fafb;
@@ -11180,7 +11187,7 @@ body.has-header-v2 .grecaptcha-badge {
   font-weight: 500;
 }
 .bi-dash-how__title {
-  margin: 0 0 12px;
+  margin: 0 0 7px;
   font-family: var(--font-family-title);
   font-size: var(--font-size-xl);
   font-weight: 500;
@@ -11189,12 +11196,12 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .bi-dash-how__text {
   margin: 0;
-  font-size: var(--font-size-s);
+  font-size: 14px;
   line-height: 22px;
   color: var(--bi-dash-body);
 }
 .bi-dash-how__note {
-  margin: 24px 0 0;
+  margin: 31px 0 0;
   text-align: center;
   font-size: var(--font-size-m);
   line-height: 30px;
@@ -11203,6 +11210,9 @@ body.has-header-v2 .grecaptcha-badge {
 .bi-dash-how__note a {
   color: #0094ff;
   text-decoration: underline;
+}
+.bi-dash-attr {
+  padding-bottom: 47px;
 }
 .bi-dash-flow {
   position: relative;
@@ -11341,7 +11351,7 @@ body.has-header-v2 .grecaptcha-badge {
   color: var(--bi-dash-navy);
 }
 .bi-dash-flow__rule-text {
-  margin: 0;
+  margin: -12px 0 0;
   font-size: 14px;
   line-height: 22px;
   color: var(--bi-dash-body);
@@ -11358,14 +11368,19 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .bi-dash-tabs {
   background: #fff;
+  padding-bottom: 95px;
 }
 .bi-dash-tabs__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 51px 0;
   margin-top: 0;
+  padding: 16px 0 0;
+  overflow: hidden;
 }
 .bi-dash-tab {
+  box-sizing: border-box;
+  width: 50%;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -11377,7 +11392,7 @@ body.has-header-v2 .grecaptcha-badge {
   justify-content: center;
   width: 44px;
   height: 44px;
-  margin-bottom: 16px;
+  margin-bottom: 21px;
   border-radius: 8px;
   background: #ebf5ff;
 }
@@ -11396,7 +11411,7 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .bi-dash-tab__text {
   margin: 0;
-  font-size: var(--font-size-s);
+  font-size: 14px;
   line-height: 22px;
   color: var(--bi-dash-body);
 }
@@ -11406,6 +11421,10 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .bi-dash-proof {
   background: #f9fafb;
+  padding-bottom: 51px;
+}
+.bi-dash-proof .bi-dash-section__prose {
+  margin-bottom: 19px;
 }
 .bi-dash-proof__cta {
   display: inline-flex;
@@ -11416,22 +11435,26 @@ body.has-header-v2 .grecaptcha-badge {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 24px;
   align-items: stretch;
-  margin-top: 40px;
-  padding: 16px;
+  margin-top: 33px;
+  padding: 0;
+  height: 290px;
   border-radius: 20px;
   background: var(--bi-dash-navy);
   color: #fff;
+  overflow: hidden;
 }
 .bi-dash-case__media {
+  position: relative;
   overflow: hidden;
   border-radius: 12px;
-  min-height: 220px;
+  min-height: auto;
 }
 .bi-dash-case__media img {
   width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: cover;
+  object-fit: none;
+  object-position: bottom;
   display: block;
   margin: 0;
   border-radius: 12px;
@@ -11472,15 +11495,35 @@ body.has-header-v2 .grecaptcha-badge {
 .bi-dash-faq {
   background: #fff;
 }
+.bi-dash-faq .container {
+  position: relative;
+  padding-left: 421px;
+}
+.bi-dash-faq .bi-dash-section__title {
+  position: absolute;
+  top: -29px;
+  left: 2px;
+  margin: 0;
+  max-width: 400px;
+}
+.bi-dash-faq .bi-dash-section__lead {
+  position: absolute;
+  top: 34px;
+  left: 2px;
+  width: 400px;
+  max-width: calc(100% - 24px);
+  margin: 0;
+}
 .bi-dash-faq__list {
-  margin-top: 28px;
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  align-items: center;
+  align-items: stretch;
 }
 .bi-dash-faq__item {
   box-sizing: border-box;
+  position: relative;
   width: 100%;
   max-width: 780px;
   padding: 20px;
@@ -11497,27 +11540,49 @@ body.has-header-v2 .grecaptcha-badge {
   line-height: 30px;
   color: var(--bi-dash-navy);
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+  padding-right: 48px;
 }
 .bi-dash-faq__item summary::-webkit-details-marker {
   display: none;
-}
-.bi-dash-faq__item summary::after {
-  content: "+";
-  color: #0094ff;
-  font-size: 24px;
-  line-height: 1;
-  flex-shrink: 0;
-}
-.bi-dash-faq__item[open] summary::after {
-  content: "−";
 }
 .bi-dash-faq__item p {
   margin: 12px 0 0;
   font-size: var(--font-size-s);
   line-height: 22px;
   color: var(--bi-dash-body);
+}
+.bi-dash-faq__q {
+  flex: 1;
+  min-width: 0;
+}
+.bi-dash-faq__icon {
+  position: absolute;
+  right: 19px;
+  top: 19px;
+  width: 33px;
+  height: 33px;
+  border-radius: 4px;
+  background: #0094ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: #fff;
+}
+.bi-dash-faq__icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  transform: rotate(-45deg);
+  transition: transform 0.3s ease;
+}
+.bi-dash-faq__item[open] .bi-dash-faq__icon svg {
+  transform: rotate(45deg);
 }
 .bi-dash-closing {
   padding: 80px 0;
@@ -11559,10 +11624,14 @@ body.has-header-v2 .grecaptcha-badge {
   .bi-dash-hero__grid {
     flex-direction: column;
     align-items: flex-start;
+    gap: 24px;
   }
   .bi-dash-hero__copy, .bi-dash-hero__visual {
     width: 100%;
     max-width: 100%;
+  }
+  .bi-dash-hero__visual {
+    padding-top: 0;
   }
   .bi-dash-hero__title {
     font-size: clamp(36px, 7vw, 64px);
@@ -11572,10 +11641,36 @@ body.has-header-v2 .grecaptcha-badge {
     font-size: clamp(40px, 8vw, 72px);
     line-height: 1.1;
   }
+  .bi-dash-faq .container {
+    padding-left: 0;
+  }
+  .bi-dash-faq .bi-dash-section__title,
+  .bi-dash-faq .bi-dash-section__lead {
+    position: static;
+    width: auto;
+    max-width: none;
+    top: auto;
+    left: auto;
+  }
+  .bi-dash-faq .bi-dash-section__title {
+    margin: 0 0 12px;
+  }
+  .bi-dash-faq .bi-dash-section__lead {
+    margin: 0 0 24px;
+  }
 }
 @media (max-width: 900px) {
-  .bi-dash-how__steps, .bi-dash-cards--3, .bi-dash-cards--2, .bi-dash-tabs__grid, .bi-dash-flow__rules, .bi-dash-case {
+  .bi-dash-how__steps, .bi-dash-cards--3, .bi-dash-cards--2, .bi-dash-flow__rules, .bi-dash-case {
     grid-template-columns: 1fr;
+  }
+  .bi-dash-tab {
+    width: 100%;
+  }
+  .bi-dash-tabs__grid {
+    gap: 32px 0;
+  }
+  .bi-dash-case {
+    height: auto;
   }
   .bi-dash-card {
     border-left: 0;
@@ -11596,6 +11691,7 @@ body.has-header-v2 .grecaptcha-badge {
   .bi-dash-hero {
     padding: 48px 0;
   }
+  .bi-dash-how .container,
   .bi-dash .container {
     width: calc(100% - 32px);
   }
