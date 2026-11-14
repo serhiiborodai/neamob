@@ -11499,6 +11499,7 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .bi-dash-faq {
   background: #fff;
+  padding-top: 53px;
 }
 .bi-dash-faq .container {
   position: relative;
@@ -11506,14 +11507,14 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .bi-dash-faq .bi-dash-section__title {
   position: absolute;
-  top: -29px;
+  top: 0;
   left: 2px;
   margin: 0;
   max-width: 400px;
 }
 .bi-dash-faq .bi-dash-section__lead {
   position: absolute;
-  top: 34px;
+  top: 62px;
   left: 2px;
   width: 400px;
   max-width: calc(100% - 24px);

@@ -740,8 +740,10 @@
         }
     }
 
+    // FAQ layout only for BI dashboard subpages (ecommerce / apps / lead)
     &-faq {
         background: #fff;
+        padding-top: 53px;
 
         .container {
             position: relative;
@@ -750,7 +752,7 @@
 
         .bi-dash-section__title {
             position: absolute;
-            top: -29px;
+            top: 0;
             left: 2px;
             margin: 0;
             max-width: 400px;
@@ -758,7 +760,7 @@
 
         .bi-dash-section__lead {
             position: absolute;
-            top: 34px;
+            top: 62px;
             left: 2px;
             width: 400px;
             max-width: calc(100% - 24px);
