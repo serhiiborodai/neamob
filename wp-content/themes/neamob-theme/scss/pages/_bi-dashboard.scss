@@ -613,6 +613,10 @@
         margin-left: -1px;
         background: transparent;
 
+        &:first-child {
+            width: 50%;
+        }
+
         &__icon-wrap {
             display: inline-flex;
             align-items: center;
@@ -946,6 +950,10 @@
 
         &-tab {
             width: 100%;
+
+            &:first-child {
+                width: 100%;
+            }
         }
 
         &-tabs__grid {

@@ -11388,6 +11388,9 @@ body.has-header-v2 .grecaptcha-badge {
   margin-left: -1px;
   background: transparent;
 }
+.bi-dash-tab:first-child {
+  width: 50%;
+}
 .bi-dash-tab__icon-wrap {
   display: inline-flex;
   align-items: center;
@@ -11666,6 +11669,9 @@ body.has-header-v2 .grecaptcha-badge {
     grid-template-columns: 1fr;
   }
   .bi-dash-tab {
+    width: 100%;
+  }
+  .bi-dash-tab:first-child {
     width: 100%;
   }
   .bi-dash-tabs__grid {
