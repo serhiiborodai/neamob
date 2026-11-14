@@ -1,9 +1,7 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="07-summary-file 1">
-<path id="Vector" d="M15 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V7L15 2Z" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
-<path id="Vector_2" d="M14 2V6C14 6.53043 14.2107 7.03914 14.5858 7.41421C14.9609 7.78929 15.4696 8 16 8H20" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
-<path id="Vector_3" d="M10 9H8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
-<path id="Vector_4" d="M16 13H8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
-<path id="Vector_5" d="M16 17H8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
-</g>
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M30 4H12C10.9391 4 9.92172 4.42143 9.17157 5.17157C8.42143 5.92172 8 6.93913 8 8V40C8 41.0609 8.42143 42.0783 9.17157 42.8284C9.92172 43.5786 10.9391 44 12 44H36C37.0609 44 38.0783 43.5786 38.8284 42.8284C39.5786 42.0783 40 41.0609 40 40V14L30 4Z" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
+<path d="M28 4V12C28 13.0609 28.4214 14.0783 29.1716 14.8284C29.9217 15.5786 30.9391 16 32 16H40" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
+<path d="M20 18H16" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
+<path d="M32 26H16" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
+<path d="M32 34H16" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
 </svg>

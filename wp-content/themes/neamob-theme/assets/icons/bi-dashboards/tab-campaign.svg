@@ -1,7 +1,5 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="05-platforms-monitor 1">
-<path id="Vector" d="M4 3H20C21.1046 3 22 3.89543 22 5V15C22 16.1046 21.1046 17 20 17H4C2.89543 17 2 16.1046 2 15V5C2 3.89543 2.89543 3 4 3Z" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
-<path id="Vector_2" d="M8 21H16" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
-<path id="Vector_3" d="M12 17V21" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
-</g>
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 6H40C42.2091 6 44 7.79086 44 10V30C44 32.2091 42.2091 34 40 34H8C5.79086 34 4 32.2091 4 30V10C4 7.79086 5.79086 6 8 6Z" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
+<path d="M16 42H32" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
+<path d="M24 34V42" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0094FF"/>
 </svg>

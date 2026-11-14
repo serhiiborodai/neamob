@@ -170,6 +170,20 @@ function neamob_bi_dashboard_content_registry() {
 				'eyebrow'  => 'Attribution',
 				'h2'       => 'E-commerce attribution you can trust',
 				'lead'     => 'E-commerce attribution is where most numbers go wrong. Our blending layer matches Shopify orders with GA4 sessions, turning a basic Shopify analytics dashboard into one you can budget on.',
+				'flow'     => array(
+					'in'  => array(
+						'label' => 'Shopify order',
+						'tag'   => 'IN',
+					),
+					'if'  => array(
+						'label' => 'GA4 saw a paid click?',
+						'tag'   => 'IF',
+					),
+					'out' => array(
+						'label' => 'Each sale counted once',
+						'tag'   => 'OUT',
+					),
+				),
 				'rules'    => array(
 					array(
 						'tag'   => 'Rule 1',
@@ -182,7 +196,7 @@ function neamob_bi_dashboard_content_registry() {
 						'text'  => 'Every other order uses Shopify\'s own attribution, last session first.',
 					),
 				),
-				'diagram'  => 'attribution-diagram.png',
+				'diagram'  => null,
 			),
 			'tabs'       => array(
 				'eyebrow' => 'Inside the dashboard',
