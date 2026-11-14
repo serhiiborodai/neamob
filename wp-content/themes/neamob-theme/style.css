@@ -11380,10 +11380,12 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .bi-dash-tab {
   box-sizing: border-box;
-  width: 50%;
-  padding: 0;
+  width: 25%;
+  padding: 0 12px 0 19px;
   border: 0;
+  border-left: 1px solid #f9fafb;
   border-radius: 0;
+  margin-left: -1px;
   background: transparent;
 }
 .bi-dash-tab__icon-wrap {
