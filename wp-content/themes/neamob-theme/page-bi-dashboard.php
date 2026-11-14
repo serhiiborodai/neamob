@@ -170,7 +170,7 @@ $close = $content['closing'] ?? array();
 	<?php endif; ?>
 
 	<?php if ( $how ) : ?>
-	<section class="bi-dash-section bi-dash-how bi-dash-section--white" id="<?php echo esc_attr( $how['id'] ?? 'how-it-works' ); ?>">
+	<section class="bi-dash-section bi-dash-how" id="<?php echo esc_attr( $how['id'] ?? 'how-it-works' ); ?>">
 		<div class="container">
 			<div class="bi-dash-section__intro">
 				<div class="bi-dash-section__label-col">
@@ -353,7 +353,7 @@ $close = $content['closing'] ?? array();
 	<?php endif; ?>
 
 	<?php if ( $tabs ) : ?>
-	<section class="bi-dash-section bi-dash-tabs bi-dash-section--white">
+	<section class="bi-dash-section bi-dash-tabs">
 		<div class="container">
 			<div class="bi-dash-section__intro">
 				<div class="bi-dash-section__label-col">

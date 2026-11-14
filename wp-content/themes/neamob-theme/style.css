@@ -11155,7 +11155,7 @@ body.has-header-v2 .grecaptcha-badge {
   color: var(--bi-dash-body);
 }
 .bi-dash-how {
-  background: #fff;
+  background: #f9fafb;
 }
 .bi-dash-how .container {
   width: min(1158px, 100% - 48px);
@@ -11367,7 +11367,7 @@ body.has-header-v2 .grecaptcha-badge {
   height: 76px;
 }
 .bi-dash-tabs {
-  background: #fff;
+  background: #f9fafb;
   padding-bottom: 95px;
 }
 .bi-dash-tabs__grid {
@@ -11498,7 +11498,7 @@ body.has-header-v2 .grecaptcha-badge {
   text-underline-offset: 3px;
 }
 .bi-dash-faq {
-  background: #fff;
+  background: #f9fafb;
   padding-top: 53px;
 }
 .bi-dash-faq .container {
@@ -11535,7 +11535,7 @@ body.has-header-v2 .grecaptcha-badge {
   padding: 20px;
   border: 1px solid #dce1e9;
   border-radius: 12px;
-  background: #f9fafb;
+  background: #fff;
 }
 .bi-dash-faq__item summary {
   cursor: pointer;

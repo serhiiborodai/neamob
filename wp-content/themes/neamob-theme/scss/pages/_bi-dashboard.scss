@@ -354,7 +354,7 @@
     }
 
     &-how {
-        background: #fff;
+        background: #f9fafb;
 
         .container {
             width: min(1158px, calc(100% - 48px));
@@ -590,7 +590,7 @@
     }
 
     &-tabs {
-        background: #fff;
+        background: #f9fafb;
         padding-bottom: 95px;
 
         &__grid {
@@ -742,7 +742,7 @@
 
     // FAQ layout only for BI dashboard subpages (ecommerce / apps / lead)
     &-faq {
-        background: #fff;
+        background: #f9fafb;
         padding-top: 53px;
 
         .container {
@@ -783,7 +783,7 @@
             padding: 20px;
             border: 1px solid #dce1e9;
             border-radius: 12px;
-            background: #f9fafb;
+            background: #fff;
 
             summary {
                 cursor: pointer;
