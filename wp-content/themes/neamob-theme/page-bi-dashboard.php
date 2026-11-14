@@ -37,13 +37,13 @@ $close = $content['closing'] ?? array();
 <main class="bi-dash">
 	<section class="bi-dash-hero">
 		<div class="container">
-			<nav class="bi-dash-hero__crumbs" aria-label="Breadcrumb">
-				<a href="<?php echo esc_url( $bi_url ); ?>">Business Intelligence</a>
-				<span aria-hidden="true">/</span>
-				<span><?php echo esc_html( $content['breadcrumb'] ?? '' ); ?></span>
-			</nav>
 			<div class="bi-dash-hero__grid">
 				<div class="bi-dash-hero__copy">
+					<nav class="bi-dash-hero__crumbs" aria-label="Breadcrumb">
+						<a href="<?php echo esc_url( $bi_url ); ?>">business intelligence</a>
+						<span aria-hidden="true">/</span>
+						<span><?php echo esc_html( $content['breadcrumb'] ?? '' ); ?></span>
+					</nav>
 					<h1 class="bi-dash-hero__title">
 						<?php
 						if ( ! empty( $hero['h1_html'] ) ) {
@@ -73,8 +73,8 @@ $close = $content['closing'] ?? array();
 						<img
 							src="<?php echo esc_url( $img_base . $hero['hero_image'] ); ?>"
 							alt="<?php echo esc_attr( $hero['hero_image_alt'] ?? '' ); ?>"
-							width="700"
-							height="394"
+							width="620"
+							height="570"
 							loading="eager"
 							decoding="async"
 						>
@@ -90,7 +90,7 @@ $close = $content['closing'] ?? array();
 			<?php if ( ! empty( $intro['chips'] ) ) : ?>
 				<ul class="bi-dash-intro__chips">
 					<?php foreach ( $intro['chips'] as $chip ) : ?>
-						<li><?php echo esc_html( $chip ); ?></li>
+						<li class="bi-dash-intro__chip"><?php echo esc_html( $chip ); ?></li>
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
@@ -104,13 +104,23 @@ $close = $content['closing'] ?? array();
 	<?php if ( $ov ) : ?>
 	<section class="bi-dash-section bi-dash-overview">
 		<div class="container">
-			<?php if ( ! empty( $ov['eyebrow'] ) ) : ?>
-				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $ov['eyebrow'] ); ?></p>
-			<?php endif; ?>
-			<h2 class="bi-dash-section__title"><?php echo esc_html( $ov['h2'] ?? '' ); ?></h2>
-			<?php foreach ( ( $ov['paragraphs'] ?? array() ) as $p ) : ?>
-				<p class="bi-dash-section__lead"><?php echo esc_html( $p ); ?></p>
-			<?php endforeach; ?>
+			<div class="bi-dash-section__intro">
+				<div class="bi-dash-section__label-col">
+					<?php if ( ! empty( $ov['eyebrow'] ) ) : ?>
+						<p class="bi-dash-section__eyebrow"><?php echo esc_html( $ov['eyebrow'] ); ?></p>
+					<?php endif; ?>
+				</div>
+				<div class="bi-dash-section__body-col">
+					<h2 class="bi-dash-section__title"><?php echo esc_html( $ov['h2'] ?? '' ); ?></h2>
+					<?php if ( ! empty( $ov['paragraphs'] ) ) : ?>
+						<div class="bi-dash-section__prose">
+							<?php foreach ( $ov['paragraphs'] as $p ) : ?>
+								<p><?php echo esc_html( $p ); ?></p>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
+				</div>
+			</div>
 			<?php if ( ! empty( $ov['items'] ) ) : ?>
 				<div class="bi-dash-cards bi-dash-cards--3">
 					<?php foreach ( $ov['items'] as $item ) : ?>
@@ -127,15 +137,23 @@ $close = $content['closing'] ?? array();
 	<?php endif; ?>
 
 	<?php if ( $prob ) : ?>
-	<section class="bi-dash-section bi-dash-problem">
+	<section class="bi-dash-section bi-dash-problem bi-dash-section--white">
 		<div class="container">
-			<?php if ( ! empty( $prob['eyebrow'] ) ) : ?>
-				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $prob['eyebrow'] ); ?></p>
-			<?php endif; ?>
-			<h2 class="bi-dash-section__title"><?php echo esc_html( $prob['h2'] ?? '' ); ?></h2>
-			<?php if ( ! empty( $prob['lead'] ) ) : ?>
-				<p class="bi-dash-section__lead"><?php echo esc_html( $prob['lead'] ); ?></p>
-			<?php endif; ?>
+			<div class="bi-dash-section__intro">
+				<div class="bi-dash-section__label-col">
+					<?php if ( ! empty( $prob['eyebrow'] ) ) : ?>
+						<p class="bi-dash-section__eyebrow"><?php echo esc_html( $prob['eyebrow'] ); ?></p>
+					<?php endif; ?>
+				</div>
+				<div class="bi-dash-section__body-col">
+					<h2 class="bi-dash-section__title"><?php echo esc_html( $prob['h2'] ?? '' ); ?></h2>
+					<?php if ( ! empty( $prob['lead'] ) ) : ?>
+						<div class="bi-dash-section__prose">
+							<p><?php echo esc_html( $prob['lead'] ); ?></p>
+						</div>
+					<?php endif; ?>
+				</div>
+			</div>
 			<?php if ( ! empty( $prob['items'] ) ) : ?>
 				<div class="bi-dash-cards bi-dash-cards--3">
 					<?php foreach ( $prob['items'] as $item ) : ?>
@@ -152,12 +170,18 @@ $close = $content['closing'] ?? array();
 	<?php endif; ?>
 
 	<?php if ( $how ) : ?>
-	<section class="bi-dash-section bi-dash-how" id="<?php echo esc_attr( $how['id'] ?? 'how-it-works' ); ?>">
+	<section class="bi-dash-section bi-dash-how bi-dash-section--white" id="<?php echo esc_attr( $how['id'] ?? 'how-it-works' ); ?>">
 		<div class="container">
-			<?php if ( ! empty( $how['eyebrow'] ) ) : ?>
-				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $how['eyebrow'] ); ?></p>
-			<?php endif; ?>
-			<h2 class="bi-dash-section__title"><?php echo esc_html( $how['h2'] ?? '' ); ?></h2>
+			<div class="bi-dash-section__intro">
+				<div class="bi-dash-section__label-col">
+					<?php if ( ! empty( $how['eyebrow'] ) ) : ?>
+						<p class="bi-dash-section__eyebrow"><?php echo esc_html( $how['eyebrow'] ); ?></p>
+					<?php endif; ?>
+				</div>
+				<div class="bi-dash-section__body-col">
+					<h2 class="bi-dash-section__title"><?php echo esc_html( $how['h2'] ?? '' ); ?></h2>
+				</div>
+			</div>
 			<?php if ( ! empty( $how['steps'] ) ) : ?>
 				<div class="bi-dash-how__steps">
 					<?php foreach ( $how['steps'] as $step ) : ?>
@@ -189,13 +213,21 @@ $close = $content['closing'] ?? array();
 	<?php if ( $attr ) : ?>
 	<section class="bi-dash-section bi-dash-attr">
 		<div class="container">
-			<?php if ( ! empty( $attr['eyebrow'] ) ) : ?>
-				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $attr['eyebrow'] ); ?></p>
-			<?php endif; ?>
-			<h2 class="bi-dash-section__title"><?php echo esc_html( $attr['h2'] ?? '' ); ?></h2>
-			<?php if ( ! empty( $attr['lead'] ) ) : ?>
-				<p class="bi-dash-section__lead"><?php echo esc_html( $attr['lead'] ); ?></p>
-			<?php endif; ?>
+			<div class="bi-dash-section__intro">
+				<div class="bi-dash-section__label-col">
+					<?php if ( ! empty( $attr['eyebrow'] ) ) : ?>
+						<p class="bi-dash-section__eyebrow"><?php echo esc_html( $attr['eyebrow'] ); ?></p>
+					<?php endif; ?>
+				</div>
+				<div class="bi-dash-section__body-col">
+					<h2 class="bi-dash-section__title"><?php echo esc_html( $attr['h2'] ?? '' ); ?></h2>
+					<?php if ( ! empty( $attr['lead'] ) ) : ?>
+						<div class="bi-dash-section__prose">
+							<p><?php echo esc_html( $attr['lead'] ); ?></p>
+						</div>
+					<?php endif; ?>
+				</div>
+			</div>
 			<?php if ( ! empty( $attr['diagram'] ) ) : ?>
 				<figure class="bi-dash-attr__diagram">
 					<img src="<?php echo esc_url( $img_base . $attr['diagram'] ); ?>" alt="" width="900" height="508" loading="lazy">
@@ -219,15 +251,23 @@ $close = $content['closing'] ?? array();
 	<?php endif; ?>
 
 	<?php if ( $rules ) : ?>
-	<section class="bi-dash-section bi-dash-rules">
+	<section class="bi-dash-section bi-dash-rules bi-dash-section--white">
 		<div class="container">
-			<?php if ( ! empty( $rules['eyebrow'] ) ) : ?>
-				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $rules['eyebrow'] ); ?></p>
-			<?php endif; ?>
-			<h2 class="bi-dash-section__title"><?php echo esc_html( $rules['h2'] ?? '' ); ?></h2>
-			<?php if ( ! empty( $rules['lead'] ) ) : ?>
-				<p class="bi-dash-section__lead"><?php echo esc_html( $rules['lead'] ); ?></p>
-			<?php endif; ?>
+			<div class="bi-dash-section__intro">
+				<div class="bi-dash-section__label-col">
+					<?php if ( ! empty( $rules['eyebrow'] ) ) : ?>
+						<p class="bi-dash-section__eyebrow"><?php echo esc_html( $rules['eyebrow'] ); ?></p>
+					<?php endif; ?>
+				</div>
+				<div class="bi-dash-section__body-col">
+					<h2 class="bi-dash-section__title"><?php echo esc_html( $rules['h2'] ?? '' ); ?></h2>
+					<?php if ( ! empty( $rules['lead'] ) ) : ?>
+						<div class="bi-dash-section__prose">
+							<p><?php echo esc_html( $rules['lead'] ); ?></p>
+						</div>
+					<?php endif; ?>
+				</div>
+			</div>
 			<?php if ( ! empty( $rules['rules'] ) ) : ?>
 				<div class="bi-dash-cards bi-dash-cards--2">
 					<?php foreach ( $rules['rules'] as $rule ) : ?>
@@ -245,13 +285,21 @@ $close = $content['closing'] ?? array();
 	<?php if ( $funnel ) : ?>
 	<section class="bi-dash-section bi-dash-funnel">
 		<div class="container">
-			<?php if ( ! empty( $funnel['eyebrow'] ) ) : ?>
-				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $funnel['eyebrow'] ); ?></p>
-			<?php endif; ?>
-			<h2 class="bi-dash-section__title"><?php echo esc_html( $funnel['h2'] ?? '' ); ?></h2>
-			<?php if ( ! empty( $funnel['lead'] ) ) : ?>
-				<p class="bi-dash-section__lead"><?php echo esc_html( $funnel['lead'] ); ?></p>
-			<?php endif; ?>
+			<div class="bi-dash-section__intro">
+				<div class="bi-dash-section__label-col">
+					<?php if ( ! empty( $funnel['eyebrow'] ) ) : ?>
+						<p class="bi-dash-section__eyebrow"><?php echo esc_html( $funnel['eyebrow'] ); ?></p>
+					<?php endif; ?>
+				</div>
+				<div class="bi-dash-section__body-col">
+					<h2 class="bi-dash-section__title"><?php echo esc_html( $funnel['h2'] ?? '' ); ?></h2>
+					<?php if ( ! empty( $funnel['lead'] ) ) : ?>
+						<div class="bi-dash-section__prose">
+							<p><?php echo esc_html( $funnel['lead'] ); ?></p>
+						</div>
+					<?php endif; ?>
+				</div>
+			</div>
 			<?php if ( ! empty( $funnel['items'] ) ) : ?>
 				<div class="bi-dash-cards bi-dash-cards--3">
 					<?php foreach ( $funnel['items'] as $item ) : ?>
@@ -267,15 +315,23 @@ $close = $content['closing'] ?? array();
 	<?php endif; ?>
 
 	<?php if ( $tabs ) : ?>
-	<section class="bi-dash-section bi-dash-tabs">
+	<section class="bi-dash-section bi-dash-tabs bi-dash-section--white">
 		<div class="container">
-			<?php if ( ! empty( $tabs['eyebrow'] ) ) : ?>
-				<p class="bi-dash-section__eyebrow"><?php echo esc_html( $tabs['eyebrow'] ); ?></p>
-			<?php endif; ?>
-			<h2 class="bi-dash-section__title"><?php echo esc_html( $tabs['h2'] ?? '' ); ?></h2>
-			<?php if ( ! empty( $tabs['intro'] ) ) : ?>
-				<p class="bi-dash-section__lead"><?php echo esc_html( $tabs['intro'] ); ?></p>
-			<?php endif; ?>
+			<div class="bi-dash-section__intro">
+				<div class="bi-dash-section__label-col">
+					<?php if ( ! empty( $tabs['eyebrow'] ) ) : ?>
+						<p class="bi-dash-section__eyebrow"><?php echo esc_html( $tabs['eyebrow'] ); ?></p>
+					<?php endif; ?>
+				</div>
+				<div class="bi-dash-section__body-col">
+					<h2 class="bi-dash-section__title"><?php echo esc_html( $tabs['h2'] ?? '' ); ?></h2>
+					<?php if ( ! empty( $tabs['intro'] ) ) : ?>
+						<div class="bi-dash-section__prose">
+							<p><?php echo esc_html( $tabs['intro'] ); ?></p>
+						</div>
+					<?php endif; ?>
+				</div>
+			</div>
 			<?php if ( ! empty( $tabs['items'] ) ) : ?>
 				<div class="bi-dash-tabs__grid">
 					<?php foreach ( $tabs['items'] as $tab ) : ?>
@@ -308,7 +364,7 @@ $close = $content['closing'] ?? array();
 					<?php if ( ! empty( $proof['chips'] ) ) : ?>
 						<ul class="bi-dash-intro__chips">
 							<?php foreach ( $proof['chips'] as $chip ) : ?>
-								<li><?php echo esc_html( $chip ); ?></li>
+								<li class="bi-dash-intro__chip"><?php echo esc_html( $chip ); ?></li>
 							<?php endforeach; ?>
 						</ul>
 					<?php endif; ?>

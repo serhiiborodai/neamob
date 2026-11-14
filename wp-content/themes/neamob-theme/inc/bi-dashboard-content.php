@@ -80,11 +80,12 @@ function neamob_bi_dashboard_content_registry() {
 			),
 			'hero'       => array(
 				'h1'            => 'E-commerce analytics dashboards for every platform',
+				'h1_html'       => 'E-commerce analytics dashboards for <em>every</em> platform',
 				'text'          => 'Shopify, GA4, Amazon, Meta, Google and TikTok in one view. We build e-commerce analytics dashboards and reports that turn revenue, ROAS and profit into insights you can trust, and answer the questions your team asks.',
 				'primary_cta'   => 'Book a Free Audit',
 				'secondary_cta' => 'See how it works',
 				'secondary_href' => '#how-it-works',
-				'hero_image'    => 'ecommerce-hero.png',
+				'hero_image'    => 'ecommerce-hero-dashboard.png',
 				'hero_image_alt' => 'Blended view in Neamob\'s e-commerce analytics dashboards showing ROAS, CAC and profit',
 			),
 			'intro'      => array(
@@ -280,6 +281,7 @@ function neamob_bi_dashboard_content_registry() {
 			),
 			'hero'       => array(
 				'h1'            => 'Lead generation dashboard that tracks every lead to revenue',
+				'h1_html'       => 'Lead generation dashboard that tracks <em>every</em> <em>lead</em> to revenue',
 				'text'          => 'Calls, forms and CRM stages in one view. Our lead generation dashboard follows every lead from ad click to paying customer, so you know which spend brings revenue.',
 				'primary_cta'   => 'Book a Free Audit',
 				'secondary_cta' => 'See how it works',
@@ -527,6 +529,7 @@ function neamob_bi_dashboard_content_registry() {
 			),
 			'hero'       => array(
 				'h1'            => 'Mobile and web apps dashboards',
+				'h1_html'       => 'Mobile and web <em>apps</em> dashboards',
 				'text'          => 'App dashboards for mobile/web app analytics that follow every user from ad click to install, retention and first payment. Meta, Google, Apple Search Ads, TikTok and X spend, joined with AppsFlyer.',
 				'primary_cta'   => 'Book a Free Audit',
 				'secondary_cta' => 'See how it works',
