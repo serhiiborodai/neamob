@@ -32,9 +32,11 @@ $tabs  = $content['tabs'] ?? array();
 $proof = $content['proof'] ?? array();
 $faq   = $content['faq'] ?? array();
 $close = $content['closing'] ?? array();
+$page_slug = get_post() ? get_post()->post_name : '';
+$bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '';
 ?>
 
-<main class="bi-dash">
+<main class="bi-dash<?php echo esc_attr( $bi_dash_mod ); ?>">
 	<section class="bi-dash-hero">
 		<div class="container">
 			<div class="bi-dash-hero__grid">
@@ -191,9 +193,10 @@ $close = $content['closing'] ?? array();
 									class="bi-dash-how__img"
 									src="<?php echo esc_url( $img_base . $step['image'] ); ?>"
 									alt=""
-									width="280"
-									height="280"
-									loading="lazy"
+									width="360"
+									height="360"
+									loading="eager"
+									decoding="async"
 								>
 							<?php endif; ?>
 							<h3 class="bi-dash-how__title">
@@ -270,11 +273,15 @@ $close = $content['closing'] ?? array();
 						</div>
 					</div>
 					<?php elseif ( ! empty( $attr['rules'] ) ) : ?>
-						<div class="bi-dash-cards bi-dash-cards--2">
+						<div class="bi-dash-cards bi-dash-cards--2 bi-dash-cards--attr">
 							<?php foreach ( $attr['rules'] as $i => $rule ) : ?>
-								<article class="bi-dash-card<?php echo 1 === $i ? ' bi-dash-card--muted' : ''; ?>">
+								<?php
+								$style = $rule['style'] ?? ( 1 === $i ? 'muted' : '' );
+								$mod   = $style ? ' bi-dash-card--' . sanitize_html_class( $style ) : '';
+								?>
+								<article class="bi-dash-card<?php echo esc_attr( $mod ); ?>">
 									<?php if ( ! empty( $rule['tag'] ) ) : ?>
-										<span class="bi-dash-card__tag<?php echo 1 === $i ? ' bi-dash-card__tag--grey' : ''; ?>"><?php echo esc_html( $rule['tag'] ); ?></span>
+										<span class="bi-dash-card__tag"><?php echo esc_html( $rule['tag'] ); ?></span>
 									<?php endif; ?>
 									<h3 class="bi-dash-card__title"><?php echo esc_html( $rule['title'] ?? '' ); ?></h3>
 									<p class="bi-dash-card__text"><?php echo esc_html( $rule['text'] ?? '' ); ?></p>
@@ -284,6 +291,11 @@ $close = $content['closing'] ?? array();
 					<?php endif; ?>
 				</div>
 			</div>
+			<?php if ( ! empty( $attr['diagram'] ) ) : ?>
+				<figure class="bi-dash-diagram bi-dash-diagram--wide">
+					<img src="<?php echo esc_url( $img_base . $attr['diagram'] ); ?>" alt="" loading="eager" decoding="async">
+				</figure>
+			<?php endif; ?>
 		</div>
 	</section>
 	<?php endif; ?>
@@ -306,8 +318,17 @@ $close = $content['closing'] ?? array();
 					<?php endif; ?>
 				</div>
 			</div>
+			<?php if ( ! empty( $rules['diagram'] ) ) : ?>
+				<figure class="bi-dash-diagram bi-dash-diagram--wide">
+					<img src="<?php echo esc_url( $img_base . $rules['diagram'] ); ?>" alt="" loading="eager" decoding="async">
+				</figure>
+			<?php endif; ?>
 			<?php if ( ! empty( $rules['rules'] ) ) : ?>
-				<div class="bi-dash-cards bi-dash-cards--2">
+				<?php
+				$rules_count = count( $rules['rules'] );
+				$rules_cols  = ( 4 === $rules_count ) ? '4' : ( ( 3 === $rules_count ) ? '3' : '2' );
+				?>
+				<div class="bi-dash-cards bi-dash-cards--<?php echo esc_attr( $rules_cols ); ?>">
 					<?php foreach ( $rules['rules'] as $rule ) : ?>
 						<article class="bi-dash-card">
 							<h3 class="bi-dash-card__title"><?php echo esc_html( $rule['title'] ?? '' ); ?></h3>
@@ -338,10 +359,18 @@ $close = $content['closing'] ?? array();
 					<?php endif; ?>
 				</div>
 			</div>
+			<?php if ( ! empty( $funnel['diagram'] ) ) : ?>
+				<figure class="bi-dash-diagram bi-dash-diagram--wide">
+					<img src="<?php echo esc_url( $img_base . $funnel['diagram'] ); ?>" alt="" loading="eager" decoding="async">
+				</figure>
+			<?php endif; ?>
 			<?php if ( ! empty( $funnel['items'] ) ) : ?>
-				<div class="bi-dash-cards bi-dash-cards--3">
+				<div class="bi-dash-cards bi-dash-cards--5">
 					<?php foreach ( $funnel['items'] as $item ) : ?>
 						<article class="bi-dash-card">
+							<?php if ( ! empty( $item['num'] ) ) : ?>
+								<span class="bi-dash-card__num" aria-hidden="true"><?php echo esc_html( $item['num'] ); ?></span>
+							<?php endif; ?>
 							<h3 class="bi-dash-card__title"><?php echo esc_html( $item['title'] ?? '' ); ?></h3>
 							<p class="bi-dash-card__text"><?php echo esc_html( $item['text'] ?? '' ); ?></p>
 						</article>
@@ -402,13 +431,18 @@ $close = $content['closing'] ?? array();
 					<h2 class="bi-dash-section__title"><?php echo esc_html( $proof['h2'] ?? '' ); ?></h2>
 					<?php if ( ! empty( $proof['body'] ) ) : ?>
 						<div class="bi-dash-section__prose">
-							<p><?php echo esc_html( $proof['body'] ); ?></p>
+							<?php
+							$proof_paras = is_array( $proof['body'] ) ? $proof['body'] : array( $proof['body'] );
+							foreach ( $proof_paras as $para ) :
+								?>
+								<p><?php echo esc_html( $para ); ?></p>
+							<?php endforeach; ?>
 						</div>
 					<?php endif; ?>
 					<?php if ( ! empty( $proof['chips'] ) ) : ?>
-						<ul class="bi-dash-intro__chips bi-dash-intro__chips--left">
+						<ul class="bi-dash-proof__chips">
 							<?php foreach ( $proof['chips'] as $chip ) : ?>
-								<li class="bi-dash-intro__chip"><?php echo esc_html( $chip ); ?></li>
+								<li class="bi-dash-proof__chip"><?php echo esc_html( $chip ); ?></li>
 							<?php endforeach; ?>
 						</ul>
 					<?php endif; ?>
@@ -420,7 +454,7 @@ $close = $content['closing'] ?? array();
 						<aside class="bi-dash-case">
 							<?php if ( ! empty( $case['image'] ) ) : ?>
 								<div class="bi-dash-case__media">
-									<img src="<?php echo esc_url( $img_base . $case['image'] ); ?>" alt="" width="360" height="240" loading="lazy">
+									<img src="<?php echo esc_url( $img_base . $case['image'] ); ?>" alt="" width="360" height="240" loading="eager" decoding="async">
 								</div>
 							<?php endif; ?>
 							<div class="bi-dash-case__copy">
@@ -428,6 +462,9 @@ $close = $content['closing'] ?? array();
 									<p class="bi-dash-case__eyebrow"><?php echo esc_html( $case['eyebrow'] ); ?></p>
 								<?php endif; ?>
 								<p class="bi-dash-case__stat"><?php echo esc_html( $case['stat'] ?? '' ); ?></p>
+								<?php if ( ! empty( $case['stat_label'] ) ) : ?>
+									<p class="bi-dash-case__stat-label"><?php echo esc_html( $case['stat_label'] ); ?></p>
+								<?php endif; ?>
 								<p class="bi-dash-case__text"><?php echo esc_html( $case['text'] ?? '' ); ?></p>
 								<?php if ( ! empty( $case['link_url'] ) ) : ?>
 									<a class="bi-dash-case__link" href="<?php echo esc_url( home_url( $case['link_url'] ) ); ?>">

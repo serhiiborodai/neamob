@@ -284,6 +284,14 @@
         &--3 {
             grid-template-columns: repeat(3, minmax(0, 1fr));
         }
+
+        &--4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        &--5 {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
     }
 
     &-card {
@@ -309,13 +317,40 @@
             border-radius: 12px;
         }
 
+        &--dark {
+            background: #061526;
+            border: 0;
+            border-radius: 12px;
+            color: #fff;
+
+            .bi-dash-card__title {
+                color: #fff;
+            }
+
+            .bi-dash-card__text {
+                color: rgba(255, 255, 255, 0.78);
+            }
+
+            .bi-dash-card__tag {
+                background: rgba(255, 255, 255, 0.12);
+                color: #fff;
+            }
+        }
+
+        &--accent {
+            background: #fff;
+            border: 1px solid #0094ff;
+            border-radius: 12px;
+        }
+
         &__num {
             display: block;
-            margin: 0;
+            margin: 0 0 8px;
             font-size: var(--font-size-2xs);
             font-weight: 600;
             letter-spacing: 0.8px;
             line-height: 16px;
+            text-transform: uppercase;
             color: #0094ff;
         }
 
@@ -375,14 +410,14 @@
 
         &__img {
             width: 100%;
-            max-width: 373px;
+            max-width: 360px;
             aspect-ratio: 1;
-            object-fit: cover;
+            object-fit: contain;
             height: auto;
             margin: 0 0 21px;
             display: block;
             border-radius: 12px;
-            background: #f9fafb;
+            background: transparent;
         }
 
         &__num {
@@ -422,6 +457,45 @@
 
     &-attr {
         padding-bottom: 47px;
+    }
+
+    &-diagram {
+        margin: 28px 0 0;
+        padding: 0;
+
+        img {
+            display: block;
+            width: 100%;
+            max-width: 1158px;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        &--wide {
+            margin-top: 32px;
+            width: 100%;
+
+            img {
+                max-width: 100%;
+                width: 100%;
+                border-radius: 16px;
+            }
+        }
+    }
+
+    &-cards--attr {
+        margin-top: 28px;
+        gap: 20px;
+
+        .bi-dash-card {
+            padding: 24px;
+        }
+    }
+
+    &-funnel {
+        .bi-dash-cards--3 {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
     }
 
     // Attribution flowchart — Figma 7220:22490 / 7227:22938 (780×470)
@@ -664,6 +738,30 @@
             margin-bottom: 19px;
         }
 
+        &__chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            justify-content: flex-start;
+            margin: 16px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        &__chip {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family-body);
+            font-size: var(--font-size-2xs);
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            line-height: 16px;
+            text-transform: uppercase;
+            color: #0094ff;
+            background: transparent;
+            border-radius: 0;
+        }
+
         &__cta {
             display: inline-flex;
             margin-top: 24px;
@@ -672,12 +770,13 @@
 
     &-case {
         display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-        gap: 24px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0;
         align-items: stretch;
         margin-top: 33px;
         padding: 0;
-        height: 290px;
+        min-height: 290px;
+        height: auto;
         border-radius: 20px;
         background: var(--bi-dash-navy);
         color: #fff;
@@ -686,18 +785,20 @@
         &__media {
             position: relative;
             overflow: hidden;
-            border-radius: 12px;
-            min-height: auto;
+            border-radius: 20px 0 0 20px;
+            min-height: 290px;
+            background: #0a1a2e;
 
             img {
                 width: 100%;
                 height: 100%;
+                min-height: 290px;
                 max-width: none;
-                object-fit: contain;
-                object-position: bottom;
+                object-fit: cover;
+                object-position: center;
                 display: block;
                 margin: 0;
-                border-radius: 12px;
+                border-radius: 0;
             }
         }
 
@@ -705,7 +806,7 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 12px 8px 12px 0;
+            padding: 28px 36px 28px 32px;
         }
 
         &__eyebrow {
@@ -717,12 +818,21 @@
         }
 
         &__stat {
-            margin: 0 0 12px;
+            margin: 0;
             font-family: var(--font-family-title);
             font-size: 40px;
             font-weight: 500;
             line-height: 1.1;
             color: #0094ff;
+        }
+
+        &__stat-label {
+            margin: 4px 0 12px;
+            font-family: var(--font-family-title);
+            font-size: 28px;
+            font-weight: 500;
+            line-height: 1.15;
+            color: #fff;
         }
 
         &__text {
@@ -856,18 +966,20 @@
 
         &__title {
             margin: 0 auto 16px;
-            max-width: 720px;
+            max-width: 960px;
             font-family: var(--font-family-title);
             font-size: var(--font-size-3xl);
             font-weight: 500;
             line-height: 50px;
             letter-spacing: -0.2px;
             color: #fff;
+            text-wrap: balance;
+            white-space: nowrap;
         }
 
         &__text {
-            margin: 0 auto 28px;
-            max-width: 640px;
+            margin: 0 auto 24px;
+            max-width: 780px;
             font-size: var(--font-size-m);
             line-height: 30px;
             color: var(--bi-dash-inverse-secondary);
@@ -875,7 +987,7 @@
 
         &__note {
             margin: 16px 0 0;
-            font-size: var(--font-size-xs);
+            font-size: 12px;
             line-height: 22px;
             color: var(--bi-dash-muted);
         }
@@ -946,7 +1058,11 @@
         &-cards--3,
         &-cards--2,
         &-flow__rules,
-        &-case {
+        &-case,
+        &-funnel .bi-dash-cards--3,
+        &-funnel .bi-dash-cards--5,
+        &-cards--4,
+        &-cards--5 {
             grid-template-columns: 1fr;
         }
 
@@ -994,6 +1110,459 @@
         .container {
             width: calc(100% - 32px);
         }
+    }
+}
+
+// Lead + Apps design PDFs use white content sections (ecommerce uses gray bands)
+.bi-dash--lead-generation-dashboard,
+.bi-dash--core-app-dashboards {
+    .bi-dash-overview,
+    .bi-dash-how,
+    .bi-dash-funnel,
+    .bi-dash-tabs,
+    .bi-dash-proof,
+    .bi-dash-rules {
+        background: #fff;
+    }
+
+    .bi-dash-problem,
+    .bi-dash-attr {
+        background: #fff;
+    }
+
+    .bi-dash-faq {
+        background: #f9fafb;
+    }
+
+    .bi-dash-section--white {
+        background: #fff;
+    }
+
+    .bi-dash-how {
+        min-height: 0;
+        padding-top: 40px;
+        padding-bottom: 64px;
+
+        .container {
+            width: min(1200px, calc(100% - 48px));
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        // design: title y=2294 → images y=2447 (Δ153 from title top; title box ~100px)
+        .bi-dash-section__intro {
+            margin-bottom: 48px;
+        }
+
+        .bi-dash-section__title {
+            font-size: 40px;
+            line-height: 50px;
+            max-width: 780px;
+        }
+
+        &__steps {
+            display: grid;
+            grid-template-columns: repeat(3, 360px);
+            justify-content: space-between;
+            gap: 0;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #eef1f5;
+            box-sizing: border-box;
+        }
+
+        &__step {
+            width: 360px;
+        }
+
+        &__img {
+            width: 360px;
+            max-width: 360px;
+            height: 360px;
+            aspect-ratio: 1;
+            object-fit: contain;
+            margin: 0 0 16px;
+        }
+
+        &__title {
+            font-size: 22px;
+            line-height: 30px;
+            margin: 0 0 8px;
+        }
+
+        &__text {
+            font-size: 14px;
+            line-height: 22px;
+        }
+
+        &__note {
+            margin-top: 20px;
+            font-size: 18px;
+            line-height: 28px;
+        }
+    }
+
+    .bi-dash-attr {
+        padding-top: 56px;
+        padding-bottom: 40px;
+
+        .bi-dash-diagram {
+            margin-top: 28px;
+
+            img {
+                max-width: 100%;
+                border-radius: 16px;
+            }
+        }
+    }
+
+    .bi-dash-funnel {
+        padding-top: 48px;
+        padding-bottom: 48px;
+
+        .bi-dash-diagram {
+            margin-top: 24px;
+            margin-bottom: 8px;
+
+            img {
+                max-width: 100%;
+            }
+        }
+    }
+
+    .bi-dash-tabs {
+        padding-top: 64px;
+        padding-bottom: 72px;
+        background: #fff;
+
+        .bi-dash-tabs__grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 48px 24px;
+            margin-top: 28px;
+            padding-top: 8px;
+        }
+
+        .bi-dash-tab {
+            width: auto;
+            max-width: none;
+            margin-left: 0;
+            padding: 0 12px 0 0;
+            border-left: 0;
+
+            &:first-child {
+                width: auto;
+            }
+        }
+
+        .bi-dash-tab__icon-wrap {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 16px;
+        }
+    }
+
+    .bi-dash-rules {
+        padding-top: 48px;
+        padding-bottom: 40px;
+
+        .bi-dash-diagram--wide {
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        .bi-dash-cards--4 {
+            margin-top: 24px;
+            gap: 24px;
+        }
+    }
+
+    .bi-dash-proof {
+        padding-top: 56px;
+        padding-bottom: 40px;
+        background: #fff;
+
+        .bi-dash-section__title {
+            font-size: 40px;
+            line-height: 50px;
+            max-width: 780px;
+        }
+
+        .bi-dash-proof__chips {
+            margin-top: 12px;
+            gap: 6px 20px;
+            max-width: 780px;
+        }
+
+        .bi-dash-proof__cta {
+            margin-top: 20px;
+        }
+
+        .bi-dash-case {
+            margin-top: 32px;
+            grid-template-columns: 1fr 1fr;
+            min-height: 265px;
+            height: 265px;
+            gap: 0;
+            max-width: 780px;
+
+            &__media {
+                min-height: 265px;
+                height: 265px;
+                border-radius: 20px 0 0 20px;
+
+                img {
+                    min-height: 265px;
+                    height: 265px;
+                    object-fit: cover;
+                    object-position: center top;
+                }
+            }
+
+            &__copy {
+                padding: 24px 28px;
+                justify-content: center;
+            }
+
+            &__stat {
+                font-size: 40px;
+                line-height: 1.05;
+            }
+
+            &__stat-label {
+                margin: 0 0 10px;
+                font-size: 26px;
+                line-height: 1.15;
+                color: #fff;
+                white-space: nowrap;
+            }
+        }
+    }
+}
+
+.bi-dash--core-app-dashboards {
+    .bi-dash-proof .bi-dash-case {
+        min-height: 293px;
+        height: 293px;
+
+        &__media {
+            min-height: 293px;
+            height: 293px;
+
+            img {
+                min-height: 293px;
+                height: 293px;
+            }
+        }
+    }
+
+    .bi-dash-attr {
+        padding-bottom: 72px;
+    }
+
+    .bi-dash-rules {
+        padding-top: 72px;
+        padding-bottom: 56px;
+    }
+
+    .bi-dash-overview {
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+
+    .bi-dash-tabs {
+        padding-top: 88px;
+    }
+}
+
+.bi-dash--lead-generation-dashboard {
+    .bi-dash-problem {
+        padding-top: 88px;
+        padding-bottom: 88px;
+    }
+}
+
+.bi-dash--lead-generation-dashboard,
+.bi-dash--core-app-dashboards {
+    .bi-dash-faq {
+        padding-top: 96px;
+        padding-bottom: 96px;
+
+        .container {
+            // design: title x=156, questions x=596 → offset 440 within 1200 container
+            padding-left: 440px;
+        }
+
+        .bi-dash-section__title {
+            left: 0;
+            top: 0;
+            font-size: 40px;
+            line-height: 50px;
+            font-weight: 500;
+        }
+
+        .bi-dash-section__lead {
+            top: 58px;
+            left: 0;
+            width: 380px;
+            font-size: 18px;
+            line-height: 30px;
+        }
+
+        &__list {
+            gap: 16px;
+        }
+
+        &__item {
+            max-width: 760px;
+            padding: 18px 20px;
+
+            summary {
+                font-size: 22px;
+                line-height: 30px;
+            }
+
+            p {
+                margin-top: 16px;
+                font-size: 14px;
+                line-height: 22px;
+            }
+        }
+    }
+
+    .bi-dash-closing {
+        min-height: 430px;
+        display: flex;
+        align-items: center;
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+
+    .bi-dash-hero {
+        min-height: 735px;
+        padding-top: 90px;
+        padding-bottom: 80px;
+
+        .bi-dash-hero__grid {
+            align-items: center;
+        }
+
+        .bi-dash-hero__visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 16px;
+
+            img {
+                width: 100%;
+                max-width: 620px;
+                height: auto;
+            }
+        }
+    }
+
+    .bi-dash-funnel .bi-dash-cards--5 {
+        margin-top: 4px;
+        gap: 8px;
+    }
+
+    .bi-dash-overview {
+        padding-top: 80px;
+        padding-bottom: 80px;
+
+        .bi-dash-card__num {
+            color: #00c852;
+        }
+    }
+
+    .bi-dash-problem {
+        padding-top: 88px;
+        padding-bottom: 88px;
+    }
+
+    .bi-dash-intro {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .bi-dash-attr {
+        padding-top: 72px;
+        padding-bottom: 56px;
+    }
+
+    .bi-dash-funnel {
+        padding-top: 64px;
+        padding-bottom: 64px;
+    }
+
+    .bi-dash-tabs {
+        padding-top: 80px;
+        padding-bottom: 88px;
+
+        .bi-dash-tabs__grid {
+            gap: 56px 24px;
+        }
+    }
+
+    .bi-dash-rules {
+        padding-top: 64px;
+        padding-bottom: 56px;
+    }
+
+    .bi-dash-how {
+        padding-top: 48px;
+        padding-bottom: 72px;
+    }
+
+    .bi-dash-rules .bi-dash-diagram img,
+    .bi-dash-funnel .bi-dash-diagram img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .bi-dash-closing {
+        padding-top: 72px;
+        padding-bottom: 72px;
+        min-height: 430px;
+
+        .bi-dash-closing__title {
+            max-width: 980px;
+            white-space: nowrap;
+            font-size: 40px;
+            line-height: 50px;
+        }
+
+        .bi-dash-closing__text {
+            max-width: 820px;
+            margin-bottom: 24px;
+        }
+    }
+
+    .bi-dash-hero {
+        padding-top: 90px;
+        padding-bottom: 80px;
+        min-height: 735px;
+
+        .bi-dash-hero__title {
+            letter-spacing: -0.5px;
+        }
+
+        .bi-dash-hero__text {
+            margin-top: 0;
+            line-height: 30px;
+        }
+
+        .bi-dash-hero__visual {
+            padding-top: 16px;
+
+            img {
+                max-width: 620px;
+            }
+        }
+    }
+
+    .bi-dash-faq {
+        min-height: 584px;
     }
 }
 

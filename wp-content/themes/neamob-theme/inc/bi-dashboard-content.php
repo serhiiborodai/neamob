@@ -364,19 +364,19 @@ function neamob_bi_dashboard_content_registry() {
 						'num'   => '01',
 						'title' => 'Connect',
 						'text'  => 'Lead tracking joins your ad platforms with CallTrackingMetrics and your CRM: Salesforce, HubSpot, BMBY, Motion or whatever your team uses.',
-						'image' => '',
+						'image' => 'lead-how-01.png',
 					),
 					array(
 						'num'   => '02',
 						'title' => 'Process',
 						'text'  => 'SQL and Python remove duplicates, apply your sales team\'s 0 to 5 star lead quality score and move leads through MQL and SQL stages.',
-						'image' => '',
+						'image' => 'lead-how-02.png',
 					),
 					array(
 						'num'   => '03',
 						'title' => 'Visualize',
 						'text'  => 'Looker Studio turns it into views your marketing and sales teams both read the same way.',
-						'image' => '',
+						'image' => 'lead-how-03.png',
 					),
 				),
 				'note_html' => 'Part of our <a href="/business-intelligence/">business intelligence</a> offer: all our lead generation dashboards run on our own secure servers.',
@@ -385,24 +385,14 @@ function neamob_bi_dashboard_content_registry() {
 				'eyebrow'  => 'Attribution',
 				'h2'       => 'Lead attribution you can trust',
 				'lead'     => 'Every platform reports its own leads. We match each call and form to its touchpoint with CTM last-click data, so lead attribution shows who actually brought the lead.',
-				'rules'    => array(
-					array(
-						'tag'   => 'Platform-reported',
-						'title' => 'What the ad platform claims',
-						'text'  => 'Leads, conversions and cost as Google, Facebook, TikTok or Bing count them.',
-					),
-					array(
-						'tag'   => 'CTM last-click',
-						'title' => 'What really happened',
-						'text'  => 'The same metrics, re-attributed from real calls and forms, side by side with the platform view.',
-					),
-				),
-				'diagram'  => null,
+				'rules'    => array(),
+				'diagram'  => 'lead-attr-diagram.png',
 			),
 			'funnel'     => array(
 				'eyebrow' => 'The funnel',
 				'h2'      => 'Lead generation metrics beyond lead count',
 				'lead'    => 'The Blended tab works as a marketing funnel dashboard: from sessions to unique leads, qualified leads and customers, with the cost at every step.',
+				'diagram' => 'lead-funnel.png',
 				'items'   => array(
 					array(
 						'num'   => 'Step 1',
@@ -495,12 +485,13 @@ function neamob_bi_dashboard_content_registry() {
 					'Multi-location businesses',
 				),
 				'case'    => array(
-					'eyebrow'    => 'Case study / Canadian Centre for Addictions',
-					'stat'       => '+468% monthly qualified leads',
-					'text'       => 'Tracking qualified leads, not raw leads, changed where the budget went.',
-					'link_label' => 'Read the case study',
-					'link_url'   => '/case-study/driving-qualified-leads-for-canadian-centre-for-addictions-through-strategic-digital-marketing/',
-					'image'      => '',
+					'eyebrow'     => 'Case study / Canadian Centre for Addictions',
+					'stat'        => '+468%',
+					'stat_label'  => 'monthly qualified leads',
+					'text'        => 'Tracking qualified leads, not raw leads, changed where the budget went.',
+					'link_label'  => 'Read the case study',
+					'link_url'    => '/case-study/driving-qualified-leads-for-canadian-centre-for-addictions-through-strategic-digital-marketing/',
+					'image'       => 'lead-case.png',
 				),
 			),
 			'faq'        => array(
@@ -508,7 +499,7 @@ function neamob_bi_dashboard_content_registry() {
 				'intro' => 'Got more questions? Reach out to us. We\'re always here to help!',
 				'items' => array(
 					array(
-						'q' => 'What is a lead generation dashboard?',
+						'q' => 'What is a lead generation dashboard ?',
 						'a' => 'A lead generation dashboard joins ad spend, calls, forms and CRM data, so you see cost per lead, qualified leads and customers in one place.',
 					),
 					array(
@@ -559,8 +550,7 @@ function neamob_bi_dashboard_content_registry() {
 				'eyebrow'    => 'Overview',
 				'h2'         => 'What mobile and web app dashboards are for',
 				'paragraphs' => array(
-					'An app dashboard is one view of how your paid users behave after the ad: installs, retention, subscriptions and revenue, joined with the spend that brought them and split by iOS, Android and web.',
-					'For web apps, a sign-up takes the place of the install.',
+					'An app dashboard is one view of how your paid users behave after the ad: installs, retention, subscriptions and revenue, joined with the spend that brought them and split by iOS, Android and web. For web apps, a sign-up takes the place of the install.',
 					'Without it, every ad platform reports its own installs, AppsFlyer holds what users do next, and the two rarely meet. Reinstalls inflate the numbers, subscriptions land on the wrong day, and budgets follow cheap installs instead of users who stay.',
 					'We build our dashboards to connect the install to what comes after, with three goals in mind:',
 				),
@@ -613,19 +603,19 @@ function neamob_bi_dashboard_content_registry() {
 						'num'   => '01',
 						'title' => 'Connect',
 						'text'  => 'APIs pull Meta, Google Ads, Apple Search Ads, TikTok, X and AppsFlyer data into our PostgreSQL servers: digital product application analytics with one source of truth.',
-						'image' => '',
+						'image' => 'apps-how-01.png',
 					),
 					array(
 						'num'   => '02',
 						'title' => 'Process',
 						'text'  => 'SQL and Python de-duplicate users, build retention cohorts and attribute every in-app event to the channel that brought the user.',
-						'image' => '',
+						'image' => 'apps-how-02.png',
 					),
 					array(
 						'num'   => '03',
 						'title' => 'Visualize',
 						'text'  => 'Looker Studio turns it into views split by iOS, Android and web, by day, week or month.',
-						'image' => '',
+						'image' => 'apps-how-03.png',
 					),
 				),
 				'note_html' => 'Part of our <a href="/business-intelligence/">business intelligence</a> offer.',
@@ -634,24 +624,14 @@ function neamob_bi_dashboard_content_registry() {
 				'eyebrow'  => 'Source of truth',
 				'h2'       => 'Mobile app attribution you can trust',
 				'lead'     => 'Every AppsFlyer media source maps to one dashboard channel, from Facebook and Apple Search Ads to Organic. That keeps mobile app analytics honest: platform installs sit next to AppsFlyer installs, and AppsFlyer sets the CPI.',
-				'rules'    => array(
-					array(
-						'tag'   => 'Ad platform APIs',
-						'title' => 'Spend, impressions, clicks',
-						'text'  => 'From Meta, Google Ads, Apple Search Ads, TikTok and X.',
-					),
-					array(
-						'tag'   => 'AppsFlyer',
-						'title' => 'Installs, retention, revenue',
-						'text'  => 'Every in-app event joined to the user\'s first install, per user and platform.',
-					),
-				),
-				'diagram'  => null,
+				'rules'    => array(),
+				'diagram'  => 'apps-attr-cards.png',
 			),
 			'data_rules' => array(
-				'eyebrow' => 'Data rules',
+				'eyebrow'  => 'Data rules',
 				'h2'      => 'The rules behind the numbers',
 				'lead'    => 'Clean app analytics depends on a few strict rules, applied the same way every day.',
+				'diagram' => 'apps-rules-diagram.png',
 				'rules'   => array(
 					array(
 						'tag'   => '',
@@ -674,7 +654,6 @@ function neamob_bi_dashboard_content_registry() {
 						'text'  => 'Subscriptions count on the install day, tied to the spend that won them.',
 					),
 				),
-				'diagram' => '',
 			),
 			'tabs'       => array(
 				'eyebrow' => 'Inside the dashboard',
@@ -731,7 +710,10 @@ function neamob_bi_dashboard_content_registry() {
 			'proof'      => array(
 				'eyebrow' => 'Who it\'s for',
 				'h2'      => 'Built for apps that grow on paid users',
-				'body'    => 'Our digital product analytics serves subscription apps on iOS, Android and web that buy users on Meta, Google Ads, Apple Search Ads, TikTok and X. For web apps with sign-ups and paid plans, web app analytics works the same way: the same digital product dashboards, with a sign-up in place of the install.',
+				'body'    => array(
+					'Our digital product analytics serves subscription apps on iOS, Android and web that buy users on Meta, Google Ads, Apple Search Ads, TikTok and X.',
+					'For web apps with sign-ups and paid plans, web app analytics works the same way: the same digital product dashboards, with a sign-up in place of the install.',
+				),
 				'cta'     => 'Book a Free Audit',
 				'chips'   => array(
 					'Subscription mobile apps',
@@ -739,12 +721,13 @@ function neamob_bi_dashboard_content_registry() {
 					'iOS, Android and web',
 				),
 				'case'    => array(
-					'eyebrow'    => 'Case study / RecApp',
-					'stat'       => '+194% monthly installs',
-					'text'       => 'App analytics that followed users past the install showed which channels to scale.',
-					'link_label' => 'Read the case study',
-					'link_url'   => '/case-study/recapp-app-promotion-from-zero/',
-					'image'      => '',
+					'eyebrow'     => 'Case study / RecApp',
+					'stat'        => '+194%',
+					'stat_label'  => 'monthly installs',
+					'text'        => 'App analytics that followed users past the install showed which channels to scale.',
+					'link_label'  => 'Read the case study',
+					'link_url'    => '/case-study/recapp-app-promotion-from-zero/',
+					'image'       => 'apps-case.png',
 				),
 			),
 			'faq'        => array(
