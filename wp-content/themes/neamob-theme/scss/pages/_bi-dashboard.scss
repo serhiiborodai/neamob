@@ -148,15 +148,17 @@
             margin: 0 0 9px;
             font-family: var(--font-family-title);
             font-size: var(--font-size-5xl);
-            font-weight: 500;
+            font-weight: 400;
             line-height: 76px;
             letter-spacing: -0.5px;
             color: #fff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
 
             em {
                 font-family: var(--font-family-title-accent);
                 font-style: italic;
-                font-weight: 500;
+                font-weight: 400;
                 font-size: var(--font-size-6xl);
                 line-height: 80px;
                 letter-spacing: 0;
@@ -1113,7 +1115,7 @@
     }
 }
 
-// Lead + Apps design PDFs use white content sections (ecommerce uses gray bands)
+// Lead + Apps — shared (white bands, flex tabs/how, tuned desktop from design pass)
 .bi-dash--lead-generation-dashboard,
 .bi-dash--core-app-dashboards {
     .bi-dash-overview,
@@ -1121,12 +1123,10 @@
     .bi-dash-funnel,
     .bi-dash-tabs,
     .bi-dash-proof,
-    .bi-dash-rules {
-        background: #fff;
-    }
-
+    .bi-dash-rules,
     .bi-dash-problem,
-    .bi-dash-attr {
+    .bi-dash-attr,
+    .bi-dash-section--white {
         background: #fff;
     }
 
@@ -1134,323 +1134,42 @@
         background: #f9fafb;
     }
 
-    .bi-dash-section--white {
-        background: #fff;
+    .bi-dash-card__num {
+        margin: 0 0 2px;
     }
 
-    .bi-dash-how {
-        min-height: 0;
-        padding-top: 40px;
-        padding-bottom: 64px;
-
-        .container {
-            width: min(1200px, calc(100% - 48px));
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        // design: title y=2294 → images y=2447 (Δ153 from title top; title box ~100px)
-        .bi-dash-section__intro {
-            margin-bottom: 48px;
-        }
-
-        .bi-dash-section__title {
-            font-size: 40px;
-            line-height: 50px;
-            max-width: 780px;
-        }
-
-        &__steps {
-            display: grid;
-            grid-template-columns: repeat(3, 360px);
-            justify-content: space-between;
-            gap: 0;
-            padding: 0 20px 20px;
-            border-bottom: 1px solid #eef1f5;
-            box-sizing: border-box;
-        }
-
-        &__step {
-            width: 360px;
-        }
-
-        &__img {
-            width: 360px;
-            max-width: 360px;
-            height: 360px;
-            aspect-ratio: 1;
-            object-fit: contain;
-            margin: 0 0 16px;
-        }
-
-        &__title {
-            font-size: 22px;
-            line-height: 30px;
-            margin: 0 0 8px;
-        }
-
-        &__text {
-            font-size: 14px;
-            line-height: 22px;
-        }
-
-        &__note {
-            margin-top: 20px;
-            font-size: 18px;
-            line-height: 28px;
-        }
-    }
-
-    .bi-dash-attr {
-        padding-top: 56px;
-        padding-bottom: 40px;
-
-        .bi-dash-diagram {
-            margin-top: 28px;
-
-            img {
-                max-width: 100%;
-                border-radius: 16px;
-            }
-        }
-    }
-
-    .bi-dash-funnel {
-        padding-top: 48px;
-        padding-bottom: 48px;
-
-        .bi-dash-diagram {
-            margin-top: 24px;
-            margin-bottom: 8px;
-
-            img {
-                max-width: 100%;
-            }
-        }
-    }
-
-    .bi-dash-tabs {
-        padding-top: 64px;
-        padding-bottom: 72px;
-        background: #fff;
-
-        .bi-dash-tabs__grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 48px 24px;
-            margin-top: 28px;
-            padding-top: 8px;
-        }
-
-        .bi-dash-tab {
-            width: auto;
-            max-width: none;
-            margin-left: 0;
-            padding: 0 12px 0 0;
-            border-left: 0;
-
-            &:first-child {
-                width: auto;
-            }
-        }
-
-        .bi-dash-tab__icon-wrap {
-            width: 40px;
-            height: 40px;
-            margin-bottom: 16px;
-        }
-    }
-
-    .bi-dash-rules {
-        padding-top: 48px;
-        padding-bottom: 40px;
-
-        .bi-dash-diagram--wide {
-            margin-top: 24px;
-            margin-bottom: 12px;
-        }
-
-        .bi-dash-cards--4 {
-            margin-top: 24px;
-            gap: 24px;
-        }
-    }
-
-    .bi-dash-proof {
-        padding-top: 56px;
-        padding-bottom: 40px;
-        background: #fff;
-
-        .bi-dash-section__title {
-            font-size: 40px;
-            line-height: 50px;
-            max-width: 780px;
-        }
-
-        .bi-dash-proof__chips {
-            margin-top: 12px;
-            gap: 6px 20px;
-            max-width: 780px;
-        }
-
-        .bi-dash-proof__cta {
-            margin-top: 20px;
-        }
-
-        .bi-dash-case {
-            margin-top: 32px;
-            grid-template-columns: 1fr 1fr;
-            min-height: 265px;
-            height: 265px;
-            gap: 0;
-            max-width: 780px;
-
-            &__media {
-                min-height: 265px;
-                height: 265px;
-                border-radius: 20px 0 0 20px;
-
-                img {
-                    min-height: 265px;
-                    height: 265px;
-                    object-fit: cover;
-                    object-position: center top;
-                }
-            }
-
-            &__copy {
-                padding: 24px 28px;
-                justify-content: center;
-            }
-
-            &__stat {
-                font-size: 40px;
-                line-height: 1.05;
-            }
-
-            &__stat-label {
-                margin: 0 0 10px;
-                font-size: 26px;
-                line-height: 1.15;
-                color: #fff;
-                white-space: nowrap;
-            }
-        }
-    }
-}
-
-.bi-dash--core-app-dashboards {
-    .bi-dash-proof .bi-dash-case {
-        min-height: 293px;
-        height: 293px;
-
-        &__media {
-            min-height: 293px;
-            height: 293px;
-
-            img {
-                min-height: 293px;
-                height: 293px;
-            }
-        }
-    }
-
-    .bi-dash-attr {
-        padding-bottom: 72px;
-    }
-
-    .bi-dash-rules {
-        padding-top: 72px;
-        padding-bottom: 56px;
-    }
-
-    .bi-dash-overview {
-        padding-top: 72px;
-        padding-bottom: 72px;
-    }
-
-    .bi-dash-tabs {
-        padding-top: 88px;
-    }
-}
-
-.bi-dash--lead-generation-dashboard {
-    .bi-dash-problem {
-        padding-top: 88px;
-        padding-bottom: 88px;
-    }
-}
-
-.bi-dash--lead-generation-dashboard,
-.bi-dash--core-app-dashboards {
-    .bi-dash-faq {
-        padding-top: 96px;
-        padding-bottom: 96px;
-
-        .container {
-            // design: title x=156, questions x=596 → offset 440 within 1200 container
-            padding-left: 440px;
-        }
-
-        .bi-dash-section__title {
-            left: 0;
-            top: 0;
-            font-size: 40px;
-            line-height: 50px;
-            font-weight: 500;
-        }
-
-        .bi-dash-section__lead {
-            top: 58px;
-            left: 0;
-            width: 380px;
-            font-size: 18px;
-            line-height: 30px;
-        }
-
-        &__list {
-            gap: 16px;
-        }
-
-        &__item {
-            max-width: 760px;
-            padding: 18px 20px;
-
-            summary {
-                font-size: 22px;
-                line-height: 30px;
-            }
-
-            p {
-                margin-top: 16px;
-                font-size: 14px;
-                line-height: 22px;
-            }
-        }
-    }
-
-    .bi-dash-closing {
-        min-height: 430px;
-        display: flex;
-        align-items: center;
-        padding-top: 72px;
-        padding-bottom: 72px;
+    .bi-dash-overview .bi-dash-card__num {
+        color: #00c852;
     }
 
     .bi-dash-hero {
-        min-height: 735px;
-        padding-top: 90px;
-        padding-bottom: 80px;
+        min-height: 0;
+        padding-top: 76px;
+        padding-bottom: 75px;
 
         .bi-dash-hero__grid {
             align-items: center;
+        }
+
+        .bi-dash-hero__title {
+            letter-spacing: -0.5px;
+            margin-bottom: 9px;
+            max-width: 550px;
+        }
+
+        .bi-dash-hero__text {
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-size: 20px;
+            line-height: 30px;
+            max-width: 540px;
         }
 
         .bi-dash-hero__visual {
             display: flex;
             align-items: center;
             justify-content: center;
-            padding-top: 16px;
+            padding-top: 12px;
 
             img {
                 width: 100%;
@@ -1460,70 +1179,195 @@
         }
     }
 
-    .bi-dash-funnel .bi-dash-cards--5 {
-        margin-top: 4px;
-        gap: 8px;
-    }
-
-    .bi-dash-overview {
-        padding-top: 80px;
-        padding-bottom: 80px;
-
-        .bi-dash-card__num {
-            color: #00c852;
+    .bi-dash-how {
+        .bi-dash-section__title {
+            margin-bottom: 4px;
         }
-    }
 
-    .bi-dash-problem {
-        padding-top: 88px;
-        padding-bottom: 88px;
-    }
+        .bi-dash-how__steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 0;
+            padding: 0 20px 19px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid #eef1f5;
+            box-sizing: border-box;
+        }
 
-    .bi-dash-intro {
-        padding-top: 40px;
-        padding-bottom: 40px;
-    }
+        .bi-dash-how__step {
+            width: 360px;
+            flex-shrink: 0;
+        }
 
-    .bi-dash-attr {
-        padding-top: 72px;
-        padding-bottom: 56px;
+        .bi-dash-how__img {
+            width: 360px;
+            max-width: 360px;
+            margin-bottom: 21px;
+        }
     }
 
     .bi-dash-funnel {
-        padding-top: 64px;
-        padding-bottom: 64px;
-    }
+        .bi-dash-diagram {
+            margin-bottom: 22px;
 
-    .bi-dash-tabs {
-        padding-top: 80px;
-        padding-bottom: 88px;
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+        }
 
-        .bi-dash-tabs__grid {
-            gap: 56px 24px;
+        .bi-dash-cards--5 {
+            margin-top: 4px;
+            gap: 8px;
         }
     }
 
-    .bi-dash-rules {
-        padding-top: 64px;
-        padding-bottom: 56px;
+    .bi-dash-tabs {
+        background: #fff;
+        padding-top: 80px;
+
+        .bi-dash-tabs__grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px 0;
+            margin-top: 0;
+            padding: 15px;
+            overflow: hidden;
+        }
+
+        .bi-dash-tab {
+            width: 33.333%;
+            margin-left: 0;
+            padding: 0 12px 0 0;
+            border-left: 0;
+
+            &:first-child {
+                width: 33.333%;
+            }
+        }
+
+        .bi-dash-tab__icon-wrap {
+            width: 42px;
+            height: 42px;
+            margin-bottom: 24px;
+        }
     }
 
-    .bi-dash-how {
-        padding-top: 48px;
-        padding-bottom: 72px;
+    .bi-dash-proof {
+        padding-top: 36px;
+        background: #fff;
+
+        .bi-dash-section__prose {
+            margin-bottom: 16px;
+        }
+
+        .bi-dash-proof__chips {
+            gap: 10px 20px;
+            margin: 0 0 4px;
+            max-width: 780px;
+        }
+
+        .bi-dash-case {
+            display: flex;
+            align-items: stretch;
+            max-width: 780px;
+            min-height: 265px;
+            height: 265px;
+            margin-top: 32px;
+            gap: 0;
+
+            .bi-dash-case__media {
+                flex: 1 1 50%;
+                min-height: 265px;
+                height: 265px;
+
+                img {
+                    min-height: 265px;
+                    height: 265px;
+                    object-fit: cover;
+                    object-position: center top;
+                }
+            }
+
+            .bi-dash-case__copy {
+                flex: 1 1 50%;
+                padding: 18px 0 0;
+                justify-content: flex-start;
+            }
+
+            .bi-dash-case__eyebrow {
+                margin-bottom: 23px;
+            }
+
+            .bi-dash-case__stat {
+                margin-bottom: 3px;
+            }
+
+            .bi-dash-case__stat-label {
+                margin: 0 0 11px;
+                font-size: 22px;
+                line-height: 1.15;
+                color: #fff;
+                white-space: nowrap;
+            }
+
+            .bi-dash-case__text {
+                margin-bottom: 22px;
+                font-size: 18px;
+                line-height: 1.55;
+            }
+        }
     }
 
-    .bi-dash-rules .bi-dash-diagram img,
-    .bi-dash-funnel .bi-dash-diagram img {
-        width: 100%;
-        height: auto;
-        display: block;
+    .bi-dash-faq {
+        padding-top: 88px;
+        padding-bottom: 96px;
+
+        .container {
+            padding-left: 440px;
+        }
+
+        .bi-dash-section__title {
+            left: 0;
+            top: 8px;
+            font-size: 40px;
+            line-height: 50px;
+            font-weight: 500;
+        }
+
+        .bi-dash-section__lead {
+            top: 66px;
+            left: 0;
+            width: 400px;
+            font-size: 18px;
+            line-height: 28px;
+            color: #47536a;
+        }
+
+        .bi-dash-faq__list {
+            gap: 18px;
+        }
+
+        .bi-dash-faq__item {
+            max-width: 760px;
+            padding: 22px 20px;
+        }
+
+        .bi-dash-faq__icon {
+            top: 22px;
+            right: 20px;
+            width: 32px;
+            height: 32px;
+        }
     }
 
     .bi-dash-closing {
+        display: flex;
+        align-items: center;
+        min-height: 430px;
         padding-top: 72px;
         padding-bottom: 72px;
-        min-height: 430px;
 
         .bi-dash-closing__title {
             max-width: 980px;
@@ -1538,31 +1382,178 @@
         }
     }
 
-    .bi-dash-hero {
-        padding-top: 90px;
-        padding-bottom: 80px;
-        min-height: 735px;
+    @media (max-width: 1100px) {
+        .bi-dash-faq {
+            padding-top: 56px;
+            padding-bottom: 56px;
 
-        .bi-dash-hero__title {
-            letter-spacing: -0.5px;
-        }
-
-        .bi-dash-hero__text {
-            margin-top: 0;
-            line-height: 30px;
-        }
-
-        .bi-dash-hero__visual {
-            padding-top: 16px;
-
-            img {
-                max-width: 620px;
+            .container {
+                padding-left: 0;
             }
+
+            .bi-dash-section__title,
+            .bi-dash-section__lead {
+                position: static;
+                width: auto;
+                max-width: none;
+                top: auto;
+                left: auto;
+            }
+
+            .bi-dash-section__title {
+                margin: 0 0 12px;
+            }
+
+            .bi-dash-section__lead {
+                margin: 0 0 24px;
+            }
+        }
+
+        .bi-dash-hero {
+            padding-top: 48px;
+            padding-bottom: 48px;
+        }
+
+        .bi-dash-tabs,
+        .bi-dash-proof {
+            padding-top: 56px;
+            padding-bottom: 56px;
+        }
+
+        .bi-dash-closing {
+            min-height: 0;
+            padding-top: 56px;
+            padding-bottom: 56px;
+        }
+
+        .bi-dash-proof .bi-dash-case {
+            height: auto;
+            min-height: 0;
         }
     }
 
-    .bi-dash-faq {
-        min-height: 584px;
+    @media (max-width: 900px) {
+        .bi-dash-how__steps {
+            flex-direction: column;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .bi-dash-how__step,
+        .bi-dash-how__img {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .bi-dash-tab,
+        .bi-dash-tab:first-child {
+            width: 100%;
+        }
+
+        .bi-dash-proof .bi-dash-case {
+            flex-direction: column;
+            height: auto;
+            min-height: 0;
+
+            .bi-dash-case__media,
+            .bi-dash-case__media img {
+                height: auto;
+                min-height: 200px;
+            }
+
+            .bi-dash-case__copy {
+                padding: 24px;
+            }
+
+            .bi-dash-case__stat-label {
+                white-space: normal;
+            }
+        }
+
+        .bi-dash-closing__title {
+            white-space: normal;
+        }
+    }
+}
+
+// Lead-only section rhythm (desktop DevTools pass)
+.bi-dash--lead-generation-dashboard {
+    .bi-dash-attr .bi-dash-diagram img {
+        max-height: 310px;
+        width: 100%;
+        object-fit: contain;
+        object-position: center top;
+    }
+
+    @media (min-width: 1101px) {
+        .bi-dash-problem {
+            padding-top: 73px;
+        }
+
+        .bi-dash-how {
+            padding-top: 56px;
+            padding-bottom: 80px;
+        }
+
+        .bi-dash-attr {
+            padding-top: 81px;
+        }
+
+        .bi-dash-funnel {
+            padding-top: 67px;
+        }
+
+        .bi-dash-tabs {
+            padding-top: 80px;
+        }
+
+        .bi-dash-proof {
+            padding-top: 36px;
+        }
+
+        .bi-dash-faq {
+            padding-top: 88px;
+        }
+    }
+}
+
+// Apps-only
+.bi-dash--core-app-dashboards {
+    .bi-dash-hero .bi-dash-hero__title {
+        max-width: none;
+    }
+
+    .bi-dash-rules .bi-dash-diagram img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    @media (min-width: 1101px) {
+        .bi-dash-attr {
+            padding-top: 72px;
+            padding-bottom: 16px;
+        }
+
+        .bi-dash-rules {
+            padding-top: 16px;
+            padding-bottom: 88px;
+        }
+
+        .bi-dash-tabs {
+            padding-bottom: 108px;
+        }
+
+        .bi-dash-proof .bi-dash-case {
+            min-height: 293px;
+            height: 293px;
+
+            .bi-dash-case__media,
+            .bi-dash-case__media img {
+                min-height: 293px;
+                height: 293px;
+            }
+        }
     }
 }
 
