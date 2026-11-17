@@ -1479,10 +1479,9 @@
 // Lead-only section rhythm (desktop DevTools pass)
 .bi-dash--lead-generation-dashboard {
     .bi-dash-attr .bi-dash-diagram img {
-        max-height: 310px;
         width: 100%;
-        object-fit: contain;
-        object-position: center top;
+        height: auto;
+        display: block;
     }
 
     @media (min-width: 1101px) {
