@@ -292,8 +292,21 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 				</div>
 			</div>
 			<?php if ( ! empty( $attr['diagram'] ) ) : ?>
+				<?php
+				$attr_diagram_w = ( 'lead-attr-diagram.png' === $attr['diagram'] ) ? 782 : null;
+				$attr_diagram_h = ( 'lead-attr-diagram.png' === $attr['diagram'] ) ? 313 : null;
+				?>
 				<figure class="bi-dash-diagram bi-dash-diagram--wide">
-					<img src="<?php echo esc_url( $img_base . $attr['diagram'] ); ?>" alt="" loading="eager" decoding="async">
+					<img
+						src="<?php echo esc_url( $img_base . $attr['diagram'] ); ?>"
+						alt=""
+						<?php if ( $attr_diagram_w && $attr_diagram_h ) : ?>
+							width="<?php echo (int) $attr_diagram_w; ?>"
+							height="<?php echo (int) $attr_diagram_h; ?>"
+						<?php endif; ?>
+						loading="eager"
+						decoding="async"
+					>
 				</figure>
 			<?php endif; ?>
 		</div>
@@ -488,8 +501,11 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 				<p class="bi-dash-section__lead"><?php echo esc_html( $faq['intro'] ); ?></p>
 			<?php endif; ?>
 			<div class="bi-dash-faq__list">
-				<?php foreach ( $faq['items'] as $i => $item ) : ?>
-					<details class="bi-dash-faq__item"<?php echo 0 === $i ? ' open' : ''; ?>>
+				<?php
+				$faq_open = isset( $faq['open_index'] ) ? (int) $faq['open_index'] : 0;
+				foreach ( $faq['items'] as $i => $item ) :
+					?>
+					<details class="bi-dash-faq__item"<?php echo $faq_open === $i ? ' open' : ''; ?>>
 						<summary>
 							<span class="bi-dash-faq__q"><?php echo esc_html( $item['q'] ?? '' ); ?></span>
 							<span class="bi-dash-faq__icon" aria-hidden="true">

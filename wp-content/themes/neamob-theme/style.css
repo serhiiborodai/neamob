@@ -12168,10 +12168,18 @@ body.has-header-v2 .grecaptcha-badge {
   }
 }
 
+.bi-dash--lead-generation-dashboard .bi-dash-attr .bi-dash-diagram {
+  width: 782px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: 0;
+}
 .bi-dash--lead-generation-dashboard .bi-dash-attr .bi-dash-diagram img {
-  width: 100%;
+  width: 782px;
+  max-width: 100%;
   height: auto;
   display: block;
+  border-radius: 0;
 }
 @media (min-width: 1101px) {
   .bi-dash--lead-generation-dashboard .bi-dash-problem {
