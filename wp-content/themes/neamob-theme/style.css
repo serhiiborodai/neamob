@@ -11812,15 +11812,48 @@ body.has-header-v2 .grecaptcha-badge {
     font-size: var(--font-size-3xl);
     line-height: var(--font-line-height-3xl);
   }
-  .bi-dash-overview .bi-dash-section__title {
+  .bi-dash-overview .bi-dash-section__intro, .bi-dash-problem .bi-dash-section__intro, .bi-dash-attr .bi-dash-section__intro, .bi-dash-rules .bi-dash-section__intro, .bi-dash-tabs .bi-dash-section__intro {
+    gap: 24px;
+    margin-bottom: 22px;
+  }
+  .bi-dash-overview .bi-dash-section__title, .bi-dash-problem .bi-dash-section__title, .bi-dash-attr .bi-dash-section__title, .bi-dash-rules .bi-dash-section__title, .bi-dash-tabs .bi-dash-section__title {
     font-size: 26px;
     line-height: 34px;
-    margin-bottom: 8px;
+    margin-bottom: 11px;
   }
   .bi-dash-overview .bi-dash-section__prose,
-  .bi-dash-overview .bi-dash-section__prose p {
-    font-size: 16px;
-    line-height: 24px;
+  .bi-dash-overview .bi-dash-section__prose p, .bi-dash-problem .bi-dash-section__prose,
+  .bi-dash-problem .bi-dash-section__prose p, .bi-dash-attr .bi-dash-section__prose,
+  .bi-dash-attr .bi-dash-section__prose p, .bi-dash-rules .bi-dash-section__prose,
+  .bi-dash-rules .bi-dash-section__prose p, .bi-dash-tabs .bi-dash-section__prose,
+  .bi-dash-tabs .bi-dash-section__prose p {
+    line-height: 28px;
+  }
+  .bi-dash-overview .bi-dash-section__prose p, .bi-dash-problem .bi-dash-section__prose p, .bi-dash-attr .bi-dash-section__prose p, .bi-dash-rules .bi-dash-section__prose p, .bi-dash-tabs .bi-dash-section__prose p {
+    margin-bottom: 15px;
+  }
+  .bi-dash-overview .bi-dash-section__prose p:last-child, .bi-dash-problem .bi-dash-section__prose p:last-child, .bi-dash-attr .bi-dash-section__prose p:last-child, .bi-dash-rules .bi-dash-section__prose p:last-child, .bi-dash-tabs .bi-dash-section__prose p:last-child {
+    margin-bottom: 0;
+  }
+  .bi-dash-how .bi-dash-section__title {
+    font-size: 26px;
+    line-height: 34px;
+    margin-bottom: 11px;
+  }
+  .bi-dash-proof .bi-dash-section__title {
+    font-size: 26px;
+    line-height: 34px;
+    margin-bottom: 11px;
+  }
+  .bi-dash-proof .bi-dash-section__prose,
+  .bi-dash-proof .bi-dash-section__prose p {
+    line-height: 28px;
+  }
+  .bi-dash-proof .bi-dash-section__prose p {
+    margin-bottom: 15px;
+  }
+  .bi-dash-proof .bi-dash-section__prose p:last-child {
+    margin-bottom: 0;
   }
   .bi-dash-card__title, .bi-dash-how__title, .bi-dash-tab__title, .bi-dash-faq__item summary, .bi-dash-faq__q {
     font-size: var(--font-size-xl);
@@ -11889,14 +11922,11 @@ body.has-header-v2 .grecaptcha-badge {
   .bi-dash-tab .bi-dash-tab__icon-wrap {
     margin-bottom: 12px;
   }
-  .bi-dash-overview .bi-dash-cards {
-    gap: 12px;
+  .bi-dash-overview .bi-dash-cards--3, .bi-dash-problem .bi-dash-cards--3 {
+    gap: 22px;
   }
-  .bi-dash-overview .bi-dash-card {
-    gap: 8px;
-  }
-  .bi-dash-problem .bi-dash-cards {
-    gap: 24px;
+  .bi-dash-overview .bi-dash-card__title, .bi-dash-problem .bi-dash-card__title {
+    margin: 0 0 13px;
   }
   .bi-dash-cards--3, .bi-dash-cards--2, .bi-dash-cards--4, .bi-dash-cards--5 {
     gap: 24px;
@@ -12051,9 +12081,6 @@ body.has-header-v2 .grecaptcha-badge {
   }
   .bi-dash-attr {
     padding-bottom: 48px;
-  }
-  .bi-dash-attr .bi-dash-section__intro {
-    margin-bottom: 0;
   }
   .bi-dash-diagram--mobile-only {
     display: block;
@@ -12689,9 +12716,17 @@ body.has-header-v2 .grecaptcha-badge {
   .bi-dash--core-app-dashboards .bi-dash-proof .bi-dash-case__copy {
     padding: 12px 16px 16px;
   }
-  .bi-dash--lead-generation-dashboard .bi-dash-problem .bi-dash-cards,
-  .bi-dash--core-app-dashboards .bi-dash-problem .bi-dash-cards {
-    gap: 36px;
+  .bi-dash--lead-generation-dashboard .bi-dash-overview .bi-dash-cards--3,
+  .bi-dash--lead-generation-dashboard .bi-dash-problem .bi-dash-cards--3,
+  .bi-dash--core-app-dashboards .bi-dash-overview .bi-dash-cards--3,
+  .bi-dash--core-app-dashboards .bi-dash-problem .bi-dash-cards--3 {
+    gap: 22px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-overview .bi-dash-card__title,
+  .bi-dash--lead-generation-dashboard .bi-dash-problem .bi-dash-card__title,
+  .bi-dash--core-app-dashboards .bi-dash-overview .bi-dash-card__title,
+  .bi-dash--core-app-dashboards .bi-dash-problem .bi-dash-card__title {
+    margin: 0 0 13px;
   }
 }
 @media (max-width: 900px) {

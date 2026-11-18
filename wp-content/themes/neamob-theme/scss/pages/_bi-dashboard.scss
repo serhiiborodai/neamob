@@ -1132,18 +1132,66 @@
             line-height: var(--font-line-height-3xl);
         }
 
-        // Overview: Figma mobile title 26/34, prose 16
-        &-overview {
+        // Mobile copy stack (intro + H2 + prose): same pattern on overview/problem/attr/rules/tabs
+        // NOT closing (dark CTA), NOT faq (title+lead, no intro cols)
+        &-overview,
+        &-problem,
+        &-attr,
+        &-rules,
+        &-tabs {
+            .bi-dash-section__intro {
+                gap: 24px;
+                margin-bottom: 22px;
+            }
+
             .bi-dash-section__title {
                 font-size: 26px;
                 line-height: 34px;
-                margin-bottom: 8px;
+                margin-bottom: 11px;
             }
 
             .bi-dash-section__prose,
             .bi-dash-section__prose p {
-                font-size: 16px;
-                line-height: 24px;
+                line-height: 28px;
+            }
+
+            .bi-dash-section__prose p {
+                margin-bottom: 15px;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+
+        // how: same H2 metrics, keep how-specific intro→steps gap
+        &-how {
+            .bi-dash-section__title {
+                font-size: 26px;
+                line-height: 34px;
+                margin-bottom: 11px;
+            }
+        }
+
+        // proof: same title/prose type, but intro wraps case → no intro mb
+        &-proof {
+            .bi-dash-section__title {
+                font-size: 26px;
+                line-height: 34px;
+                margin-bottom: 11px;
+            }
+
+            .bi-dash-section__prose,
+            .bi-dash-section__prose p {
+                line-height: 28px;
+            }
+
+            .bi-dash-section__prose p {
+                margin-bottom: 15px;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
             }
         }
 
@@ -1243,17 +1291,15 @@
             }
         }
 
-        // —— Overview cards: Figma stack gap 12 ——
-        &-overview .bi-dash-cards {
-            gap: 12px;
+        // Numbered goal/problem cards (overview + problem only) — not rules/attr lists
+        &-overview .bi-dash-cards--3,
+        &-problem .bi-dash-cards--3 {
+            gap: 22px;
         }
 
-        &-overview .bi-dash-card {
-            gap: 8px;
-        }
-
-        &-problem .bi-dash-cards {
-            gap: 24px;
+        &-overview .bi-dash-card__title,
+        &-problem .bi-dash-card__title {
+            margin: 0 0 13px;
         }
 
         &-cards--3,
@@ -1447,10 +1493,6 @@
 
         &-attr {
             padding-bottom: 48px;
-
-            .bi-dash-section__intro {
-                margin-bottom: 0;
-            }
         }
 
         // Lead/apps: use mobile stacked attr card exports
@@ -2132,8 +2174,14 @@
             }
         }
 
-        .bi-dash-problem .bi-dash-cards {
-            gap: 36px;
+        .bi-dash-overview .bi-dash-cards--3,
+        .bi-dash-problem .bi-dash-cards--3 {
+            gap: 22px;
+        }
+
+        .bi-dash-overview .bi-dash-card__title,
+        .bi-dash-problem .bi-dash-card__title {
+            margin: 0 0 13px;
         }
     }
 
