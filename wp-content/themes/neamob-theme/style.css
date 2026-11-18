@@ -11754,11 +11754,23 @@ body.has-header-v2 .grecaptcha-badge {
   }
 }
 @media (max-width: 640px) {
-  .bi-dash-hero__crumbs, .bi-dash-section__eyebrow, .bi-dash-proof__chip, .bi-dash-intro__chip {
-    font-size: var(--font-size-2xs);
-    line-height: var(--font-line-height-2xs);
+  .bi-dash-hero {
+    padding: 32px 0;
+  }
+  .bi-dash-hero__grid {
+    gap: 0;
+  }
+  .bi-dash-hero__crumbs {
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .bi-dash-section__eyebrow, .bi-dash-proof__chip, .bi-dash-intro__chip {
+    font-size: 12px;
+    line-height: 16px;
   }
   .bi-dash-hero__title {
+    margin-bottom: 8px;
     font-size: var(--font-size-5xl);
     line-height: var(--font-line-height-5xl);
   }
@@ -11767,13 +11779,34 @@ body.has-header-v2 .grecaptcha-badge {
     line-height: var(--font-hero-accent-line-height, var(--font-line-height-7xl));
   }
   .bi-dash-hero__text {
+    margin-bottom: 24px;
     font-size: var(--font-size-l);
-    /* mobile design: 18/28 — not remapped --font-line-height-l (24) */
     line-height: var(--font-body-l-line-height);
+  }
+  .bi-dash-hero__cta {
+    margin-bottom: 0;
+    gap: 16px;
+  }
+  .bi-dash-hero__visual {
+    padding-top: 0;
+    margin-top: 32px;
+  }
+  .bi-dash-intro {
+    padding: 32px 0;
+  }
+  .bi-dash-intro .container {
+    gap: 8px;
+  }
+  .bi-dash-intro__chips {
+    gap: 8px 4px;
+    margin-bottom: 0;
   }
   .bi-dash-intro__text, .bi-dash-section__prose, .bi-dash-section__prose p, .bi-dash-section__lead, .bi-dash-how__note, .bi-dash-closing__text, .bi-dash-faq .bi-dash-section__lead {
     font-size: var(--font-size-m);
-    line-height: var(--font-line-height-m);
+    line-height: var(--font-body-l-line-height);
+  }
+  .bi-dash-section {
+    padding: 48px 0;
   }
   .bi-dash-section__title, .bi-dash-faq .bi-dash-section__title, .bi-dash-closing__title {
     font-size: var(--font-size-3xl);
@@ -11785,7 +11818,7 @@ body.has-header-v2 .grecaptcha-badge {
   }
   .bi-dash-card__text, .bi-dash-how__text, .bi-dash-tab__text, .bi-dash-faq__item p {
     font-size: var(--font-size-xs);
-    line-height: var(--font-line-height-xs);
+    line-height: 22px;
   }
   .bi-dash-case__stat {
     font-size: var(--font-size-3xl);
@@ -11793,7 +11826,7 @@ body.has-header-v2 .grecaptcha-badge {
   }
   .bi-dash-case__stat-label {
     font-size: var(--font-size-2xl);
-    line-height: var(--font-line-height-2xl);
+    line-height: 28px;
     white-space: normal;
   }
   .bi-dash-case__text {
@@ -11801,8 +11834,8 @@ body.has-header-v2 .grecaptcha-badge {
     line-height: var(--font-line-height-s);
   }
   .bi-dash-card__num, .bi-dash-how__num {
-    font-size: var(--font-size-2xs);
-    line-height: var(--font-line-height-2xs);
+    font-size: 12px;
+    line-height: 16px;
   }
 }
 @media (max-width: 900px) {
@@ -11834,15 +11867,17 @@ body.has-header-v2 .grecaptcha-badge {
     white-space: normal;
     width: 100%;
   }
+  .bi-dash-how .container,
+  .bi-dash .container {
+    width: calc(100% - 32px);
+  }
+}
+@media (max-width: 900px) and (min-width: 641px) {
   .bi-dash-section {
     padding: 56px 0;
   }
   .bi-dash-hero {
     padding: 48px 0;
-  }
-  .bi-dash-how .container,
-  .bi-dash .container {
-    width: calc(100% - 32px);
   }
 }
 
@@ -12178,6 +12213,31 @@ body.has-header-v2 .grecaptcha-badge {
   .bi-dash--core-app-dashboards .bi-dash-proof .bi-dash-case {
     height: auto;
     min-height: 0;
+  }
+}
+@media (max-width: 640px) {
+  .bi-dash--lead-generation-dashboard .bi-dash-hero,
+  .bi-dash--core-app-dashboards .bi-dash-hero {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-intro,
+  .bi-dash--core-app-dashboards .bi-dash-intro {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-section,
+  .bi-dash--lead-generation-dashboard .bi-dash-tabs,
+  .bi-dash--lead-generation-dashboard .bi-dash-proof,
+  .bi-dash--lead-generation-dashboard .bi-dash-faq,
+  .bi-dash--lead-generation-dashboard .bi-dash-closing,
+  .bi-dash--core-app-dashboards .bi-dash-section,
+  .bi-dash--core-app-dashboards .bi-dash-tabs,
+  .bi-dash--core-app-dashboards .bi-dash-proof,
+  .bi-dash--core-app-dashboards .bi-dash-faq,
+  .bi-dash--core-app-dashboards .bi-dash-closing {
+    padding-top: 48px;
+    padding-bottom: 48px;
   }
 }
 @media (max-width: 900px) {

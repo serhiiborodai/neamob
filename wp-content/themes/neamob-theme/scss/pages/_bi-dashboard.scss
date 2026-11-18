@@ -1046,17 +1046,32 @@
         }
     }
 
-    // Unified mobile type — size + line-height from redesign tokens
+    // Mobile ≤640: Figma mobile frames (7308:22288 / 7308:21076 / 7307:22118).
+    // Do NOT use remapped --font-line-height-m/l (24) for Subtitle body — design is 28.
     @media (max-width: 640px) {
-        &-hero__crumbs,
+        &-hero {
+            padding: 32px 0;
+        }
+
+        &-hero__grid {
+            gap: 0; // spacing via visual margin-top only (Figma 32)
+        }
+
+        &-hero__crumbs {
+            margin-bottom: 8px;
+            font-size: 12px;
+            line-height: 16px;
+        }
+
         &-section__eyebrow,
         &-proof__chip,
         &-intro__chip {
-            font-size: var(--font-size-2xs);
-            line-height: var(--font-line-height-2xs);
+            font-size: 12px;
+            line-height: 16px;
         }
 
         &-hero__title {
+            margin-bottom: 8px;
             font-size: var(--font-size-5xl);
             line-height: var(--font-line-height-5xl);
 
@@ -1067,9 +1082,32 @@
         }
 
         &-hero__text {
+            margin-bottom: 24px;
             font-size: var(--font-size-l);
-            /* mobile design: 18/28 — not remapped --font-line-height-l (24) */
-            line-height: var(--font-body-l-line-height);
+            line-height: var(--font-body-l-line-height); // 18/28 SubtitleL
+        }
+
+        &-hero__cta {
+            margin-bottom: 0;
+            gap: 16px;
+        }
+
+        &-hero__visual {
+            padding-top: 0;
+            margin-top: 32px; // Figma Content → Stats Grid gap 1xl
+        }
+
+        &-intro {
+            padding: 32px 0;
+
+            .container {
+                gap: 8px; // Figma intro strip gap sm
+            }
+        }
+
+        &-intro__chips {
+            gap: 8px 4px;
+            margin-bottom: 0;
         }
 
         &-intro__text,
@@ -1080,7 +1118,11 @@
         &-closing__text,
         &-faq .bi-dash-section__lead {
             font-size: var(--font-size-m);
-            line-height: var(--font-line-height-m);
+            line-height: var(--font-body-l-line-height); // Figma Subtitle → LH 28, not token-m 24
+        }
+
+        &-section {
+            padding: 48px 0;
         }
 
         &-section__title,
@@ -1096,7 +1138,7 @@
         &-faq__item summary,
         &-faq__q {
             font-size: var(--font-size-xl);
-            line-height: var(--font-line-height-xl);
+            line-height: var(--font-line-height-xl); // 18/28
         }
 
         &-card__text,
@@ -1104,7 +1146,7 @@
         &-tab__text,
         &-faq__item p {
             font-size: var(--font-size-xs);
-            line-height: var(--font-line-height-xs);
+            line-height: 22px; // Figma card body single-line box = 22
         }
 
         &-case__stat {
@@ -1114,7 +1156,7 @@
 
         &-case__stat-label {
             font-size: var(--font-size-2xl);
-            line-height: var(--font-line-height-2xl);
+            line-height: 28px; // not remapped 2xl→40
             white-space: normal;
         }
 
@@ -1125,8 +1167,8 @@
 
         &-card__num,
         &-how__num {
-            font-size: var(--font-size-2xs);
-            line-height: var(--font-line-height-2xs);
+            font-size: 12px;
+            line-height: 16px;
         }
     }
 
@@ -1175,17 +1217,20 @@
             width: 100%;
         }
 
+        &-how .container,
+        .container {
+            width: calc(100% - 32px);
+        }
+    }
+
+    // Tablet band only — must not override ≤640 Figma mobile padding
+    @media (max-width: 900px) and (min-width: 641px) {
         &-section {
             padding: 56px 0;
         }
 
         &-hero {
             padding: 48px 0;
-        }
-
-        &-how .container,
-        .container {
-            width: calc(100% - 32px);
         }
     }
 }
@@ -1533,6 +1578,28 @@
         .bi-dash-proof .bi-dash-case {
             height: auto;
             min-height: 0;
+        }
+    }
+
+    // Match shared mobile Figma frame padding (≤640)
+    @media (max-width: 640px) {
+        .bi-dash-hero {
+            padding-top: 32px;
+            padding-bottom: 32px;
+        }
+
+        .bi-dash-intro {
+            padding-top: 32px;
+            padding-bottom: 32px;
+        }
+
+        .bi-dash-section,
+        .bi-dash-tabs,
+        .bi-dash-proof,
+        .bi-dash-faq,
+        .bi-dash-closing {
+            padding-top: 48px;
+            padding-bottom: 48px;
         }
     }
 
