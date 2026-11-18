@@ -470,7 +470,7 @@
             width: 100%;
             max-width: 1158px;
             height: auto;
-            border-radius: 12px;
+            border-radius: 0;
         }
 
         &--wide {
@@ -480,7 +480,7 @@
             img {
                 max-width: 100%;
                 width: 100%;
-                border-radius: 16px;
+                border-radius: 0;
             }
         }
     }
@@ -1119,6 +1119,22 @@
 // gray #f9fafb default, white via .bi-dash-section--white (full-bleed).
 .bi-dash--lead-generation-dashboard,
 .bi-dash--core-app-dashboards {
+    // attr cards assets are 782px wide — align to body-col, never stretch to 1200
+    .bi-dash-attr .bi-dash-diagram {
+        width: 782px;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: 0;
+
+        img {
+            width: 782px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 0;
+        }
+    }
+
     .bi-dash-card__num {
         margin: 0 0 2px;
     }
@@ -1461,22 +1477,6 @@
 
 // Lead-only section rhythm (desktop DevTools pass)
 .bi-dash--lead-generation-dashboard {
-    // design body-col 780px; asset is 782×313 — do not stretch to container
-    .bi-dash-attr .bi-dash-diagram {
-        width: 782px;
-        max-width: 100%;
-        margin-left: auto;
-        margin-right: 0;
-
-        img {
-            width: 782px;
-            max-width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 0;
-        }
-    }
-
     @media (min-width: 1101px) {
         .bi-dash-problem {
             padding-top: 73px;

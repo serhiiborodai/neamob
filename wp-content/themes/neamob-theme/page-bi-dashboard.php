@@ -293,8 +293,12 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 			</div>
 			<?php if ( ! empty( $attr['diagram'] ) ) : ?>
 				<?php
-				$attr_diagram_w = ( 'lead-attr-diagram.png' === $attr['diagram'] ) ? 782 : null;
-				$attr_diagram_h = ( 'lead-attr-diagram.png' === $attr['diagram'] ) ? 313 : null;
+				$attr_diagram_dims = array(
+					'lead-attr-diagram.png' => array( 782, 313 ),
+					'apps-attr-cards.png'   => array( 782, 159 ),
+				);
+				$attr_diagram_w = isset( $attr_diagram_dims[ $attr['diagram'] ] ) ? $attr_diagram_dims[ $attr['diagram'] ][0] : null;
+				$attr_diagram_h = isset( $attr_diagram_dims[ $attr['diagram'] ] ) ? $attr_diagram_dims[ $attr['diagram'] ][1] : null;
 				?>
 				<figure class="bi-dash-diagram bi-dash-diagram--wide">
 					<img

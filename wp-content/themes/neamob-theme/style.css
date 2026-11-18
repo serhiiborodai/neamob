@@ -11253,7 +11253,7 @@ body.has-header-v2 .grecaptcha-badge {
   width: 100%;
   max-width: 1158px;
   height: auto;
-  border-radius: 12px;
+  border-radius: 0;
 }
 .bi-dash-diagram--wide {
   margin-top: 32px;
@@ -11262,7 +11262,7 @@ body.has-header-v2 .grecaptcha-badge {
 .bi-dash-diagram--wide img {
   max-width: 100%;
   width: 100%;
-  border-radius: 16px;
+  border-radius: 0;
 }
 .bi-dash-cards--attr {
   margin-top: 28px;
@@ -11801,6 +11801,21 @@ body.has-header-v2 .grecaptcha-badge {
   }
 }
 
+.bi-dash--lead-generation-dashboard .bi-dash-attr .bi-dash-diagram,
+.bi-dash--core-app-dashboards .bi-dash-attr .bi-dash-diagram {
+  width: 782px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: 0;
+}
+.bi-dash--lead-generation-dashboard .bi-dash-attr .bi-dash-diagram img,
+.bi-dash--core-app-dashboards .bi-dash-attr .bi-dash-diagram img {
+  width: 782px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0;
+}
 .bi-dash--lead-generation-dashboard .bi-dash-card__num,
 .bi-dash--core-app-dashboards .bi-dash-card__num {
   margin: 0 0 2px;
@@ -12142,19 +12157,6 @@ body.has-header-v2 .grecaptcha-badge {
   }
 }
 
-.bi-dash--lead-generation-dashboard .bi-dash-attr .bi-dash-diagram {
-  width: 782px;
-  max-width: 100%;
-  margin-left: auto;
-  margin-right: 0;
-}
-.bi-dash--lead-generation-dashboard .bi-dash-attr .bi-dash-diagram img {
-  width: 782px;
-  max-width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 0;
-}
 @media (min-width: 1101px) {
   .bi-dash--lead-generation-dashboard .bi-dash-problem {
     padding-top: 73px;
