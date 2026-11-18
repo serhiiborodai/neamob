@@ -1115,25 +1115,10 @@
     }
 }
 
-// Lead + Apps — shared (white bands, flex tabs/how, tuned desktop from design pass)
+// Lead + Apps — shared (flex tabs/how, tuned desktop). Section bg = base alternate:
+// gray #f9fafb default, white via .bi-dash-section--white (full-bleed).
 .bi-dash--lead-generation-dashboard,
 .bi-dash--core-app-dashboards {
-    .bi-dash-overview,
-    .bi-dash-how,
-    .bi-dash-funnel,
-    .bi-dash-tabs,
-    .bi-dash-proof,
-    .bi-dash-rules,
-    .bi-dash-problem,
-    .bi-dash-attr,
-    .bi-dash-section--white {
-        background: #fff;
-    }
-
-    .bi-dash-faq {
-        background: #f9fafb;
-    }
-
     .bi-dash-card__num {
         margin: 0 0 2px;
     }
@@ -1224,7 +1209,6 @@
     }
 
     .bi-dash-tabs {
-        background: #fff;
         padding-top: 80px;
 
         .bi-dash-tabs__grid {
@@ -1256,7 +1240,6 @@
 
     .bi-dash-proof {
         padding-top: 36px;
-        background: #fff;
 
         .bi-dash-section__prose {
             margin-bottom: 16px;

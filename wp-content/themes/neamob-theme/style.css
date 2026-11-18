@@ -11801,30 +11801,6 @@ body.has-header-v2 .grecaptcha-badge {
   }
 }
 
-.bi-dash--lead-generation-dashboard .bi-dash-overview,
-.bi-dash--lead-generation-dashboard .bi-dash-how,
-.bi-dash--lead-generation-dashboard .bi-dash-funnel,
-.bi-dash--lead-generation-dashboard .bi-dash-tabs,
-.bi-dash--lead-generation-dashboard .bi-dash-proof,
-.bi-dash--lead-generation-dashboard .bi-dash-rules,
-.bi-dash--lead-generation-dashboard .bi-dash-problem,
-.bi-dash--lead-generation-dashboard .bi-dash-attr,
-.bi-dash--lead-generation-dashboard .bi-dash-section--white,
-.bi-dash--core-app-dashboards .bi-dash-overview,
-.bi-dash--core-app-dashboards .bi-dash-how,
-.bi-dash--core-app-dashboards .bi-dash-funnel,
-.bi-dash--core-app-dashboards .bi-dash-tabs,
-.bi-dash--core-app-dashboards .bi-dash-proof,
-.bi-dash--core-app-dashboards .bi-dash-rules,
-.bi-dash--core-app-dashboards .bi-dash-problem,
-.bi-dash--core-app-dashboards .bi-dash-attr,
-.bi-dash--core-app-dashboards .bi-dash-section--white {
-  background: #fff;
-}
-.bi-dash--lead-generation-dashboard .bi-dash-faq,
-.bi-dash--core-app-dashboards .bi-dash-faq {
-  background: #f9fafb;
-}
 .bi-dash--lead-generation-dashboard .bi-dash-card__num,
 .bi-dash--core-app-dashboards .bi-dash-card__num {
   margin: 0 0 2px;
@@ -11912,7 +11888,6 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .bi-dash--lead-generation-dashboard .bi-dash-tabs,
 .bi-dash--core-app-dashboards .bi-dash-tabs {
-  background: #fff;
   padding-top: 80px;
 }
 .bi-dash--lead-generation-dashboard .bi-dash-tabs .bi-dash-tabs__grid,
@@ -11944,7 +11919,6 @@ body.has-header-v2 .grecaptcha-badge {
 .bi-dash--lead-generation-dashboard .bi-dash-proof,
 .bi-dash--core-app-dashboards .bi-dash-proof {
   padding-top: 36px;
-  background: #fff;
 }
 .bi-dash--lead-generation-dashboard .bi-dash-proof .bi-dash-section__prose,
 .bi-dash--core-app-dashboards .bi-dash-proof .bi-dash-section__prose {
