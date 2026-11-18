@@ -354,24 +354,53 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 			</div>
 			<?php if ( ! empty( $rules['diagram'] ) ) : ?>
 				<?php
+				$rules_diagram_file = $rules['diagram'];
+				$rules_diagram_mobile = 'apps-rules-diagram-mobile.png';
+				$rules_has_mobile = ( 'apps-rules-diagram.png' === $rules_diagram_file );
 				$rules_diagram_dims = array(
-					'apps-rules-diagram.png' => array( 1200, 360 ),
+					'apps-rules-diagram.png'        => array( 1200, 360 ),
+					'apps-rules-diagram-mobile.png' => array( 358, 175 ),
 				);
-				$rules_diagram_w = isset( $rules_diagram_dims[ $rules['diagram'] ] ) ? $rules_diagram_dims[ $rules['diagram'] ][0] : null;
-				$rules_diagram_h = isset( $rules_diagram_dims[ $rules['diagram'] ] ) ? $rules_diagram_dims[ $rules['diagram'] ][1] : null;
 				?>
-				<figure class="bi-dash-diagram bi-dash-diagram--wide">
-					<img
-						src="<?php echo esc_url( $img_base . $rules['diagram'] ); ?>"
-						alt=""
-						<?php if ( $rules_diagram_w && $rules_diagram_h ) : ?>
-							width="<?php echo (int) $rules_diagram_w; ?>"
-							height="<?php echo (int) $rules_diagram_h; ?>"
-						<?php endif; ?>
-						loading="eager"
-						decoding="async"
-					>
-				</figure>
+				<?php if ( $rules_has_mobile ) : ?>
+					<figure class="bi-dash-diagram bi-dash-diagram--wide bi-dash-diagram--mobile-only">
+						<img
+							src="<?php echo esc_url( $img_base . $rules_diagram_mobile ); ?>"
+							alt=""
+							width="358"
+							height="175"
+							loading="eager"
+							decoding="async"
+						>
+					</figure>
+					<figure class="bi-dash-diagram bi-dash-diagram--wide bi-dash-diagram--desktop-only">
+						<img
+							src="<?php echo esc_url( $img_base . $rules_diagram_file ); ?>"
+							alt=""
+							width="1200"
+							height="360"
+							loading="eager"
+							decoding="async"
+						>
+					</figure>
+				<?php else : ?>
+					<?php
+					$rules_diagram_w = isset( $rules_diagram_dims[ $rules_diagram_file ] ) ? $rules_diagram_dims[ $rules_diagram_file ][0] : null;
+					$rules_diagram_h = isset( $rules_diagram_dims[ $rules_diagram_file ] ) ? $rules_diagram_dims[ $rules_diagram_file ][1] : null;
+					?>
+					<figure class="bi-dash-diagram bi-dash-diagram--wide">
+						<img
+							src="<?php echo esc_url( $img_base . $rules_diagram_file ); ?>"
+							alt=""
+							<?php if ( $rules_diagram_w && $rules_diagram_h ) : ?>
+								width="<?php echo (int) $rules_diagram_w; ?>"
+								height="<?php echo (int) $rules_diagram_h; ?>"
+							<?php endif; ?>
+							loading="eager"
+							decoding="async"
+						>
+					</figure>
+				<?php endif; ?>
 			<?php endif; ?>
 			<?php if ( ! empty( $rules['rules'] ) ) : ?>
 				<?php

@@ -256,9 +256,10 @@ function neamob_bi_dashboard_content_registry() {
 				),
 			),
 			'faq'        => array(
-				'h2'    => 'FAQs',
-				'intro' => 'Got more questions? Reach out to us. We\'re always here to help!',
-				'items' => array(
+				'h2'         => 'FAQs',
+				'intro'      => 'Got more questions? Reach out to us. We\'re always here to help!',
+				'open_index' => 1,
+				'items'      => array(
 					array(
 						'q' => 'What is an e-commerce analytics dashboard?',
 						'a' => 'An e-commerce analytics dashboard brings your store, marketplace and ad data into one live view of revenue, ROAS, CAC and profit.',

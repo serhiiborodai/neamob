@@ -1228,7 +1228,19 @@
             }
         }
 
-        // —— Overview / problem cards: 24px stack gap ——
+        // —— Overview cards: Figma stack gap 12 ——
+        &-overview .bi-dash-cards {
+            gap: 12px;
+        }
+
+        &-overview .bi-dash-card {
+            gap: 8px;
+        }
+
+        &-problem .bi-dash-cards {
+            gap: 24px;
+        }
+
         &-cards--3,
         &-cards--2,
         &-cards--4,
@@ -1245,12 +1257,21 @@
         &-proof {
             padding-bottom: 48px;
 
+            .bi-dash-section__intro {
+                margin-bottom: 0;
+            }
+
             .bi-dash-section__prose {
-                margin-bottom: 12px;
+                margin-bottom: 8px;
             }
 
             .bi-dash-proof__cta {
-                margin-top: 12px;
+                margin-top: 8px;
+                margin-bottom: 0;
+            }
+
+            .bi-dash-proof__chips {
+                margin: 8px 0 12px;
             }
         }
 
@@ -1304,6 +1325,10 @@
             margin-bottom: 0;
         }
 
+        &-section__intro {
+            margin-bottom: 24px;
+        }
+
         &-flow {
             display: flex;
             flex-direction: column;
@@ -1312,28 +1337,28 @@
             min-height: 0;
             max-width: none;
 
-            // Mobile Figma: linear stack, stems 57, no fork/merge art
+            // Mobile Figma: linear stack, stems 57, YES/NO on stem gutters
             .bi-dash-flow__stem {
                 height: 57px;
             }
 
             .bi-dash-flow__branch {
-                display: flex;
-                justify-content: flex-start;
-                align-items: center;
-                height: 24px;
+                position: relative;
+                height: 0;
                 max-width: none;
-                margin: 8px 0 0;
-                padding: 0 12px;
+                margin: 0;
+                padding: 0;
+                overflow: visible;
 
                 .bi-dash-flow__fork {
                     display: none;
                 }
 
                 .bi-dash-flow__yes {
-                    position: static;
-                    left: auto;
-                    top: auto;
+                    position: absolute;
+                    left: 12px;
+                    top: 12px;
+                    z-index: 1;
                 }
 
                 .bi-dash-flow__no {
@@ -1346,12 +1371,25 @@
                 flex-direction: column;
                 gap: 57px;
                 max-width: none;
-                margin: 12px 0 0;
+                margin: 22px 0 0;
             }
 
             .bi-dash-flow__rule {
+                position: relative;
                 padding: 12px;
                 gap: 12px;
+            }
+
+            .bi-dash-flow__rule--no::before {
+                content: 'NO →';
+                position: absolute;
+                left: 12px;
+                top: -36px;
+                font-size: 12px;
+                line-height: 16px;
+                font-weight: 600;
+                letter-spacing: 0.4px;
+                color: #8b95a5;
             }
 
             .bi-dash-flow__rule-title {
@@ -1394,6 +1432,10 @@
 
         &-attr {
             padding-bottom: 48px;
+
+            .bi-dash-section__intro {
+                margin-bottom: 0;
+            }
         }
 
         // Lead/apps: use mobile stacked attr card exports
@@ -1424,7 +1466,15 @@
             .bi-dash-faq__list {
                 display: flex;
                 flex-direction: column;
-                gap: 20px;
+                gap: 12px;
+            }
+
+            .bi-dash-faq__item {
+                padding: 16px;
+            }
+
+            .bi-dash-section__lead {
+                margin-bottom: 24px;
             }
         }
     }
@@ -1930,12 +1980,20 @@
         }
 
         .bi-dash-proof {
+            .bi-dash-section__intro {
+                margin-bottom: 0;
+            }
+
             .bi-dash-section__prose {
-                margin-bottom: 12px;
+                margin-bottom: 8px;
             }
 
             .bi-dash-proof__chips {
-                margin: 8px 0 24px;
+                margin: 8px 0 12px;
+            }
+
+            .bi-dash-proof__cta {
+                margin-top: 8px;
             }
 
             .bi-dash-case {
@@ -1945,7 +2003,7 @@
                 width: 100%;
                 height: auto;
                 min-height: 0;
-                margin-top: 24px;
+                margin-top: 16px;
 
                 .bi-dash-case__media {
                     flex: none;
@@ -1982,6 +2040,85 @@
                 max-width: 100%;
                 height: auto;
             }
+        }
+
+        .bi-dash-faq {
+            .bi-dash-faq__list {
+                gap: 12px;
+            }
+
+            .bi-dash-faq__item {
+                padding: 16px;
+            }
+        }
+
+        .bi-dash-rules {
+            padding-top: 64px;
+            padding-bottom: 64px;
+
+            .bi-dash-section__intro {
+                margin-bottom: 24px;
+            }
+
+            .bi-dash-cards {
+                margin-top: 32px;
+                gap: 40px;
+            }
+
+            .bi-dash-card {
+                padding: 0;
+                border: 0;
+                background: transparent;
+                gap: 8px;
+            }
+
+            .bi-dash-card__title {
+                margin: 0;
+                font-size: 18px;
+                line-height: 28px;
+            }
+
+            .bi-dash-card__text {
+                margin: 0;
+                font-size: 14px;
+                line-height: 22px;
+            }
+        }
+
+        .bi-dash-tabs {
+            .bi-dash-tabs__grid {
+                gap: 18px 0;
+            }
+        }
+
+        .bi-dash-proof {
+            .bi-dash-section__intro {
+                margin-bottom: 0;
+            }
+
+            .bi-dash-section__prose {
+                margin-bottom: 8px;
+            }
+
+            .bi-dash-proof__chips {
+                margin: 8px 0 12px;
+            }
+
+            .bi-dash-proof__cta {
+                margin-top: 8px;
+            }
+
+            .bi-dash-case {
+                margin-top: 16px;
+            }
+
+            .bi-dash-case__copy {
+                padding: 12px 16px 16px;
+            }
+        }
+
+        .bi-dash-problem .bi-dash-cards {
+            gap: 36px;
         }
     }
 
