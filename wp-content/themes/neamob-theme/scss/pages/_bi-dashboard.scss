@@ -685,7 +685,7 @@
         width: 25%;
         padding: 0 12px 0 19px;
         border: 0;
-        border-left: 1px solid #f9fafb;
+        border-left: 1px solid #eef1f5;
         border-radius: 0;
         margin-left: -1px;
         background: transparent;
@@ -1234,10 +1234,8 @@
         }
 
         .bi-dash-tab {
+            // keep base chrome: padding 0 12px 0 19px, border-left, margin-left -1px
             width: 33.333%;
-            margin-left: 0;
-            padding: 0 12px 0 0;
-            border-left: 0;
 
             &:first-child {
                 width: 33.333%;
