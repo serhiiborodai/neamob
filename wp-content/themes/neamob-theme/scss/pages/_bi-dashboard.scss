@@ -1050,7 +1050,7 @@
     // Do NOT use remapped --font-line-height-m/l (24) for Subtitle body — design is 28.
     @media (max-width: 640px) {
         &-hero {
-            padding: 32px 0;
+            padding: 32px 0 46px;
         }
 
         &-hero__grid {
@@ -1098,7 +1098,7 @@
         }
 
         &-intro {
-            padding: 32px 0;
+            padding: 16px 0;
 
             .container {
                 gap: 8px; // Figma intro strip gap sm
@@ -1117,8 +1117,8 @@
         &-how__note,
         &-closing__text,
         &-faq .bi-dash-section__lead {
-            font-size: var(--font-size-m);
-            line-height: var(--font-body-l-line-height); // Figma Subtitle → LH 28, not token-m 24
+            font-size: 16px;
+            line-height: 28px;
         }
 
         &-section {
@@ -1128,12 +1128,30 @@
         &-section__title,
         &-faq .bi-dash-section__title,
         &-closing__title {
-            font-size: var(--font-size-3xl);
-            line-height: var(--font-line-height-3xl);
+            font-size: 26px;
+            line-height: 34px;
+            margin-bottom: 11px;
+            text-wrap: wrap; // Figma 2-line titles; balance forced 3
+            letter-spacing: -0.2px;
         }
 
         // Mobile copy stack (intro + H2 + prose): same pattern on overview/problem/attr/rules/tabs
         // NOT closing (dark CTA), NOT faq (title+lead, no intro cols)
+        &-overview,
+        &-problem,
+        &-attr,
+        &-rules,
+        &-tabs,
+        &-how,
+        &-proof {
+            .bi-dash-section__title {
+                font-size: 26px;
+                line-height: 34px;
+                margin-bottom: 11px;
+                text-wrap: wrap;
+            }
+        }
+
         &-overview,
         &-problem,
         &-attr,
@@ -1144,14 +1162,9 @@
                 margin-bottom: 22px;
             }
 
-            .bi-dash-section__title {
-                font-size: 26px;
-                line-height: 34px;
-                margin-bottom: 11px;
-            }
-
             .bi-dash-section__prose,
             .bi-dash-section__prose p {
+                font-size: 16px;
                 line-height: 28px;
             }
 
@@ -1164,25 +1177,10 @@
             }
         }
 
-        // how: same H2 metrics, keep how-specific intro→steps gap
-        &-how {
-            .bi-dash-section__title {
-                font-size: 26px;
-                line-height: 34px;
-                margin-bottom: 11px;
-            }
-        }
-
-        // proof: same title/prose type, but intro wraps case → no intro mb
         &-proof {
-            .bi-dash-section__title {
-                font-size: 26px;
-                line-height: 34px;
-                margin-bottom: 11px;
-            }
-
             .bi-dash-section__prose,
             .bi-dash-section__prose p {
+                font-size: 16px;
                 line-height: 28px;
             }
 
@@ -1310,8 +1308,8 @@
         }
 
         &-card {
-            padding: 12px;
-            gap: 12px;
+            padding: 12px 0;
+            gap: 8px;
         }
 
         // —— Proof case: photo 358×240 + copy card ——
@@ -1955,7 +1953,7 @@
     @media (max-width: 640px) {
         .bi-dash-hero {
             padding-top: 32px;
-            padding-bottom: 32px;
+            padding-bottom: 46px;
         }
 
         .bi-dash-hero .bi-dash-hero__visual {
@@ -1964,8 +1962,8 @@
         }
 
         .bi-dash-intro {
-            padding-top: 32px;
-            padding-bottom: 32px;
+            padding-top: 16px;
+            padding-bottom: 16px;
         }
 
         .bi-dash-section,
