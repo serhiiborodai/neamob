@@ -152,7 +152,6 @@ f.parentNode.insertBefore(j, f);
                                         $bi_children = function_exists('neamob_get_all_bi_dashboard_pages')
                                             ? neamob_get_all_bi_dashboard_pages()
                                             : [];
-                                        if ($bi_children):
                                         ?>
                                         <div class="services-mega services-mega--bi" role="menu" aria-label="Business Intelligence">
                                             <div class="services-mega__grid services-mega__grid--bi">
@@ -171,7 +170,6 @@ f.parentNode.insertBefore(j, f);
                                                 <?php endforeach; ?>
                                             </div>
                                         </div>
-                                        <?php endif; ?>
                                     </li>
                                     <li class="menu-item-has-children menu-item--work">
                                         <a href="<?php echo esc_url(home_url('/portfolio/')); ?>">Our Work</a>

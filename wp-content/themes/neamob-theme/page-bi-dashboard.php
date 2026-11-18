@@ -19,6 +19,21 @@ $theme_uri = get_template_directory_uri();
 $img_base  = $theme_uri . '/assets/images/bi-dashboards/';
 $icon_base = $theme_uri . '/assets/icons/bi-dashboards/';
 $bi_url    = home_url( '/business-intelligence/' );
+$bi_img    = static function ( $value ) use ( $img_base ) {
+	return function_exists( 'neamob_bi_dashboard_asset_url' )
+		? neamob_bi_dashboard_asset_url( $value, $img_base )
+		: ( $img_base . $value );
+};
+$bi_icon   = static function ( $value ) use ( $icon_base ) {
+	return function_exists( 'neamob_bi_dashboard_asset_url' )
+		? neamob_bi_dashboard_asset_url( $value, $icon_base )
+		: ( $icon_base . $value );
+};
+$bi_href   = static function ( $url ) {
+	return function_exists( 'neamob_bi_dashboard_href' )
+		? neamob_bi_dashboard_href( $url )
+		: home_url( $url );
+};
 
 $hero  = $content['hero'] ?? array();
 $intro = $content['intro'] ?? array();
@@ -73,7 +88,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 				<?php if ( ! empty( $hero['hero_image'] ) ) : ?>
 					<div class="bi-dash-hero__visual">
 						<img
-							src="<?php echo esc_url( $img_base . $hero['hero_image'] ); ?>"
+							src="<?php echo esc_url( $bi_img( $hero['hero_image'] ) ); ?>"
 							alt="<?php echo esc_attr( $hero['hero_image_alt'] ?? '' ); ?>"
 							width="620"
 							height="570"
@@ -191,7 +206,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 							<?php if ( ! empty( $step['image'] ) ) : ?>
 								<img
 									class="bi-dash-how__img"
-									src="<?php echo esc_url( $img_base . $step['image'] ); ?>"
+									src="<?php echo esc_url( $bi_img( $step['image'] ) ); ?>"
 									alt=""
 									width="360"
 									height="360"
@@ -301,25 +316,34 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 					'lead-attr-diagram.png' => array( 'file' => 'lead-attr-cards-mobile.png', 'w' => 360, 'h' => 593 ),
 					'apps-attr-cards.png'   => array( 'file' => 'apps-attr-cards-mobile.png', 'w' => 360, 'h' => 300 ),
 				);
-				$attr_diagram_w = isset( $attr_diagram_dims[ $attr['diagram'] ] ) ? $attr_diagram_dims[ $attr['diagram'] ][0] : null;
-				$attr_diagram_h = isset( $attr_diagram_dims[ $attr['diagram'] ] ) ? $attr_diagram_dims[ $attr['diagram'] ][1] : null;
-				$attr_mobile    = $attr_diagram_mobile[ $attr['diagram'] ] ?? null;
+				$attr_diagram_key = ( is_string( $attr['diagram'] ) && false === strpos( $attr['diagram'], '/' ) ) ? $attr['diagram'] : '';
+				$attr_diagram_w = isset( $attr_diagram_dims[ $attr_diagram_key ] ) ? $attr_diagram_dims[ $attr_diagram_key ][0] : null;
+				$attr_diagram_h = isset( $attr_diagram_dims[ $attr_diagram_key ] ) ? $attr_diagram_dims[ $attr_diagram_key ][1] : null;
+				$attr_mobile    = $attr_diagram_mobile[ $attr_diagram_key ] ?? null;
+				$attr_mobile_src = '';
+				if ( ! empty( $attr['diagram_mobile'] ) ) {
+					$attr_mobile_src = $bi_img( $attr['diagram_mobile'] );
+				} elseif ( $attr_mobile ) {
+					$attr_mobile_src = $bi_img( $attr_mobile['file'] );
+				}
 				?>
-				<?php if ( $attr_mobile ) : ?>
+				<?php if ( $attr_mobile_src ) : ?>
 				<figure class="bi-dash-diagram bi-dash-diagram--wide bi-dash-diagram--mobile-only">
 					<img
-						src="<?php echo esc_url( $img_base . $attr_mobile['file'] ); ?>"
+						src="<?php echo esc_url( $attr_mobile_src ); ?>"
 						alt=""
-						width="<?php echo (int) $attr_mobile['w']; ?>"
-						height="<?php echo (int) $attr_mobile['h']; ?>"
+						<?php if ( $attr_mobile ) : ?>
+							width="<?php echo (int) $attr_mobile['w']; ?>"
+							height="<?php echo (int) $attr_mobile['h']; ?>"
+						<?php endif; ?>
 						loading="eager"
 						decoding="async"
 					>
 				</figure>
 				<?php endif; ?>
-				<figure class="bi-dash-diagram bi-dash-diagram--wide<?php echo $attr_mobile ? ' bi-dash-diagram--desktop-only' : ''; ?>">
+				<figure class="bi-dash-diagram bi-dash-diagram--wide<?php echo $attr_mobile_src ? ' bi-dash-diagram--desktop-only' : ''; ?>">
 					<img
-						src="<?php echo esc_url( $img_base . $attr['diagram'] ); ?>"
+						src="<?php echo esc_url( $bi_img( $attr['diagram'] ) ); ?>"
 						alt=""
 						<?php if ( $attr_diagram_w && $attr_diagram_h ) : ?>
 							width="<?php echo (int) $attr_diagram_w; ?>"
@@ -355,8 +379,9 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 			<?php if ( ! empty( $rules['diagram'] ) ) : ?>
 				<?php
 				$rules_diagram_file = $rules['diagram'];
-				$rules_diagram_mobile = 'apps-rules-diagram-mobile.png';
-				$rules_has_mobile = ( 'apps-rules-diagram.png' === $rules_diagram_file );
+				$rules_diagram_key  = ( is_string( $rules_diagram_file ) && false === strpos( (string) $rules_diagram_file, '/' ) ) ? $rules_diagram_file : '';
+				$rules_diagram_mobile = ! empty( $rules['diagram_mobile'] ) ? $rules['diagram_mobile'] : 'apps-rules-diagram-mobile.png';
+				$rules_has_mobile = ( 'apps-rules-diagram.png' === $rules_diagram_key ) || ! empty( $rules['diagram_mobile'] );
 				$rules_diagram_dims = array(
 					'apps-rules-diagram.png'        => array( 1200, 360 ),
 					'apps-rules-diagram-mobile.png' => array( 358, 175 ),
@@ -365,7 +390,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 				<?php if ( $rules_has_mobile ) : ?>
 					<figure class="bi-dash-diagram bi-dash-diagram--wide bi-dash-diagram--mobile-only">
 						<img
-							src="<?php echo esc_url( $img_base . $rules_diagram_mobile ); ?>"
+							src="<?php echo esc_url( $bi_img( $rules_diagram_mobile ) ); ?>"
 							alt=""
 							width="358"
 							height="175"
@@ -375,7 +400,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 					</figure>
 					<figure class="bi-dash-diagram bi-dash-diagram--wide bi-dash-diagram--desktop-only">
 						<img
-							src="<?php echo esc_url( $img_base . $rules_diagram_file ); ?>"
+							src="<?php echo esc_url( $bi_img( $rules_diagram_file ) ); ?>"
 							alt=""
 							width="1200"
 							height="360"
@@ -390,7 +415,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 					?>
 					<figure class="bi-dash-diagram bi-dash-diagram--wide">
 						<img
-							src="<?php echo esc_url( $img_base . $rules_diagram_file ); ?>"
+							src="<?php echo esc_url( $bi_img( $rules_diagram_file ) ); ?>"
 							alt=""
 							<?php if ( $rules_diagram_w && $rules_diagram_h ) : ?>
 								width="<?php echo (int) $rules_diagram_w; ?>"
@@ -440,7 +465,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 			</div>
 			<?php if ( ! empty( $funnel['diagram'] ) ) : ?>
 				<figure class="bi-dash-diagram bi-dash-diagram--wide">
-					<img src="<?php echo esc_url( $img_base . $funnel['diagram'] ); ?>" alt="" loading="eager" decoding="async">
+					<img src="<?php echo esc_url( $bi_img( $funnel['diagram'] ) ); ?>" alt="" loading="eager" decoding="async">
 				</figure>
 			<?php endif; ?>
 			<?php if ( ! empty( $funnel['items'] ) ) : ?>
@@ -484,7 +509,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 						<article class="bi-dash-tab">
 							<?php if ( ! empty( $tab['icon'] ) ) : ?>
 								<span class="bi-dash-tab__icon-wrap">
-									<img class="bi-dash-tab__icon" src="<?php echo esc_url( $icon_base . $tab['icon'] ); ?>" alt="" width="24" height="24" loading="lazy">
+									<img class="bi-dash-tab__icon" src="<?php echo esc_url( $bi_icon( $tab['icon'] ) ); ?>" alt="" width="24" height="24" loading="lazy">
 								</span>
 							<?php endif; ?>
 							<h3 class="bi-dash-tab__title"><?php echo esc_html( $tab['title'] ?? '' ); ?></h3>
@@ -533,7 +558,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 						<aside class="bi-dash-case">
 							<?php if ( ! empty( $case['image'] ) ) : ?>
 								<div class="bi-dash-case__media">
-									<img src="<?php echo esc_url( $img_base . $case['image'] ); ?>" alt="" width="360" height="240" loading="eager" decoding="async">
+									<img src="<?php echo esc_url( $bi_img( $case['image'] ) ); ?>" alt="" width="360" height="240" loading="eager" decoding="async">
 								</div>
 							<?php endif; ?>
 							<div class="bi-dash-case__copy">
@@ -546,7 +571,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 								<?php endif; ?>
 								<p class="bi-dash-case__text"><?php echo esc_html( $case['text'] ?? '' ); ?></p>
 								<?php if ( ! empty( $case['link_url'] ) ) : ?>
-									<a class="bi-dash-case__link" href="<?php echo esc_url( home_url( $case['link_url'] ) ); ?>">
+									<a class="bi-dash-case__link" href="<?php echo esc_url( $bi_href( $case['link_url'] ) ); ?>">
 										<?php echo esc_html( $case['link_label'] ?? 'Read the case study' ); ?>
 									</a>
 								<?php endif; ?>

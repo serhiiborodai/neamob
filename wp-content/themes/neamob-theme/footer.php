@@ -33,9 +33,14 @@
                         <h4 class="footer-column__title">
                             <a href="<?php echo esc_url(home_url('/business-intelligence/')); ?>">Business Intelligence</a>
                         </h4>
-                        <?php if (function_exists('neamob_get_all_bi_dashboard_pages')): ?>
+                        <?php
+                        $bi_footer_items = function_exists('neamob_get_all_bi_dashboard_pages')
+                            ? neamob_get_all_bi_dashboard_pages()
+                            : [];
+                        if ($bi_footer_items):
+                        ?>
                         <ul class="footer-column__links">
-                            <?php foreach (neamob_get_all_bi_dashboard_pages() as $bi_footer_item): ?>
+                            <?php foreach ($bi_footer_items as $bi_footer_item): ?>
                             <li><a href="<?php echo esc_url($bi_footer_item['url']); ?>"><?php echo esc_html($bi_footer_item['nav_title']); ?></a></li>
                             <?php endforeach; ?>
                         </ul>

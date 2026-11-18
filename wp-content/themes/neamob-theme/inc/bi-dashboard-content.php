@@ -15,6 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array<int, array{slug: string, nav_title: string, url: string}>
  */
 function neamob_get_all_bi_dashboard_pages() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return array();
+	}
+
 	$pages = array(
 		array(
 			'slug'      => 'ecommerce-analytics-dashboards',
@@ -32,6 +36,10 @@ function neamob_get_all_bi_dashboard_pages() {
 
 	foreach ( $pages as &$page ) {
 		$page['url'] = home_url( '/' . $page['slug'] . '/' );
+		$content     = neamob_get_bi_dashboard_content( $page['slug'] );
+		if ( $content && ! empty( $content['nav_title'] ) ) {
+			$page['nav_title'] = $content['nav_title'];
+		}
 	}
 	unset( $page );
 
@@ -54,8 +62,24 @@ function neamob_get_bi_dashboard_content( $slug = null ) {
 	}
 
 	$all = neamob_bi_dashboard_content_registry();
+	if ( ! isset( $all[ $slug ] ) ) {
+		return null;
+	}
 
-	return isset( $all[ $slug ] ) ? $all[ $slug ] : null;
+	$post_id = 0;
+	$current = get_post();
+	if ( $current && get_post_field( 'post_name', $current ) === $slug ) {
+		$post_id = (int) $current->ID;
+	} else {
+		$page = get_page_by_path( $slug );
+		$post_id = $page ? (int) $page->ID : 0;
+	}
+
+	if ( $post_id && function_exists( 'neamob_bi_dashboard_apply_cms' ) ) {
+		return neamob_bi_dashboard_apply_cms( $all[ $slug ], $post_id );
+	}
+
+	return $all[ $slug ];
 }
 
 /**

@@ -18,6 +18,9 @@ const NEAMOB_SITEMAP_EXCLUDE_SLUGS = [
     'home-redesign',
     'portfolio-redesign',
     'blog-post-redesign',
+    'ecommerce-analytics-dashboards',
+    'lead-generation-dashboard',
+    'core-app-dashboards',
     // Parent /services/ 301s to home; child /services/* stay.
     'services',
 ];
