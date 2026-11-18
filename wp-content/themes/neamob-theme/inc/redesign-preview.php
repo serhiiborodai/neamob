@@ -60,7 +60,8 @@ function neamob_redesign_preview_access_control(): void
         return;
     }
 
-    if (current_user_can('manage_options')) {
+    if (neamob_redesign_preview_user_can_view()) {
+        nocache_headers();
         return;
     }
 
@@ -114,10 +115,22 @@ function neamob_redesign_preview_access_control(): void
         }
     }
 
-    wp_safe_redirect($target, 301);
+    // 302: browsers cache 301 forever, so a guest hit would lock out admins.
+    nocache_headers();
+    header('Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0', true);
+    header('Pragma: no-cache', true);
+    wp_safe_redirect($target, 302);
     exit;
 }
 add_action('template_redirect', 'neamob_redesign_preview_access_control', 0);
+
+/**
+ * Admins (and anyone who can edit pages) may view gated preview URLs.
+ */
+function neamob_redesign_preview_user_can_view(): bool
+{
+    return is_user_logged_in() && (current_user_can('manage_options') || current_user_can('edit_pages'));
+}
 
 /**
  * Use the v2 single template for redesign blog posts (preview copy or live flag).
@@ -160,6 +173,7 @@ function neamob_redesign_preview_robots_header(): void
 {
     if (neamob_is_redesign_preview()) {
         header('X-Robots-Tag: noindex, nofollow, noarchive, noimageindex', true);
+        nocache_headers();
     }
 }
 add_action('template_redirect', 'neamob_redesign_preview_robots_header', 1);

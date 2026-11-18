@@ -15,7 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array<int, array{slug: string, nav_title: string, url: string}>
  */
 function neamob_get_all_bi_dashboard_pages() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( function_exists( 'neamob_redesign_preview_user_can_view' ) && ! neamob_redesign_preview_user_can_view() ) {
+		return array();
+	}
+	if ( ! function_exists( 'neamob_redesign_preview_user_can_view' ) && ! current_user_can( 'manage_options' ) ) {
 		return array();
 	}
 
