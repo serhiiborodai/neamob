@@ -1068,7 +1068,8 @@
 
         &-hero__text {
             font-size: var(--font-size-l);
-            line-height: var(--font-line-height-l);
+            /* mobile design: 18/28 — not remapped --font-line-height-l (24) */
+            line-height: var(--font-body-l-line-height);
         }
 
         &-intro__text,

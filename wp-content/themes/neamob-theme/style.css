@@ -11768,7 +11768,8 @@ body.has-header-v2 .grecaptcha-badge {
   }
   .bi-dash-hero__text {
     font-size: var(--font-size-l);
-    line-height: var(--font-line-height-l);
+    /* mobile design: 18/28 — not remapped --font-line-height-l (24) */
+    line-height: var(--font-body-l-line-height);
   }
   .bi-dash-intro__text, .bi-dash-section__prose, .bi-dash-section__prose p, .bi-dash-section__lead, .bi-dash-how__note, .bi-dash-closing__text, .bi-dash-faq .bi-dash-section__lead {
     font-size: var(--font-size-m);
