@@ -1046,46 +1046,47 @@
         }
     }
 
-    // Unified mobile type — same tokens on ecommerce / lead / apps
+    // Unified mobile type — size + line-height from redesign tokens
     @media (max-width: 640px) {
-        &-hero__crumbs {
+        &-hero__crumbs,
+        &-section__eyebrow,
+        &-proof__chip,
+        &-intro__chip {
             font-size: var(--font-size-2xs);
-            line-height: 16px;
+            line-height: var(--font-line-height-2xs);
         }
 
         &-hero__title {
             font-size: var(--font-size-5xl);
-            line-height: 1.15;
+            line-height: var(--font-line-height-5xl);
 
             em {
                 font-size: var(--font-size-6xl);
-                line-height: 1.1;
+                line-height: var(--font-hero-accent-line-height, var(--font-line-height-7xl));
             }
         }
 
         &-hero__text {
             font-size: var(--font-size-l);
-            line-height: var(--font-line-height-l, 24px);
+            line-height: var(--font-line-height-l);
         }
 
         &-intro__text,
         &-section__prose,
+        &-section__prose p,
         &-section__lead,
         &-how__note,
-        &-closing__text {
+        &-closing__text,
+        &-faq .bi-dash-section__lead {
             font-size: var(--font-size-m);
-            line-height: var(--font-line-height-m, 24px);
-        }
-
-        &-section__eyebrow {
-            font-size: var(--font-size-2xs);
+            line-height: var(--font-line-height-m);
         }
 
         &-section__title,
         &-faq .bi-dash-section__title,
         &-closing__title {
             font-size: var(--font-size-3xl);
-            line-height: 1.25;
+            line-height: var(--font-line-height-3xl);
         }
 
         &-card__title,
@@ -1094,7 +1095,7 @@
         &-faq__item summary,
         &-faq__q {
             font-size: var(--font-size-xl);
-            line-height: 1.35;
+            line-height: var(--font-line-height-xl);
         }
 
         &-card__text,
@@ -1102,28 +1103,29 @@
         &-tab__text,
         &-faq__item p {
             font-size: var(--font-size-xs);
-            line-height: 22px;
+            line-height: var(--font-line-height-xs);
         }
 
         &-case__stat {
             font-size: var(--font-size-3xl);
-            line-height: 1.15;
+            line-height: var(--font-line-height-3xl);
         }
 
         &-case__stat-label {
             font-size: var(--font-size-2xl);
-            line-height: 1.2;
+            line-height: var(--font-line-height-2xl);
             white-space: normal;
         }
 
         &-case__text {
             font-size: var(--font-size-s);
-            line-height: 22px;
+            line-height: var(--font-line-height-s);
         }
 
-        &-proof__chip,
-        &-intro__chip {
+        &-card__num,
+        &-how__num {
             font-size: var(--font-size-2xs);
+            line-height: var(--font-line-height-2xs);
         }
     }
 
