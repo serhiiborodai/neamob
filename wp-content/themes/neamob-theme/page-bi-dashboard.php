@@ -297,10 +297,27 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 					'lead-attr-diagram.png' => array( 782, 313 ),
 					'apps-attr-cards.png'   => array( 782, 159 ),
 				);
+				$attr_diagram_mobile = array(
+					'lead-attr-diagram.png' => array( 'file' => 'lead-attr-cards-mobile.png', 'w' => 358, 'h' => 592 ),
+					'apps-attr-cards.png'   => array( 'file' => 'apps-attr-cards-mobile.png', 'w' => 358, 'h' => 298 ),
+				);
 				$attr_diagram_w = isset( $attr_diagram_dims[ $attr['diagram'] ] ) ? $attr_diagram_dims[ $attr['diagram'] ][0] : null;
 				$attr_diagram_h = isset( $attr_diagram_dims[ $attr['diagram'] ] ) ? $attr_diagram_dims[ $attr['diagram'] ][1] : null;
+				$attr_mobile    = $attr_diagram_mobile[ $attr['diagram'] ] ?? null;
 				?>
-				<figure class="bi-dash-diagram bi-dash-diagram--wide">
+				<?php if ( $attr_mobile ) : ?>
+				<figure class="bi-dash-diagram bi-dash-diagram--wide bi-dash-diagram--mobile-only">
+					<img
+						src="<?php echo esc_url( $img_base . $attr_mobile['file'] ); ?>"
+						alt=""
+						width="<?php echo (int) $attr_mobile['w']; ?>"
+						height="<?php echo (int) $attr_mobile['h']; ?>"
+						loading="eager"
+						decoding="async"
+					>
+				</figure>
+				<?php endif; ?>
+				<figure class="bi-dash-diagram bi-dash-diagram--wide<?php echo $attr_mobile ? ' bi-dash-diagram--desktop-only' : ''; ?>">
 					<img
 						src="<?php echo esc_url( $img_base . $attr['diagram'] ); ?>"
 						alt=""

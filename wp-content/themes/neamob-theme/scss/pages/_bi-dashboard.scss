@@ -1170,6 +1170,269 @@
             font-size: 12px;
             line-height: 16px;
         }
+
+        // —— How steps: Figma cards 358×450, img 334×334, gap 12 ——
+        &-how {
+            .bi-dash-section__intro {
+                margin-bottom: 24px;
+            }
+
+            .bi-dash-how__steps {
+                gap: 12px;
+                padding-bottom: 0;
+            }
+
+            .bi-dash-how__step {
+                box-sizing: border-box;
+                padding: 12px;
+            }
+
+            .bi-dash-how__img {
+                width: 100%;
+                max-width: none;
+                margin: 0 0 12px;
+                aspect-ratio: 1;
+                object-fit: contain;
+            }
+
+            .bi-dash-how__title {
+                margin-bottom: 8px;
+            }
+
+            .bi-dash-how__note {
+                margin-top: 24px;
+            }
+        }
+
+        // —— Tabs: icon→content 12, card gap 24 ——
+        &-tabs {
+            padding-bottom: 48px;
+
+            .bi-dash-tabs__grid {
+                gap: 24px 0;
+                padding-top: 0;
+            }
+        }
+
+        &-tab {
+            width: 100%;
+            padding: 12px;
+            margin-left: 0;
+
+            &:first-child {
+                width: 100%;
+            }
+
+            .bi-dash-tab__icon-wrap {
+                margin-bottom: 12px;
+            }
+        }
+
+        // —— Overview / problem cards: 24px stack gap ——
+        &-cards--3,
+        &-cards--2,
+        &-cards--4,
+        &-cards--5 {
+            gap: 24px;
+        }
+
+        &-card {
+            padding: 12px;
+            gap: 12px;
+        }
+
+        // —— Proof case: photo 358×240 + copy card ——
+        &-proof {
+            padding-bottom: 48px;
+
+            .bi-dash-section__prose {
+                margin-bottom: 12px;
+            }
+
+            .bi-dash-proof__cta {
+                margin-top: 12px;
+            }
+        }
+
+        &-case {
+            display: flex;
+            flex-direction: column;
+            margin-top: 24px;
+            min-height: 0;
+            height: auto;
+            border-radius: 12px;
+
+            .bi-dash-case__media {
+                border-radius: 12px 12px 0 0;
+                min-height: 0;
+                height: 240px;
+
+                img {
+                    width: 100%;
+                    height: 240px;
+                    min-height: 240px;
+                    max-width: 100%;
+                    object-fit: cover;
+                }
+            }
+
+            .bi-dash-case__copy {
+                padding: 16px;
+            }
+
+            .bi-dash-case__stat {
+                margin-bottom: 0;
+            }
+
+            .bi-dash-case__stat-label {
+                margin: 0 0 8px;
+            }
+
+            .bi-dash-case__text {
+                margin-bottom: 12px;
+            }
+        }
+
+        &-closing {
+            padding: 48px 0;
+            min-height: 0;
+        }
+
+        &-diagram,
+        &-diagram--wide {
+            margin-top: 24px;
+            margin-bottom: 0;
+        }
+
+        &-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            margin-top: 24px;
+            min-height: 0;
+            max-width: none;
+
+            // Mobile Figma: linear stack, stems 57, no fork/merge art
+            .bi-dash-flow__stem {
+                height: 57px;
+            }
+
+            .bi-dash-flow__branch {
+                display: flex;
+                justify-content: flex-start;
+                align-items: center;
+                height: 24px;
+                max-width: none;
+                margin: 8px 0 0;
+                padding: 0 12px;
+
+                .bi-dash-flow__fork {
+                    display: none;
+                }
+
+                .bi-dash-flow__yes {
+                    position: static;
+                    left: auto;
+                    top: auto;
+                }
+
+                .bi-dash-flow__no {
+                    display: none;
+                }
+            }
+
+            .bi-dash-flow__rules {
+                display: flex;
+                flex-direction: column;
+                gap: 57px;
+                max-width: none;
+                margin: 12px 0 0;
+            }
+
+            .bi-dash-flow__rule {
+                padding: 12px;
+                gap: 12px;
+            }
+
+            .bi-dash-flow__rule-title {
+                font-size: 18px;
+                line-height: 28px;
+            }
+
+            .bi-dash-flow__rule-text {
+                margin: 0;
+                font-size: 14px;
+                line-height: 22px;
+            }
+
+            .bi-dash-flow__merge {
+                height: 57px;
+                max-width: none;
+                margin: 0;
+                position: relative;
+
+                img {
+                    display: none;
+                }
+
+                &::before {
+                    content: '';
+                    display: block;
+                    width: 1px;
+                    height: 57px;
+                    margin: 0 auto;
+                    background: #bcc5d3;
+                }
+            }
+
+            .bi-dash-flow__node {
+                width: 100%;
+                max-width: none;
+                white-space: normal;
+            }
+        }
+
+        &-attr {
+            padding-bottom: 48px;
+        }
+
+        // Lead/apps: use mobile stacked attr card exports
+        &-diagram--mobile-only {
+            display: block;
+            margin-top: 24px;
+
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+        }
+
+        &-diagram--desktop-only {
+            display: none;
+        }
+
+        &-section__prose p {
+            margin-bottom: 8px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        &-faq {
+            .bi-dash-faq__list {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    }
+
+    @media (min-width: 641px) {
+        &-diagram--mobile-only {
+            display: none;
+        }
     }
 
     @media (max-width: 900px) {
@@ -1581,11 +1844,16 @@
         }
     }
 
-    // Match shared mobile Figma frame padding (≤640)
+    // Match shared mobile Figma frame (≤640) — override desktop lead/apps hardcodes
     @media (max-width: 640px) {
         .bi-dash-hero {
             padding-top: 32px;
             padding-bottom: 32px;
+        }
+
+        .bi-dash-hero .bi-dash-hero__visual {
+            padding-top: 0;
+            margin-top: 32px;
         }
 
         .bi-dash-intro {
@@ -1597,9 +1865,123 @@
         .bi-dash-tabs,
         .bi-dash-proof,
         .bi-dash-faq,
-        .bi-dash-closing {
+        .bi-dash-closing,
+        .bi-dash-how,
+        .bi-dash-attr,
+        .bi-dash-rules,
+        .bi-dash-funnel {
             padding-top: 48px;
             padding-bottom: 48px;
+        }
+
+        .bi-dash-how {
+            .bi-dash-section__intro {
+                margin-bottom: 24px;
+            }
+
+            .bi-dash-how__steps {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 12px;
+                padding: 0;
+                margin-bottom: 0;
+            }
+
+            .bi-dash-how__step {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 12px;
+            }
+
+            .bi-dash-how__img {
+                width: 100%;
+                max-width: none;
+                margin-bottom: 12px;
+                aspect-ratio: 1;
+                object-fit: contain;
+            }
+
+            .bi-dash-how__title {
+                margin-bottom: 8px;
+            }
+
+            .bi-dash-how__note {
+                margin-top: 24px;
+            }
+        }
+
+        .bi-dash-tabs {
+            .bi-dash-tabs__grid {
+                gap: 24px 0;
+                padding: 0;
+            }
+
+            .bi-dash-tab,
+            .bi-dash-tab:first-child {
+                width: 100%;
+                padding: 12px;
+                margin-left: 0;
+            }
+
+            .bi-dash-tab__icon-wrap {
+                margin-bottom: 12px;
+            }
+        }
+
+        .bi-dash-proof {
+            .bi-dash-section__prose {
+                margin-bottom: 12px;
+            }
+
+            .bi-dash-proof__chips {
+                margin: 8px 0 24px;
+            }
+
+            .bi-dash-case {
+                display: flex;
+                flex-direction: column;
+                max-width: none;
+                width: 100%;
+                height: auto;
+                min-height: 0;
+                margin-top: 24px;
+
+                .bi-dash-case__media {
+                    flex: none;
+                    width: 100%;
+                    height: 240px;
+                    min-height: 0;
+                    border-radius: 12px 12px 0 0;
+
+                    img {
+                        width: 100%;
+                        height: 240px;
+                        min-height: 240px;
+                        max-width: 100%;
+                        object-fit: cover;
+                    }
+                }
+
+                .bi-dash-case__copy {
+                    flex: none;
+                    width: 100%;
+                    padding: 16px;
+                }
+            }
+        }
+
+        .bi-dash-attr .bi-dash-diagram,
+        .bi-dash-rules .bi-dash-diagram {
+            width: 100%;
+            max-width: 100%;
+            margin: 24px 0 0;
+
+            img {
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+            }
         }
     }
 
@@ -1626,14 +2008,20 @@
             height: auto;
             min-height: 0;
 
-            .bi-dash-case__media,
-            .bi-dash-case__media img {
-                height: auto;
-                min-height: 200px;
+            .bi-dash-case__media {
+                height: 240px;
+                min-height: 0;
+
+                img {
+                    height: 240px;
+                    min-height: 240px;
+                    max-width: 100%;
+                    object-fit: cover;
+                }
             }
 
             .bi-dash-case__copy {
-                padding: 24px;
+                padding: 16px;
             }
 
             .bi-dash-case__stat-label {
