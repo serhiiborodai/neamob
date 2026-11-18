@@ -11735,14 +11735,6 @@ body.has-header-v2 .grecaptcha-badge {
   .bi-dash-hero__visual {
     padding-top: 0;
   }
-  .bi-dash-hero__title {
-    font-size: clamp(36px, 7vw, 64px);
-    line-height: 1.15;
-  }
-  .bi-dash-hero__title em {
-    font-size: clamp(40px, 8vw, 72px);
-    line-height: 1.1;
-  }
   .bi-dash-faq .container {
     padding-left: 0;
   }
@@ -11759,6 +11751,59 @@ body.has-header-v2 .grecaptcha-badge {
   }
   .bi-dash-faq .bi-dash-section__lead {
     margin: 0 0 24px;
+  }
+}
+@media (max-width: 640px) {
+  .bi-dash-hero__crumbs {
+    font-size: var(--font-size-2xs);
+    line-height: 16px;
+  }
+  .bi-dash-hero__title {
+    font-size: var(--font-size-5xl);
+    line-height: 1.15;
+  }
+  .bi-dash-hero__title em {
+    font-size: var(--font-size-6xl);
+    line-height: 1.1;
+  }
+  .bi-dash-hero__text {
+    font-size: var(--font-size-l);
+    line-height: var(--font-line-height-l, 24px);
+  }
+  .bi-dash-intro__text, .bi-dash-section__prose, .bi-dash-section__lead, .bi-dash-how__note, .bi-dash-closing__text {
+    font-size: var(--font-size-m);
+    line-height: var(--font-line-height-m, 24px);
+  }
+  .bi-dash-section__eyebrow {
+    font-size: var(--font-size-2xs);
+  }
+  .bi-dash-section__title, .bi-dash-faq .bi-dash-section__title, .bi-dash-closing__title {
+    font-size: var(--font-size-3xl);
+    line-height: 1.25;
+  }
+  .bi-dash-card__title, .bi-dash-how__title, .bi-dash-tab__title, .bi-dash-faq__item summary, .bi-dash-faq__q {
+    font-size: var(--font-size-xl);
+    line-height: 1.35;
+  }
+  .bi-dash-card__text, .bi-dash-how__text, .bi-dash-tab__text, .bi-dash-faq__item p {
+    font-size: var(--font-size-xs);
+    line-height: 22px;
+  }
+  .bi-dash-case__stat {
+    font-size: var(--font-size-3xl);
+    line-height: 1.15;
+  }
+  .bi-dash-case__stat-label {
+    font-size: var(--font-size-2xl);
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .bi-dash-case__text {
+    font-size: var(--font-size-s);
+    line-height: 22px;
+  }
+  .bi-dash-proof__chip, .bi-dash-intro__chip {
+    font-size: var(--font-size-2xs);
   }
 }
 @media (max-width: 900px) {
@@ -11828,39 +11873,47 @@ body.has-header-v2 .grecaptcha-badge {
 .bi-dash--lead-generation-dashboard .bi-dash-hero,
 .bi-dash--core-app-dashboards .bi-dash-hero {
   min-height: 0;
-  padding-top: 76px;
-  padding-bottom: 75px;
 }
 .bi-dash--lead-generation-dashboard .bi-dash-hero .bi-dash-hero__grid,
 .bi-dash--core-app-dashboards .bi-dash-hero .bi-dash-hero__grid {
   align-items: center;
-}
-.bi-dash--lead-generation-dashboard .bi-dash-hero .bi-dash-hero__title,
-.bi-dash--core-app-dashboards .bi-dash-hero .bi-dash-hero__title {
-  letter-spacing: -0.5px;
-  margin-bottom: 9px;
-  max-width: 550px;
-}
-.bi-dash--lead-generation-dashboard .bi-dash-hero .bi-dash-hero__text,
-.bi-dash--core-app-dashboards .bi-dash-hero .bi-dash-hero__text {
-  margin-top: 0;
-  margin-bottom: 30px;
-  font-size: 20px;
-  line-height: 30px;
-  max-width: 540px;
 }
 .bi-dash--lead-generation-dashboard .bi-dash-hero .bi-dash-hero__visual,
 .bi-dash--core-app-dashboards .bi-dash-hero .bi-dash-hero__visual {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 12px;
 }
 .bi-dash--lead-generation-dashboard .bi-dash-hero .bi-dash-hero__visual img,
 .bi-dash--core-app-dashboards .bi-dash-hero .bi-dash-hero__visual img {
   width: 100%;
   max-width: 620px;
   height: auto;
+}
+@media (min-width: 1101px) {
+  .bi-dash--lead-generation-dashboard .bi-dash-hero,
+  .bi-dash--core-app-dashboards .bi-dash-hero {
+    padding-top: 76px;
+    padding-bottom: 75px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-hero .bi-dash-hero__title,
+  .bi-dash--core-app-dashboards .bi-dash-hero .bi-dash-hero__title {
+    letter-spacing: -0.5px;
+    margin-bottom: 9px;
+    max-width: 550px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-hero .bi-dash-hero__text,
+  .bi-dash--core-app-dashboards .bi-dash-hero .bi-dash-hero__text {
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-size: 20px;
+    line-height: 30px;
+    max-width: 540px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-hero .bi-dash-hero__visual,
+  .bi-dash--core-app-dashboards .bi-dash-hero .bi-dash-hero__visual {
+    padding-top: 12px;
+  }
 }
 .bi-dash--lead-generation-dashboard .bi-dash-how .bi-dash-section__title,
 .bi-dash--core-app-dashboards .bi-dash-how .bi-dash-section__title {
@@ -11978,43 +12031,7 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .bi-dash--lead-generation-dashboard .bi-dash-proof .bi-dash-case .bi-dash-case__stat-label,
 .bi-dash--core-app-dashboards .bi-dash-proof .bi-dash-case .bi-dash-case__stat-label {
-  margin: 0 0 11px;
-  font-size: 22px;
-  line-height: 1.15;
   color: #fff;
-  white-space: nowrap;
-}
-.bi-dash--lead-generation-dashboard .bi-dash-proof .bi-dash-case .bi-dash-case__text,
-.bi-dash--core-app-dashboards .bi-dash-proof .bi-dash-case .bi-dash-case__text {
-  margin-bottom: 22px;
-  font-size: 18px;
-  line-height: 1.55;
-}
-.bi-dash--lead-generation-dashboard .bi-dash-faq,
-.bi-dash--core-app-dashboards .bi-dash-faq {
-  padding-top: 88px;
-  padding-bottom: 96px;
-}
-.bi-dash--lead-generation-dashboard .bi-dash-faq .container,
-.bi-dash--core-app-dashboards .bi-dash-faq .container {
-  padding-left: 440px;
-}
-.bi-dash--lead-generation-dashboard .bi-dash-faq .bi-dash-section__title,
-.bi-dash--core-app-dashboards .bi-dash-faq .bi-dash-section__title {
-  left: 0;
-  top: 8px;
-  font-size: 40px;
-  line-height: 50px;
-  font-weight: 500;
-}
-.bi-dash--lead-generation-dashboard .bi-dash-faq .bi-dash-section__lead,
-.bi-dash--core-app-dashboards .bi-dash-faq .bi-dash-section__lead {
-  top: 66px;
-  left: 0;
-  width: 400px;
-  font-size: 18px;
-  line-height: 28px;
-  color: #47536a;
 }
 .bi-dash--lead-generation-dashboard .bi-dash-faq .bi-dash-faq__list,
 .bi-dash--core-app-dashboards .bi-dash-faq .bi-dash-faq__list {
@@ -12023,34 +12040,94 @@ body.has-header-v2 .grecaptcha-badge {
 .bi-dash--lead-generation-dashboard .bi-dash-faq .bi-dash-faq__item,
 .bi-dash--core-app-dashboards .bi-dash-faq .bi-dash-faq__item {
   max-width: 760px;
-  padding: 22px 20px;
-}
-.bi-dash--lead-generation-dashboard .bi-dash-faq .bi-dash-faq__icon,
-.bi-dash--core-app-dashboards .bi-dash-faq .bi-dash-faq__icon {
-  top: 22px;
-  right: 20px;
-  width: 32px;
-  height: 32px;
 }
 .bi-dash--lead-generation-dashboard .bi-dash-closing,
 .bi-dash--core-app-dashboards .bi-dash-closing {
   display: flex;
   align-items: center;
-  min-height: 430px;
-  padding-top: 72px;
-  padding-bottom: 72px;
 }
-.bi-dash--lead-generation-dashboard .bi-dash-closing .bi-dash-closing__title,
-.bi-dash--core-app-dashboards .bi-dash-closing .bi-dash-closing__title {
-  max-width: 980px;
-  white-space: nowrap;
-  font-size: 40px;
-  line-height: 50px;
-}
-.bi-dash--lead-generation-dashboard .bi-dash-closing .bi-dash-closing__text,
-.bi-dash--core-app-dashboards .bi-dash-closing .bi-dash-closing__text {
-  max-width: 820px;
-  margin-bottom: 24px;
+@media (min-width: 1101px) {
+  .bi-dash--lead-generation-dashboard .bi-dash-proof .bi-dash-case .bi-dash-case__copy,
+  .bi-dash--core-app-dashboards .bi-dash-proof .bi-dash-case .bi-dash-case__copy {
+    padding: 18px 0 0;
+    justify-content: flex-start;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-proof .bi-dash-case .bi-dash-case__eyebrow,
+  .bi-dash--core-app-dashboards .bi-dash-proof .bi-dash-case .bi-dash-case__eyebrow {
+    margin-bottom: 23px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-proof .bi-dash-case .bi-dash-case__stat,
+  .bi-dash--core-app-dashboards .bi-dash-proof .bi-dash-case .bi-dash-case__stat {
+    margin-bottom: 3px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-proof .bi-dash-case .bi-dash-case__stat-label,
+  .bi-dash--core-app-dashboards .bi-dash-proof .bi-dash-case .bi-dash-case__stat-label {
+    margin: 0 0 11px;
+    font-size: 22px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-proof .bi-dash-case .bi-dash-case__text,
+  .bi-dash--core-app-dashboards .bi-dash-proof .bi-dash-case .bi-dash-case__text {
+    margin-bottom: 22px;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-faq,
+  .bi-dash--core-app-dashboards .bi-dash-faq {
+    padding-top: 88px;
+    padding-bottom: 96px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-faq .container,
+  .bi-dash--core-app-dashboards .bi-dash-faq .container {
+    padding-left: 440px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-faq .bi-dash-section__title,
+  .bi-dash--core-app-dashboards .bi-dash-faq .bi-dash-section__title {
+    left: 0;
+    top: 8px;
+    font-size: 40px;
+    line-height: 50px;
+    font-weight: 500;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-faq .bi-dash-section__lead,
+  .bi-dash--core-app-dashboards .bi-dash-faq .bi-dash-section__lead {
+    top: 66px;
+    left: 0;
+    width: 400px;
+    font-size: 18px;
+    line-height: 28px;
+    color: #47536a;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-faq .bi-dash-faq__item,
+  .bi-dash--core-app-dashboards .bi-dash-faq .bi-dash-faq__item {
+    padding: 22px 20px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-faq .bi-dash-faq__icon,
+  .bi-dash--core-app-dashboards .bi-dash-faq .bi-dash-faq__icon {
+    top: 22px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-closing,
+  .bi-dash--core-app-dashboards .bi-dash-closing {
+    min-height: 430px;
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-closing .bi-dash-closing__title,
+  .bi-dash--core-app-dashboards .bi-dash-closing .bi-dash-closing__title {
+    max-width: 980px;
+    white-space: nowrap;
+    font-size: 40px;
+    line-height: 50px;
+  }
+  .bi-dash--lead-generation-dashboard .bi-dash-closing .bi-dash-closing__text,
+  .bi-dash--core-app-dashboards .bi-dash-closing .bi-dash-closing__text {
+    max-width: 820px;
+    margin-bottom: 24px;
+  }
 }
 @media (max-width: 1100px) {
   .bi-dash--lead-generation-dashboard .bi-dash-faq,
