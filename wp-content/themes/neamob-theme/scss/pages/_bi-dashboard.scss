@@ -475,6 +475,7 @@
 
         &--wide {
             margin-top: 32px;
+            margin-bottom: 21px;
             width: 100%;
 
             img {
@@ -1208,14 +1209,10 @@
     }
 
     .bi-dash-funnel {
-        .bi-dash-diagram {
-            margin-bottom: 22px;
-
-            img {
-                width: 100%;
-                height: auto;
-                display: block;
-            }
+        .bi-dash-diagram img {
+            width: 100%;
+            height: auto;
+            display: block;
         }
 
         .bi-dash-cards--5 {

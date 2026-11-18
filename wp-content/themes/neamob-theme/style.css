@@ -11257,6 +11257,7 @@ body.has-header-v2 .grecaptcha-badge {
 }
 .bi-dash-diagram--wide {
   margin-top: 32px;
+  margin-bottom: 21px;
   width: 100%;
 }
 .bi-dash-diagram--wide img {
@@ -11885,10 +11886,6 @@ body.has-header-v2 .grecaptcha-badge {
   width: 360px;
   max-width: 360px;
   margin-bottom: 21px;
-}
-.bi-dash--lead-generation-dashboard .bi-dash-funnel .bi-dash-diagram,
-.bi-dash--core-app-dashboards .bi-dash-funnel .bi-dash-diagram {
-  margin-bottom: 22px;
 }
 .bi-dash--lead-generation-dashboard .bi-dash-funnel .bi-dash-diagram img,
 .bi-dash--core-app-dashboards .bi-dash-funnel .bi-dash-diagram img {
