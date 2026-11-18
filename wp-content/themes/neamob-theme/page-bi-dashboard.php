@@ -299,7 +299,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 				);
 				$attr_diagram_mobile = array(
 					'lead-attr-diagram.png' => array( 'file' => 'lead-attr-cards-mobile.png', 'w' => 358, 'h' => 592 ),
-					'apps-attr-cards.png'   => array( 'file' => 'apps-attr-cards-mobile.png', 'w' => 358, 'h' => 298 ),
+					'apps-attr-cards.png'   => array( 'file' => 'apps-attr-cards-mobile.png', 'w' => 360, 'h' => 300 ),
 				);
 				$attr_diagram_w = isset( $attr_diagram_dims[ $attr['diagram'] ] ) ? $attr_diagram_dims[ $attr['diagram'] ][0] : null;
 				$attr_diagram_h = isset( $attr_diagram_dims[ $attr['diagram'] ] ) ? $attr_diagram_dims[ $attr['diagram'] ][1] : null;
