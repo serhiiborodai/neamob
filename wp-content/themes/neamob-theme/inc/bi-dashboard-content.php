@@ -295,7 +295,7 @@ function neamob_bi_dashboard_content_registry() {
 			),
 			'hero'       => array(
 				'h1'            => 'Lead generation dashboard that tracks every lead to revenue',
-				'h1_html'       => 'Lead generation dashboard that tracks <em>every</em> <em>lead</em> to revenue',
+				'h1_html'       => 'Lead generation dashboard that tracks <em>every</em> lead to revenue',
 				'text'          => 'Calls, forms and CRM stages in one view. Our lead generation dashboard follows every lead from ad click to paying customer, so you know which spend brings revenue.',
 				'primary_cta'   => 'Book a Free Audit',
 				'secondary_cta' => 'See how it works',
@@ -464,12 +464,12 @@ function neamob_bi_dashboard_content_registry() {
 					array(
 						'title' => 'Quality trend',
 						'text'  => 'See how lead quality, qualification rate and customer conversion move week over week.',
-						'icon'  => '',
+						'icon'  => 'tab-kpi.svg',
 					),
 					array(
 						'title' => 'Google pacing',
 						'text'  => 'Every location on budget, with projected month-end spend and the daily spend needed to hit goal.',
-						'icon'  => '',
+						'icon'  => 'tab-summary.svg',
 					),
 				),
 			),
@@ -495,9 +495,10 @@ function neamob_bi_dashboard_content_registry() {
 				),
 			),
 			'faq'        => array(
-				'h2'    => 'FAQs',
-				'intro' => 'Got more questions? Reach out to us. We\'re always here to help!',
-				'items' => array(
+				'h2'         => 'FAQs',
+				'intro'      => 'Got more questions? Reach out to us. We\'re always here to help!',
+				'open_index' => 1,
+				'items'      => array(
 					array(
 						'q' => 'What is a lead generation dashboard ?',
 						'a' => 'A lead generation dashboard joins ad spend, calls, forms and CRM data, so you see cost per lead, qualified leads and customers in one place.',
@@ -534,7 +535,7 @@ function neamob_bi_dashboard_content_registry() {
 			),
 			'hero'       => array(
 				'h1'            => 'Mobile and web apps dashboards',
-				'h1_html'       => 'Mobile and web <em>apps</em> dashboards',
+				'h1_html'       => 'Mobile and web<br>apps dashboards',
 				'text'          => 'App dashboards for mobile/web app analytics that follow every user from ad click to install, retention and first payment. Meta, Google, Apple Search Ads, TikTok and X spend, joined with AppsFlyer.',
 				'primary_cta'   => 'Book a Free Audit',
 				'secondary_cta' => 'See how it works',
@@ -698,12 +699,12 @@ function neamob_bi_dashboard_content_registry() {
 					array(
 						'title' => 'KPIs',
 						'text'  => 'Spend, installs and CPI against goal, with month-end projections.',
-						'icon'  => '',
+						'icon'  => 'tab-kpi.svg',
 					),
 					array(
 						'title' => 'Weekly executive summary',
 						'text'  => 'App performance analytics by platform, week over week, with what we changed and what\'s next.',
-						'icon'  => '',
+						'icon'  => 'tab-summary.svg',
 					),
 				),
 			),
@@ -731,9 +732,10 @@ function neamob_bi_dashboard_content_registry() {
 				),
 			),
 			'faq'        => array(
-				'h2'    => 'FAQs',
-				'intro' => 'Got more questions? Reach out to us. We\'re always here to help!',
-				'items' => array(
+				'h2'         => 'FAQs',
+				'intro'      => 'Got more questions? Reach out to us. We\'re always here to help!',
+				'open_index' => 1,
+				'items'      => array(
 					array(
 						'q' => 'What are app dashboards for growth analytics?',
 						'a' => 'App dashboards join ad spend with AppsFlyer installs, retention, subscriptions and revenue, so you see which channel brings users who stay and pay.',
