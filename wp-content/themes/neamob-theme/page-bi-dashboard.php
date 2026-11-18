@@ -336,8 +336,24 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 				</div>
 			</div>
 			<?php if ( ! empty( $rules['diagram'] ) ) : ?>
+				<?php
+				$rules_diagram_dims = array(
+					'apps-rules-diagram.png' => array( 1200, 360 ),
+				);
+				$rules_diagram_w = isset( $rules_diagram_dims[ $rules['diagram'] ] ) ? $rules_diagram_dims[ $rules['diagram'] ][0] : null;
+				$rules_diagram_h = isset( $rules_diagram_dims[ $rules['diagram'] ] ) ? $rules_diagram_dims[ $rules['diagram'] ][1] : null;
+				?>
 				<figure class="bi-dash-diagram bi-dash-diagram--wide">
-					<img src="<?php echo esc_url( $img_base . $rules['diagram'] ); ?>" alt="" loading="eager" decoding="async">
+					<img
+						src="<?php echo esc_url( $img_base . $rules['diagram'] ); ?>"
+						alt=""
+						<?php if ( $rules_diagram_w && $rules_diagram_h ) : ?>
+							width="<?php echo (int) $rules_diagram_w; ?>"
+							height="<?php echo (int) $rules_diagram_h; ?>"
+						<?php endif; ?>
+						loading="eager"
+						decoding="async"
+					>
 				</figure>
 			<?php endif; ?>
 			<?php if ( ! empty( $rules['rules'] ) ) : ?>

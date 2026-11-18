@@ -12179,10 +12179,19 @@ body.has-header-v2 .grecaptcha-badge {
 .bi-dash--core-app-dashboards .bi-dash-hero .bi-dash-hero__title {
   max-width: none;
 }
+.bi-dash--core-app-dashboards .bi-dash-rules .bi-dash-diagram {
+  width: 1200px;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
 .bi-dash--core-app-dashboards .bi-dash-rules .bi-dash-diagram img {
-  width: 100%;
+  width: 1200px;
+  max-width: 100%;
   height: auto;
   display: block;
+  border-radius: 0;
+  object-fit: contain;
 }
 @media (min-width: 1101px) {
   .bi-dash--core-app-dashboards .bi-dash-attr {
