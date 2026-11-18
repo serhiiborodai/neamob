@@ -11209,7 +11209,7 @@ body.has-header-v2 .grecaptcha-badge {
   height: auto;
   margin: 0 0 21px;
   display: block;
-  border-radius: 12px;
+  border-radius: 0;
   background: transparent;
 }
 .bi-dash-how__num {
