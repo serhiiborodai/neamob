@@ -11216,7 +11216,7 @@ body.has-header-v2 .grecaptcha-badge {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: stretch;
-  gap: 16px;
+  gap: 0;
   margin-top: 32px;
   width: 100%;
 }
@@ -12163,7 +12163,7 @@ body.has-header-v2 .grecaptcha-badge {
   .bi-dash-pair {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 0;
     margin-top: 24px;
   }
   .bi-dash-pair .bi-dash-pair__badge {
@@ -12847,7 +12847,7 @@ body.has-header-v2 .grecaptcha-badge {
   .bi-dash--core-app-dashboards .bi-dash-proof .bi-dash-pair {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 0;
   }
   .bi-dash--lead-generation-dashboard .bi-dash-proof .bi-dash-pair .bi-dash-pair__badge,
   .bi-dash--core-app-dashboards .bi-dash-proof .bi-dash-pair .bi-dash-pair__badge {

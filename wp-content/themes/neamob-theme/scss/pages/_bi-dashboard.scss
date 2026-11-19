@@ -432,7 +432,7 @@
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         align-items: stretch;
-        gap: 16px;
+        gap: 0;
         margin-top: 32px;
         width: 100%;
 
@@ -1580,7 +1580,7 @@
         &-pair {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 0;
             margin-top: 24px;
 
             .bi-dash-pair__badge {
@@ -2334,7 +2334,7 @@
             .bi-dash-pair {
                 display: flex;
                 flex-direction: column;
-                gap: 16px;
+                gap: 0;
 
                 .bi-dash-pair__badge {
                     align-self: center;
