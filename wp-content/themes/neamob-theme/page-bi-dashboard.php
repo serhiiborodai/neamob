@@ -79,7 +79,17 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 							<span class="btn-updated__label"><?php echo esc_html( $hero['primary_cta'] ?? 'Book a Free Audit' ); ?></span>
 						</a>
 						<?php if ( ! empty( $hero['secondary_cta'] ) ) : ?>
-							<a class="bi-dash-hero__link" href="<?php echo esc_url( $hero['secondary_href'] ?? '#how-it-works' ); ?>">
+							<?php
+							$sec_href = $hero['secondary_href'] ?? '#how-it-works';
+							$sec_ext  = (bool) preg_match( '#^https?://#i', (string) $sec_href );
+							?>
+							<a
+								class="bi-dash-hero__link"
+								href="<?php echo esc_url( $sec_href ); ?>"
+								<?php if ( $sec_ext ) : ?>
+									target="_blank" rel="noopener noreferrer"
+								<?php endif; ?>
+							>
 								<?php echo esc_html( $hero['secondary_cta'] ); ?>
 							</a>
 						<?php endif; ?>
@@ -304,9 +314,58 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 							<?php endforeach; ?>
 						</div>
 					<?php endif; ?>
+
+					<?php if ( ! empty( $attr['pair'] ) && is_array( $attr['pair'] ) ) : ?>
+						<?php
+						$pair      = $attr['pair'];
+						$pair_mode = $pair['mode'] ?? 'vs';
+						$pair_sides = array( 'left' => $pair['left'] ?? array(), 'right' => $pair['right'] ?? array() );
+						?>
+						<div class="bi-dash-pair bi-dash-pair--<?php echo esc_attr( sanitize_html_class( $pair_mode ) ); ?>">
+							<?php foreach ( $pair_sides as $side => $card ) : ?>
+								<?php if ( empty( $card ) ) { continue; } ?>
+								<article class="bi-dash-pair__card bi-dash-pair__card--<?php echo esc_attr( $card['tone'] ?? 'muted' ); ?>">
+									<?php if ( ! empty( $card['tag'] ) ) : ?>
+										<span class="bi-dash-pair__tag"><?php echo esc_html( $card['tag'] ); ?></span>
+									<?php endif; ?>
+									<h3 class="bi-dash-pair__title"><?php echo esc_html( $card['title'] ?? '' ); ?></h3>
+									<?php if ( ! empty( $card['text'] ) ) : ?>
+										<p class="bi-dash-pair__text"><?php echo esc_html( $card['text'] ); ?></p>
+									<?php endif; ?>
+									<?php if ( ! empty( $card['bars'] ) ) : ?>
+										<ul class="bi-dash-bars" aria-hidden="true">
+											<?php foreach ( $card['bars'] as $bar ) : ?>
+												<li class="bi-dash-bars__row">
+													<span class="bi-dash-bars__label"><?php echo esc_html( $bar['label'] ?? '' ); ?></span>
+													<span class="bi-dash-bars__track">
+														<span class="bi-dash-bars__fill bi-dash-bars__fill--grey" style="width:<?php echo (int) ( $bar['grey'] ?? 0 ); ?>%"></span>
+														<?php if ( ! empty( $bar['blue'] ) ) : ?>
+															<span class="bi-dash-bars__fill bi-dash-bars__fill--blue" style="width:<?php echo (int) $bar['blue']; ?>%"></span>
+														<?php endif; ?>
+													</span>
+												</li>
+											<?php endforeach; ?>
+										</ul>
+									<?php endif; ?>
+									<?php if ( ! empty( $card['legend'] ) ) : ?>
+										<ul class="bi-dash-pair__legend">
+											<?php foreach ( $card['legend'] as $leg ) : ?>
+												<li class="bi-dash-pair__legend-item bi-dash-pair__legend-item--<?php echo esc_attr( $leg['tone'] ?? 'grey' ); ?>">
+													<?php echo esc_html( $leg['label'] ?? '' ); ?>
+												</li>
+											<?php endforeach; ?>
+										</ul>
+									<?php endif; ?>
+								</article>
+								<?php if ( 'left' === $side ) : ?>
+									<span class="bi-dash-pair__badge" aria-hidden="true"><?php echo 'plus' === $pair_mode ? '+' : 'vs'; ?></span>
+								<?php endif; ?>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
 				</div>
 			</div>
-			<?php if ( ! empty( $attr['diagram'] ) ) : ?>
+			<?php if ( empty( $attr['pair'] ) && ! empty( $attr['diagram'] ) ) : ?>
 				<?php
 				$attr_diagram_dims = array(
 					'lead-attr-diagram.png' => array( 782, 313 ),

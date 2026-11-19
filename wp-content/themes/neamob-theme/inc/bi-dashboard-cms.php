@@ -625,6 +625,12 @@ function neamob_bi_dashboard_apply_cms( array $defaults, $post_id ) {
 	$seeded  = (bool) get_post_meta( $post_id, NEAMOB_BI_CMS_FLAG, true );
 	$merged  = neamob_bi_cms_merge( $defaults, $overlay, $seeded );
 
+	$reg_href = $defaults['hero']['secondary_href'] ?? '';
+	$cms_href = $merged['hero']['secondary_href'] ?? '';
+	if ( is_string( $cms_href ) && '#how-it-works' === $cms_href && is_string( $reg_href ) && preg_match( '#^https?://#i', $reg_href ) ) {
+		$merged['hero']['secondary_href'] = $reg_href;
+	}
+
 	if ( ! empty( $merged['how']['steps'] ) && is_array( $merged['how']['steps'] ) ) {
 		foreach ( $merged['how']['steps'] as &$step ) {
 			if ( is_array( $step ) && ! empty( $step['image_id'] ) ) {
