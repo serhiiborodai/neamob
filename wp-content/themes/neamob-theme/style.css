@@ -12426,6 +12426,17 @@ body.has-header-v2 .grecaptcha-badge {
     line-height: 28px;
   }
 }
+@media (max-width: 640px) {
+  .bi-dash--ecommerce-analytics-dashboards .bi-dash-case__copy .bi-dash-case__stat-inline {
+    font-size: 18px;
+  }
+  .bi-dash--ecommerce-analytics-dashboards .bi-dash-case__copy .bi-dash-case__stat + .bi-dash-case__text,
+  .bi-dash--ecommerce-analytics-dashboards .bi-dash-case__copy .bi-dash-case__text {
+    font-size: 16px;
+    margin: 16px 0 12px;
+    line-height: 1.5;
+  }
+}
 
 .bi-dash--lead-generation-dashboard .bi-dash-attr .bi-dash-diagram,
 .bi-dash--core-app-dashboards .bi-dash-attr .bi-dash-diagram {
