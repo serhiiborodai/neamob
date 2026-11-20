@@ -631,6 +631,12 @@ function neamob_bi_dashboard_apply_cms( array $defaults, $post_id ) {
 		$merged['hero']['secondary_href'] = $reg_href;
 	}
 
+	$case_stat = $merged['proof']['case']['stat'] ?? '';
+	if ( '3.4x profit in the first year' === $case_stat ) {
+		$merged['proof']['case']['stat']        = '3.4x';
+		$merged['proof']['case']['stat_inline'] = 'profit in the first year';
+	}
+
 	if ( ! empty( $merged['how']['steps'] ) && is_array( $merged['how']['steps'] ) ) {
 		foreach ( $merged['how']['steps'] as &$step ) {
 			if ( is_array( $step ) && ! empty( $step['image_id'] ) ) {

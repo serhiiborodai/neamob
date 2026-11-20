@@ -624,7 +624,9 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 								<?php if ( ! empty( $case['eyebrow'] ) ) : ?>
 									<p class="bi-dash-case__eyebrow"><?php echo esc_html( $case['eyebrow'] ); ?></p>
 								<?php endif; ?>
-								<p class="bi-dash-case__stat"><?php echo esc_html( $case['stat'] ?? '' ); ?></p>
+								<p class="bi-dash-case__stat"><?php echo esc_html( $case['stat'] ?? '' ); ?><?php if ( ! empty( $case['stat_inline'] ) ) : ?>
+									<span class="bi-dash-case__stat-inline"><?php echo esc_html( $case['stat_inline'] ); ?></span>
+								<?php endif; ?></p>
 								<?php if ( ! empty( $case['stat_label'] ) ) : ?>
 									<p class="bi-dash-case__stat-label"><?php echo esc_html( $case['stat_label'] ); ?></p>
 								<?php endif; ?>

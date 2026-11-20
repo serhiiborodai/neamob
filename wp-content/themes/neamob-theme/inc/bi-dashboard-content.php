@@ -274,9 +274,10 @@ function neamob_bi_dashboard_content_registry() {
 				'cta'     => 'Book a Free Audit',
 				'chips'   => array(),
 				'case'    => array(
-					'eyebrow'    => 'Case study / Sensibo',
-					'stat'       => '3.4x profit in the first year',
-					'text'       => 'E-commerce analytics everyone trusted meant faster budget moves and less wasted spend.',
+					'eyebrow'     => 'Case study / Sensibo',
+					'stat'        => '3.4x',
+					'stat_inline' => 'profit in the first year',
+					'text'        => 'E-commerce analytics everyone trusted meant faster budget moves and less wasted spend.',
 					'link_label' => 'Read the case study',
 					'link_url'   => '/case-study/scaling-sensibos-smart-home-business-35-profit-growth-through-performance-marketing/',
 					'image'      => 'ecommerce-case.png',

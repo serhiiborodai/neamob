@@ -1869,6 +1869,42 @@
     }
 }
 
+// E-commerce case card — desktop DevTools pass (mobile TBD)
+.bi-dash--ecommerce-analytics-dashboards {
+    .bi-dash-case__stat-inline {
+        display: block;
+        font-family: var(--font-family-title);
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.15;
+        color: #fff;
+        padding: 2px 0 0;
+    }
+
+    @media (min-width: 901px) {
+        .bi-dash-case {
+            .bi-dash-case__media {
+                padding-right: 18px;
+            }
+
+            .bi-dash-case__copy {
+                padding: 18px 0 0;
+            }
+
+            .bi-dash-case__eyebrow {
+                margin-bottom: 22px;
+            }
+
+            .bi-dash-case__stat + .bi-dash-case__text,
+            .bi-dash-case__text {
+                margin: 11px 0 22px;
+                font-size: 18px;
+                line-height: 28px;
+            }
+        }
+    }
+}
+
 // Lead + Apps — shared (flex tabs/how, tuned desktop). Section bg = base alternate:
 // gray #f9fafb default, white via .bi-dash-section--white (full-bleed).
 .bi-dash--lead-generation-dashboard,
