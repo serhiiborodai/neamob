@@ -1885,6 +1885,17 @@
         .bi-dash-case {
             .bi-dash-case__media {
                 padding-right: 18px;
+                align-self: stretch;
+
+                img {
+                    position: absolute;
+                    inset: 0 18px 0 0;
+                    width: calc(100% - 18px);
+                    height: 100%;
+                    min-height: 0;
+                    object-fit: cover;
+                    object-position: center top;
+                }
             }
 
             .bi-dash-case__copy {

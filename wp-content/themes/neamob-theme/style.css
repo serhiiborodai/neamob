@@ -12402,6 +12402,16 @@ body.has-header-v2 .grecaptcha-badge {
 @media (min-width: 901px) {
   .bi-dash--ecommerce-analytics-dashboards .bi-dash-case .bi-dash-case__media {
     padding-right: 18px;
+    align-self: stretch;
+  }
+  .bi-dash--ecommerce-analytics-dashboards .bi-dash-case .bi-dash-case__media img {
+    position: absolute;
+    inset: 0 18px 0 0;
+    width: calc(100% - 18px);
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: center top;
   }
   .bi-dash--ecommerce-analytics-dashboards .bi-dash-case .bi-dash-case__copy {
     padding: 18px 0 0;
