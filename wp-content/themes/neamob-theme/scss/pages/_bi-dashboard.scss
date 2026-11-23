@@ -2735,12 +2735,10 @@
     }
 }
 
-// BI dropdown: Figma 7423:22124 — 2×2 icons + copy, no featured column
+// BI dropdown: Figma 7423:22123 — 2×2 icons + featured result column
 @media (min-width: 1200px) {
     body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi,
     .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi {
-        min-width: 546px;
-
         .services-mega__grid--bi {
             grid-template-columns: repeat(2, minmax(0, 221px));
             justify-content: space-between;
@@ -2790,6 +2788,11 @@
             font-weight: 400;
             line-height: 22px;
             color: #6c7a90;
+        }
+
+        .services-mega__featured .services-mega__desc {
+            white-space: nowrap;
+            max-width: none;
         }
     }
 }

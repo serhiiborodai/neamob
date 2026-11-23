@@ -225,8 +225,8 @@ body.has-header-v2 {
                 }
 
                 .menu-item--bi .services-mega--bi {
-                    grid-template-columns: 1fr;
-                    width: min(546px, calc(100vw - var(--space-1xl)));
+                    grid-template-columns: 546fr 415fr;
+                    width: min(961px, calc(100vw - var(--space-1xl)));
                 }
 
                 .menu-item--work .work-mega,

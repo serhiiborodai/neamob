@@ -13,9 +13,6 @@ if (!defined('ABSPATH')) {
 const NEAMOB_REDESIGN_PAGE_SLUGS = [
     'home-redesign',
     'portfolio-redesign',
-    'ecommerce-analytics-dashboards',
-    'lead-generation-dashboard',
-    'core-app-dashboards',
 ];
 
 /** Post slug for blog redesign preview. */
@@ -73,12 +70,6 @@ function neamob_redesign_preview_access_control(): void
             $target = home_url('/portfolio/');
         } elseif ($slug === 'home-redesign') {
             $target = home_url('/');
-        } elseif (in_array($slug, [
-            'ecommerce-analytics-dashboards',
-            'lead-generation-dashboard',
-            'core-app-dashboards',
-        ], true)) {
-            $target = home_url('/business-intelligence/');
         }
     } elseif (is_singular('post')) {
         $preview_id = get_queried_object_id();

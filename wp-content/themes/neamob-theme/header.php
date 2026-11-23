@@ -191,6 +191,17 @@ f.parentNode.insertBefore(j, f);
                                                 </a>
                                                 <?php endforeach; ?>
                                             </div>
+                                            <aside class="services-mega__featured">
+                                                <div class="services-mega__featured-copy">
+                                                    <p class="services-mega__label">Featured result</p>
+                                                    <p class="services-mega__metric">+468%</p>
+                                                    <p class="services-mega__desc">Qualified leads for Canadian Centre for Addictions</p>
+                                                </div>
+                                                <a href="#audit-form" class="btn-updated btn-updated--primary services-mega__cta" data-open-audit-form>
+                                                    <span class="btn-updated__dot" aria-hidden="true"></span>
+                                                    <span class="btn-updated__label">Book a Free Audit</span>
+                                                </a>
+                                            </aside>
                                         </div>
                                     </li>
                                     <li class="menu-item-has-children menu-item--work">

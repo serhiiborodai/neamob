@@ -3435,8 +3435,8 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
   }
   .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .menu-item--bi .services-mega--bi,
   body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .menu-item--bi .services-mega--bi {
-    grid-template-columns: 1fr;
-    width: min(546px, 100vw - var(--space-1xl));
+    grid-template-columns: 546fr 415fr;
+    width: min(961px, 100vw - var(--space-1xl));
   }
   .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .menu-item--work .work-mega,
   .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .menu-item--about .about-mega,
@@ -13206,10 +13206,6 @@ body.has-header-v2 .grecaptcha-badge {
 }
 
 @media (min-width: 1200px) {
-  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi,
-  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi {
-    min-width: 546px;
-  }
   body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__grid--bi,
   .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__grid--bi {
     grid-template-columns: repeat(2, minmax(0, 221px));
@@ -13260,6 +13256,11 @@ body.has-header-v2 .grecaptcha-badge {
     font-weight: 400;
     line-height: 22px;
     color: #6c7a90;
+  }
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__featured .services-mega__desc,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__featured .services-mega__desc {
+    white-space: nowrap;
+    max-width: none;
   }
 }
 .case-studies-archive {

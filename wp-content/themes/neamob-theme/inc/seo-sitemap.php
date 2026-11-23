@@ -18,9 +18,6 @@ const NEAMOB_SITEMAP_EXCLUDE_SLUGS = [
     'home-redesign',
     'portfolio-redesign',
     'blog-post-redesign',
-    'ecommerce-analytics-dashboards',
-    'lead-generation-dashboard',
-    'core-app-dashboards',
     // Parent /services/ 301s to home; child /services/* stay.
     'services',
 ];
@@ -270,6 +267,7 @@ function neamob_sitemap_invalidate_on_demand(): void
     }
     delete_option('neamob_sitemap_hygiene_v1');
     delete_option('neamob_sitemap_hygiene_v2');
+    delete_option('neamob_sitemap_hygiene_v3');
     neamob_sitemap_clear_file_cache();
     wp_safe_redirect(remove_query_arg('neamob_flush_sitemap'));
     exit;
@@ -317,6 +315,40 @@ function neamob_sitemap_hygiene_v2(): void
     neamob_sitemap_clear_file_cache();
 }
 add_action('init', 'neamob_sitemap_hygiene_v2', 31);
+
+/**
+ * Public BI dashboard subpages: indexable, in sitemap.
+ */
+function neamob_sitemap_hygiene_v3(): void
+{
+    if (get_option('neamob_sitemap_hygiene_v3') === '1') {
+        return;
+    }
+
+    $slugs = [
+        'ecommerce-analytics-dashboards',
+        'lead-generation-dashboard',
+        'core-app-dashboards',
+    ];
+
+    foreach ($slugs as $slug) {
+        $page = get_page_by_path($slug);
+        if (!$page) {
+            continue;
+        }
+        update_post_meta((int) $page->ID, 'rank_math_robots', ['index', 'follow']);
+        if ($page->post_status !== 'publish') {
+            wp_update_post([
+                'ID'          => (int) $page->ID,
+                'post_status' => 'publish',
+            ]);
+        }
+    }
+
+    update_option('neamob_sitemap_hygiene_v3', '1', false);
+    neamob_sitemap_clear_file_cache();
+}
+add_action('init', 'neamob_sitemap_hygiene_v3', 32);
 
 /**
  * 301 legacy case-study shells to live URLs.
