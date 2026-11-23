@@ -3436,7 +3436,7 @@ body.has-header-v2 #masthead.site-header--v2 .site-logo img {
   .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .menu-item--bi .services-mega--bi,
   body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .menu-item--bi .services-mega--bi {
     grid-template-columns: 1fr;
-    width: min(520px, 100vw - var(--space-1xl));
+    width: min(546px, 100vw - var(--space-1xl));
   }
   .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .menu-item--work .work-mega,
   .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .menu-item--about .about-mega,
@@ -13205,14 +13205,63 @@ body.has-header-v2 .grecaptcha-badge {
   }
 }
 
-.services-mega--bi {
-  min-width: 420px;
+@media (min-width: 1200px) {
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi {
+    min-width: 546px;
+  }
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__grid--bi,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__grid--bi {
+    grid-template-columns: repeat(2, minmax(0, 221px));
+    justify-content: space-between;
+    column-gap: 40px;
+    row-gap: 24px;
+    padding: 32px;
+  }
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__item,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__item {
+    max-width: 221px;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+  }
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__head,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__head {
+    gap: 8px;
+    min-height: 24px;
+  }
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__icon,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #ebf5ff;
+    background-image: none;
+  }
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__icon img,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__icon img {
+    width: 12px;
+    height: 12px;
+  }
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__title,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__title {
+    font-family: var(--font-family-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+    color: #fff;
+  }
+  body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__text,
+  .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__text {
+    width: 221px;
+    max-width: 100%;
+    font-family: var(--font-family-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #6c7a90;
+  }
 }
-.services-mega--bi .services-mega__grid--bi {
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
 .case-studies-archive {
   padding-bottom: 120px;
 }
