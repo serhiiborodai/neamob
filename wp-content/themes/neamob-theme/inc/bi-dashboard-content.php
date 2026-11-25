@@ -15,18 +15,25 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array<int, array{slug: string, nav_title: string, url: string}>
  */
 function neamob_get_all_bi_dashboard_pages() {
+	$theme_uri = get_template_directory_uri();
 	$pages = array(
 		array(
 			'slug'      => 'ecommerce-analytics-dashboards',
 			'nav_title' => 'E-commerce Reports',
-		),
-		array(
-			'slug'      => 'core-app-dashboards',
-			'nav_title' => 'Mobile/Web App Reports',
+			'text'      => 'Revenue, ROAS and profit in one view.',
+			'icon'      => $theme_uri . '/assets/icons/redesign/bi-nav-ecommerce.svg',
 		),
 		array(
 			'slug'      => 'lead-generation-dashboard',
 			'nav_title' => 'Lead Generation Reports',
+			'text'      => 'Track every lead to revenue.',
+			'icon'      => $theme_uri . '/assets/icons/redesign/bi-nav-lead.svg',
+		),
+		array(
+			'slug'      => 'core-app-dashboards',
+			'nav_title' => 'Mobile/Web App Reports',
+			'text'      => 'See which users stay and pay.',
+			'icon'      => $theme_uri . '/assets/icons/redesign/bi-nav-apps.svg',
 		),
 	);
 

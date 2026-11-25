@@ -118,6 +118,34 @@ $apart_image = get_field('bi_apart_image');
         </div>
     </section>
 
+    <?php
+    $bi_dashboards = function_exists( 'neamob_get_all_bi_dashboard_pages' )
+        ? neamob_get_all_bi_dashboard_pages()
+        : array();
+    if ( $bi_dashboards ) :
+    ?>
+    <section class="bi-dashboards" aria-label="Dashboard pages">
+        <div class="container">
+            <h2 class="bi-dashboards__title">Dashboards</h2>
+            <div class="bi-dashboards__grid">
+                <?php foreach ( $bi_dashboards as $dash ) : ?>
+                    <a class="bi-dashboards__card" href="<?php echo esc_url( $dash['url'] ); ?>">
+                        <?php if ( ! empty( $dash['icon'] ) ) : ?>
+                            <span class="bi-dashboards__icon" aria-hidden="true">
+                                <img src="<?php echo esc_url( $dash['icon'] ); ?>" alt="" width="14" height="14">
+                            </span>
+                        <?php endif; ?>
+                        <strong class="bi-dashboards__name"><?php echo esc_html( $dash['nav_title'] ); ?></strong>
+                        <?php if ( ! empty( $dash['text'] ) ) : ?>
+                            <span class="bi-dashboards__text"><?php echo esc_html( $dash['text'] ); ?></span>
+                        <?php endif; ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+    <?php endif; ?>
+
     <!-- Content Sections -->
     <?php 
     $default_sections = [
