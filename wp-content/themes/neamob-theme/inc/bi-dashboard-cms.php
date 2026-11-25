@@ -527,7 +527,7 @@ function neamob_bi_cms_read_overlay( $post_id ) {
 				if ( neamob_bi_cms_empty_image( $value ) ) {
 					continue;
 				}
-			} elseif ( $value === null || $value === false ) {
+			} elseif ( neamob_bi_cms_is_blank( $value ) ) {
 				continue;
 			}
 			neamob_bi_cms_path_set( $overlay, $path, $value );
@@ -536,7 +536,7 @@ function neamob_bi_cms_read_overlay( $post_id ) {
 
 	foreach ( neamob_bi_cms_repeaters() as $key => $rep ) {
 		$stored = get_post_meta( $post_id, '_bi_rep_' . $key, true );
-		if ( ! is_array( $stored ) ) {
+		if ( ! is_array( $stored ) || $stored === array() ) {
 			continue;
 		}
 		$rows = $stored;
@@ -600,6 +600,42 @@ function neamob_bi_cms_is_blank( $value ) {
 }
 
 /**
+ * Ecom YES/NO flow is real only when IN + IF labels exist.
+ *
+ * @param mixed $flow Flow node.
+ * @return bool
+ */
+function neamob_bi_attr_has_flow( $flow ) {
+	if ( ! is_array( $flow ) ) {
+		return false;
+	}
+	$in = trim( (string) ( $flow['in']['label'] ?? '' ) );
+	$if = trim( (string) ( $flow['if']['label'] ?? '' ) );
+	return $in !== '' && $if !== '';
+}
+
+/**
+ * @param mixed              $section Section array.
+ * @param array<int, string> $keys    Keys that count as content.
+ * @return bool
+ */
+function neamob_bi_section_has_content( $section, array $keys ) {
+	if ( ! is_array( $section ) ) {
+		return false;
+	}
+	foreach ( $keys as $key ) {
+		$value = $section[ $key ] ?? null;
+		if ( is_string( $value ) && trim( $value ) !== '' ) {
+			return true;
+		}
+		if ( is_array( $value ) && $value !== array() ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
  * @param array<mixed> $arr Array.
  * @return bool
  */
@@ -635,6 +671,18 @@ function neamob_bi_dashboard_apply_cms( array $defaults, $post_id ) {
 	if ( '3.4x profit in the first year' === $case_stat ) {
 		$merged['proof']['case']['stat']        = '3.4x';
 		$merged['proof']['case']['stat_inline'] = 'profit in the first year';
+	}
+
+	$pair = $merged['attribution']['pair'] ?? null;
+	$has_pair = is_array( $pair ) && ! empty( $pair['left'] ) && ! empty( $pair['right'] );
+	if ( $has_pair || ! neamob_bi_attr_has_flow( $merged['attribution']['flow'] ?? null ) ) {
+		unset( $merged['attribution']['flow'] );
+	}
+	if ( isset( $merged['data_rules'] ) && ! neamob_bi_section_has_content( $merged['data_rules'], array( 'h2', 'diagram', 'rules' ) ) ) {
+		unset( $merged['data_rules'] );
+	}
+	if ( isset( $merged['funnel'] ) && ! neamob_bi_section_has_content( $merged['funnel'], array( 'h2', 'diagram', 'items' ) ) ) {
+		unset( $merged['funnel'] );
 	}
 
 	if ( ! empty( $merged['how']['steps'] ) && is_array( $merged['how']['steps'] ) ) {

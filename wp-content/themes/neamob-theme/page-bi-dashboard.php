@@ -257,7 +257,11 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 						</div>
 					<?php endif; ?>
 
-					<?php if ( ! empty( $attr['flow'] ) ) : $flow = $attr['flow']; ?>
+					<?php
+					$attr_has_pair = ! empty( $attr['pair']['left'] ) && ! empty( $attr['pair']['right'] );
+					$attr_has_flow = ! $attr_has_pair && function_exists( 'neamob_bi_attr_has_flow' ) && neamob_bi_attr_has_flow( $attr['flow'] ?? null );
+					?>
+					<?php if ( $attr_has_flow ) : $flow = $attr['flow']; ?>
 					<div class="bi-dash-flow" aria-label="Attribution rules">
 						<div class="bi-dash-flow__node bi-dash-flow__node--in">
 							<span class="bi-dash-flow__node-label"><?php echo esc_html( $flow['in']['label'] ?? 'Shopify order' ); ?></span>
@@ -417,7 +421,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 	</section>
 	<?php endif; ?>
 
-	<?php if ( $rules ) : ?>
+	<?php if ( function_exists( 'neamob_bi_section_has_content' ) ? neamob_bi_section_has_content( $rules, array( 'h2', 'diagram', 'rules' ) ) : $rules ) : ?>
 	<section class="bi-dash-section bi-dash-rules bi-dash-section--white">
 		<div class="container">
 			<div class="bi-dash-section__intro">
@@ -504,7 +508,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 	</section>
 	<?php endif; ?>
 
-	<?php if ( $funnel ) : ?>
+	<?php if ( function_exists( 'neamob_bi_section_has_content' ) ? neamob_bi_section_has_content( $funnel, array( 'h2', 'diagram', 'items' ) ) : $funnel ) : ?>
 	<section class="bi-dash-section bi-dash-funnel">
 		<div class="container">
 			<div class="bi-dash-section__intro">
