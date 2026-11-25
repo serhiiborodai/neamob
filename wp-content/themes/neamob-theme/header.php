@@ -194,8 +194,8 @@ f.parentNode.insertBefore(j, f);
                                             <aside class="services-mega__featured">
                                                 <div class="services-mega__featured-copy">
                                                     <p class="services-mega__label">Featured result</p>
-                                                    <p class="services-mega__metric">+468%</p>
-                                                    <p class="services-mega__desc">Qualified leads for Canadian Centre for Addictions</p>
+                                                    <p class="services-mega__metric">20+</p>
+                                                    <p class="services-mega__desc">dashboards live for e-commerce, lead gen and app brands</p>
                                                 </div>
                                                 <a href="#audit-form" class="btn-updated btn-updated--primary services-mega__cta" data-open-audit-form>
                                                     <span class="btn-updated__dot" aria-hidden="true"></span>

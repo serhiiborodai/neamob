@@ -13336,8 +13336,8 @@ body.has-header-v2 .grecaptcha-badge {
   }
   body.has-header-v2 #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__featured .services-mega__desc,
   .redesign-preview #masthead.site-header--v2 .nav-menu--v2 .services-mega--bi .services-mega__featured .services-mega__desc {
-    white-space: nowrap;
-    max-width: none;
+    white-space: normal;
+    max-width: 280px;
   }
 }
 .case-studies-archive {
