@@ -72,7 +72,7 @@ $value_tags = get_field('value_tags');
         <picture>
             <source media="(max-width: 750px)" srcset="<?php echo esc_url($hero_bg_mobile); ?>" type="image/webp">
             <source media="(max-width: 750px)" srcset="<?php echo esc_url($hero_bg_mobile_fallback); ?>">
-            <img src="<?php echo esc_url($bg_url); ?>" alt="" class="hero-section__bg-img" width="3024" height="1680" fetchpriority="high">
+            <img src="<?php echo esc_url($bg_url); ?>" alt="" class="hero-section__bg-img" width="3024" height="1680" fetchpriority="high" decoding="async">
         </picture>
     </div>
     <div class="container">

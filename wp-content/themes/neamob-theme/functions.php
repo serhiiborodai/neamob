@@ -298,6 +298,22 @@ function neamob_enqueue_scripts()
 add_action('wp_enqueue_scripts', 'neamob_enqueue_scripts');
 
 /**
+ * Preload homepage LCP background (mobile vs desktop).
+ */
+function neamob_preload_lcp_image()
+{
+    if (!is_front_page()) {
+        return;
+    }
+    $base = get_template_directory_uri();
+    $mobile = $base . '/assets/images/hp-mobile.webp';
+    $desktop = $base . '/assets/images/hp.webp';
+    echo '<link rel="preload" as="image" href="' . esc_url($mobile) . '" type="image/webp" media="(max-width: 750px)" fetchpriority="high">' . "\n";
+    echo '<link rel="preload" as="image" href="' . esc_url($desktop) . '" type="image/webp" media="(min-width: 751px)" fetchpriority="high">' . "\n";
+}
+add_action('wp_head', 'neamob_preload_lcp_image', 2);
+
+/**
  * Register widget areas
  */
 function neamob_widgets_init()
