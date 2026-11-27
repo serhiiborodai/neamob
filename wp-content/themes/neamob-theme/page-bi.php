@@ -213,8 +213,23 @@ $apart_image = get_field('bi_apart_image');
                     <div class="bi-apart__image">
                         <?php if ($apart_image): ?>
                             <img src="<?php echo esc_url($apart_image['url']); ?>" alt="<?php echo esc_attr($apart_image['alt']); ?>" width="<?php echo esc_attr($apart_image['width']); ?>" height="<?php echo esc_attr($apart_image['height']); ?>" loading="lazy">
-                        <?php else: ?>
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/bi_set_us_apart.png" alt="What sets us apart" width="430" height="456" loading="lazy">
+                        <?php else:
+                            $apart_base = get_template_directory_uri() . '/assets/images/bi';
+                            ?>
+                            <picture>
+                                <source media="(max-width: 1199px)" srcset="<?php echo esc_url($apart_base . '/apart-mobile.webp'); ?>" type="image/webp">
+                                <source media="(max-width: 1199px)" srcset="<?php echo esc_url($apart_base . '/apart-mobile.png'); ?>">
+                                <source srcset="<?php echo esc_url($apart_base . '/apart-desktop.webp'); ?>" type="image/webp">
+                                <img
+                                    class="bi-apart__img"
+                                    src="<?php echo esc_url($apart_base . '/apart-desktop.png'); ?>"
+                                    alt="What sets us apart"
+                                    width="880"
+                                    height="818"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+                            </picture>
                         <?php endif; ?>
                     </div>
                     <div class="bi-apart__content">
