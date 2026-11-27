@@ -51,7 +51,7 @@ if (!$beliefs) {
         </div>
         <div class="about-gallery__track">
             <?php
-            $gallery_items = neamob_get_gallery_images('_neamob_about_gallery');
+            $gallery_items = neamob_get_gallery_images('_neamob_about_gallery', null, 'large');
             if (empty($gallery_items) && function_exists('get_field')) {
                 $acf_gallery = get_field('about_gallery');
                 if ($acf_gallery && is_array($acf_gallery)) {
@@ -71,15 +71,29 @@ if (!$beliefs) {
                     ];
                 }
             }
-            foreach ($gallery_items as $item):
+            foreach ($gallery_items as $i => $item):
                 $ext = strtolower(pathinfo($item['url'], PATHINFO_EXTENSION));
-                $is_video = in_array($ext, ['mp4', 'mov', 'webm']);
+                $is_video = !empty($item['is_video']) || in_array($ext, ['mp4', 'mov', 'webm'], true);
             ?>
             <div class="about-gallery__item">
                 <?php if ($is_video): ?>
-                    <video src="<?php echo esc_url($item['url']); ?>" autoplay muted loop playsinline preload="metadata"></video>
+                    <video src="<?php echo esc_url($item['url']); ?>" <?php echo $i === 0 ? 'autoplay muted loop playsinline preload="auto"' : 'muted loop playsinline preload="none"'; ?>></video>
+                <?php elseif (!empty($item['id'])): ?>
+                    <?php
+                    echo wp_get_attachment_image(
+                        (int) $item['id'],
+                        'large',
+                        false,
+                        [
+                            'alt' => $item['alt'],
+                            'loading' => $i === 0 ? 'eager' : 'lazy',
+                            'fetchpriority' => $i === 0 ? 'high' : 'low',
+                            'decoding' => $i === 0 ? 'sync' : 'async',
+                        ]
+                    );
+                    ?>
                 <?php else: ?>
-                    <img src="<?php echo esc_url($item['url']); ?>" alt="<?php echo esc_attr($item['alt']); ?>">
+                    <img src="<?php echo esc_url($item['url']); ?>" alt="<?php echo esc_attr($item['alt']); ?>" <?php echo $i === 0 ? 'fetchpriority="high" decoding="sync"' : 'loading="lazy" decoding="async"'; ?>>
                 <?php endif; ?>
             </div>
             <?php endforeach; ?>

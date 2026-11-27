@@ -333,14 +333,24 @@ add_action('wp_enqueue_scripts', 'neamob_enqueue_scripts');
  */
 function neamob_preload_lcp_image()
 {
-    if (!is_front_page()) {
+    if (is_front_page()) {
+        $base = get_template_directory_uri();
+        $mobile = $base . '/assets/images/hp-mobile.webp';
+        $desktop = $base . '/assets/images/hp.webp';
+        echo '<link rel="preload" as="image" href="' . esc_url($mobile) . '" type="image/webp" media="(max-width: 750px)" fetchpriority="high">' . "\n";
+        echo '<link rel="preload" as="image" href="' . esc_url($desktop) . '" type="image/webp" media="(min-width: 751px)" fetchpriority="high">' . "\n";
         return;
     }
-    $base = get_template_directory_uri();
-    $mobile = $base . '/assets/images/hp-mobile.webp';
-    $desktop = $base . '/assets/images/hp.webp';
-    echo '<link rel="preload" as="image" href="' . esc_url($mobile) . '" type="image/webp" media="(max-width: 750px)" fetchpriority="high">' . "\n";
-    echo '<link rel="preload" as="image" href="' . esc_url($desktop) . '" type="image/webp" media="(min-width: 751px)" fetchpriority="high">' . "\n";
+
+    if (is_page('about-us') || is_page_template('page-about.php')) {
+        if (!function_exists('neamob_get_gallery_images')) {
+            return;
+        }
+        $items = neamob_get_gallery_images('_neamob_about_gallery', get_queried_object_id(), 'large');
+        if (!empty($items[0]['url']) && empty($items[0]['is_video'])) {
+            echo '<link rel="preload" as="image" href="' . esc_url($items[0]['url']) . '" fetchpriority="high">' . "\n";
+        }
+    }
 }
 add_action('wp_head', 'neamob_preload_lcp_image', 2);
 

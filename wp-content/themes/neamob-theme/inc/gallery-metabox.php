@@ -216,7 +216,14 @@ function neamob_get_gallery_images($meta_key, $post_id = null, $size = 'full') {
             $url = wp_get_attachment_image_url($id, $size);
         }
         $alt = get_post_meta($id, '_wp_attachment_image_alt', true) ?: 'Gallery image';
-        if ($url) $images[] = ['url' => $url, 'alt' => $alt];
+        if ($url) {
+            $images[] = [
+                'id' => (int) $id,
+                'url' => $url,
+                'alt' => $alt,
+                'is_video' => (bool) $is_video,
+            ];
+        }
     }
     return $images;
 }
