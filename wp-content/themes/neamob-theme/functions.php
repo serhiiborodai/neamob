@@ -253,12 +253,14 @@ function neamob_enqueue_scripts()
     } else {
         $google_fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&family=Raleway:wght@400;500;600;700;800&display=swap';
     }
-    wp_enqueue_style(
-        'google-fonts',
-        $google_fonts,
-        $needs_redesign_fonts ? ['neamob-redesign-fonts'] : [],
-        null
-    );
+    if (!$needs_redesign_fonts) {
+        wp_enqueue_style(
+            'google-fonts',
+            $google_fonts,
+            [],
+            null
+        );
+    }
 
     $needs_swiper = function_exists('neamob_needs_swiper') ? neamob_needs_swiper() : true;
 

@@ -25,9 +25,13 @@ f.parentNode.insertBefore(j, f);
 })(window, document, 'script', 'dataLayer', 'GTM-TQB84FGB');
         </script>
         <!-- End Google Tag Manager -->
+        <?php if (!function_exists('neamob_use_header_v2') || !neamob_use_header_v2()): ?>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <?php endif; ?>
+        <?php if (function_exists('neamob_needs_swiper') && neamob_needs_swiper()): ?>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+        <?php endif; ?>
         <link rel="preconnect" href="https://unpkg.com" crossorigin>
         <link rel="profile" href="https://gmpg.org/xfn/11">
         <?php
