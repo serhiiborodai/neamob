@@ -206,6 +206,29 @@ function neamob_theme_setup()
 add_action('after_setup_theme', 'neamob_theme_setup');
 
 /**
+ * Swiper is only used on home, about, and portfolio carousels.
+ */
+function neamob_needs_swiper()
+{
+    if (is_front_page()) {
+        return true;
+    }
+    if (is_page(['about-us', 'portfolio'])) {
+        return true;
+    }
+    if (is_page_template([
+        'front-page.php',
+        'front-page-v2.php',
+        'page-about.php',
+        'page-portfolio.php',
+        'page-portfolio-v2.php',
+    ])) {
+        return true;
+    }
+    return false;
+}
+
+/**
  * Enqueue scripts and styles
  */
 function neamob_enqueue_scripts()
@@ -237,30 +260,31 @@ function neamob_enqueue_scripts()
         null
     );
 
-    // Swiper CSS
-    wp_enqueue_style(
-        'swiper-css',
-        'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
-        [],
-        '11.0.0'
-    );
+    $needs_swiper = function_exists('neamob_needs_swiper') ? neamob_needs_swiper() : true;
+
+    if ($needs_swiper) {
+        wp_enqueue_style(
+            'swiper-css',
+            'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
+            [],
+            '11.0.0'
+        );
+        wp_enqueue_script(
+            'swiper-js',
+            'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
+            [],
+            '11.0.0',
+            true
+        );
+    }
 
     // Theme styles - minified CSS (compiled from SCSS)
-    // style.css exists for WordPress theme info, but we load the minified version
+    // Do not depend on Swiper CDN or CSS waits on jsDelivr.
     wp_enqueue_style(
         'neamob-style',
         get_template_directory_uri() . '/css/style.min.css',
-        ['swiper-css'],
-        filemtime(get_template_directory() . '/css/style.min.css')
-    );
-
-    // Swiper JS
-    wp_enqueue_script(
-        'swiper-js',
-        'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
         [],
-        '11.0.0',
-        true
+        filemtime(get_template_directory() . '/css/style.min.css')
     );
 
     // Lenis smooth scroll
@@ -281,10 +305,15 @@ function neamob_enqueue_scripts()
         ? filemtime($main_js_min)
         : filemtime(get_template_directory() . '/js/main.js');
 
+    $js_deps = ['lenis-js'];
+    if ($needs_swiper) {
+        $js_deps[] = 'swiper-js';
+    }
+
     wp_enqueue_script(
         'neamob-script',
         $main_js_src,
-        ['swiper-js', 'lenis-js'],
+        $js_deps,
         $main_js_ver,
         true
     );
