@@ -1141,20 +1141,98 @@ add_filter('body_class', function ($classes) {
     return $classes;
 });
 
-add_action('wp_head', function () {
+/**
+ * Delay GTM, Hotjar, and reCAPTCHA until user input or 4s after load.
+ * Facebook/Ads tags ride along with GTM.
+ */
+function neamob_delay_third_parties()
+{
+    $recaptcha_src = '';
+    $recaptcha_index = '';
+    $recaptcha_obj = null;
+    if (class_exists('WPCF7_RECAPTCHA')) {
+        $service = WPCF7_RECAPTCHA::get_instance();
+        if ($service && $service->is_active()) {
+            $recaptcha_src = add_query_arg('render', $service->get_sitekey(), 'https://www.google.com/recaptcha/api.js');
+            if (function_exists('wpcf7_plugin_url')) {
+                $recaptcha_index = wpcf7_plugin_url('modules/recaptcha/index.js');
+            }
+            $recaptcha_obj = [
+                'sitekey' => $service->get_sitekey(),
+                'actions' => ['homepage' => 'homepage', 'contactform' => 'contactform'],
+            ];
+        }
+    }
     ?>
     <script>
-    (function(h,o,t,j,a,r){
-        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
-        h._hjSettings={hjid:2981886,hjsv:6};
-        a=o.getElementsByTagName('head')[0];
-        r=o.createElement('script');r.async=1;
-        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
-        a.appendChild(r);
-    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+    window.dataLayer = window.dataLayer || [];
+    <?php if ($recaptcha_obj): ?>
+    var wpcf7_recaptcha = <?php echo wp_json_encode($recaptcha_obj); ?>;
+    <?php endif; ?>
+    (function () {
+        var tp = false;
+        var rc = false;
+        function loadScript(src, cb) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            if (cb) { s.onload = cb; }
+            document.head.appendChild(s);
+        }
+        function loadMarketing() {
+            if (tp) return;
+            tp = true;
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+                var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s),
+                    dl = l != 'dataLayer' ? '&l=' + l : '';
+                j.async = true;
+                j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-TQB84FGB');
+            (function (h, o, t, j, a, r) {
+                h.hj = h.hj || function () { (h.hj.q = h.hj.q || []).push(arguments); };
+                h._hjSettings = {hjid: 2981886, hjsv: 6};
+                a = o.getElementsByTagName('head')[0];
+                r = o.createElement('script'); r.async = 1;
+                r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+                a.appendChild(r);
+            })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+        }
+        function loadRecaptcha() {
+            if (rc) return;
+            rc = true;
+            <?php if ($recaptcha_src && $recaptcha_index): ?>
+            loadScript(<?php echo wp_json_encode($recaptcha_src); ?>, function () {
+                loadScript(<?php echo wp_json_encode($recaptcha_index); ?>);
+            });
+            <?php endif; ?>
+        }
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+            window.addEventListener(ev, loadMarketing, {once: true, passive: true});
+        });
+        window.addEventListener('load', function () {
+            setTimeout(loadMarketing, 4000);
+        });
+        document.addEventListener('focusin', function (e) {
+            if (!e.target || !e.target.closest) return;
+            if (e.target.closest('.wpcf7, form, .audit-form-overlay, .contact-form-section')) {
+                loadRecaptcha();
+                loadMarketing();
+            }
+        }, true);
+    })();
     </script>
     <?php
-}, 1);
+}
+add_action('wp_footer', 'neamob_delay_third_parties', 5);
+
+add_action('wp_enqueue_scripts', function () {
+    wp_dequeue_script('wpcf7-recaptcha');
+    wp_dequeue_script('google-recaptcha');
+}, 100);
 
 /**
  * 301 Redirects for shortened case study URLs (SEO audit recommendation #6)
