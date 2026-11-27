@@ -2,9 +2,6 @@
 /**
  * Archive template for Case Studies
  */
-get_header();
-
-// Get case studies for archive: exclude homepage-only shells, keep full cases even if also on home.
 $case_studies = new WP_Query([
     'post_type' => 'case_study',
     'posts_per_page' => -1,
@@ -16,7 +13,6 @@ $first_post = null;
 $all_posts = [];
 
 if ($case_studies->have_posts()) {
-    $count = 0;
     while ($case_studies->have_posts()) {
         $case_studies->the_post();
         $post = get_post();
@@ -24,31 +20,54 @@ if ($case_studies->have_posts()) {
             continue;
         }
         $all_posts[] = $post;
-        if ($count === 0) {
+        if (!$first_post) {
             $first_post = $post;
         }
-        $count++;
     }
     wp_reset_postdata();
 }
+
+if ($first_post) {
+    $featured_thumb_id = get_post_thumbnail_id($first_post->ID);
+    $featured_preload = $featured_thumb_id ? wp_get_attachment_image_src($featured_thumb_id, 'large') : null;
+    if ($featured_preload) {
+        add_action('wp_head', static function () use ($featured_preload) {
+            echo '<link rel="preload" as="image" href="' . esc_url($featured_preload[0]) . '" fetchpriority="high">' . "\n";
+        }, 2);
+    }
+}
+
+get_header();
 ?>
 
 <main class="case-studies-archive">
     <div class="container">
         <h1 class="case-studies-archive__title">Case Studies</h1>
 
-        <?php if ($first_post): 
+        <?php if ($first_post):
             $tags = get_field('case_tags', $first_post->ID) ?: [];
             $excerpt = get_field('case_excerpt', $first_post->ID) ?: get_the_excerpt($first_post->ID);
-            $image = get_the_post_thumbnail_url($first_post->ID, 'large');
+            $featured_thumb_id = get_post_thumbnail_id($first_post->ID);
             $custom_url = get_field('case_read_more_url', $first_post->ID);
             $link_url = $custom_url ?: get_permalink($first_post->ID);
         ?>
         <!-- Featured Case Study -->
         <article class="case-featured">
             <div class="case-featured__image">
-                <?php if ($image): ?>
-                    <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($first_post->post_title); ?>">
+                <?php if ($featured_thumb_id): ?>
+                    <?php
+                    echo wp_get_attachment_image(
+                        $featured_thumb_id,
+                        'large',
+                        false,
+                        [
+                            'alt' => $first_post->post_title,
+                            'fetchpriority' => 'high',
+                            'decoding' => 'sync',
+                            'loading' => 'eager',
+                        ]
+                    );
+                    ?>
                 <?php else: ?>
                     <div class="case-featured__placeholder"></div>
                 <?php endif; ?>
@@ -79,18 +98,33 @@ if ($case_studies->have_posts()) {
         <?php if (!empty($all_posts)): ?>
         <!-- All Case Studies -->
         <div class="case-grid">
-            <?php foreach ($all_posts as $post): 
+            <?php foreach ($all_posts as $post):
+                if ($first_post && (int) $post->ID === (int) $first_post->ID) {
+                    continue;
+                }
                 $tags = get_field('case_tags', $post->ID) ?: [];
                 $excerpt = get_field('case_excerpt', $post->ID) ?: get_the_excerpt($post->ID);
-                $image = get_the_post_thumbnail_url($post->ID, 'medium_large');
+                $card_thumb_id = get_post_thumbnail_id($post->ID);
                 $custom_url = get_field('case_read_more_url', $post->ID);
                 $card_link = $custom_url ?: get_permalink($post->ID);
                 $link_attrs = $custom_url ? ' target="_blank" rel="noopener noreferrer"' : '';
             ?>
             <article class="case-card">
                 <a href="<?php echo esc_url($card_link); ?>" class="case-card__image-link"<?php echo $link_attrs; ?>>
-                    <?php if ($image): ?>
-                        <img src="<?php echo esc_url($image); ?>" alt="<?php echo esc_attr($post->post_title); ?>" class="case-card__image">
+                    <?php if ($card_thumb_id): ?>
+                        <?php
+                        echo wp_get_attachment_image(
+                            $card_thumb_id,
+                            'medium_large',
+                            false,
+                            [
+                                'class' => 'case-card__image',
+                                'alt' => $post->post_title,
+                                'loading' => 'lazy',
+                                'decoding' => 'async',
+                            ]
+                        );
+                        ?>
                     <?php else: ?>
                         <div class="case-card__placeholder"></div>
                     <?php endif; ?>
@@ -122,4 +156,3 @@ if ($case_studies->have_posts()) {
 </main>
 
 <?php get_footer(); ?>
-
