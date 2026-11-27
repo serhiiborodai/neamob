@@ -314,6 +314,21 @@ function neamob_preload_lcp_image()
 add_action('wp_head', 'neamob_preload_lcp_image', 2);
 
 /**
+ * CookieYes banner JS was render-blocking in <head> (~1.3s).
+ * HTML is printed in wp_footer, so the script can load there too.
+ */
+function neamob_defer_cookie_banner_script()
+{
+    $scripts = wp_scripts();
+    foreach (['cookie-law-info', 'cookie-law-info-wca'] as $handle) {
+        if (isset($scripts->registered[$handle])) {
+            $scripts->add_data($handle, 'group', 1);
+        }
+    }
+}
+add_action('wp_enqueue_scripts', 'neamob_defer_cookie_banner_script', 100);
+
+/**
  * Register widget areas
  */
 function neamob_widgets_init()
