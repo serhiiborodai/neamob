@@ -273,10 +273,30 @@ function neamob_get_client_logo_image($logo_post, string $surface = 'light'): ?a
         }
         $on_dark_id = (int) $on_dark_id;
         if ($on_dark_id > 0) {
-            $url = wp_get_attachment_image_url($on_dark_id, 'full');
-            if ($url) {
-                return ['url' => $url, 'on_dark' => true];
+            $src = wp_get_attachment_image_src($on_dark_id, 'full');
+            if ($src) {
+                return [
+                    'id' => $on_dark_id,
+                    'url' => $src[0],
+                    'width' => (int) $src[1],
+                    'height' => (int) $src[2],
+                    'on_dark' => true,
+                ];
             }
+        }
+    }
+
+    $thumb_id = (int) get_post_thumbnail_id($post_id);
+    if ($thumb_id) {
+        $src = wp_get_attachment_image_src($thumb_id, 'full');
+        if ($src) {
+            return [
+                'id' => $thumb_id,
+                'url' => $src[0],
+                'width' => (int) $src[1],
+                'height' => (int) $src[2],
+                'on_dark' => false,
+            ];
         }
     }
 

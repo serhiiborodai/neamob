@@ -77,7 +77,7 @@ f.parentNode.insertBefore(j, f);
                             <?php else: ?>
                                 <a href="<?php echo esc_url(home_url('/')); ?>" class="site-logo site-logo--text" rel="home">
                                     <span class="site-logo__text">
-                                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/icons/logo.svg'); ?>" alt="<?php bloginfo('name'); ?>" class="site-logo__img">
+                                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/icons/logo.svg'); ?>" alt="<?php bloginfo('name'); ?>" class="site-logo__img" width="169" height="33">
                                     </span>
                                 </a>
                             <?php endif; ?>

@@ -143,12 +143,20 @@ if (!empty($client_logos)):
                 $item_mod = 'logo-wall__item--' . sanitize_title($logo_post->post_title);
             ?>
             <div class="logo-wall__item <?php echo esc_attr($item_mod); ?>">
+                <?php
+                $logo_w = !empty($logo_img['width']) ? (int) $logo_img['width'] : 0;
+                $logo_h = !empty($logo_img['height']) ? (int) $logo_img['height'] : 0;
+                $logo_src = esc_url(add_query_arg('v', '12', $logo_url));
+                $logo_alt = esc_attr($logo_post->post_title);
+                $logo_wh = ($logo_w && $logo_h) ? ' width="' . $logo_w . '" height="' . $logo_h . '"' : '';
+                $logo_tag = '<img src="' . $logo_src . '" alt="' . $logo_alt . '" loading="lazy"' . $logo_wh . '>';
+                ?>
                 <?php if ($link): ?>
                     <a href="<?php echo esc_url($link); ?>" target="_blank" rel="noopener noreferrer">
-                        <img src="<?php echo esc_url(add_query_arg('v', '12', $logo_url)); ?>" alt="<?php echo esc_attr($logo_post->post_title); ?>" loading="lazy">
+                        <?php echo $logo_tag; ?>
                     </a>
                 <?php else: ?>
-                    <img src="<?php echo esc_url(add_query_arg('v', '12', $logo_url)); ?>" alt="<?php echo esc_attr($logo_post->post_title); ?>" loading="lazy">
+                    <?php echo $logo_tag; ?>
                 <?php endif; ?>
             </div>
             <?php endforeach; ?>

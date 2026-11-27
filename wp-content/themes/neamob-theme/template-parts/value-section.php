@@ -40,7 +40,7 @@ $stats_card_url = add_query_arg('v', '2', get_template_directory_uri() . '/asset
                     <img src="<?php echo esc_url($stats_card_url); ?>" alt="<?php echo esc_attr(trim($value_stats_number . ' ' . $value_stats_label)); ?>" width="230" height="140" loading="lazy">
                 </div>
                 <div class="value-laptop value-laptop--v2">
-                    <img src="<?php echo esc_url($laptop_url); ?>" alt="NeaMob Dashboard" loading="lazy">
+                    <img src="<?php echo esc_url($laptop_url); ?>" alt="NeaMob Dashboard" width="631" height="480" loading="lazy">
                 </div>
             </div>
         </div>
