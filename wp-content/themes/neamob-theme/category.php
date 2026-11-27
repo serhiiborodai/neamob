@@ -49,15 +49,20 @@ $blog_categories = get_terms([
         <div class="container">
             <?php if (have_posts()) : ?>
             <div class="blog-grid">
-                <?php while (have_posts()) : the_post(); 
+                <?php
+                $lcp_done = false;
+                while (have_posts()) : the_post();
                     $categories = get_the_category();
                     $category = $categories ? $categories[0] : null;
                     $cat_color = $category ? neamob_get_category_color($category) : 'blue';
+                    $thumb_attrs = !$lcp_done
+                        ? ['fetchpriority' => 'high', 'loading' => 'eager', 'decoding' => 'sync']
+                        : ['loading' => 'lazy', 'decoding' => 'async'];
                 ?>
                 <article class="blog-card">
                     <a href="<?php the_permalink(); ?>" class="blog-card__image">
                         <?php if (has_post_thumbnail()) : ?>
-                            <?php the_post_thumbnail('medium_large'); ?>
+                            <?php the_post_thumbnail('medium_large', $thumb_attrs); $lcp_done = true; ?>
                         <?php else : ?>
                             <div class="blog-card__placeholder"></div>
                         <?php endif; ?>

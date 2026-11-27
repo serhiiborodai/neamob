@@ -46,7 +46,7 @@ if (empty($challenge) && empty($solution) && empty($results)) {
                 <!-- Image (mobile copy) -->
                 <div class="single-case__image-mobile">
                     <?php if (has_post_thumbnail()): ?>
-                        <?php the_post_thumbnail('full'); ?>
+                        <?php the_post_thumbnail('large', ['fetchpriority' => 'high', 'loading' => 'eager', 'decoding' => 'sync']); ?>
                     <?php else: ?>
                         <div class="single-case__placeholder"></div>
                     <?php endif; ?>
@@ -174,7 +174,7 @@ if (empty($challenge) && empty($solution) && empty($results)) {
         <div class="single-case__image">
             <div class="single-case__image-sticky">
                 <?php if (has_post_thumbnail()): ?>
-                    <?php the_post_thumbnail('full'); ?>
+                    <?php the_post_thumbnail('large', ['loading' => 'lazy', 'decoding' => 'async', 'fetchpriority' => 'low']); ?>
                 <?php else: ?>
                     <div class="single-case__placeholder"></div>
                 <?php endif; ?>

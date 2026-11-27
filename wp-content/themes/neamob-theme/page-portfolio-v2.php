@@ -73,13 +73,18 @@ if (!empty($client_logos)) {
 <main class="portfolio-page portfolio-page-v2">
     <section class="portfolio-hero-v2">
         <div class="portfolio-hero-v2__bg" aria-hidden="true">
-            <img
-                class="portfolio-hero-v2__bg-img"
-                src="<?php echo esc_url($theme_uri . '/assets/images/portfolio-redesign/hero-bg.png'); ?>"
-                alt=""
-                width="1536"
-                height="1024"
-            >
+            <picture>
+                <source srcset="<?php echo esc_url($theme_uri . '/assets/images/portfolio-redesign/hero-bg.webp'); ?>" type="image/webp">
+                <img
+                    class="portfolio-hero-v2__bg-img"
+                    src="<?php echo esc_url($theme_uri . '/assets/images/portfolio-redesign/hero-bg.png'); ?>"
+                    alt=""
+                    width="1536"
+                    height="1024"
+                    fetchpriority="high"
+                    decoding="async"
+                >
+            </picture>
         </div>
         <div class="container">
             <h1 class="portfolio-hero-v2__title"><?php echo esc_html($hero_title); ?></h1>

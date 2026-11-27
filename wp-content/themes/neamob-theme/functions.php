@@ -329,16 +329,60 @@ function neamob_enqueue_scripts()
 add_action('wp_enqueue_scripts', 'neamob_enqueue_scripts');
 
 /**
- * Preload homepage LCP background (mobile vs desktop).
+ * Print a high-priority image preload for the current page LCP candidate.
+ *
+ * @param string $href Absolute or site-relative image URL.
+ * @param array  $args Optional. type, media.
+ */
+function neamob_theme_webp_url_if_exists($url)
+{
+    if (!is_string($url) || $url === '') {
+        return '';
+    }
+    $theme_uri = get_template_directory_uri();
+    $prefix    = $theme_uri . '/assets/images/';
+    if (strpos($url, $prefix) !== 0 || !preg_match('/\.(png|jpe?g)$/i', $url)) {
+        return '';
+    }
+    $rel  = substr($url, strlen($theme_uri));
+    $webp = preg_replace('/\.(png|jpe?g)$/i', '.webp', $rel);
+    if (!$webp || !is_readable(get_template_directory() . $webp)) {
+        return '';
+    }
+    return $theme_uri . $webp;
+}
+
+function neamob_print_lcp_preload($href, $args = [])
+{
+    if (!$href) {
+        return;
+    }
+    $out = '<link rel="preload" as="image" href="' . esc_url($href) . '" fetchpriority="high"';
+    if (!empty($args['type'])) {
+        $out .= ' type="' . esc_attr($args['type']) . '"';
+    }
+    if (!empty($args['media'])) {
+        $out .= ' media="' . esc_attr($args['media']) . '"';
+    }
+    echo $out . '>' . "\n";
+}
+
+/**
+ * Preload the largest above-the-fold image on each public template.
  */
 function neamob_preload_lcp_image()
 {
-    if (is_front_page()) {
-        $base = get_template_directory_uri();
-        $mobile = $base . '/assets/images/hp-mobile.webp';
-        $desktop = $base . '/assets/images/hp.webp';
-        echo '<link rel="preload" as="image" href="' . esc_url($mobile) . '" type="image/webp" media="(max-width: 750px)" fetchpriority="high">' . "\n";
-        echo '<link rel="preload" as="image" href="' . esc_url($desktop) . '" type="image/webp" media="(min-width: 751px)" fetchpriority="high">' . "\n";
+    $base = get_template_directory_uri();
+
+    if (is_front_page() || is_page_template('page-case-study-rehab.php') || is_page('neamob-rehabilitation-center-case-study')) {
+        neamob_print_lcp_preload($base . '/assets/images/hp-mobile.webp', [
+            'type'  => 'image/webp',
+            'media' => '(max-width: 750px)',
+        ]);
+        neamob_print_lcp_preload($base . '/assets/images/hp.webp', [
+            'type'  => 'image/webp',
+            'media' => '(min-width: 751px)',
+        ]);
         return;
     }
 
@@ -348,11 +392,127 @@ function neamob_preload_lcp_image()
         }
         $items = neamob_get_gallery_images('_neamob_about_gallery', get_queried_object_id(), 'large');
         if (!empty($items[0]['url']) && empty($items[0]['is_video'])) {
-            echo '<link rel="preload" as="image" href="' . esc_url($items[0]['url']) . '" fetchpriority="high">' . "\n";
+            neamob_print_lcp_preload($items[0]['url']);
+        }
+        return;
+    }
+
+    if (is_page_template('page-service.php')) {
+        $slug = get_post_field('post_name', get_queried_object_id());
+        $sm   = [
+            'growth-strategy-planning' => '1_sm.png',
+            'data-analytics-insights'  => '2_sm.png',
+            'creative-design'          => '3_sm.png',
+            'media-campaigns'          => '4_sm.png',
+        ];
+        if (!empty($sm[$slug])) {
+            // Desktop originals can be 2MB+; only preload the mobile source used as LCP.
+            $png  = $base . '/assets/images/services/' . $sm[$slug];
+            $webp = neamob_theme_webp_url_if_exists($png);
+            neamob_print_lcp_preload($webp ?: $png, array_filter([
+                'type'  => $webp ? 'image/webp' : '',
+                'media' => '(max-width: 1199px)',
+            ]));
+        }
+        return;
+    }
+
+    if (is_page_template('page-bi.php') || is_page('business-intelligence')) {
+        $png  = $base . '/assets/images/bi/hero-mobile.png';
+        $webp = neamob_theme_webp_url_if_exists($png);
+        neamob_print_lcp_preload($webp ?: $png, $webp ? ['type' => 'image/webp'] : []);
+        return;
+    }
+
+    if (is_page_template('page-bi-dashboard.php')) {
+        if (!function_exists('neamob_get_bi_dashboard_content')) {
+            return;
+        }
+        $content = neamob_get_bi_dashboard_content();
+        $hero    = $content['hero']['hero_image'] ?? '';
+        if ($hero) {
+            $img_base = $base . '/assets/images/bi-dashboards/';
+            $url      = function_exists('neamob_bi_dashboard_asset_url')
+                ? neamob_bi_dashboard_asset_url($hero, $img_base)
+                : $img_base . $hero;
+            $webp = neamob_theme_webp_url_if_exists($url);
+            neamob_print_lcp_preload($webp ?: $url, $webp ? ['type' => 'image/webp'] : []);
+        }
+        return;
+    }
+
+    if (is_page('portfolio') || is_page_template('page-portfolio-v2.php')) {
+        $png  = $base . '/assets/images/portfolio-redesign/hero-bg.png';
+        $webp = neamob_theme_webp_url_if_exists($png);
+        neamob_print_lcp_preload($webp ?: $png, $webp ? ['type' => 'image/webp'] : []);
+        return;
+    }
+
+    if (is_home() && !is_paged()) {
+        $exclude = function_exists('neamob_redesign_preview_post_ids')
+            ? neamob_redesign_preview_post_ids()
+            : [];
+        $latest  = get_posts([
+            'numberposts' => 1,
+            'post_status' => 'publish',
+            'post__not_in' => $exclude,
+        ]);
+        if ($latest && has_post_thumbnail($latest[0])) {
+            $src = wp_get_attachment_image_src(get_post_thumbnail_id($latest[0]), 'medium_large');
+            if ($src) {
+                neamob_print_lcp_preload($src[0]);
+            }
+        }
+        return;
+    }
+
+    if (is_category() && !is_paged()) {
+        $q = $GLOBALS['wp_query'] ?? null;
+        if ($q && !empty($q->posts[0]) && has_post_thumbnail($q->posts[0])) {
+            $src = wp_get_attachment_image_src(get_post_thumbnail_id($q->posts[0]), 'medium_large');
+            if ($src) {
+                neamob_print_lcp_preload($src[0]);
+            }
+        }
+        return;
+    }
+
+    if (is_singular('case_study') && has_post_thumbnail()) {
+        $src = wp_get_attachment_image_src(get_post_thumbnail_id(), 'large');
+        if ($src) {
+            neamob_print_lcp_preload($src[0]);
+        }
+        return;
+    }
+
+    if (is_singular('post')) {
+        $raw = (string) get_post_field('post_content', get_queried_object_id());
+        if (preg_match('/<img[^>]+src=["\']([^"\']+)/i', $raw, $m)) {
+            neamob_print_lcp_preload($m[1]);
+        } elseif (has_post_thumbnail()) {
+            $src = wp_get_attachment_image_src(get_post_thumbnail_id(), 'large');
+            if ($src) {
+                neamob_print_lcp_preload($src[0]);
+            }
         }
     }
 }
 add_action('wp_head', 'neamob_preload_lcp_image', 2);
+
+/**
+ * Lazy-load in-content images after the LCP candidate on blog posts.
+ */
+function neamob_lazy_non_lcp_content_images($filtered_image, $context, $attachment_id)
+{
+    if ($context !== 'the_content') {
+        return $filtered_image;
+    }
+    if (strpos($filtered_image, 'fetchpriority') !== false || strpos($filtered_image, 'loading=') !== false) {
+        return $filtered_image;
+    }
+    return str_replace('<img ', '<img loading="lazy" decoding="async" ', $filtered_image);
+}
+add_filter('wp_content_img_tag', 'neamob_lazy_non_lcp_content_images', 20, 3);
 
 /**
  * CookieYes banner JS was render-blocking in <head> (~1.3s).

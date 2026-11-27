@@ -96,15 +96,25 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 					</div>
 				</div>
 				<?php if ( ! empty( $hero['hero_image'] ) ) : ?>
+					<?php
+					$hero_src  = $bi_img( $hero['hero_image'] );
+					$hero_webp = function_exists( 'neamob_theme_webp_url_if_exists' ) ? neamob_theme_webp_url_if_exists( $hero_src ) : '';
+					?>
 					<div class="bi-dash-hero__visual">
-						<img
-							src="<?php echo esc_url( $bi_img( $hero['hero_image'] ) ); ?>"
-							alt="<?php echo esc_attr( $hero['hero_image_alt'] ?? '' ); ?>"
-							width="620"
-							height="570"
-							loading="eager"
-							decoding="async"
-						>
+						<picture>
+							<?php if ( $hero_webp ) : ?>
+								<source srcset="<?php echo esc_url( $hero_webp ); ?>" type="image/webp">
+							<?php endif; ?>
+							<img
+								src="<?php echo esc_url( $hero_src ); ?>"
+								alt="<?php echo esc_attr( $hero['hero_image_alt'] ?? '' ); ?>"
+								width="620"
+								height="570"
+								fetchpriority="high"
+								loading="eager"
+								decoding="async"
+							>
+						</picture>
 					</div>
 				<?php endif; ?>
 			</div>
@@ -220,7 +230,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 									alt=""
 									width="360"
 									height="360"
-									loading="eager"
+									loading="lazy"
 									decoding="async"
 								>
 							<?php endif; ?>
@@ -399,7 +409,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 							width="<?php echo (int) $attr_mobile['w']; ?>"
 							height="<?php echo (int) $attr_mobile['h']; ?>"
 						<?php endif; ?>
-						loading="eager"
+						loading="lazy"
 						decoding="async"
 					>
 				</figure>
@@ -412,7 +422,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 							width="<?php echo (int) $attr_diagram_w; ?>"
 							height="<?php echo (int) $attr_diagram_h; ?>"
 						<?php endif; ?>
-						loading="eager"
+						loading="lazy"
 						decoding="async"
 					>
 				</figure>
@@ -457,7 +467,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 							alt=""
 							width="358"
 							height="175"
-							loading="eager"
+							loading="lazy"
 							decoding="async"
 						>
 					</figure>
@@ -467,7 +477,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 							alt=""
 							width="1200"
 							height="360"
-							loading="eager"
+							loading="lazy"
 							decoding="async"
 						>
 					</figure>
@@ -484,7 +494,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 								width="<?php echo (int) $rules_diagram_w; ?>"
 								height="<?php echo (int) $rules_diagram_h; ?>"
 							<?php endif; ?>
-							loading="eager"
+							loading="lazy"
 							decoding="async"
 						>
 					</figure>
@@ -528,7 +538,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 			</div>
 			<?php if ( ! empty( $funnel['diagram'] ) ) : ?>
 				<figure class="bi-dash-diagram bi-dash-diagram--wide">
-					<img src="<?php echo esc_url( $bi_img( $funnel['diagram'] ) ); ?>" alt="" loading="eager" decoding="async">
+					<img src="<?php echo esc_url( $bi_img( $funnel['diagram'] ) ); ?>" alt="" loading="lazy" decoding="async">
 				</figure>
 			<?php endif; ?>
 			<?php if ( ! empty( $funnel['items'] ) ) : ?>
@@ -621,7 +631,7 @@ $bi_dash_mod = $page_slug ? ' bi-dash--' . sanitize_html_class( $page_slug ) : '
 						<aside class="bi-dash-case">
 							<?php if ( ! empty( $case['image'] ) ) : ?>
 								<div class="bi-dash-case__media">
-									<img src="<?php echo esc_url( $bi_img( $case['image'] ) ); ?>" alt="" width="360" height="240" loading="eager" decoding="async">
+									<img src="<?php echo esc_url( $bi_img( $case['image'] ) ); ?>" alt="" width="360" height="240" loading="lazy" decoding="async">
 								</div>
 							<?php endif; ?>
 							<div class="bi-dash-case__copy">

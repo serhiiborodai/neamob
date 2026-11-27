@@ -83,15 +83,33 @@ $apart_image = get_field('service_apart_image');
                 
                 <?php if ($hero_image): ?>
                 <div class="service-hero__image">
-                    <img src="<?php echo esc_url($hero_image['url']); ?>" alt="<?php echo esc_attr($hero_image['alt']); ?>">
+                    <img src="<?php echo esc_url($hero_image['url']); ?>" alt="<?php echo esc_attr($hero_image['alt']); ?>" width="<?php echo esc_attr($hero_image['width'] ?? ''); ?>" height="<?php echo esc_attr($hero_image['height'] ?? ''); ?>" fetchpriority="high" decoding="async">
                 </div>
                 <?php elseif ($static_hero_image): ?>
                 <div class="service-hero__image">
+                    <?php
+                    $hero_dims = [
+                        'growth-strategy-planning' => [1210, 573],
+                        'data-analytics-insights'  => [3648, 2145],
+                        'creative-design'          => [1247, 745],
+                        'media-campaigns'          => [3540, 1719],
+                    ];
+                    $hero_w = $hero_dims[$page_slug][0] ?? '';
+                    $hero_h = $hero_dims[$page_slug][1] ?? '';
+                    ?>
                     <picture>
+                        <?php
+                        $hero_sm_webp = $static_hero_image_sm && function_exists('neamob_theme_webp_url_if_exists')
+                            ? neamob_theme_webp_url_if_exists($static_hero_image_sm)
+                            : '';
+                        ?>
+                        <?php if ($hero_sm_webp): ?>
+                        <source media="(max-width: 1199px)" srcset="<?php echo esc_url($hero_sm_webp); ?>" type="image/webp">
+                        <?php endif; ?>
                         <?php if ($static_hero_image_sm): ?>
                         <source media="(max-width: 1199px)" srcset="<?php echo esc_url($static_hero_image_sm); ?>">
                         <?php endif; ?>
-                        <img src="<?php echo esc_url($static_hero_image); ?>" alt="<?php echo esc_attr(get_the_title()); ?>">
+                        <img src="<?php echo esc_url($static_hero_image); ?>" alt="<?php echo esc_attr(get_the_title()); ?>"<?php echo $hero_w && $hero_h ? ' width="' . (int) $hero_w . '" height="' . (int) $hero_h . '"' : ''; ?> fetchpriority="high" decoding="async">
                     </picture>
                 </div>
                 <?php endif; ?>
@@ -151,7 +169,7 @@ $apart_image = get_field('service_apart_image');
                     }
                     $apart_img_alt = ($apart_image && !empty($apart_image['alt'])) ? $apart_image['alt'] : $apart_title;
                     ?>
-                    <img src="<?php echo esc_url($apart_img_url); ?>" alt="<?php echo esc_attr($apart_img_alt); ?>">
+                    <img src="<?php echo esc_url($apart_img_url); ?>" alt="<?php echo esc_attr($apart_img_alt); ?>" width="430" height="380" loading="lazy" decoding="async">
                 </div>
                 <div class="service-apart__content">
                     <h2 class="service-apart__title"><?php echo esc_html($apart_title); ?></h2>

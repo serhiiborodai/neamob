@@ -16,7 +16,7 @@ get_header();
             <picture>
                 <source media="(max-width: 750px)" srcset="<?php echo get_template_directory_uri(); ?>/assets/images/hp-mobile.webp" type="image/webp">
                 <source media="(max-width: 750px)" srcset="<?php echo get_template_directory_uri(); ?>/assets/images/hp-mobile.png">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/hp.webp" alt="" class="cs-rehab__hero-bg-img" width="3024" height="1680">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/hp.webp" alt="" class="cs-rehab__hero-bg-img" width="3024" height="1680" fetchpriority="high" decoding="async">
             </picture>
         </div>
         <div class="container">
