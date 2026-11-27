@@ -68,7 +68,7 @@ $blog_categories = get_terms([
             <article class="blog-latest__card">
                 <div class="blog-latest__image">
                     <?php if (has_post_thumbnail()) : ?>
-                        <?php the_post_thumbnail('large'); ?>
+                        <?php the_post_thumbnail('medium_large'); ?>
                     <?php else : ?>
                         <div class="blog-latest__placeholder"></div>
                     <?php endif; ?>
