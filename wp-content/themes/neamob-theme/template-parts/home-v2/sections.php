@@ -338,7 +338,11 @@ if ($blog_posts->have_posts()):
                     <article class="blog-card blog-card--v2">
                         <a href="<?php the_permalink(); ?>" class="blog-card__image <?php echo !has_post_thumbnail() ? 'blog-card__image--placeholder' : ''; ?>">
                             <?php if (has_post_thumbnail()) {
-                                the_post_thumbnail('card-image');
+                                the_post_thumbnail('card-image', [
+                                    'loading' => 'lazy',
+                                    'decoding' => 'async',
+                                    'fetchpriority' => 'low',
+                                ]);
                             } ?>
                         </a>
                         <div class="blog-card__meta">

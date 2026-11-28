@@ -24,8 +24,8 @@ $play_btn  = $theme_uri . '/assets/icons/redesign/play-btn.png';
                 class="home-presentation-video__player"
                 playsinline
                 loop
-                preload="metadata"
-                poster="<?php echo esc_url($poster); ?>"
+                preload="none"
+                data-poster="<?php echo esc_url($poster); ?>"
             >
                 <source src="<?php echo esc_url($video_src); ?>" type="video/mp4">
             </video>

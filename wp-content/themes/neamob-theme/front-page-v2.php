@@ -72,7 +72,7 @@ $value_tags = get_field('value_tags');
         <picture>
             <source media="(max-width: 750px)" srcset="<?php echo esc_url($hero_bg_mobile); ?>" type="image/webp">
             <source media="(max-width: 750px)" srcset="<?php echo esc_url($hero_bg_mobile_fallback); ?>">
-            <img src="<?php echo esc_url($bg_url); ?>" alt="" class="hero-section__bg-img" width="3024" height="1680" fetchpriority="high" decoding="async">
+            <img src="<?php echo esc_url($bg_url); ?>" alt="" class="hero-section__bg-img" width="750" height="1280" fetchpriority="high" decoding="sync">
         </picture>
     </div>
     <div class="container">
@@ -190,9 +190,12 @@ if (!empty($client_logos)):
     <div class="video-overlay__backdrop" data-close-video-overlay></div>
     <div class="video-overlay__container" role="dialog" aria-modal="true" aria-label="Video">
         <button type="button" class="video-overlay__close" data-close-video-overlay aria-label="Close video">&times;</button>
-        <video class="video-overlay__player" playsinline preload="metadata">
-            <source src="<?php echo esc_url(get_template_directory_uri() . '/assets/videos/snappper.webm'); ?>" type="video/webm">
-        </video>
+        <video
+            class="video-overlay__player"
+            playsinline
+            preload="none"
+            data-default-src="<?php echo esc_url(get_template_directory_uri() . '/assets/videos/snappper.webm'); ?>"
+        ></video>
     </div>
 </div>
 

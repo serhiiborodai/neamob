@@ -263,38 +263,42 @@ function neamob_enqueue_scripts()
     }
 
     $needs_swiper = function_exists('neamob_needs_swiper') ? neamob_needs_swiper() : true;
+    $theme_uri = get_template_directory_uri();
+    $theme_dir = get_template_directory();
 
     if ($needs_swiper) {
+        $swiper_css = $theme_dir . '/assets/vendor/swiper/swiper-bundle.min.css';
+        $swiper_js  = $theme_dir . '/assets/vendor/swiper/swiper-bundle.min.js';
         wp_enqueue_style(
             'swiper-css',
-            'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
+            $theme_uri . '/assets/vendor/swiper/swiper-bundle.min.css',
             [],
-            '11.0.0'
+            file_exists($swiper_css) ? (string) filemtime($swiper_css) : '11.0.0'
         );
         wp_enqueue_script(
             'swiper-js',
-            'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
+            $theme_uri . '/assets/vendor/swiper/swiper-bundle.min.js',
             [],
-            '11.0.0',
+            file_exists($swiper_js) ? (string) filemtime($swiper_js) : '11.0.0',
             true
         );
     }
 
     // Theme styles - minified CSS (compiled from SCSS)
-    // Do not depend on Swiper CDN or CSS waits on jsDelivr.
     wp_enqueue_style(
         'neamob-style',
-        get_template_directory_uri() . '/css/style.min.css',
+        $theme_uri . '/css/style.min.css',
         [],
-        filemtime(get_template_directory() . '/css/style.min.css')
+        filemtime($theme_dir . '/css/style.min.css')
     );
 
-    // Lenis smooth scroll
+    // Lenis smooth scroll (self-hosted — no extra third-party origin on first paint)
+    $lenis_js = $theme_dir . '/assets/vendor/lenis/lenis.min.js';
     wp_enqueue_script(
         'lenis-js',
-        'https://unpkg.com/lenis@1/dist/lenis.min.js',
+        $theme_uri . '/assets/vendor/lenis/lenis.min.js',
         [],
-        '1.0.0',
+        file_exists($lenis_js) ? (string) filemtime($lenis_js) : '1.1.18',
         true
     );
 
@@ -327,6 +331,42 @@ function neamob_enqueue_scripts()
     ]);
 }
 add_action('wp_enqueue_scripts', 'neamob_enqueue_scripts');
+
+/**
+ * Below-fold styles (Swiper carousels, CF7 forms) must not block hero LCP.
+ */
+function neamob_async_noncritical_css($html, $handle)
+{
+    if (!in_array($handle, ['swiper-css', 'contact-form-7'], true)) {
+        return $html;
+    }
+    $html = str_replace("media='all'", "media='print' onload=\"this.media='all'\"", $html);
+    $html = str_replace('media="all"', 'media="print" onload="this.media=\'all\'"', $html);
+    if (strpos($html, 'onload=') === false) {
+        $html = str_replace(' />', ' media="print" onload="this.media=\'all\'" />', $html);
+    }
+    return $html . '<noscript>' . str_replace([" media='print' onload=\"this.media='all'\"", ' media="print" onload="this.media=\'all\'"'], '', $html) . '</noscript>';
+}
+add_filter('style_loader_tag', 'neamob_async_noncritical_css', 10, 2);
+
+/**
+ * WordPress marks the first large loop image as LCP. On the homepage that is a
+ * below-fold blog card, which then races the real hero image.
+ */
+function neamob_front_page_drop_competing_lcp($loading_attrs, $tag_name, $attr, $context)
+{
+    if ($tag_name !== 'img' || !is_front_page()) {
+        return $loading_attrs;
+    }
+    if (!empty($loading_attrs['fetchpriority']) && $loading_attrs['fetchpriority'] === 'high') {
+        unset($loading_attrs['fetchpriority']);
+        if (empty($loading_attrs['loading']) && empty($attr['loading'])) {
+            $loading_attrs['loading'] = 'lazy';
+        }
+    }
+    return $loading_attrs;
+}
+add_filter('wp_get_loading_optimization_attributes', 'neamob_front_page_drop_competing_lcp', 10, 4);
 
 /**
  * Print a high-priority image preload for the current page LCP candidate.

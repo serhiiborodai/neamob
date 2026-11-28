@@ -16,10 +16,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <?php endif; ?>
-        <?php if (function_exists('neamob_needs_swiper') && neamob_needs_swiper()): ?>
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-        <?php endif; ?>
-        <link rel="preconnect" href="https://unpkg.com" crossorigin>
+        <?php /* Swiper + Lenis are self-hosted; no third-party origin on first paint. */ ?>
         <link rel="profile" href="https://gmpg.org/xfn/11">
         <?php
         // Root URLs: robots.txt Disallow:/wp-content/themes blocks theme favicons from Google.

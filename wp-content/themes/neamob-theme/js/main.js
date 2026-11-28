@@ -265,6 +265,25 @@
         syncPlayUi();
         syncMuteUi();
         syncProgress();
+
+        function applyPoster() {
+            var src = video.getAttribute('data-poster');
+            if (src && !video.getAttribute('poster')) {
+                video.setAttribute('poster', src);
+            }
+        }
+        if ('IntersectionObserver' in window) {
+            var posterObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    applyPoster();
+                    posterObserver.disconnect();
+                });
+            }, { rootMargin: '200px 0px' });
+            posterObserver.observe(frame);
+        } else {
+            applyPoster();
+        }
     }
 
     function initLogoSliderClone() {
@@ -325,6 +344,9 @@
      * Initialize all Swiper sliders on the page
      */
     function initSwiperSliders() {
+        if (typeof Swiper === 'undefined') {
+            return;
+        }
         // Hero Slider
         const heroSliders = document.querySelectorAll('.hero-slider .swiper');
         heroSliders.forEach(function (slider) {
@@ -608,6 +630,9 @@
      * Initialize Testimonials Slider with custom pagination
      */
     function initTestimonialsSlider() {
+        if (typeof Swiper === 'undefined') {
+            return;
+        }
         const sliderContainers = document.querySelectorAll('.testimonial-slider');
 
         sliderContainers.forEach(function (container) {
@@ -943,7 +968,7 @@
             }
 
             function enable() {
-                if (swiper) return;
+                if (swiper || typeof Swiper === 'undefined') return;
                 var slideEls = wrapSlides(slides);
                 root.classList.add('swiper', 'is-mobile-swiper');
                 track.classList.add('swiper-wrapper');
@@ -1028,7 +1053,7 @@
             }
 
             function enable() {
-                if (swiper) return;
+                if (swiper || typeof Swiper === 'undefined') return;
                 section.classList.add('is-mobile-swiper');
                 var wrapper = document.createElement('div');
                 wrapper.className = 'swiper-wrapper';
@@ -1807,7 +1832,9 @@
         document.querySelectorAll('[data-open-video-overlay]').forEach(function (trigger) {
             trigger.addEventListener('click', function (e) {
                 e.preventDefault();
-                openVideo({ muted: true });
+                var src = trigger.getAttribute('data-video-src')
+                    || (videoPlayer && videoPlayer.getAttribute('data-default-src'));
+                openVideo({ muted: true, src: src });
             });
         });
 
