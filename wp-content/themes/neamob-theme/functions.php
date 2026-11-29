@@ -292,8 +292,16 @@ function neamob_enqueue_scripts()
         filemtime($theme_dir . '/css/style.min.css')
     );
 
-    // Lenis smooth scroll (self-hosted — no extra third-party origin on first paint)
-    $lenis_js = $theme_dir . '/assets/vendor/lenis/lenis.min.js';
+    // Lenis smooth scroll (self-hosted). CSS is required — JS preventDefault
+    // without it freezes page scroll. JS itself is skipped on touch in main.js.
+    $lenis_css = $theme_dir . '/assets/vendor/lenis/lenis.css';
+    $lenis_js  = $theme_dir . '/assets/vendor/lenis/lenis.min.js';
+    wp_enqueue_style(
+        'lenis-css',
+        $theme_uri . '/assets/vendor/lenis/lenis.css',
+        [],
+        file_exists($lenis_css) ? (string) filemtime($lenis_css) : '1.1.18'
+    );
     wp_enqueue_script(
         'lenis-js',
         $theme_uri . '/assets/vendor/lenis/lenis.min.js',

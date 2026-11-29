@@ -10,18 +10,19 @@
 
     function initLenis() {
         if (typeof Lenis === 'undefined') return;
+        // Lenis calls preventDefault on wheel/touch. On phones that kills native
+        // scrolling unless its CSS + iOS scroll root line up — they often don't.
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+        var smallViewport = window.matchMedia('(max-width: 1023px)').matches;
+        if (reduceMotion || coarsePointer || smallViewport) return;
         neamobLenis = new Lenis({
             duration: 1.2,
             easing: function(t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-            // Don't amplify touch — fights horizontal Swiper gestures on mobile
             touchMultiplier: 1,
+            autoRaf: true,
         });
         window.neamobLenis = neamobLenis;
-        function raf(time) {
-            neamobLenis.raf(time);
-            requestAnimationFrame(raf);
-        }
-        requestAnimationFrame(raf);
     }
 
     /** Pause page smooth-scroll while a Swiper is being dragged horizontally. */
