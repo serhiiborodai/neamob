@@ -145,17 +145,11 @@ if (!empty($client_logos)):
             <div class="logo-wall__item <?php echo esc_attr($item_mod); ?>">
                 <?php
                 $logo_alt = $logo_post->post_title;
-                if (!empty($logo_img['id'])) {
-                    $logo_tag = wp_get_attachment_image(
-                        (int) $logo_img['id'],
-                        'medium',
-                        false,
-                        [
-                            'alt' => $logo_alt,
-                            'loading' => 'lazy',
-                            'decoding' => 'async',
-                        ]
-                    );
+                if (!empty($logo_img['id']) && function_exists('neamob_client_logo_img_html')) {
+                    $logo_tag = neamob_client_logo_img_html((int) $logo_img['id'], $logo_alt, [
+                        'loading' => 'lazy',
+                        'decoding' => 'async',
+                    ]);
                 } else {
                     $logo_w = !empty($logo_img['width']) ? (int) $logo_img['width'] : 0;
                     $logo_h = !empty($logo_img['height']) ? (int) $logo_img['height'] : 0;

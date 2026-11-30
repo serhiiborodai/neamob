@@ -171,6 +171,8 @@ function neamob_theme_setup()
     // Add custom image sizes
     add_image_size('slider-image', 1200, 600, true);
     add_image_size('card-image', 600, 400, true);
+    // Logo wall / portfolio marquee: ~36–44px CSS height, 3x retina.
+    add_image_size('client-logo', 160, 160, false);
 
     // Register navigation menus
     register_nav_menus([

@@ -55,14 +55,23 @@ if (!empty($client_logos)) {
             $link = $known[$logo_post->post_title] ?? '';
         }
         $item_mod = 'portfolio-logos__item--' . sanitize_title($logo_post->post_title);
+        $logo_alt = $logo_post->post_title;
+        if (!empty($logo_img['id']) && function_exists('neamob_client_logo_img_html')) {
+            $logo_tag = neamob_client_logo_img_html((int) $logo_img['id'], $logo_alt, [
+                'loading' => 'eager',
+                'decoding' => 'async',
+            ]);
+        } else {
+            $logo_tag = '<img src="' . esc_url($logo_url) . '" alt="' . esc_attr($logo_alt) . '" loading="eager" decoding="async">';
+        }
         // eager: lazy + off-screen duplicate group breaks translateX(-50%) loop as widths change
         echo '<div class="portfolio-logos__item ' . esc_attr($item_mod) . '">';
         if ($link) {
             echo '<a href="' . esc_url($link) . '" target="_blank" rel="noopener noreferrer">';
-            echo '<img src="' . esc_url(add_query_arg('v', '13', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
+            echo $logo_tag;
             echo '</a>';
         } else {
-            echo '<img src="' . esc_url(add_query_arg('v', '13', $logo_url)) . '" alt="' . esc_attr($logo_post->post_title) . '" loading="eager" decoding="async">';
+            echo $logo_tag;
         }
         echo '</div>';
     }

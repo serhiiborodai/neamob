@@ -308,6 +308,188 @@ function neamob_get_client_logo_image($logo_post, string $surface = 'light'): ?a
 }
 
 /**
+ * Public URL of a WebP Express conversion if the file exists on disk.
+ */
+function neamob_webp_express_url_if_exists(string $url): string
+{
+    $url = preg_replace('/\?.*$/', '', $url);
+    if (!is_string($url) || !preg_match('/\.(png|jpe?g)$/i', $url)) {
+        return '';
+    }
+    $path = wp_make_link_relative($url);
+    $path = ltrim((string) $path, '/');
+    if ($path === '') {
+        return '';
+    }
+    $express_rel = 'webp-express/webp-images/doc-root/' . $path . '.webp';
+    $express_abs = trailingslashit(WP_CONTENT_DIR) . $express_rel;
+    if (is_readable($express_abs)) {
+        return content_url($express_rel);
+    }
+    $abs = ABSPATH . $path . '.webp';
+    if (is_readable($abs)) {
+        return $url . '.webp';
+    }
+    return '';
+}
+
+/**
+ * Make sure a client-logo intermediate size and WebP exist (max 160px).
+ *
+ * @return array{url:string,webp:string,width:int,height:int}|null
+ */
+function neamob_ensure_client_logo_derivative(int $attachment_id): ?array
+{
+    $file = get_attached_file($attachment_id);
+    if (!$file || !is_readable($file)) {
+        return null;
+    }
+
+    $src = wp_get_attachment_image_src($attachment_id, 'client-logo');
+    if (!$src) {
+        $src = wp_get_attachment_image_src($attachment_id, 'full');
+    }
+    if (!$src) {
+        return null;
+    }
+
+    $meta = wp_get_attachment_metadata($attachment_id);
+    if (!is_array($meta)) {
+        $meta = [];
+    }
+    $orig_w = (int) ($meta['width'] ?? $src[1]);
+    $orig_h = (int) ($meta['height'] ?? $src[2]);
+    $max    = 160;
+
+    if (empty($meta['sizes']['client-logo']) && ($orig_w > $max || $orig_h > $max)) {
+        $editor = wp_get_image_editor($file);
+        if (!is_wp_error($editor)) {
+            $editor->set_quality(80);
+            $editor->resize($max, $max, false);
+            $saved = $editor->save();
+            if (!is_wp_error($saved) && !empty($saved['path'])) {
+                $meta['sizes']['client-logo'] = [
+                    'file'      => wp_basename($saved['file'] ?? $saved['path']),
+                    'width'     => (int) $saved['width'],
+                    'height'    => (int) $saved['height'],
+                    'mime-type' => $saved['mime-type'] ?? 'image/png',
+                ];
+                wp_update_attachment_metadata($attachment_id, $meta);
+                $src = [
+                    $saved['url'] ?? trailingslashit(dirname($src[0])) . wp_basename($saved['path']),
+                    (int) $saved['width'],
+                    (int) $saved['height'],
+                ];
+            }
+        }
+    }
+
+    $url  = $src[0];
+    $path = wp_make_link_relative(preg_replace('/\?.*$/', '', $url));
+    $path = ltrim((string) $path, '/');
+    $png_abs = ABSPATH . $path;
+    if (!is_readable($png_abs) && !empty($meta['sizes']['client-logo']['file'])) {
+        $png_abs = trailingslashit(dirname($file)) . $meta['sizes']['client-logo']['file'];
+        $url = trailingslashit(dirname($src[0])) . $meta['sizes']['client-logo']['file'];
+        $path = ltrim(wp_make_link_relative($url), '/');
+    }
+
+    $webp_url = neamob_webp_express_url_if_exists($url);
+    if ($webp_url === '' && is_readable($png_abs) && preg_match('/\.(png|jpe?g)$/i', $png_abs)) {
+        $express_rel = 'webp-express/webp-images/doc-root/' . $path . '.webp';
+        $express_abs = trailingslashit(WP_CONTENT_DIR) . $express_rel;
+        if (!is_dir(dirname($express_abs))) {
+            wp_mkdir_p(dirname($express_abs));
+        }
+        $editor = wp_get_image_editor($png_abs);
+        if (!is_wp_error($editor)) {
+            $editor->set_quality(80);
+            $saved = $editor->save($express_abs, 'image/webp');
+            if (!is_wp_error($saved) && is_readable($express_abs)) {
+                $webp_url = content_url($express_rel);
+            }
+        }
+        if ($webp_url === '' && function_exists('imagewebp')) {
+            $ext = strtolower(pathinfo($png_abs, PATHINFO_EXTENSION));
+            $im  = ($ext === 'png') ? @imagecreatefrompng($png_abs) : @imagecreatefromjpeg($png_abs);
+            if ($im) {
+                imagepalettetotruecolor($im);
+                imagealphablending($im, true);
+                imagesavealpha($im, true);
+                if (@imagewebp($im, $express_abs, 80)) {
+                    $webp_url = content_url($express_rel);
+                }
+                imagedestroy($im);
+            }
+        }
+    }
+
+    return [
+        'url'    => $url,
+        'webp'   => $webp_url,
+        'width'  => (int) $src[1],
+        'height' => (int) $src[2],
+    ];
+}
+
+/**
+ * <picture> (WebP + PNG/JPEG) for a client logo at the 160px size.
+ */
+function neamob_client_logo_img_html(int $attachment_id, string $alt, array $attr = []): string
+{
+    $files = neamob_ensure_client_logo_derivative($attachment_id);
+    if (!$files) {
+        return '';
+    }
+    $attr = array_merge([
+        'alt'      => $alt,
+        'loading'  => 'lazy',
+        'decoding' => 'async',
+        'width'    => $files['width'],
+        'height'   => $files['height'],
+    ], $attr);
+    $img_attr = '';
+    foreach ($attr as $name => $value) {
+        if ($value === '' || $value === null) {
+            continue;
+        }
+        $img_attr .= ' ' . $name . '="' . esc_attr((string) $value) . '"';
+    }
+    $img = '<img src="' . esc_url($files['url']) . '"' . $img_attr . '>';
+    if ($files['webp'] !== '') {
+        return '<picture><source srcset="' . esc_url($files['webp']) . '" type="image/webp">' . $img . '</picture>';
+    }
+    return $img;
+}
+
+/**
+ * Generate 160px + WebP derivatives for every Client Logo featured image.
+ *
+ * @return array{ok:int,fail:int}
+ */
+function neamob_prepare_client_logo_derivatives(): array
+{
+    $ok = 0;
+    $fail = 0;
+    $posts = get_posts([
+        'post_type'      => 'client_logo',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+        'orderby'        => 'menu_order',
+        'order'          => 'ASC',
+    ]);
+    foreach ($posts as $post) {
+        $id = (int) get_post_thumbnail_id($post->ID);
+        if ($id <= 0 || !neamob_ensure_client_logo_derivative($id)) {
+            $fail++;
+            continue;
+        }
+        $ok++;
+    }
+    return ['ok' => $ok, 'fail' => $fail, 'total' => count($posts)];
+}
+
+/**
  * Human title from numbered asset filename: "03-ilouz" → "Ilouz".
  */
 function neamob_client_logo_title_from_basename(string $basename): string
