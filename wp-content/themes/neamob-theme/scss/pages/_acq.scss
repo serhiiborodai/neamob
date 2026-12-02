@@ -8,6 +8,17 @@ body.acq-page {
     .skip-link {
         display: none;
     }
+
+    .btn-updated {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 600;
+    }
+
+    .faq-item--v2 .faq-item__answer-text {
+        font-family: "Raleway", sans-serif;
+        font-weight: 400;
+        font-size: 16px;
+    }
 }
 
 .acq-pin {
@@ -122,7 +133,7 @@ body.acq-page {
     }
 
     &__jump {
-        font-family: var(--font-family-body);
+        font-family: "Space Grotesk", sans-serif;
         font-size: 16px;
         font-weight: 500;
         line-height: 28px;
@@ -173,7 +184,7 @@ body.acq-page {
 
 .acq-proof__name {
     margin: 20px 0 0;
-    font-family: var(--font-family-body);
+    font-family: "Bricolage Grotesque", sans-serif;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.8px;
@@ -197,7 +208,8 @@ body.acq-page {
 }
 
 .acq-proof__link {
-    font-family: var(--font-family-body);
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
     font-size: 16px;
     line-height: 28px;
     color: #061526;
@@ -266,7 +278,7 @@ body.acq-page {
 
 .acq-goals__label {
     margin: 0 0 16px;
-    font-family: var(--font-family-body);
+    font-family: "Bricolage Grotesque", sans-serif;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.8px;
@@ -313,9 +325,9 @@ body.acq-page {
         border-radius: 6px;
         background: #eef1f5;
         color: #6c7a90;
-        font-family: var(--font-family-body);
-        font-size: 11px;
-        font-weight: 600;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
         letter-spacing: 0.4px;
         text-transform: uppercase;
     }

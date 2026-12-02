@@ -335,6 +335,14 @@ function neamob_acq_assets(): void
         return;
     }
 
+    $fonts = get_template_directory() . '/assets/fonts/acq-fonts.css';
+    wp_enqueue_style(
+        'neamob-acq-fonts',
+        get_template_directory_uri() . '/assets/fonts/acq-fonts.css',
+        [],
+        file_exists($fonts) ? (string) filemtime($fonts) : '1'
+    );
+
     $path = get_template_directory() . '/js/acq.js';
     wp_enqueue_script(
         'neamob-acq',
