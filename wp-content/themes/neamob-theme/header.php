@@ -68,6 +68,7 @@
                         </div>
 
                         <!-- Navigation -->
+                        <?php if (!function_exists('neamob_is_acq_page') || !neamob_is_acq_page()) : ?>
                         <nav id="site-navigation" class="main-nav">
                             <span class="menu-mobile__toggle">
                                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/icons/menu.svg'); ?>" alt="" width="40" height="40">
@@ -300,6 +301,7 @@
                                 ]);
                             endif; ?>
                         </nav>
+                        <?php endif; ?>
 
                         <!-- CTA Button -->
                         <?php

@@ -25,6 +25,7 @@ require_once get_template_directory() . '/inc/bi-dashboard-seo.php';
 require_once get_template_directory() . '/inc/redesign-live.php';
 require_once get_template_directory() . '/inc/client-logos.php';
 require_once get_template_directory() . '/inc/comparison-table.php';
+require_once get_template_directory() . '/inc/acq.php';
 
 /**
  * Fix relative URLs in wp-admin by setting <base> to admin_url().

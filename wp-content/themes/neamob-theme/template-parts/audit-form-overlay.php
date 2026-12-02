@@ -18,8 +18,18 @@ if (!$form_id || !class_exists('WPCF7')) {
     return;
 }
 
-$title = get_field('cta_short_title') ?: 'Ready to see your numbers grow?';
-$text = get_field('cta_short_text') ?: 'Fill out the form and our team will get back to you within 48 hours.';
+$is_acq = function_exists('neamob_is_acq_page') && neamob_is_acq_page();
+if ($is_acq && function_exists('neamob_acq_form_id')) {
+    $acq_form_id = neamob_acq_form_id('popup');
+    if ($acq_form_id) {
+        $form_id = $acq_form_id;
+    }
+    $title = 'Book a free audit';
+    $text = 'A strategist reviews your accounts and comes back with what to fix first.';
+} else {
+    $title = get_field('cta_short_title') ?: 'Ready to see your numbers grow?';
+    $text = get_field('cta_short_text') ?: 'Fill out the form and our team will get back to you within 48 hours.';
+}
 ?>
 <div class="audit-form-overlay" id="audit-form-overlay" hidden>
     <div class="audit-form-overlay__backdrop" data-close-audit-form></div>
@@ -35,5 +45,8 @@ $text = get_field('cta_short_text') ?: 'Fill out the form and our team will get 
             echo $form_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             ?>
         </div>
+        <?php if (!empty($is_acq)) : ?>
+            <p class="audit-form-overlay__note">We reply within 48 hours.</p>
+        <?php endif; ?>
     </div>
 </div>

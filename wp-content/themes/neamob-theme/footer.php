@@ -7,6 +7,9 @@
 ?>
 
     <?php
+    if (function_exists('neamob_is_acq_page') && neamob_is_acq_page()) {
+        get_template_part('template-parts/footer-acq');
+    } else {
     $footer_v2 = !function_exists('neamob_use_header_v2') || neamob_use_header_v2();
     if ($footer_v2):
         get_template_part('template-parts/footer-v2');
@@ -114,7 +117,8 @@
             </div>
         </div>
     </footer>
-    <?php endif; ?>
+    <?php endif;
+    } ?>
 </div><!-- #page -->
 
 <?php wp_footer(); ?>
