@@ -136,21 +136,28 @@ body.acq-page {
     &__cta {
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 12px;
         margin-top: 32px;
     }
 
     &__jump {
+        display: inline-flex;
+        align-items: center;
+        height: 28px;
+        padding: 4px 0;
         font-family: "Space Grotesk", sans-serif;
         font-size: 16px;
         font-weight: 500;
-        line-height: 28px;
+        line-height: 20px;
+        letter-spacing: 0;
         color: #061526;
         text-decoration: none;
+        box-shadow: inset 0 -1px 0 0 #061526;
 
         &:hover,
         &:focus-visible {
-            color: #0094ff;
+            color: #007bdb;
+            box-shadow: inset 0 -1px 0 0 #007bdb;
         }
     }
 
@@ -615,11 +622,6 @@ body.acq-page .contact-form-section--v2 {
         flex-wrap: wrap;
         gap: 12px;
         margin-top: 24px;
-    }
-
-    .acq-hero__jump {
-        font-size: 16px;
-        line-height: 24px;
     }
 
     body.acq-page .bi-dash-section {
