@@ -13761,6 +13761,56 @@ body.acq-page .contact-form-section--v2 {
   margin: 0 8px;
 }
 
+@media (min-width: 901px) {
+  .acq-overview .bi-dash-card__num {
+    margin: 0 0 1px;
+  }
+  .acq-overview__note {
+    font-size: 18px;
+    margin: 31px 0 0;
+  }
+  .acq-audit__trio {
+    position: relative;
+    z-index: 99;
+  }
+  .acq-audit__video {
+    height: 420px;
+    margin-top: -60px;
+    object-fit: cover;
+    object-position: top;
+  }
+  .acq-goals__copy {
+    margin-top: -1px;
+  }
+  .acq-goals__for {
+    margin-top: 14px;
+  }
+  .acq-goals__pills li {
+    line-height: 0;
+  }
+  body.has-header-v2 .acq-faq.faq-section--v2 {
+    padding-bottom: 60px;
+  }
+  body.has-header-v2 .acq-faq.faq-section--v2 .faq-section__sidebar {
+    margin-top: -9px;
+  }
+  body.has-header-v2 .acq-faq.faq-section--v2 .faq-list--v2 {
+    margin-left: -48px;
+  }
+  body.has-header-v2 .acq-faq.faq-section--v2 .faq-item--v2 {
+    padding: 19px 19px 20px;
+  }
+  body.acq-page .acq-form .contact-form-section__text:not(.acq-form__reply) {
+    max-width: 480px;
+    margin-bottom: 14px;
+  }
+  body.acq-page .acq-form .contact-form-section__image {
+    margin-top: -25px;
+  }
+  body.acq-page .acq-form .contact-form-section__form .wpcf7-form {
+    gap: 11px;
+  }
+}
 @media (max-width: 1247px) {
   .acq-hero__line {
     white-space: normal;

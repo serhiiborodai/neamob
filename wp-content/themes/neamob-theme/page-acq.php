@@ -278,7 +278,8 @@ $goals = [
                 <div class="bi-dash-section__body-col">
                     <div class="bi-dash-section__prose">
                         <p>Depending on your business, we add other areas, such as CRM setup, lead scoring, or results by product or country.</p>
-                        <p>A strategist runs the audit and checks the platform numbers against your real sales, calls and orders. You get a written fix list, ranked by impact, so you know what to change first. It’s yours to keep, whether you work with us or not.</p>
+                        <p>A strategist runs the audit and checks the platform numbers against your real sales, calls and orders.</p>
+                        <p>You get a written fix list, ranked by impact, so you know what to change first. It’s yours to keep, whether you work with us or not.</p>
                     </div>
                     <a href="#audit-form" class="btn-updated btn-updated--primary" data-open-audit-form>
                         <span class="btn-updated__dot" aria-hidden="true"></span>
