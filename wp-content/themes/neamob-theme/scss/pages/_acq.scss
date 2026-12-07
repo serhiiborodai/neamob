@@ -606,28 +606,12 @@ body.acq-page .contact-form-section--v2 {
         line-height: 26px;
     }
 
-    .acq-pin {
-        height: auto !important;
-    }
-
-    .acq-pin__sticky {
-        position: relative;
-        height: auto;
-        overflow: visible;
-    }
-
     .acq-hero__slot {
         width: 343px;
         max-width: 100%;
         aspect-ratio: 343 / 191;
         margin-right: auto;
         margin-left: auto;
-    }
-
-    .acq-hero__video {
-        position: static;
-        width: 100%;
-        height: 100%;
     }
 
     .acq-hero__row {
