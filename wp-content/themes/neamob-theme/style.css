@@ -13672,7 +13672,7 @@ body.acq-page .faq-item--v2 .faq-item__answer-text {
   font-family: "Space Grotesk", sans-serif;
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
 }
 
@@ -14096,11 +14096,13 @@ body.acq-page .contact-form-section--v2 {
   }
   .acq-footer__copy {
     font-size: 12px;
-    line-height: 16px;
+    line-height: 18px;
+    letter-spacing: 0.3px;
   }
   .acq-footer__links {
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0;
   }
   body.acq-page .audit-form-overlay.is-active {
     align-items: flex-end;
