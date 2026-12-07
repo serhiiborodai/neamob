@@ -13,7 +13,6 @@ get_header();
 
 $uri = get_template_directory_uri();
 $media = $uri . '/assets/acq/';
-$cases = $uri . '/assets/images/bi-dashboards/';
 
 $video = static function (string $file, string $poster, string $class, array $extra = []) use ($media): void {
     $attrs = '';
@@ -70,7 +69,7 @@ $proof = [
         'accent' => '+468%',
         'metric' => 'monthly qualified leads',
         'text' => 'Tracking qualified leads, not raw leads, changed where the budget went.',
-        'image' => 'lead-case.png',
+        'image' => 'proof-ccfa.jpg',
         'alt' => 'Canadian Centre for Addictions building',
         'url' => '/case-study/ccfa-digital-marketing/',
     ],
@@ -79,7 +78,7 @@ $proof = [
         'accent' => '3.4x',
         'metric' => 'profit in the first year',
         'text' => 'E-commerce analytics everyone trusted meant faster budget moves and less wasted spend.',
-        'image' => 'ecommerce-case.png',
+        'image' => 'proof-sensibo.jpg',
         'alt' => 'Sensibo ad',
         'url' => '/case-study/sensibo-performance-marketing/',
     ],
@@ -88,7 +87,7 @@ $proof = [
         'accent' => '+194%',
         'metric' => 'monthly installs',
         'text' => 'Creative and media built around installs that stay, for a sports app on iOS and Android.',
-        'image' => 'apps-case.png',
+        'image' => 'proof-recapp.jpg',
         'alt' => 'Recapp key visual',
         'url' => '/case-study/recapp-app-promotion-from-zero/',
     ],
@@ -213,7 +212,7 @@ $goals = [
             <div class="acq-proof__grid">
                 <?php foreach ($proof as $item) : ?>
                     <article class="acq-proof__card">
-                        <img src="<?php echo esc_url($cases . $item['image']); ?>" alt="<?php echo esc_attr($item['alt']); ?>" width="360" height="360" loading="lazy" decoding="async">
+                        <img src="<?php echo esc_url($media . $item['image']); ?>" alt="<?php echo esc_attr($item['alt']); ?>" width="360" height="360" loading="lazy" decoding="async">
                         <p class="acq-proof__name"><?php echo esc_html($item['name']); ?></p>
                         <h3 class="acq-proof__metric"><span><?php echo esc_html($item['accent']); ?></span> <?php echo esc_html($item['metric']); ?></h3>
                         <p class="acq-proof__text"><?php echo esc_html($item['text']); ?></p>
