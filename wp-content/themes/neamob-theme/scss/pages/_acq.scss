@@ -694,8 +694,14 @@ body.acq-page .contact-form-section--v2 {
     body.acq-page .bi-dash-card {
         border-top: 0;
         border-bottom: 0;
-        border-left: 1px solid #eef1f5;
+        border-left: 0;
         border-right: 1px solid #eef1f5;
+    }
+
+    body.acq-page .acq-overview .bi-dash-card,
+    body.acq-page .acq-audit__pair .bi-dash-card:first-child,
+    body.acq-page .acq-start .bi-dash-card:first-child {
+        border-left: 1px solid #eef1f5;
     }
 
     .acq-overview .bi-dash-cards {
@@ -768,6 +774,7 @@ body.acq-page .contact-form-section--v2 {
 
     .acq-proof__card {
         padding: 0 12px;
+        border: 0;
     }
 
     .acq-goals__list {
@@ -776,7 +783,10 @@ body.acq-page .contact-form-section--v2 {
 
     .acq-goals__card {
         padding: 12px;
+        border-top: 0;
+        border-right: 0;
         border-bottom: 0;
+        border-left: 0;
     }
 
     .acq-goals__label {
@@ -818,9 +828,15 @@ body.acq-page .contact-form-section--v2 {
             padding-top: 0;
         }
 
+        .faq-item {
+            border-top: 0;
+            border-bottom: 0;
+        }
+
         .faq-item--v2 {
             margin-bottom: 16px;
             padding: 12px;
+            border: 1px solid #dce1e9;
         }
 
         .faq-item__question {
