@@ -141,7 +141,7 @@ $goals = [
 
             <div class="acq-hero">
                 <div class="container">
-                    <h1 class="acq-hero__title" data-acq-fade><span class="acq-hero__line">Likes don’t pay the bills.</span><span class="acq-hero__line acq-hero__line--second">Revenue does.</span></h1>
+                    <h1 class="acq-hero__title" data-acq-fade><span class="acq-hero__line">Likes don’t pay the bills.</span><span class="acq-hero__line acq-hero__line--second"><span class="acq-hero__accent">Revenue</span> does.</span></h1>
                     <div class="acq-hero__row">
                         <div class="acq-hero__slot" data-acq-slot>
                             <?php $video('hero.mp4', 'hero-poster.jpg', 'acq-hero__video', ['autoplay' => true, 'data-acq-video' => true]); ?>

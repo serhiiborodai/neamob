@@ -13360,6 +13360,9 @@ body.has-header-v2 .grecaptcha-badge {
 body.acq-page {
   background: #fff;
 }
+body.acq-page #page {
+  padding-top: 0;
+}
 body.acq-page #masthead,
 body.acq-page .skip-link {
   display: none;
@@ -13429,10 +13432,15 @@ body.acq-page .faq-item--v2 .faq-item__answer-text {
   white-space: nowrap;
 }
 .acq-hero__line--second {
-  margin-top: 12px;
+  margin-top: 7px;
   font-size: 110px;
   line-height: 76px;
   letter-spacing: -0.5px;
+}
+.acq-hero__accent {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
 }
 .acq-hero__row {
   display: grid;
@@ -13452,7 +13460,7 @@ body.acq-page .faq-item--v2 .faq-item__answer-text {
   object-fit: cover;
 }
 .acq-hero__copy {
-  margin-top: 87px;
+  margin-top: 85px;
   width: 600px;
   max-width: 100%;
 }
@@ -13810,6 +13818,11 @@ body.acq-page .contact-form-section--v2 {
     font-size: 40px;
     line-height: 52px;
     letter-spacing: 0;
+  }
+  .acq-hero__accent {
+    font-family: inherit;
+    font-style: inherit;
+    font-weight: inherit;
   }
   .acq-hero__lead {
     font-size: 16px;
