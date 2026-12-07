@@ -2,6 +2,7 @@
     'use strict';
 
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mobile = window.matchMedia('(max-width: 900px)');
     var pin = document.querySelector('[data-acq-pin]');
     var sticky = document.querySelector('[data-acq-sticky]');
     var slot = document.querySelector('[data-acq-slot]');
@@ -56,7 +57,24 @@
         });
     }
 
+    function release() {
+        pin.style.height = '';
+        video.style.position = '';
+        video.style.left = '';
+        video.style.top = '';
+        video.style.width = '';
+        video.style.height = '';
+        video.style.zIndex = '';
+        fades.forEach(function (el) {
+            el.style.opacity = '';
+            el.style.transform = '';
+        });
+    }
+
     function frame() {
+        if (mobile.matches) {
+            return;
+        }
         var grow = window.innerHeight * growRatio;
         var rect = pin.getBoundingClientRect();
         var local = Math.max(0, -rect.top);
@@ -64,6 +82,10 @@
     }
 
     function size() {
+        if (mobile.matches) {
+            release();
+            return;
+        }
         var extra = window.innerHeight * (growRatio + holdRatio);
         pin.style.height = (window.innerHeight + extra) + 'px';
         frame();
@@ -79,6 +101,9 @@
     size();
     window.addEventListener('scroll', frame, { passive: true });
     window.addEventListener('resize', size);
+    if (typeof mobile.addEventListener === 'function') {
+        mobile.addEventListener('change', size);
+    }
     document.addEventListener('DOMContentLoaded', bindLenis);
     bindLenis();
 })();
