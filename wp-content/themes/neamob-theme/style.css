@@ -13961,6 +13961,12 @@ body.acq-page .contact-form-section--v2 {
   body.acq-page .bi-dash-section__prose p {
     margin-bottom: 15px;
   }
+  body.acq-page .bi-dash-card {
+    border-top: 0;
+    border-bottom: 0;
+    border-left: 1px solid #eef1f5;
+    border-right: 1px solid #eef1f5;
+  }
   .acq-overview .bi-dash-cards {
     padding: 0 11px;
     gap: 14px;
