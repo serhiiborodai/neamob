@@ -23,14 +23,14 @@ body.acq-page {
 
 .acq-pin {
     position: relative;
-    background: #fff;
+    background: #f9fafb;
 
     &__sticky {
         position: sticky;
         top: 0;
         height: 100svh;
         overflow: hidden;
-        background: #fff;
+        background: #f9fafb;
         display: flex;
         flex-direction: column;
     }
@@ -98,7 +98,6 @@ body.acq-page {
     &__slot {
         width: 488px;
         height: 271px;
-        border-radius: 16px;
     }
 
     &__video {
@@ -106,8 +105,6 @@ body.acq-page {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        border-radius: 16px;
-        background: #eef1f5;
     }
 
     &__copy {
@@ -177,13 +174,17 @@ body.acq-page {
         width: 100%;
         aspect-ratio: 1;
         object-fit: cover;
-        border-radius: 16px;
-        background: #eef1f5;
     }
 }
 
 .acq-proof__name {
+    display: inline-flex;
+    align-items: center;
+    height: 23px;
     margin: 20px 0 0;
+    padding: 0 8px;
+    border-radius: var(--radius-sm);
+    background: #ebf5ff;
     font-family: "Bricolage Grotesque", sans-serif;
     font-size: 12px;
     font-weight: 600;
@@ -236,9 +237,6 @@ body.acq-page {
 
 .acq-audit__wave {
     margin: 20px 0 32px;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #eef1f5;
 }
 
 .acq-audit__video {
@@ -277,7 +275,13 @@ body.acq-page {
 }
 
 .acq-goals__label {
+    display: inline-flex;
+    align-items: center;
+    height: 23px;
     margin: 0 0 16px;
+    padding: 0 8px;
+    border-radius: var(--radius-sm);
+    background: #ebf5ff;
     font-family: "Bricolage Grotesque", sans-serif;
     font-size: 12px;
     font-weight: 600;
@@ -322,7 +326,7 @@ body.acq-page {
         align-items: center;
         height: 23px;
         padding: 0 8px;
-        border-radius: 6px;
+        border-radius: var(--radius-sm);
         background: #eef1f5;
         color: #6c7a90;
         font-family: "Space Grotesk", sans-serif;
@@ -336,9 +340,6 @@ body.acq-page {
 .acq-goals__media {
     width: 574px;
     height: 360px;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #f3f4f6;
 }
 
 .acq-goals__video {
@@ -352,7 +353,6 @@ body.acq-page {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 12px;
 }
 
 body.has-header-v2 .acq-faq.faq-section--v2 {
@@ -389,7 +389,7 @@ body.has-header-v2 .acq-faq.faq-section--v2 {
 }
 
 body.acq-page .contact-form-section--v2 {
-    background: #000a18;
+    background: #061526;
 }
 
 .acq-form__reply {
@@ -397,7 +397,7 @@ body.acq-page .contact-form-section--v2 {
 }
 
 .acq-footer {
-    background: #000a18;
+    background: #061526;
     color: #94a0b3;
 
     .container {
@@ -571,7 +571,6 @@ body.acq-page .contact-form-section--v2 {
         max-width: none;
         width: 100%;
         max-height: 100svh;
-        border-radius: 16px 16px 0 0;
     }
 }
 

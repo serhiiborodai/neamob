@@ -33,8 +33,6 @@
 
     var growRatio = 0.9;
     var holdRatio = 0.4;
-    var radius = 16;
-
     function place(progress) {
         var s = sticky.getBoundingClientRect();
         var sl = slot.getBoundingClientRect();
@@ -48,7 +46,7 @@
         video.style.top = (y - s.top) + 'px';
         video.style.width = w + 'px';
         video.style.height = h + 'px';
-        video.style.borderRadius = (radius * (1 - progress)) + 'px';
+        video.style.borderRadius = '0';
         video.style.zIndex = progress > 0.02 ? '6' : '1';
 
         var fade = 1 - progress;
