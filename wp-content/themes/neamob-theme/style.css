@@ -13360,7 +13360,7 @@ body.has-header-v2 .grecaptcha-badge {
 body.acq-page {
   background: #fff;
 }
-body.acq-page #page {
+body.acq-page #page, body.acq-page.has-header-v2 #page.site {
   padding-top: 0;
 }
 body.acq-page #masthead,
@@ -13846,11 +13846,20 @@ body.acq-page .contact-form-section--v2 {
   }
 }
 @media (max-width: 900px) {
-  body.acq-page .bi-dash .container {
+  body.acq-page #masthead.site-header--v2 {
+    display: block;
+    position: relative;
+    height: 64px;
+  }
+  body.acq-page #masthead .container {
     width: calc(100% - 32px);
+    max-width: none;
   }
   .acq-top {
-    height: 64px;
+    display: none;
+  }
+  body.acq-page .bi-dash .container {
+    width: calc(100% - 32px);
   }
   .acq-hero {
     padding: 48px 0 40px;
@@ -13861,29 +13870,18 @@ body.acq-page .contact-form-section--v2 {
   .acq-hero__line {
     font-size: 40px;
     line-height: 48px;
-    letter-spacing: 0;
+    letter-spacing: -1px;
     white-space: normal;
   }
   .acq-hero__line--second {
     margin-top: 12px;
     font-size: 40px;
     line-height: 52px;
-    letter-spacing: 0;
-  }
-  .acq-hero__accent {
-    font-family: inherit;
-    font-style: inherit;
-    font-weight: inherit;
+    letter-spacing: -0.5px;
   }
   .acq-hero__lead {
     font-size: 16px;
     line-height: 26px;
-  }
-  .acq-hero__scroll {
-    margin-top: 22px;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 16px;
   }
   .acq-hero__slot {
     width: 343px;
@@ -13896,12 +13894,101 @@ body.acq-page .contact-form-section--v2 {
     flex-wrap: wrap;
     margin-top: 24px;
   }
+  body.acq-page .bi-dash-section {
+    padding: 56px 0;
+  }
+  body.acq-page .bi-dash-section__label-col {
+    padding-top: 0;
+  }
+  body.acq-page .bi-dash-section__intro {
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  body.acq-page .bi-dash-section__eyebrow {
+    padding-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.8px;
+  }
+  body.acq-page .bi-dash-section__title,
+  body.acq-page .faq-section__title,
+  body.acq-page .contact-form-section__title {
+    margin-bottom: 9px;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 50px;
+    letter-spacing: -0.2px;
+  }
+  body.acq-page .bi-dash-section__prose,
+  body.acq-page .bi-dash-section__prose p,
+  body.acq-page .bi-dash-section__lead,
+  body.acq-page .faq-section__text,
+  body.acq-page .contact-form-section__text {
+    font-size: 18px;
+    line-height: 30px;
+  }
+  body.acq-page .bi-dash-section__prose p {
+    margin-bottom: 15px;
+  }
+  body.acq-page .bi-dash-card__num {
+    margin: 0 0 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.8px;
+  }
+  body.acq-page .bi-dash-card__title,
+  body.acq-page .acq-goals__title {
+    margin: 0 0 12px;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 30px;
+    letter-spacing: 0;
+  }
+  body.acq-page .bi-dash-card__text,
+  body.acq-page .acq-goals__text,
+  body.acq-page .acq-goals__for {
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .acq-overview .bi-dash-cards {
+    padding: 0 11px;
+    gap: 14px;
+  }
+  .acq-overview__note {
+    margin-top: 24px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+  .acq-proof.bi-dash-section {
+    padding: 44px 0;
+  }
+  .acq-proof__name {
+    margin-top: 11px;
+  }
+  .acq-proof__metric {
+    font-size: 18px;
+    line-height: 28px;
+    letter-spacing: -0.5px;
+  }
+  .acq-proof__text {
+    margin: 8px 0 11px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .acq-proof__link {
+    font-size: 17px;
+  }
   .acq-proof__grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
   .acq-proof__card {
     padding: 0 12px;
+  }
+  .acq-goals .bi-dash-section__intro {
+    margin-bottom: 14px;
   }
   .acq-audit__video {
     height: auto;

@@ -154,7 +154,6 @@ $goals = [
                                 </a>
                                 <a class="acq-hero__jump" href="#ad-audit">See what we look at</a>
                             </div>
-                            <p class="acq-hero__scroll">(Scroll)</p>
                         </div>
                     </div>
                 </div>
