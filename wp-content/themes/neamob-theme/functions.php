@@ -1200,13 +1200,6 @@ function neamob_case_studies_shortcode($atts)
 }
 add_shortcode('case_studies', 'neamob_case_studies_shortcode');
 
-
-
-// Remove width and height from post thumbnails
-add_filter('post_thumbnail_html', function($html) {
-    return preg_replace('/(width|height)="\d*"\s/', '', $html);
-}, 10);
-
 // Services в меню — заглушка: ссылку заменить на #, подпункты остаются
 add_filter('wp_nav_menu_objects', function($items, $args) {
     if ($args->theme_location !== 'primary') return $items;
