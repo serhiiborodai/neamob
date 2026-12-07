@@ -645,8 +645,7 @@ body.acq-page .contact-form-section--v2 {
         letter-spacing: 0.8px;
     }
 
-    body.acq-page .bi-dash-section__title,
-    body.acq-page .faq-section__title {
+    body.acq-page .bi-dash-section__title {
         margin-bottom: 8px;
         font-size: 26px;
         font-weight: 500;
@@ -676,6 +675,8 @@ body.acq-page .contact-form-section--v2 {
     }
 
     body.acq-page .bi-dash-card {
+        padding-right: 12px;
+        padding-left: 12px;
         border-top: 0;
         border-bottom: 0;
         border-left: 0;
@@ -689,7 +690,7 @@ body.acq-page .contact-form-section--v2 {
     }
 
     .acq-overview .bi-dash-cards {
-        padding: 0 11px;
+        padding: 0;
         gap: 14px;
     }
 
@@ -806,6 +807,14 @@ body.acq-page .contact-form-section--v2 {
         .faq-section__sidebar,
         .faq-list--v2 {
             width: 100%;
+        }
+
+        .faq-section__title {
+            margin-bottom: 8px;
+            font-size: 26px;
+            font-weight: 500;
+            line-height: 34px;
+            letter-spacing: -0.2px;
         }
 
         .faq-section__text {
