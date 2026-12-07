@@ -78,7 +78,7 @@ $proof = [
         'accent' => '3.4x',
         'metric' => 'profit in the first year',
         'text' => 'E-commerce analytics everyone trusted meant faster budget moves and less wasted spend.',
-        'image' => 'proof-sensibo.jpg',
+        'image' => 'proof-sensibo-frame.jpg',
         'alt' => 'Sensibo ad',
         'url' => '/case-study/sensibo-performance-marketing/',
     ],
