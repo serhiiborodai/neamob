@@ -583,7 +583,7 @@ body.acq-page .contact-form-section--v2 {
     .acq-hero__line {
         font-size: 40px;
         line-height: 48px;
-        letter-spacing: -1px;
+        letter-spacing: -0.82px;
         white-space: normal;
     }
 
@@ -607,13 +607,23 @@ body.acq-page .contact-form-section--v2 {
         margin-left: auto;
     }
 
+    .acq-hero__row {
+        row-gap: 68px;
+    }
+
     .acq-hero__cta {
         flex-wrap: wrap;
+        gap: 12px;
         margin-top: 24px;
     }
 
+    .acq-hero__jump {
+        font-size: 16px;
+        line-height: 24px;
+    }
+
     body.acq-page .bi-dash-section {
-        padding: 56px 0;
+        padding: 48px 0;
     }
 
     body.acq-page .bi-dash-section__label-col {
@@ -622,11 +632,11 @@ body.acq-page .contact-form-section--v2 {
 
     body.acq-page .bi-dash-section__intro {
         gap: 16px;
-        margin-bottom: 22px;
+        margin-bottom: 24px;
     }
 
     body.acq-page .bi-dash-section__eyebrow {
-        padding-bottom: 4px;
+        padding-bottom: 0;
         font-size: 12px;
         font-weight: 600;
         line-height: 16px;
@@ -634,9 +644,16 @@ body.acq-page .contact-form-section--v2 {
     }
 
     body.acq-page .bi-dash-section__title,
-    body.acq-page .faq-section__title,
+    body.acq-page .faq-section__title {
+        margin-bottom: 8px;
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 34px;
+        letter-spacing: -0.2px;
+    }
+
     body.acq-page .contact-form-section__title {
-        margin-bottom: 9px;
+        margin-bottom: 12px;
         font-size: 26px;
         font-weight: 500;
         line-height: 34px;
@@ -656,8 +673,18 @@ body.acq-page .contact-form-section--v2 {
         margin-bottom: 15px;
     }
 
+    body.acq-page .bi-dash-cards {
+        padding: 0;
+        gap: 16px;
+    }
+
+    body.acq-page .bi-dash-card {
+        gap: 0;
+        padding: 12px;
+    }
+
     body.acq-page .bi-dash-card__num {
-        margin: 0 0 4px;
+        margin: 0 0 12px;
         font-size: 12px;
         font-weight: 600;
         line-height: 16px;
@@ -666,7 +693,7 @@ body.acq-page .contact-form-section--v2 {
 
     body.acq-page .bi-dash-card__title,
     body.acq-page .acq-goals__title {
-        margin: 0 0 12px;
+        margin: 0 0 8px;
         font-size: 18px;
         font-weight: 500;
         line-height: 28px;
@@ -680,39 +707,31 @@ body.acq-page .contact-form-section--v2 {
         line-height: 22px;
     }
 
-    .acq-overview .bi-dash-cards {
-        padding: 0 11px;
-        gap: 14px;
-    }
-
     .acq-overview__note {
         margin-top: 24px;
         font-size: 16px;
         line-height: 28px;
     }
 
-    .acq-proof.bi-dash-section {
-        padding: 44px 0;
-    }
-
     .acq-proof__name {
-        margin-top: 11px;
+        margin-top: 12px;
     }
 
     .acq-proof__metric {
         font-size: 18px;
         line-height: 28px;
-        letter-spacing: -0.5px;
+        letter-spacing: 0;
     }
 
     .acq-proof__text {
-        margin: 8px 0 11px;
+        margin: 8px 0 12px;
         font-size: 14px;
         line-height: 22px;
     }
 
     .acq-proof__link {
-        font-size: 17px;
+        font-size: 16px;
+        line-height: 24px;
     }
 
     .acq-proof__grid {
@@ -724,19 +743,68 @@ body.acq-page .contact-form-section--v2 {
         padding: 0 12px;
     }
 
-    .acq-goals .bi-dash-section__intro {
-        margin-bottom: 14px;
+    .acq-goals__list {
+        gap: 16px;
+    }
+
+    .acq-goals__card {
+        padding: 12px;
+        border-bottom: 0;
+    }
+
+    .acq-goals__label {
+        margin-bottom: 12px;
+    }
+
+    .acq-goals__for {
+        margin-top: 15px;
+    }
+
+    .acq-goals__media {
+        height: auto;
+        aspect-ratio: 334 / 200;
+        margin-top: 16px;
     }
 
     .acq-audit__video {
+        width: 100%;
         height: auto;
-        aspect-ratio: 1200 / 360;
+        aspect-ratio: 358 / 360;
+        object-fit: cover;
     }
 
-    body.has-header-v2 .acq-faq.faq-section--v2 {
+    .acq-measure__gif {
+        width: 100%;
+        height: 103px;
+        object-fit: cover;
+    }
+
+    body.acq-page.has-header-v2 .acq-faq.faq-section--v2 {
+        padding: 48px 0;
+
         .faq-section__sidebar,
         .faq-list--v2 {
             width: 100%;
+        }
+
+        .faq-section__text {
+            padding-top: 0;
+        }
+
+        .faq-item--v2 {
+            margin-bottom: 16px;
+            padding: 12px;
+        }
+
+        .faq-item__question {
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 28px;
+        }
+
+        .faq-item__answer-text {
+            font-size: 14px;
+            line-height: 22px;
         }
     }
 
@@ -747,6 +815,56 @@ body.acq-page .contact-form-section--v2 {
 
     .acq-form .contact-form-section__image {
         display: none;
+    }
+
+    body.acq-page.has-header-v2 .acq-form.contact-form-section--v2 {
+        padding: 64px 0;
+
+        .container {
+            width: calc(100% - 24px);
+            padding: 0;
+        }
+
+        .contact-form-section__form .wpcf7-form {
+            gap: 20px;
+        }
+
+        .contact-form-section__form label {
+            gap: 8px;
+            font-size: 14px;
+            line-height: 22px;
+        }
+
+        input.wpcf7-form-control:not(.wpcf7-submit),
+        select.wpcf7-form-control {
+            height: 48px;
+            min-height: 48px;
+            font-size: 16px;
+        }
+
+        textarea.wpcf7-form-control {
+            height: 144px;
+            min-height: 144px;
+            font-size: 16px;
+        }
+    }
+
+    .acq-form__reply {
+        margin-top: 15px;
+    }
+
+    .acq-footer__inner {
+        min-height: 138px;
+    }
+
+    .acq-footer__copy {
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    .acq-footer__links {
+        font-size: 14px;
+        line-height: 20px;
     }
 
     body.acq-page .audit-form-overlay.is-active {
